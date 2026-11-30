@@ -448,7 +448,7 @@ bodily condition  → capability OR feasibility OR one execution
   condition, whichever matches the real effect
 execution circumstances  → Difficulty
 weapon type  → damage die only (§10.5)
-army in a battle  → ForceMod only (§E), in ToolMod's place
+army in a battle  → ForceMod only (§E force tier gap), in ToolMod's place
 armour type  → soak only
 HP loss  → nothing; lasting conditions carry the effect
 narrative importance, desired outcome, XP hunger → 0
@@ -468,10 +468,10 @@ BIND before dice: actor, action · Challenge + source when numeric · capability
 ```text
 CapabilityMod, numeric progression + valid Challenge:
   the gap actor capability − Challenge, banded by helper `check --cmp --challenge`
-CapabilityMod, otherwise: actor's ABSOLUTE domain capability grade, never vs the task (I8)
-  severely deficient but feasible −4 | limited/basic −2 | trained/competent 0
-  | advanced/master +2 | exceptional/setting-top +4
-  tiers, traits, expertise, setting limits = evidence for the grade, not 1:1
+CapabilityMod, otherwise: actor's ABSOLUTE domain capability, never vs the task (I8),
+  read from the domain's skill tier: severely deficient but feasible −4 · no
+  skill, limited −2 · T1 0 · T2–T3 +2 · T4 +4; traits, expertise, setting limits
+  move it one grade at most
   missing binary capability → domain gate, not −4
   overall level never grants capability in an unrelated domain
 ```
@@ -545,8 +545,10 @@ APPLY  bound stakes as written; success-partial ≠ failure; failure-setback is 
 HP  every actor that can be hurt
 MP  actor with a power the setting draws from a pool
 max  derived, never stored; current HP/MP in actor_state
-V  overall level; without numeric progression, vitality at capability:
-  ordinary 1 · seasoned 3 · veteran 5 · exceptional 8 · heroic 11 · legendary 20
+V  overall level; without numeric progression, vitality by the actor's best
+  physical or combat tier: none–T1 ordinary 1 · T2 seasoned 3 · T3 veteran 5 ·
+  T4 exceptional 8 · heroic 11 · legendary 20 only where the setting records
+  such beings
 max HP and MP  helper `vitals` (V, size, best MP-drawing skill's tier); no such
   skill → no MP
 ```
@@ -592,7 +594,7 @@ OTHER DEATH  helpless actor killable without a roll; certain fatal failure needs
 RECOVERY
 1 hour rest  ¼ max HP (round down, min 1)
 a night's rest  full HP
-healing item  setting's value; default minor 2d6 · standard 4d6 · strong full
+healing item  by its tier: T1 2d6 · T2 4d6 · T3 full; setting's value wins
 body condition  never by rest; check at each growth boundary; removed as own
   transition (I7) after real treatment (healer, restoration power, strong
   healing item, tended rest) for its time: default 3 days · 7 bone/deep ·
@@ -1152,8 +1154,8 @@ WHO  PC, tracked companions, NPCs whose state matters (witness, rival, cultist):
   +3 unshakeable · +2 hardened · +1 steady · 0 ordinary · −1 shaken · −2 fraying ·
   −3 broken
 HORROR  helper check: --capmod from nerve (−3 −4 · −2 −2 · −1..+1 0 · +2 +2 · +3 +4),
-  --base the horror's difficulty (BACKGROUND horrors, else a body 10 · a ritual 12 ·
-  the thing up close 14 · the source 17; ordinary violence never); success low
+  --base by the horror's tier (BACKGROUND horrors, else T1 a body 10 · T2 a ritual
+  12 · T3 the thing up close 14 · T4 the source 17; ordinary violence never); success low
   marks, failure high: brush 0/1 · incident 1/2 · hostile 1/2 · the source 2/4;
   the same horror again → low; 2+ marks at once → mind condition until a good
   rest
@@ -1663,62 +1665,63 @@ AFTER  established fact; real and visible; perceived and remembered (I5, §13.7)
 TRIGGER  forces too large to fight one by one (~30+ a side) meet in hostility, or a
   force is raised, marched, or besieges; smaller fights stay §12
 REALM  a zone holding a polity: locations.<id>.realm {population, civil, holder},
-  each tier T1–T4, from recorded facts (land, settlement, history), never from
-  the PC or a wish for a fight; unset → derived and committed on first contact
-  (§13.4 AUTHOR); changes only by causal world event (plague, conquest, reform)
-  population  T1 sparse · T2 rural · T3 populous · T4 dense
-  civil  T1 kin: chiefs, kin-bands, no tax · T2 lordship: service by custom ·
-    T3 state: tax, officials, a standing core · T4 empire: bureaucracy, army at scale
-  FIELD  the most its holder raises at once: helper `force`; more needs a recorded
-    cause (allies, hired companies, a foreign host); never sized from Challenge,
-    Difficulty, or the PC's strength (I3, I6)
+  from recorded facts, never from the PC or a wish for a fight; unset → judged and
+  committed on first contact (§13.4 AUTHOR); changes only by causal world event
+  population  T1 sparse · T2 rural · T3 populous · T4 dense: how many it can raise
+  civil  T1 kin · T2 lordship · T3 state · T4 empire: how many at once, how well
+    kept: standing troops up to its tier, levies one below (T1 at least); supply
+    die T1 d6 · T2 d8 · T3 d10 · T4 d12; siege needs T3
+  FIELD  rough size per population tier from BACKGROUND realm_tiers.field; more
+    needs a recorded cause (allies, hired, a foreign host); never sized from
+    Challenge, Difficulty, or the PC (I3, I6)
 FORCE  factions.<id>.forces.<force_id> {commander, units, supply, position, orders}
-UNIT  units.<unit_id> {role, tier, source, count, start, marks}
-ROLE  heavy_foot · spear · heavy_horse · light_horse · missile · skirmish · siege;
-  what beats what, ground, each role's part per phase: helper `battle`
-  BACKGROUND unit_types {<id>: {as: <role>, note}}: setting troops take their
-  nearest role; their quality is their tier
+UNIT  units.<unit_id> {role, tier, source, count, condition, marks}
+ROLE  heavy_foot · spear · heavy_horse · light_horse · missile · skirmish · siege
+  counters  spear → horse · horse → missile, skirmish · heavy_foot → spear ·
+    missile → heavy_foot, spear · light_horse, skirmish → missile, siege
+  BACKGROUND unit_types put setting troops on their nearest role
 TIER  T1 raw · T2 trained · T3 professional · T4 setting-top (rare, §10.6 LIMITS);
-  training and kit together, kit never counted again (I8)
+  training and kit together (I8)
 SOURCE  how it was raised; caps tier; never in ForceMod; read like drives (§13.1)
   levy  T1–T2 · slow to gather · wants to go home; holds for home and lord
   standing  T2–T3 · ready now · costs upkeep; holds for discipline and pay
   hired  T1–T4 · whoever is for hire nearby · holds for pay; won't die for a cause
   sworn  T3–T4 · few · holds by oath to its lord (§13.1 BOND)
-  civil T1: levy, sworn, hired · T2 up: standing too, its share by helper `force`;
   BACKGROUND may add or rename sources
+CONDITION  steady → shaken (its force tier −1) → broken (runs); §12 MORALE settles a
+  shaken unit when its flank turns, its commander falls, or it is hit in the rear
 GROWTH  battle fought, unit unbroken → marks +1; 3 marks → tier +1 to the source's
-  cap, marks 0; replacements past a third of start → tier −1, marks 0
+  cap, marks 0; heavy replacements → tier −1, marks 0
 ```
 
 ```text
-PHASES  1 SCOUT  2 RANGE  3 CLASH  4 PURSUIT; a phase runs only where something can act
-SCOUT  who sees whom first, ambush, who picks the ground; winner picks terrain the
-  map holds (§13.4) or strikes first
-RANGE  missile and siege vs what is in reach; ends when the lines close (orders)
-CLASH  per front: left · centre · right when both sides can fill three, else one;
-  units placed by orders; reserves enter by orders; a broken front turns its
-  neighbour's flank (position adverse there for the flanked side)
-PURSUIT  after a unit breaks: pursuers vs screen; most losses fall here
+PHASES  SCOUT (light horse, skirmish) · RANGE (missile, siege, skirmish) · CLASH (all)
+  · PURSUIT (horse, light, after a unit breaks); a side with nothing that acts in a
+  phase → the other's, no roll; three fronts (left · centre · right) when both
+  sides can fill them, else one; a broken front turns its neighbour's flank
+FORCE TIER  per side, per front, per phase, from its engaged units:
+  base  the tier most of its men hold; a higher-tier part of about a third or more +1
+  numbers  about 2:1 +1 · about 4:1 +2
+  matchup  its main body counters the enemy's +1 · is countered −1
+  ground  favours it +1 · hinders it −1 (attacking a wall, uphill, across a ford)
 ROLL  one §10 roll per phase per front: the PC's side when the PC commands; else
   commander vs commander, the other as Challenge (§13.8 TRAIT)
   CapabilityMod  commander's command capability vs the enemy commander's
-  ForceMod  in ToolMod's place: helper `battle` from the engaged units both sides
-    (count × tier × role part × matchup × ground) → −3..+3; past it → certain, no
-    roll (§10.1): the stronger side takes full reach
+  ForceMod  in ToolMod's place: own force tier − enemy's, −3..+3; gap 4+ → certain,
+    no roll (§10.1), the stronger side takes full reach
   Difficulty  command conditions only: night, fog, signals cut, surprise, flank
-    turned, orders changed mid-fight; ground counts in ForceMod only (I8)
-  STAKES  cost: losses, ground lost, a unit broken · reach: losses dealt, ground
-    taken, an enemy unit broken (§10.4); losses by helper `battle --result`
-MORALE  §12 MORALE per unit, settled: checked when its losses pass its tier's point
-  (helper flags it), its flank turns, its commander falls, or it is hit in the rear
+    turned, orders changed mid-fight (I8)
+RESULT  full → enemy main body one condition step · decisive → also an enemy unit
+  breaks · loss → own main body one step · severe → own unit breaks · partial,
+  setback → none; counts narrated roughly (shaken ≈ a quarter down; pursuit takes
+  most of a broken unit), the count recorded in the same APPLY
 IN RANKS  PC not commanding → PC fights §12 inside the unit's situation; the unit's
   result sets the PC's stakes (unit breaks → severe); a decisive PC result the unit
   sees = a recorded reason to hold (§12 MORALE), never a ForceMod point
 ORDERS  battle plan = fight orders (§7, §12 ORDERS); stop only on §12 STOP or a
   front event the orders don't cover
 MARCH  supply usage die per force per day of march (§15); empty → desertion and
-  sickness losses, a reason to break
+  sickness, a reason to break
 SIEGE  §13.5 CLOCK at the besieger (walls, garrison, supply); a sally or relief = a battle
 AFTER  survivors, prisoners, deserters stay actors (§12 AFTER); outcome → zone marks
   (§13.4 decisive act), witnesses and news (§13.7); one XP scope per battle (§A)

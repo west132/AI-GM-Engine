@@ -135,7 +135,7 @@ GM-Δ (engine §8.1), mistakes from runs → right form (v5.4)
 
 **Dues** (engine §13.2). When time advances materially (travel, rest, a skipped stretch, a new daypart): `dues --background <BG> --save <newest save> --deltas <every GM-Δ block since that save> --day <d> --clock <m> --since-day <d at last call> --since-clock <m at last call> --pc-zone <location> --brief` (no `--save` before the first save; `--arrived` when the PC entered the zone at the start). With `--deltas` the helper reads plans and dues changed since the save too. Settle every DUE, TRIGGER, MONTH and ENCOUNTER line in that APPLY: a TRIGGER line is checked against what has happened; met → it fires now (v6.2); an UNDERCURRENT line → `encounter --depth` on contact. The rolls stay out of the turn (engine §2.2).
 
-**Battles** (engine §E). A realm's force first matters → `force --population <T> --civil <T> --brief`, commit the realm and the force. Each phase, each front: `battle --phase <p> --a <PC's side> --b <enemy> [--ground-a/--ground-b] --brief` → ForceMod; then `check --cmp <commander> --challenge <enemy commander> --forcemod <N> --brief`; then `battle … --result <reach or cost> --brief` for the losses; one ~ entry per changed unit count (v6.4).
+**Battles** (engine §E). A realm's force first matters → judge its size from population and civil (BACKGROUND realm_tiers.field), commit the realm and the force before naming numbers. Each phase, each front: judge both force tiers (base, numbers, matchup, ground), then `check --cmp <commander> --challenge <enemy commander> --forcemod <gap> --brief`; a gap of 4+ is certain, no roll; record each unit's condition step and rough count, one ~ entry per field (v6.4).
 
 **Saving an EXPORTED save with the helper** (engine §16.1)
 

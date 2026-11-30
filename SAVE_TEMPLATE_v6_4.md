@@ -247,7 +247,7 @@ factions:
     knowledge: {facts: {}, channels: []}
     capability: {}
     forces:                        # engine §E; one field path per change, e.g. factions.<id>.forces.<f>.units.<u>.count
-      force_id: {commander: , units: {unit_id: {role: , tier: , source: , count: , start: , marks: }},
+      force_id: {commander: , units: {unit_id: {role: , tier: , source: , count: , condition: , marks: }},
         supply: , position: , orders: }
     discovered_information: {}
 

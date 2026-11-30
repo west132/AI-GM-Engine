@@ -399,7 +399,7 @@ equipment_tiers:      {T1: , T2: , T3: , T4: }       # engine §10.6
 weapon_and_armour_classes: {}
 unit_tiers:           {T1: , T2: , T3: , T4: }       # engine §E
 realm_tiers:          {population: {T1: , T2: , T3: , T4: }, civil: {T1: , T2: , T3: , T4: },
-                       field_base: {T1: , T2: , T3: , T4: }}   # field_base overrides helper `force` for a non-pre-modern era
+                       field: {T1: , T2: , T3: , T4: }}   # rough host a realm raises at once, per population tier, for this era
 ```
 
 ## 4. What this campaign depicts
@@ -559,7 +559,7 @@ factions:
     knowledge: {facts: {}, channels: []}
     capability: {}
     forces:                        # only where the faction has troops that matter (engine §E)
-      force_id: {commander: , units: {unit_id: {role: , tier: , source: , count: , start: , marks: 0}},
+      force_id: {commander: , units: {unit_id: {role: , tier: , source: , count: , condition: steady, marks: 0}},
         supply: {tracking: usage_die, usage_die: }, position: , orders: }
     discovered_information: {}
 ```
@@ -594,7 +594,7 @@ locations:
       ordinary: []
 ```
 
-A band constrains what causes can plausibly exist in a place; its `basis` says why. `surface` is how the place behaves openly, `undercurrent` what is hidden there; both baselines come from the place itself, never from the genre — an SCP town is Calm on top and deep underneath. List the setting's real threats in `encounters.hostile` (beasts, bandits, gangs, patrols) beside ordinary trouble, never only the harmless kind. `realm` sets how many troops a polity can raise there (helper `force`), so no army is sized from the PC or from how hard a fight should be: population from the land and its people, civil from how it is ruled (kin and chiefs T1 · lords and custom T2 · tax and officials T3 · empire T4); `holder` is the faction that raises it. Record it for every zone a war can reach, including lands the PC may only travel to. A building or room names its `zone` and carries no stability of its own; give one its own stability only when it has its own control. Record only places the opening actually needs; a place first entered in play gets its band and stability then (engine §13.3, §13.4).
+A band constrains what causes can plausibly exist in a place; its `basis` says why. `surface` is how the place behaves openly, `undercurrent` what is hidden there; both baselines come from the place itself, never from the genre — an SCP town is Calm on top and deep underneath. List the setting's real threats in `encounters.hostile` (beasts, bandits, gangs, patrols) beside ordinary trouble, never only the harmless kind. `realm` judges how many troops a polity can raise there and how well it keeps them, so no army is sized from the PC or from how hard a fight should be: population from the land and its people (rough sizes in calibration `realm_tiers.field`), civil from how it is ruled (kin and chiefs T1 · lords and custom T2 · tax and officials T3 · empire T4), which also caps its standing troops' tier; `holder` is the faction that raises it. Record it for every zone a war can reach, including lands the PC may only travel to. A building or room names its `zone` and carries no stability of its own; give one its own stability only when it has its own control. Record only places the opening actually needs; a place first entered in play gets its band and stability then (engine §13.3, §13.4).
 
 ---
 

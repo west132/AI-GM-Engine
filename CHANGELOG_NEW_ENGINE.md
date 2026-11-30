@@ -98,40 +98,37 @@ v6.3 → v6.4
 
 ```text
 v6.4, Nov 30 (after the CK3 Britain 867 v6.3 run)
-  engine  Part 2 module E Battles (mass_battle, on by default): forces of units, each
-          with role (heavy_foot · spear · heavy_horse · light_horse · missile ·
-          skirmish · siege), tier T1–T4 (training and kit together) and source
-          (levy · standing · hired · sworn: caps the tier, read like drives, never
-          in the roll); four phases (scout, range, clash, pursuit); three fronts
-          when both sides can fill them, else one; one roll per phase per front:
-          commander's CapabilityMod + ForceMod in ToolMod's place, Difficulty =
-          command conditions only, ground in ForceMod only; morale per unit at its
-          tier's loss point; unit growth by marks; march supply die; siege = clock
-          REALM: a zone holding a polity carries population and civil, T1–T4; the
-          most its holder raises comes from them (helper `force`); never sized from
-          Challenge, Difficulty or the PC
-          §2.1 route to §E; §6 locations own realm; §10.2 army → ForceMod only;
-          enabled_modules lists mass_battle
+  engine  Part 2 module E Battles (mass_battle, on by default), judged by T1–T4 like
+          every other power: units with role (heavy_foot · spear · heavy_horse ·
+          light_horse · missile · skirmish · siege; counters listed in §E), tier
+          T1–T4 (training and kit together), source (levy · standing · hired ·
+          sworn: caps the tier, read like drives) and condition (steady → shaken →
+          broken); four phases (scout, range, clash, pursuit); three fronts when
+          both sides can fill them; each side's force tier per front = the tier of
+          most of its men, ±1/±2 for numbers (about 2:1, 4:1), matchup and ground;
+          ForceMod = the force tier gap in ToolMod's place, 4+ certain; results
+          move condition one step; no headcount maths in the roll
+          REALM: population (how many) and civil (how many at once, how well kept:
+          standing troops up to its tier, levies one below, supply die, siege at
+          T3), T1–T4; never sized from Challenge, Difficulty or the PC
+          §10.3 capability grade (no numeric progression) read from the skill tier;
+          §10.5 vitality by best physical or combat tier, healing items by tier;
+          §13.10 horror difficulty by the horror's tier (values unchanged)
+          §2.1 route to §E; §6 locations own realm; §10.2 army → ForceMod only
   AI_RULES  never size an army to make a fight harder, fairer or more dramatic;
           a land first reached gets its realm before any force there is named
           (the CK3 run: Ireland's hosts grew to fit the trip); Battles procedure
-  helper  version 6.4; `battle` (ForceMod for one phase on one front from both
-          sides' units, per-side ground; --result applies losses and flags morale
-          checks); `force` (field and standing maximum from population and civil,
-          --base for a background's own numbers); `check --forcemod`
+  helper  version 6.4; `check --forcemod` (the force tier gap in ToolMod's place)
   templates  BACKGROUND_TEMPLATE: unit_types, unit_sources, calibration unit_tiers
-          and realm_tiers (field_base), faction forces, location realm, module
-          mass_battle; SAVE_TEMPLATE: faction forces as field paths, location realm,
-          module mass_battle
-  backgrounds  CK3 Britain 867: version 6.4; its BATTLE rule now points to engine
-          §E (the PC fighting from the line kept); GROUND and TROOPS notes; unit
-          types and sources for the isles; realm on every kingdom; Ireland added
-          as a zone with the Irish kingdoms as a faction (one over-kingdom's
-          host, about 750 at most); Great Army and Dublin fleet as forces;
-          background_id kept; other backgrounds unchanged (they load by migration)
-  size  engine 90,990 → 95,622 bytes; AI_RULES 15,253 → 16,004; SAVE_TEMPLATE
-          14,784 → 15,129; BACKGROUND_TEMPLATE 37,006 → 38,735; helper 113,167 →
-          124,798; CK3 background 78,020 → 84,870
+          and realm_tiers (field: rough host per population tier), faction forces,
+          location realm, module mass_battle; SAVE_TEMPLATE: faction forces as field
+          paths, location realm, module mass_battle
+  backgrounds  unchanged; CK3 Britain 867 v6.4 was written for the first §E draft
+          (unit `start`, realm_tiers.field_base): read start as nothing and
+          field_base as field until it is redone
+  size  engine 90,990 → 95,770 bytes; AI_RULES 15,253 → 16,021;
+          SAVE_TEMPLATE 14,784 → 15,133; BACKGROUND_TEMPLATE 37,006 →
+          38,852; helper 113,167 → 113,781
 v6.3, Nov 10 (after the Sheet Anchor v6.2 run, R1–R38)
   engine  §13.1 JOIN AIM: an actor joining the PC's undertaking is weighed from the
           record (its own want at record weight, clash with the PC's goal now,

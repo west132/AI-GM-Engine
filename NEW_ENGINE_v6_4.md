@@ -1,4 +1,4 @@
-# NEW ENGINE — v6.3
+# NEW ENGINE — v6.4
 
 Executable spec for an AI GM: persistent world simulator, referee, state manager, narrator.
 
@@ -7,7 +7,7 @@ READ  Part 0 every turn · Part 1 section when §2.1 routes to it · Part 2 only
 FILES  BACKGROUND_TEMPLATE (Round-0 truth) · SAVE_TEMPLATE (persistence)
   AI_RULES (model-habit guards and tool procedures; no game rules)
   engine_math (stateless helper, §2.3)
-  filenames carry the version, e.g. engine_math_v6_3.py; use the matching set
+  filenames carry the version, e.g. engine_math_v6_4.py; use the matching set
 FORMAT STATE · STEPS · LIMITS; tags (§x, In) are references, never restated
 ```
 
@@ -109,6 +109,7 @@ generated Round-0 fact needs to change  §16.6
 play applied the engine wrongly  §16.7
 ending condition met (chapter.end incl.), or player extends  §14.3, §16.8
 companion joins or leaves  §13.1
+forces meet, or a force is raised, marched, or besieges  §E
 module event  §A, §D
 an actor reacts to or judges what the PC did  §9 GRADE, §13.8
 player states a lasting direction for their character  §13.9
@@ -258,7 +259,7 @@ development_threads  unfinished player-development directions
 locked_case_truths  committed case cause, evidence, state with no better owner
 active_world_pressures  persistent world conditions and forces
 locations  identity, recorded conditions, challenge band, stability (surface,
-  undercurrent), cover, encounters
+  undercurrent), cover, encounters, realm (§E)
 ending_conditions  conditions that end a scenario or chapter (§14.3)
 narrative_theme  style only
 world_state  time, environment, material history, pending consequences (caused,
@@ -447,6 +448,7 @@ bodily condition  → capability OR feasibility OR one execution
   condition, whichever matches the real effect
 execution circumstances  → Difficulty
 weapon type  → damage die only (§10.5)
+army in a battle  → ForceMod only (§E), in ToolMod's place
 armour type  → soak only
 HP loss  → nothing; lasting conditions carry the effect
 narrative importance, desired outcome, XP hunger → 0
@@ -1536,7 +1538,7 @@ AUTHORITY  carried records are established: §16.6 never revises them; new
 ACTIVATION  every module is on unless BACKGROUND sets it false; a save preserves the
   setting, never changes it; a disabled module leaves no trace on capability,
   rewards, output
-enabled_modules: {numeric_level_xp, flexible_item_entitlement}
+enabled_modules: {numeric_level_xp, flexible_item_entitlement, mass_battle}
   default true; endings are core (§14.3); equipment tiers are core (§10.6)
 ```
 
@@ -1655,10 +1657,79 @@ AFTER  established fact; real and visible; perceived and remembered (I5, §13.7)
 
 ---
 
+## E. Battles
+
+```text
+TRIGGER  forces too large to fight one by one (~30+ a side) meet in hostility, or a
+  force is raised, marched, or besieges; smaller fights stay §12
+REALM  a zone holding a polity: locations.<id>.realm {population, civil, holder},
+  each tier T1–T4, from recorded facts (land, settlement, history), never from
+  the PC or a wish for a fight; unset → derived and committed on first contact
+  (§13.4 AUTHOR); changes only by causal world event (plague, conquest, reform)
+  population  T1 sparse · T2 rural · T3 populous · T4 dense
+  civil  T1 kin: chiefs, kin-bands, no tax · T2 lordship: service by custom ·
+    T3 state: tax, officials, a standing core · T4 empire: bureaucracy, army at scale
+  FIELD  the most its holder raises at once: helper `force`; more needs a recorded
+    cause (allies, hired companies, a foreign host); never sized from Challenge,
+    Difficulty, or the PC's strength (I3, I6)
+FORCE  factions.<id>.forces.<force_id> {commander, units, supply, position, orders}
+UNIT  units.<unit_id> {role, tier, source, count, start, marks}
+ROLE  heavy_foot · spear · heavy_horse · light_horse · missile · skirmish · siege;
+  what beats what, ground, each role's part per phase: helper `battle`
+  BACKGROUND unit_types {<id>: {as: <role>, note}}: setting troops take their
+  nearest role; their quality is their tier
+TIER  T1 raw · T2 trained · T3 professional · T4 setting-top (rare, §10.6 LIMITS);
+  training and kit together, kit never counted again (I8)
+SOURCE  how it was raised; caps tier; never in ForceMod; read like drives (§13.1)
+  levy  T1–T2 · slow to gather · wants to go home; holds for home and lord
+  standing  T2–T3 · ready now · costs upkeep; holds for discipline and pay
+  hired  T1–T4 · whoever is for hire nearby · holds for pay; won't die for a cause
+  sworn  T3–T4 · few · holds by oath to its lord (§13.1 BOND)
+  civil T1: levy, sworn, hired · T2 up: standing too, its share by helper `force`;
+  BACKGROUND may add or rename sources
+GROWTH  battle fought, unit unbroken → marks +1; 3 marks → tier +1 to the source's
+  cap, marks 0; replacements past a third of start → tier −1, marks 0
+```
+
+```text
+PHASES  1 SCOUT  2 RANGE  3 CLASH  4 PURSUIT; a phase runs only where something can act
+SCOUT  who sees whom first, ambush, who picks the ground; winner picks terrain the
+  map holds (§13.4) or strikes first
+RANGE  missile and siege vs what is in reach; ends when the lines close (orders)
+CLASH  per front: left · centre · right when both sides can fill three, else one;
+  units placed by orders; reserves enter by orders; a broken front turns its
+  neighbour's flank (position adverse there for the flanked side)
+PURSUIT  after a unit breaks: pursuers vs screen; most losses fall here
+ROLL  one §10 roll per phase per front: the PC's side when the PC commands; else
+  commander vs commander, the other as Challenge (§13.8 TRAIT)
+  CapabilityMod  commander's command capability vs the enemy commander's
+  ForceMod  in ToolMod's place: helper `battle` from the engaged units both sides
+    (count × tier × role part × matchup × ground) → −3..+3; past it → certain, no
+    roll (§10.1): the stronger side takes full reach
+  Difficulty  command conditions only: night, fog, signals cut, surprise, flank
+    turned, orders changed mid-fight; ground counts in ForceMod only (I8)
+  STAKES  cost: losses, ground lost, a unit broken · reach: losses dealt, ground
+    taken, an enemy unit broken (§10.4); losses by helper `battle --result`
+MORALE  §12 MORALE per unit, settled: checked when its losses pass its tier's point
+  (helper flags it), its flank turns, its commander falls, or it is hit in the rear
+IN RANKS  PC not commanding → PC fights §12 inside the unit's situation; the unit's
+  result sets the PC's stakes (unit breaks → severe); a decisive PC result the unit
+  sees = a recorded reason to hold (§12 MORALE), never a ForceMod point
+ORDERS  battle plan = fight orders (§7, §12 ORDERS); stop only on §12 STOP or a
+  front event the orders don't cover
+MARCH  supply usage die per force per day of march (§15); empty → desertion and
+  sickness losses, a reason to break
+SIEGE  §13.5 CLOCK at the besieger (walls, garrison, supply); a sally or relief = a battle
+AFTER  survivors, prisoners, deserters stay actors (§12 AFTER); outcome → zone marks
+  (§13.4 decisive act), witnesses and news (§13.7); one XP scope per battle (§A)
+```
+
+---
+
 ## Versioning
 
 `vX` structural · `vX.Y` rule fix · `vX.Y.Z` wording only; companion files and filenames carry the engine version. History and old-save migration: `CHANGELOG_NEW_ENGINE.md`, needed only to load a save or BACKGROUND made before its newest entry.
 
 ---
 
-*End of NEW ENGINE v6.3*
+*End of NEW ENGINE v6.4*

@@ -1,4 +1,4 @@
-# AI-GM-Engine (v6.3) -- 支持中文
+# AI-GM-Engine (v6.4) -- 支持中文
 
 A rule set and a small Python helper that turn a chat AI into a Game Master
 that keeps track of things.
@@ -19,8 +19,8 @@ You need a model that can run code, because the dice and math go through the
 Python helper.
 
 1. Open a new chat.
-2. Attach `NEW_ENGINE_v6_3.md`, `AI_RULES_v6_3.md`, `SAVE_TEMPLATE_v6_3.md`,
-   `engine_math_v6_3.py` and **one** background from `written_background/`.
+2. Attach `NEW_ENGINE_v6_4.md`, `AI_RULES_v6_4.md`, `SAVE_TEMPLATE_v6_4.md`,
+   `engine_math_v6_4.py` and **one** background from `written_background/`.
    If you're using a Project, put the files in the project's knowledge instead
    of the chat. The helper only needs to be there for the AI to run; it doesn't
    need to read it. The background template is only for making your own world,
@@ -29,7 +29,7 @@ Python helper.
 
    > Load the engine files, start <background name>.
 
-Only attach one background. The engine is about 91 KB and each background is
+Only attach one background. The engine is about 96 KB and each background is
 40–100 KB, so this already takes a big bite out of the context window. Bigger
 context models handle it better.
 
@@ -48,6 +48,7 @@ context models handle it better.
 - Assassin's Creed Syndicate: London 1868
 - Assassin's Creed Syndicate: The Wrong Hands
 - The Sheet Anchor (India, 1991)
+- Crusader Kings: Britain 867
 
 Most backgrounds include Chinese translations, but the main text is still in English.
 The Chinese fixes names and terms, so they don't come out translated differently each time.
@@ -55,7 +56,7 @@ The Chinese fixes names and terms, so they don't come out translated differently
 ### Making your own world
 
 Play one of the written backgrounds first so you know what a finished one looks
-like. Then attach `BACKGROUND_TEMPLATE_v6_3.md` with the engine files, tell the
+like. Then attach `BACKGROUND_TEMPLATE_v6_4.md` with the engine files, tell the
 AI the basics (genre, tone, who you play, what the story is about), and ask it
 to check its own design at least twice before you start.
 
@@ -95,6 +96,13 @@ before play starts.
   along, or you tipped him last night. Your pool depends on who your character
   is (an ordinary working adult has 60) and refills a bit after each good
   night's rest somewhere safe. Nothing above Tier 2.
+- **Battles.** When armies meet, it's not just numbers. Each unit has a type
+  (spears, heavy foot, horse, archers and so on), a tier T1–T4 (raw levy up to
+  elite guard) and how it was raised (called-up levy, full-time army, hired,
+  sworn). A battle runs in phases (scouting, missiles, the clash, the chase),
+  on up to three fronts, and the right troops on the right ground beat a bigger
+  army. How many troops a kingdom can raise comes from its population and how
+  it's ruled, so an army never grows just because the GM wants a harder fight.
 - **Out of character.** Start a message with `ps` to talk to the GM instead of
   acting in the game.
 
@@ -120,11 +128,11 @@ All files share one version number. Don't mix versions.
 
 | File | Purpose |
 |---|---|
-| `NEW_ENGINE_v6_3.md` | The rules. Part 0 runs every turn, Part 1 sections open when something triggers them, Part 2 modules are on unless a background turns one off. |
-| `BACKGROUND_TEMPLATE_v6_3.md` | Template for a world: setting, character, and everything that exists before Round 1. |
-| `SAVE_TEMPLATE_v6_3.md` | Save format: a readable save plus a hidden capsule. |
-| `AI_RULES_v6_3.md` | How the AI should run the engine in a chat. No game rules here, just discipline. |
-| `engine_math_v6_3.py` | Dice, arithmetic, record merge and checks. It calculates; it never decides. |
+| `NEW_ENGINE_v6_4.md` | The rules. Part 0 runs every turn, Part 1 sections open when something triggers them, Part 2 modules are on unless a background turns one off. |
+| `BACKGROUND_TEMPLATE_v6_4.md` | Template for a world: setting, character, and everything that exists before Round 1. |
+| `SAVE_TEMPLATE_v6_4.md` | Save format: a readable save plus a hidden capsule. |
+| `AI_RULES_v6_4.md` | How the AI should run the engine in a chat. No game rules here, just discipline. |
+| `engine_math_v6_4.py` | Dice, arithmetic, record merge and checks. It calculates; it never decides. |
 | `CHANGELOG_NEW_ENGINE.md` | What changed over time, and how old saves and backgrounds are brought forward. Only needed for older files. |
 | `written_background/` | Ready-to-play worlds (list above). |
 
@@ -206,12 +214,12 @@ MIT. Fork it, change it, sell what you make with it. Your worlds belong to you.
 模型必须能运行代码，因为掷骰和计算都交给 Python 辅助程序。
 
 1. 开一个新对话。
-2. 上传 `NEW_ENGINE_v6_3.md`、`AI_RULES_v6_3.md`、`SAVE_TEMPLATE_v6_3.md`、`engine_math_v6_3.py`，加上 `written_background/` 里的**一个**背景。用 Project 的话，把文件放进 Project 知识库，不要放在对话里。辅助程序只要上传给 AI 运行就行，不用让它读。背景模板只有自己做世界时才用，更新日志只有读旧存档时才用。
+2. 上传 `NEW_ENGINE_v6_4.md`、`AI_RULES_v6_4.md`、`SAVE_TEMPLATE_v6_4.md`、`engine_math_v6_4.py`，加上 `written_background/` 里的**一个**背景。用 Project 的话，把文件放进 Project 知识库，不要放在对话里。辅助程序只要上传给 AI 运行就行，不用让它读。背景模板只有自己做世界时才用，更新日志只有读旧存档时才用。
 3. 发送：
 
    > Load the engine files, start <背景名称>.
 
-背景只上传一个。引擎约 91 KB，每个背景 40–100 KB，光这些就占掉不少上下文。上下文越大的模型跑得越稳。
+背景只上传一个。引擎约 96 KB，每个背景 40–100 KB，光这些就占掉不少上下文。上下文越大的模型跑得越稳。
 
 大多数实际上我都加入了中文翻译，但是文件主体还是英文，中文固定了名字和名词所以不容易出现每次翻译不一样。
 
@@ -235,6 +243,7 @@ MIT. Fork it, change it, sell what you make with it. Your worlds belong to you.
 - **章节。** 背景如果分了章节，到时你可以选**照原样继续**，或**延伸**成新章节。如果选延伸，GM 会先列出哪些内容要收尾，再开始写新章节。
 - **完整或精简。** 第 0 回合 GM 会问你要完整（full）还是精简（lite）输出。精简只是文字短一些，其他完全一样：状态、掷骰、存档都不变。之后随时可以切换。
 - **物品点数（Item points）。** GM 跳过一段时间，你没来得及买绳子或给门卫塞小费？花物品点数补上就行：绳子本来就在你包里，或者小费昨晚已经给了。点数多少看你的角色身份（普通上班族 60 点），每次在安全的地方睡个好觉会回复一些。最高只能到 Tier 2。
+- **军队作战。** 两军交战不只是比人数。每个部队有兵种（长矛、重步兵、骑兵、弓手等）、等级 T1–T4（从刚征来的农兵到精锐卫队），还有来源（征召兵、常备军、雇佣兵、宣誓亲兵）。战斗分阶段进行（侦察、远程、正面交锋、追击），最多分三条战线；对的兵种放在对的地形上，能打赢人更多的军队。一个国家能拉出多少兵，由它的人口和统治程度决定，GM 不会为了让仗更难打就凭空把敌军变大。
 - **场外发言。** 消息开头加 `ps`，就是在跟 GM 说话，不算游戏里的行动。
 
 ### 用中文玩

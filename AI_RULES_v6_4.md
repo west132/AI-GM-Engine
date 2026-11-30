@@ -1,6 +1,6 @@
-# AI RULES — v6.3
+# AI RULES — v6.4
 
-For `NEW ENGINE v6.3`. Each line carries the version whose run added it (v5.2e1: the Cyberpunk RED run; v5.4: the Ashfall, SCP Ch2 and TWWH runs; v6.1: the AC Syndicate run; v6.2: the Nov 4 rule audit; v6.3: the Sheet Anchor run); v5.3 added the chapter-break procedure in §3.
+For `NEW ENGINE v6.4`. Each line carries the version whose run added it (v5.2e1: the Cyberpunk RED run; v5.4: the Ashfall, SCP Ch2 and TWWH runs; v6.1: the AC Syndicate run; v6.2: the Nov 4 rule audit; v6.3: the Sheet Anchor run; v6.4: the CK3 Britain 867 run); v5.3 added the chapter-break procedure in §3.
 
 How a language model runs the engine. Nothing here is a game rule: it changes no mechanic, fact, or player right, and where a line here and the engine seem to differ, the engine wins. Each line was added after a model got something wrong in play; the section says where it came from.
 
@@ -59,6 +59,7 @@ Every model applies every section until a test shows it does not need a line. Th
 - Never give the PC GM-only knowledge, in play or in an out-of-character explanation (v6.1).
 - An ending, even one the player asks for: a last recap of what the PC did under every identity, its consequences resolved from the record (credit and grievance, rolled where open), then what the future holds; never a blanket pass, never just "done" (v5.2e1).
 - Canon mode: when unsure what canon says, search if a tool is available rather than guess (v3.0).
+- Never size an army, garrison, or war-band to make a fight harder, fairer, or more dramatic: a force comes from its realm's tiers and recorded forces (engine §E); a land first reached gets its realm committed from the record before any force there is named (v6.4).
 
 **Language**
 
@@ -134,6 +135,8 @@ GM-Δ (engine §8.1), mistakes from runs → right form (v5.4)
 
 **Dues** (engine §13.2). When time advances materially (travel, rest, a skipped stretch, a new daypart): `dues --background <BG> --save <newest save> --deltas <every GM-Δ block since that save> --day <d> --clock <m> --since-day <d at last call> --since-clock <m at last call> --pc-zone <location> --brief` (no `--save` before the first save; `--arrived` when the PC entered the zone at the start). With `--deltas` the helper reads plans and dues changed since the save too. Settle every DUE, TRIGGER, MONTH and ENCOUNTER line in that APPLY: a TRIGGER line is checked against what has happened; met → it fires now (v6.2); an UNDERCURRENT line → `encounter --depth` on contact. The rolls stay out of the turn (engine §2.2).
 
+**Battles** (engine §E). A realm's force first matters → `force --population <T> --civil <T> --brief`, commit the realm and the force. Each phase, each front: `battle --phase <p> --a <PC's side> --b <enemy> [--ground-a/--ground-b] --brief` → ForceMod; then `check --cmp <commander> --challenge <enemy commander> --forcemod <N> --brief`; then `battle … --result <reach or cost> --brief` for the losses; one ~ entry per changed unit count (v6.4).
+
 **Saving an EXPORTED save with the helper** (engine §16.1)
 
 ```text
@@ -176,4 +179,4 @@ GM-Δ (engine §8.1), mistakes from runs → right form (v5.4)
 
 ---
 
-*End of AI Rules v6.3*
+*End of AI Rules v6.4*

@@ -1,6 +1,6 @@
-# BACKGROUND TEMPLATE — v6.3
+# BACKGROUND TEMPLATE — v6.4
 
-For `NEW ENGINE v6.3`.
+For `NEW ENGINE v6.4`.
 
 This file defines **Round-0 truth**: the setting, the character's starting state, and whatever the world already contains before play begins.
 
@@ -371,6 +371,8 @@ setting_anchors:
     recovery:               # fast | slow | rest_only
     notes:
   horrors: []               # optional: {what: , base: , marks: <low>/<high>} (engine §13.10)
+  unit_types: {}            # optional: {<id>: {as: <role>, note: }} setting troops on the engine roles (engine §E)
+  unit_sources: {}          # optional: sources added or renamed {<id>: {as: levy | standing | hired | sworn, note: }}
   undercurrent_pool:        # only if the setting has a hidden layer (engine §13.3 UNDERCURRENT)
     sign: []
     brush: []
@@ -381,6 +383,8 @@ setting_anchors:
 `norms` holds the setting's own standards where they differ from a generic modern sense of right, and how readily each common kind of foe breaks. Morale is settled from these, never rolled; without an entry, self-preservation decides (engine §12).
 
 `tool_prices: cheap` makes item-point tools and kits cheaper (engine §D) where the setting runs on them, as in SCP or Cyberpunk; weapons and armour cost the same everywhere.
+
+`unit_types` maps the setting's own troops onto the engine's roles (heavy_foot · spear · heavy_horse · light_horse · missile · skirmish · siege): each takes its nearest role, and how good it is lives in its tier, never in a new role (engine §E). `unit_sources` renames or adds how troops are raised (a feudal duty is a levy, a ship-crew sworn to its captain is sworn).
 
 `undercurrent_pool` is what the hidden layer does when a contact roll comes up, by result: `sign` is wrongness a local would misread, `brush` is contact without harm, `incident` is something happening to someone, `hostile` is it acting against those present. Write them from the setting's own hidden things, never generic monsters.
 
@@ -393,6 +397,9 @@ skill_tiers:          {T1: , T2: , T3: , T4: }
 class_sources:        {ELITE: , LEGENDARY: }
 equipment_tiers:      {T1: , T2: , T3: , T4: }       # engine §10.6
 weapon_and_armour_classes: {}
+unit_tiers:           {T1: , T2: , T3: , T4: }       # engine §E
+realm_tiers:          {population: {T1: , T2: , T3: , T4: }, civil: {T1: , T2: , T3: , T4: },
+                       field_base: {T1: , T2: , T3: , T4: }}   # field_base overrides helper `force` for a non-pre-modern era
 ```
 
 ## 4. What this campaign depicts
@@ -410,6 +417,7 @@ content_bounds:
 enabled_modules:
   numeric_level_xp: true
   flexible_item_entitlement: true
+  mass_battle: true
 ```
 
 Every module is on unless set false here; turn one off only when the campaign does without it (a setting whose own system does that job uses `replaces` instead, §1). A save preserves the setting and never changes it. Equipment tiers are core (engine §10.6), not a module.
@@ -550,6 +558,9 @@ factions:
     relationships: {}
     knowledge: {facts: {}, channels: []}
     capability: {}
+    forces:                        # only where the faction has troops that matter (engine §E)
+      force_id: {commander: , units: {unit_id: {role: , tier: , source: , count: , start: , marks: 0}},
+        supply: {tracking: usage_die, usage_die: }, position: , orders: }
     discovered_information: {}
 ```
 
@@ -577,12 +588,13 @@ locations:
     surface: {baseline: , current: , tension: 0}       # −3..+3 (engine §13.4); stepped is set in play
     undercurrent: {baseline: , current: , tension: 0, sites: [], hours: , nature: }   # none..−3; omit if none
     cover:                                             # actor id holding the surface over the hidden; omit if none
+    realm: {population: , civil: , holder: }           # a zone holding a polity: T1–T4 each (engine §E); omit if none
     encounters:                                        # what the surface roll draws from here
       hostile: []
       ordinary: []
 ```
 
-A band constrains what causes can plausibly exist in a place; its `basis` says why. `surface` is how the place behaves openly, `undercurrent` what is hidden there; both baselines come from the place itself, never from the genre — an SCP town is Calm on top and deep underneath. List the setting's real threats in `encounters.hostile` (beasts, bandits, gangs, patrols) beside ordinary trouble, never only the harmless kind. A building or room names its `zone` and carries no stability of its own; give one its own stability only when it has its own control. Record only places the opening actually needs; a place first entered in play gets its band and stability then (engine §13.3, §13.4).
+A band constrains what causes can plausibly exist in a place; its `basis` says why. `surface` is how the place behaves openly, `undercurrent` what is hidden there; both baselines come from the place itself, never from the genre — an SCP town is Calm on top and deep underneath. List the setting's real threats in `encounters.hostile` (beasts, bandits, gangs, patrols) beside ordinary trouble, never only the harmless kind. `realm` sets how many troops a polity can raise there (helper `force`), so no army is sized from the PC or from how hard a fight should be: population from the land and its people, civil from how it is ruled (kin and chiefs T1 · lords and custom T2 · tax and officials T3 · empire T4); `holder` is the faction that raises it. Record it for every zone a war can reach, including lands the PC may only travel to. A building or room names its `zone` and carries no stability of its own; give one its own stability only when it has its own control. Record only places the opening actually needs; a place first entered in play gets its band and stability then (engine §13.3, §13.4).
 
 ---
 
@@ -704,4 +716,4 @@ The opening is this state, `player.starting_activity` (§13), the quests active 
 
 ---
 
-*End of Background Template v6.3*
+*End of Background Template v6.4*

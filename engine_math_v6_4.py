@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Stateless mechanics helper for NEW ENGINE v6.3: dice, arithmetic, record handling.
+"""Stateless mechanics helper for NEW ENGINE v6.4: dice, arithmetic, record handling.
 Owns no state and decides nothing (engine §2.3). Commands and options: --help.
 --brief / --lite print the engine §2.2 lines, to be copied into the turn verbatim."""
 from __future__ import annotations
 import argparse, json, math, re, secrets
 
-ENGINE_VERSION = "6.3"
+ENGINE_VERSION = "6.4"
 _rng = secrets.SystemRandom()
 
 XP_REQ = {
@@ -108,7 +108,15 @@ def do_check(a):
     if not 1 <= a.base <= 20:
         raise InputError("base difficulty must be 1..20")
 
-    tool = clamp(a.fit + a.condition, -2, 2)
+    if a.forcemod is not None:   # engine §E: the army in ToolMod's place
+        if a.fit or a.condition:
+            raise InputError("--forcemod replaces ToolMod: drop --fit/--condition")
+        if not -3 <= a.forcemod <= 3:
+            raise InputError("forcemod must be -3..+3 (helper `battle`)")
+        tool = a.forcemod
+    else:
+        tool = clamp(a.fit + a.condition, -2, 2)
+    tname = "Force" if a.forcemod is not None else "Tool"
     penalties = {n: getattr(a, n) for n in CONDITION_CATEGORIES if getattr(a, n) != 0}
     penalty_total = clamp(sum(penalties.values()), -3, 3)   # §10.3 bounded
     difficulty = clamp(a.base + penalty_total, 1, 20)
@@ -137,7 +145,7 @@ def do_check(a):
         basis = f" [{a.basis}]" if a.basis else ""
         stakes = f" | Stakes: {a.stakes}" if a.stakes else ""
         head = f"{a.label} — " if a.label else ""
-        return (f"{head}2d10: {d1}+{d2} | Capability: {cm:+d} | Tool: {tool:+d}{src} | Total: {total}\n"
+        return (f"{head}2d10: {d1}+{d2} | Capability: {cm:+d} | {tname}: {tool:+d}{src} | Total: {total}\n"
                 f"Difficulty: {difficulty}{basis}{stakes} | Outcome: "
                 f"{'Success' if total >= difficulty else 'Failure'}")
     return {"engine_version": ENGINE_VERSION, "mode": mode, "dice": r["dice"],
@@ -2094,8 +2102,181 @@ def do_time(a):
             "days_rolled": total // 1440}
 
 
+# ---- engine §E battles -------------------------------------------------------
+ROLES = ("heavy_foot", "spear", "heavy_horse", "light_horse", "missile", "skirmish", "siege")
+UNIT_WEIGHT = {"T1": 1, "T2": 2, "T3": 3, "T4": 5}
+BREAK_AT = {"T1": 0.25, "T2": 1 / 3, "T3": 0.5, "T4": 2 / 3}   # losses since start
+BEATS = {"heavy_foot": {"spear", "skirmish"}, "spear": {"heavy_horse", "light_horse"},
+         "heavy_horse": {"missile", "skirmish"}, "light_horse": {"missile", "siege"},
+         "missile": {"heavy_foot", "spear"}, "skirmish": {"missile", "siege"},
+         "siege": set()}
+WEAK_TO = {r: {o for o, b in BEATS.items() if r in b} for r in ROLES}
+# each role's part in each phase (0 = takes no part)
+PART = {"scout": {"light_horse": 1, "skirmish": 0.5, "heavy_horse": 0.25},
+        "range": {"missile": 1, "siege": 1, "skirmish": 0.5},
+        "clash": {"heavy_foot": 1, "spear": 1, "heavy_horse": 1, "light_horse": 0.5,
+                  "missile": 0.5, "skirmish": 0.5, "siege": 0.1},
+        "pursuit": {"light_horse": 1, "heavy_horse": 0.75, "skirmish": 0.5, "heavy_foot": 0.25,
+                    "spear": 0.25, "missile": 0.25}}
+GROUND = {"open": {}, "rough": {"heavy_horse": 0.5, "light_horse": 0.75, "skirmish": 1.5},
+          "wood": {"heavy_horse": 0.5, "light_horse": 0.5, "missile": 0.75, "skirmish": 1.5,
+                   "siege": 0.5},
+          "mud": {"heavy_horse": 0.5, "light_horse": 0.75, "heavy_foot": 0.75},
+          "uphill": {"heavy_horse": 0.5, "heavy_foot": 0.75, "spear": 0.75},
+          "wall": {"heavy_foot": 0.5, "spear": 0.5, "heavy_horse": 0.25, "light_horse": 0.25,
+                   "skirmish": 0.5, "siege": 2},
+          "ford": {"heavy_horse": 0.5, "light_horse": 0.5, "heavy_foot": 0.75, "spear": 0.75}}
+# % of engaged count lost, (PC side, other side), by result of the PC side's roll
+LOSS = {"partial": (5, 5), "full": (5, 15), "decisive": (5, 25),
+        "setback": (5, 5), "loss": (15, 5), "severe": (25, 5)}
+PHASE_LOSS = {"scout": 0.2, "range": 0.5, "clash": 1, "pursuit": 1.6}
+FIELD_BASE = {"T1": 300, "T2": 2000, "T3": 6000, "T4": 25000}   # pre-modern, population
+CIVIL_RAISE = {"T1": 0.5, "T2": 1, "T3": 1.5, "T4": 2}
+STANDING_SHARE = {"T1": 0, "T2": 0.05, "T3": 0.2, "T4": 0.4}
+SOURCE_CAP = {"levy": ("T1", "T2"), "standing": ("T2", "T3"), "hired": ("T1", "T4"),
+              "sworn": ("T3", "T4")}
+
+
+def _units(text, side):
+    """`role:tier:count[/start][:source]`, comma-separated."""
+    out = []
+    for item in [x.strip() for x in (text or "").split(",") if x.strip()]:
+        parts = item.split(":")
+        if len(parts) not in (3, 4):
+            raise InputError(f"side {side}: unit '{item}' must be role:tier:count[/start][:source]")
+        role, tier, cnt = parts[0].lower(), parts[1].upper(), parts[2]
+        if role not in ROLES:
+            raise InputError(f"side {side}: role '{role}' must be one of {', '.join(ROLES)} "
+                             "(a setting troop takes its nearest role)")
+        if tier not in UNIT_WEIGHT:
+            raise InputError(f"side {side}: tier must be T1..T4")
+        m = re.fullmatch(r"(\d+)(?:/(\d+))?", cnt)
+        if not m:
+            raise InputError(f"side {side}: count '{cnt}' must be N or N/start")
+        n, start = int(m.group(1)), int(m.group(2) or m.group(1))
+        if n > start:
+            raise InputError(f"side {side}: count above start in '{item}'")
+        src = parts[3].lower() if len(parts) == 4 else None
+        if src and src in SOURCE_CAP:
+            lo, hi = SOURCE_CAP[src]
+            if not UNIT_WEIGHT[lo] <= UNIT_WEIGHT[tier] <= UNIT_WEIGHT[hi]:
+                raise InputError(f"side {side}: {src} units are {lo}–{hi}, not {tier}")
+        out.append({"role": role, "tier": tier, "count": n, "start": start, "source": src})
+    return out
+
+
+def _strength(units, enemy, phase, ground):
+    base = [u["count"] * UNIT_WEIGHT[u["tier"]] for u in enemy]
+    tot = sum(base) or 1
+    rows, total = [], 0.0
+    for u in units:
+        part = PART[phase].get(u["role"], 0)
+        g = GROUND[ground].get(u["role"], 1)
+        match = 1.0
+        if enemy and phase in ("clash", "range"):
+            match = sum(b / tot * (1.5 if e["role"] in BEATS[u["role"]] else
+                                   2 / 3 if e["role"] in WEAK_TO[u["role"]] else 1)
+                        for b, e in zip(base, enemy))
+        v = u["count"] * UNIT_WEIGHT[u["tier"]] * part * g * match
+        total += v
+        rows.append(round(v))
+    return total, rows
+
+
+def _band(r):
+    if r >= 6: return "certain"
+    if r >= 3: return 3
+    if r >= 2: return 2
+    if r >= 1.4: return 1
+    if r > 1 / 1.4: return 0
+    if r > 0.5: return -1
+    if r > 1 / 3: return -2
+    if r > 1 / 6: return -3
+    return "certain_loss"
+
+
+def do_battle(a):
+    """Engine §E: one phase on one front. ForceMod for side A (the PC's side or the
+    rolling commander's); with --result, the losses applied to both sides."""
+    if a.phase not in PART:
+        raise InputError("phase must be scout, range, clash or pursuit")
+    ga, gb = a.ground_a or a.ground, a.ground_b or a.ground
+    for g in (ga, gb):
+        if g not in GROUND:
+            raise InputError(f"ground must be one of {', '.join(GROUND)}")
+    A, B = _units(a.a, "a"), _units(a.b, "b")
+    if not A and not B:
+        raise InputError("pass --a and --b unit lists")
+    sa, ra = _strength(A, B, a.phase, ga)
+    sb, rb = _strength(B, A, a.phase, gb)
+    gl = ga if ga == gb else f"A {ga} / B {gb}"
+    out = {"engine_version": ENGINE_VERSION, "phase": a.phase, "ground": gl,
+           "strength_a": round(sa), "strength_b": round(sb)}
+    if sa == 0 and sb == 0:
+        out["forcemod"] = None
+        out["note"] = "neither side has a unit that acts in this phase: it does not run"
+    elif sb == 0:
+        out["forcemod"] = "certain"; out["note"] = "side B has nothing in this phase: A's, no roll (§10.1)"
+    elif sa == 0:
+        out["forcemod"] = "certain_loss"; out["note"] = "side A has nothing in this phase: B's, no roll (§10.1)"
+    else:
+        r = sa / sb
+        out["ratio"] = round(r, 2)
+        out["forcemod"] = _band(r)
+        if isinstance(out["forcemod"], str):
+            out["note"] = "past the band: certain, no roll (§10.1)"
+    if a.result:
+        if a.result not in LOSS:
+            raise InputError(f"result must be one of {', '.join(LOSS)}")
+        pa, pb = LOSS[a.result]
+        k = PHASE_LOSS[a.phase]
+        def apply(units, pct, rows):
+            res = []
+            for u, v in zip(units, rows):
+                lost = round(u["count"] * pct * k / 100) if v else 0
+                n = u["count"] - lost
+                spent = 1 - n / u["start"] if u["start"] else 0
+                res.append({**u, "lost": lost, "count": n,
+                            "morale_check": spent >= BREAK_AT[u["tier"]]})
+            return res
+        out["after_a"], out["after_b"] = apply(A, pa, ra), apply(B, pb, rb)
+        out["break_note"] = ("a unit flagged morale_check: settle §12 MORALE now; "
+                             "decisive/severe also break one engaged unit of the losing side")
+    if not a.brief:
+        return out
+    fm = out["forcemod"]
+    fm = "none" if fm is None else fm if isinstance(fm, str) else f"{fm:+d}"
+    line = (f"Battle {a.phase} ({gl}) — A {out['strength_a']} vs B {out['strength_b']}"
+            + (f" · ratio {out['ratio']}" if "ratio" in out else "") + f" → ForceMod {fm}")
+    if a.result:
+        fmt = lambda us: ", ".join(f"{u['role']} {u['tier']} {u['count']}/{u['start']}"
+                                   + (f" (−{u['lost']})" if u["lost"] else "")
+                                   + (" MORALE" if u["morale_check"] else "") for u in us)
+        line += f"\n{a.result}: A {fmt(out['after_a'])} | B {fmt(out['after_b'])}"
+    return line
+
+
+def do_force(a):
+    """Engine §E REALM FIELD: the most a realm's holder raises at once."""
+    p, c = a.population.upper(), a.civil.upper()
+    if p not in FIELD_BASE or c not in CIVIL_RAISE:
+        raise InputError("population and civil must be T1..T4")
+    base = a.base if a.base is not None else FIELD_BASE[p]
+    field = round(base * CIVIL_RAISE[c])
+    standing = round(field * STANDING_SHARE[c])
+    src = ["levy", "sworn", "hired"] + (["standing"] if c != "T1" else [])
+    out = {"engine_version": ENGINE_VERSION, "population": p, "civil": c,
+           "field_max": field, "standing_max": standing, "sources": src,
+           "note": "the most raised at once by its holder; more needs a recorded cause "
+                   "(allies, hired companies, a foreign host); never sized from the PC (§E)"}
+    if a.brief:
+        return (f"Realm population {p} · civil {c} → field at most ~{field:,}"
+                f" (standing ~{standing:,}) · sources: {', '.join(src)}")
+    return out
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Stateless mechanics helper for NEW ENGINE v6.3")
+    ap = argparse.ArgumentParser(description="Stateless mechanics helper for NEW ENGINE v6.4")
     sp = ap.add_subparsers(dest="cmd", required=True)
 
     p = sp.add_parser("roll", help="roll NdM")
@@ -2115,6 +2296,8 @@ only, no roll (engine §10.4).""")
                         "the task's own 1-20 difficulty")
     p.add_argument("--fit", type=int, default=0, help="tool fit -2..+2")
     p.add_argument("--condition", type=int, default=0, help="tool condition 0,-1,-2")
+    p.add_argument("--forcemod", type=int, help="battle roll: ForceMod -3..+3 from `battle`, "
+                   "in ToolMod's place (engine §E)")
     for n in CONDITION_CATEGORIES:
         p.add_argument(f"--{n}", type=int, default=0,
                        help="+1 adverse, +2 severely adverse, -1 favourable")
@@ -2318,6 +2501,34 @@ A pressure track's advance is one mark, signed by its direction (engine §13.5).
     p.add_argument("--mp", type=int, required=True)
     p.add_argument("--tier", required=True)
 
+    p = sp.add_parser("battle", help="battle phase: ForceMod, and losses with --result (engine §E)",
+                      formatter_class=argparse.RawDescriptionHelpFormatter, epilog="""\
+Engine §E. One phase on one front. Units: role:tier:count[/start][:source], comma-
+separated; roles heavy_foot · spear · heavy_horse · light_horse · missile · skirmish ·
+siege; tier weight T1 1 · T2 2 · T3 3 · T4 5. Strength = count × weight × the role's
+part in the phase × ground × matchup (beats ×1.5, weak to ×⅔, by the enemy's mix).
+Ground is what each side must fight in or across: attackers of a wall or a hill take
+--ground-a wall|uphill, the holders stay open. Side A is the rolling side.
+Ratio → ForceMod: ≥6 certain · ≥3 +3 · ≥2 +2 · ≥1.4 +1 ·
+else 0, mirrored below 1. --result (partial · full · decisive · setback · loss ·
+severe, side A's): losses by phase (pursuit heaviest); morale_check when a unit's
+losses since start pass T1 ¼ · T2 ⅓ · T3 ½ · T4 ⅔.""")
+    p.add_argument("--phase", required=True, help="scout | range | clash | pursuit")
+    p.add_argument("--a", required=True, help="side A's engaged units (the rolling side)")
+    p.add_argument("--b", required=True, help="side B's engaged units")
+    p.add_argument("--ground", default="open", help="ground both sides fight on: open | rough | "
+                   "wood | mud | uphill | wall | ford")
+    p.add_argument("--ground-a", help="ground side A must fight in or across, if not the same")
+    p.add_argument("--ground-b", help="ground side B must fight in or across, if not the same")
+    p.add_argument("--result", help="side A's roll result, to apply losses")
+    p.add_argument("--brief", action="store_true", help="one line to copy into the turn")
+
+    p = sp.add_parser("force", help="the most a realm raises at once (engine §E REALM)")
+    p.add_argument("--population", required=True, help="T1..T4")
+    p.add_argument("--civil", required=True, help="T1..T4")
+    p.add_argument("--base", type=int, help="BACKGROUND override of the population base")
+    p.add_argument("--brief", action="store_true")
+
     a = ap.parse_args()
     try:
         if a.cmd == "roll":
@@ -2354,6 +2565,10 @@ A pressure track's advance is one mark, signed by its direction (engine §13.5).
             out = do_encounter(a)
         elif a.cmd == "stability":
             out = do_stability(a)
+        elif a.cmd == "battle":
+            out = do_battle(a)
+        elif a.cmd == "force":
+            out = do_force(a)
         else:
             out = do_cast(a)
     except InputError as e:

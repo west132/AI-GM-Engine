@@ -1,6 +1,6 @@
-# SAVE TEMPLATE — v6.3
+# SAVE TEMPLATE — v6.4
 
-For `NEW ENGINE v6.3`.
+For `NEW ENGINE v6.4`.
 
 A save is a projection of the Ledger. Every field is canonical state or an explicitly derived convenience that cannot create or strengthen anything. Save-only world facts are forbidden.
 
@@ -121,6 +121,7 @@ player:
 enabled_modules:
   numeric_level_xp: true
   flexible_item_entitlement: true
+  mass_battle: true
 
 narrative_theme:
   initial: {tone: , style: }
@@ -188,6 +189,7 @@ locations:
     surface: {baseline: , current: , tension: , stepped: }   # engine §13.4; stepped = day it last stepped
     undercurrent: {baseline: , current: , tension: , stepped: , sites: [], hours: , nature: }
     cover:
+    realm: {population: , civil: , holder: }   # engine §E
     encounters: {hostile: [], ordinary: []}
 
 rights_obligations:
@@ -244,6 +246,9 @@ factions:
     relationships: {}
     knowledge: {facts: {}, channels: []}
     capability: {}
+    forces:                        # engine §E; one field path per change, e.g. factions.<id>.forces.<f>.units.<u>.count
+      force_id: {commander: , units: {unit_id: {role: , tier: , source: , count: , start: , marks: }},
+        supply: , position: , orders: }
     discovered_information: {}
 
 active_world_pressures:
@@ -290,4 +295,4 @@ A pressure has a `track` (bound to zones) or a `clock` (bound to none), never bo
 - Missing noncritical detail is marked degraded and the save stays valid. A continuation-critical gap makes the save invalid until repaired from authoritative evidence.
 - This template owns layout. Meaning and state-transition authority stay in the engine.
 
-*End of Save Template v6.3*
+*End of Save Template v6.4*

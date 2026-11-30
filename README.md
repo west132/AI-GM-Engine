@@ -42,11 +42,9 @@ context models handle it better.
 - Last Scion: Boundary
 - Last Train to Somewhere
 - SCP: Omega-99
-- SCP: Lambda-12
 - Tarnstead (low fantasy)
 - Skyrim: Dragonborn
 - Assassin's Creed Syndicate: London 1868
-- Assassin's Creed Syndicate: The Wrong Hands
 - The Sheet Anchor (India, 1991)
 - Crusader Kings: Britain 867
 

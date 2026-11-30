@@ -1,6 +1,6 @@
-# BACKGROUND — The Last Scion of the Boundary v6.0
+# BACKGROUND — The Last Scion of the Boundary v6.4
 
-For **NEW ENGINE v6.0**. **Round-0 truth**. Once play starts, the background is historical; actual events belong in the save/ledger. GM-only hidden truths must not be narrated as Julian's knowledge. This is a separate, original campaign.
+For **NEW ENGINE v6.4**. **Round-0 truth**. Once play starts, the background is historical; actual events belong in the save/ledger. GM-only hidden truths must not be narrated as Julian's knowledge. This is a separate, original campaign.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -99,6 +99,13 @@ calibration_notes:
     arming_sword: one-handed sword; engine base harm 1d8
     hunting_bow: bow; engine base harm 1d8 with actual arrows and access
     brigandine: light armour; engine soak 1 where coverage applies
+  unit_tiers:
+    T1: militia and border levies with rough equipment
+    T2: trained retainers, hired professionals, practised archers
+    T3: a famous company or a lord's picked household
+    T4: none on this frontier
+  realm_tiers:
+    field: {T1: 150, T2: 600, T3: 2000, T4: 8000}   # rough host per population tier on this frontier; this file's play numbers
 player:
   identity:
     name: Julian Ardent
@@ -163,10 +170,12 @@ content_bounds:
 enabled_modules:
   numeric_level_xp: false
   flexible_item_entitlement: false
+  mass_battle: true
 locations:
   greywatch_hold:
     name: Greywatch Hold
     surface: {baseline: -1, current: -1, tension: 0}
+    realm: {population: T1, civil: T2, holder: house_ardent}
     encounters:
       hostile:
       - a frightened levy turns on an officer
@@ -194,7 +203,7 @@ locations:
       surface: Narrow road over a shallow ravine; barricades, drainage, a timber gate reinforcement and a small watch tower.
       defender: Joram's men are deployed here with slingers and limited bolts; no prepared fire trap is established.
       attacker: Sola's immediate advance detachment is in view; it has not already won or breached.
-    challenge_band: {min: 3, max: 6, basis: trained formations, exposed approach and damaged gate fittings}
+    challenge_band: {min: 3, max: 6, basis: trained formations; exposed approach and damaged gate fittings}
   arden_storehouse:
     name: Greywatch storehouse and smithy
     zone: greywatch_hold
@@ -215,10 +224,11 @@ locations:
     conditions:
       surface: Cart road through woodland to Merewyn granaries. A narrow toll bridge was damaged after the assassination.
       access: Passable to single riders with care; loaded wagons require repairs, a detour or engineering and escort.
-    challenge_band: {min: 2, max: 5, basis: broken transport link, skirmishers, contested access}
+    challenge_band: {min: 2, max: 5, basis: broken transport link; skirmishers; contested access}
   merewyn_hall:
     name: Merewyn Hall and grain mills
     surface: {baseline: 0, current: 0, tension: 0}
+    realm: {population: T2, civil: T2, holder: house_merewyn}
     encounters:
       hostile:
       - a Merewyn guard takes offence
@@ -229,7 +239,7 @@ locations:
     conditions:
       surface: Working allied estate, charter archives and grain stores; Aldren's death has caused a succession review, not an automatic transfer to Ardent.
       access: House Merewyn retains full authority over its own gates and soldiers.
-    challenge_band: {min: 1, max: 5, basis: political negotiation, murder aftermath, limited guard patrols}
+    challenge_band: {min: 1, max: 5, basis: political negotiation; murder aftermath; limited guard patrols}
   vane_forward_camp:
     name: Vane coalition forward assembly
     surface: {baseline: -1, current: -1, tension: 0}
@@ -273,7 +283,7 @@ rights_obligations:
     type: military service and provisioning
     parties: [house_ardent, captain_joram, greywatch_garrison]
     state:
-      stationed: 120 combat-capable defenders (70 trained retainers, 30 militia and 20 archers), excluding 42 noncombatant residents
+      stationed: the defenders are factions.house_ardent.forces.greywatch_garrison (counts live there); 42 noncombatant residents besides
       treasury: 84 sm controlled by household accounts, separate from Julian's 6 sm
       rations: three days of ordinary issue for residents and defenders combined
       wages: one week's regular wages overdue
@@ -282,9 +292,9 @@ rights_obligations:
     type: military muster and alliance
     parties: [house_vane, vane_coalition]
     state:
-      fielded: 360 combatants in campaign area (about 110 with Sola's immediate advance; remaining 250 in supporting groups and camp)
+      fielded: the coalition's troops are factions.vane_coalition.forces (counts live there)
       status: assembled under competing contractual and noble commitments
-      limits: total count is 3 times Greywatch's 120 defenders at Round 0; not every soldier can attack the same gate at once or fight without supply
+      limits: not every soldier can attack the same gate at once or fight without supply
 active_commitments: []
 npcs:
   master_orlo:
@@ -343,7 +353,7 @@ npcs:
       due: Day 1 10:00 (Harvestwane 19) Merewyn council sitting after the burial; immediately on a credible appeal from Julian
     drives: {wants: [identify Aldren's killer, protect Merewyn's independence, preserve worthwhile alliances, to run Merewyn herself rather than see it folded into a joint house], fears: [council factionalism, being used as leverage, needless deaths], values: [dignity, sound agreements, honest affection]}
     relationships:
-      julian_ardent: {tie: betrothed since childhood, attitude: familiar, concerned and irritated by his defensive pride, credit: [Edric's family honoured supply agreements until decline], grievance: [Julian has recently avoided asking for help directly], believes_identity: a frightened heir pretending otherwise}
+      julian_ardent: {tie: betrothed since childhood, attitude: familiar; concerned and irritated by his defensive pride, credit: [Edric's family honoured supply agreements until decline], grievance: [Julian has recently avoided asking for help directly], believes_identity: a frightened heir pretending otherwise}
                                    # betrothal meaning to her: her father's last wish and an old friendship she values; a promise she means to honour, but on terms that keep Merewyn hers. Julian reads the same betrothal as a threat of absorption (player.knowledge.suspicions.elowen_uncertain); neither knows how the other sees it. Relationship meaning only; no romantic content.
       regent_hadrien: {tie: uncle and interim signatory, attitude: trusts his ability but resists his caution, credit: [], grievance: [], believes_identity: trying to protect her inheritance}
     knowledge:
@@ -457,12 +467,22 @@ factions:
     name: House Ardent
     role: hereditary frontier household, defending Greyfen
     in_disorder: suffers
-    state: {leadership: Julian is legal heir; relies on Orlo and Joram, forces: The 120-defender roster belongs to rights_obligations.garrison_roster}
+    state: {leadership: Julian is legal heir; relies on Orlo and Joram, wages_and_rations: rights_obligations.garrison_roster}
     drives: {wants: [hold or safely settle charter, protect dependents], fears: [extinction of title, hunger], values: [oaths, local belonging]}
     relationships:
       house_merewyn: {tie: independent hereditary friend and supplier, attitude: reliant but not subordinate, credit: [years of fulfilled supplies], grievance: [recent shipments halted after Aldren's death], believes_identity: old allied house}
     knowledge: {facts: {charter: Recognizes Julian as lord, pact: Supply relationship exists but is halted}, channels: [household officers, sworn messengers]}
-    capability: {institutional_reach: Fort, limited village levy and tolls under charter}
+    capability: {institutional_reach: Fort; limited village levy and tolls under charter}
+    forces:
+      greywatch_garrison:
+        commander: captain_joram
+        units:
+          retainers: {role: heavy_foot, tier: T2, source: standing, count: 70, condition: steady, marks: 0}
+          militia: {role: spear, tier: T1, source: levy, count: 30, condition: steady, marks: 0}
+          archers: {role: missile, tier: T2, source: standing, count: 20, condition: steady, marks: 0}
+        supply: rations at active_world_pressures.ration_shortage
+        position: Greywatch Hold
+        orders: hold the outer gate and walls under Joram's deployments
     discovered_information: {}
   house_merewyn:
     name: House Merewyn
@@ -473,18 +493,18 @@ factions:
     relationships:
       house_ardent: {tie: historical ally and supply partner, attitude: sympathetic but cautious, credit: [reciprocal toll exemptions under Edric], grievance: [large debt unresolved], believes_identity: endangered allied border household}
     knowledge: {facts: {supply: Granaries available but distribution under succession review, death: Assassination unexplained publicly}, channels: [estate council, supply agents, family correspondence]}
-    capability: {institutional_reach: Granaries, carts, road workers and small estate guard with their own orders}
+    capability: {institutional_reach: Granaries; carts; road workers and small estate guard with their own orders}
     discovered_information: {}
   house_vane:
     name: House Vane
     role: powerful rival claimant to border tolls and charter
     in_disorder: thrives
-    state: {leadership: Cassian, plan: isolate fortress, force capitulation, seek legal control after military leverage}
+    state: {leadership: Cassian, plan: isolate fortress; force capitulation; seek legal control after military leverage}
     drives: {wants: [territory and toll income], fears: [costly campaign, murder inquiry], values: [strong title claim, compliant clients]}
     relationships:
       house_merewyn: {tie: target of covert supply disruption, attitude: hostile interest, credit: [], grievance: [], believes_identity: unable to deliver supplies temporarily}
     knowledge: {facts: {charter: Contested boundary line gives a usable legal pretext, numbers: Coalition has 360 combatants in field}, channels: [agents, retainers, coalition officers]}
-    capability: {institutional_reach: Political petitions and hired coalition army, not instant royal recognition}
+    capability: {institutional_reach: Political petitions and hired coalition army; not instant royal recognition}
     discovered_information: {}
   vane_coalition:
     name: Vane frontier coalition
@@ -498,6 +518,24 @@ factions:
     relationships: {}
     knowledge: {facts: {muster: 360 combatants assembled, scope: No universally shared knowledge of assassination}, channels: [camp captains, runners, Cassian's herald]}
     capability: {reach: Field army and cart supply; cannot apply all 360 against one gate in an exchange}
+    forces:
+      sola_vanguard:
+        commander: commander_sola
+        units:
+          vanguard_foot: {role: heavy_foot, tier: T2, source: hired, count: 80, condition: steady, marks: 0}
+          vanguard_bows: {role: missile, tier: T1, source: hired, count: 30, condition: steady, marks: 0}
+        supply: {tracking: usage_die, usage_die: d8}
+        position: Vane coalition forward assembly
+        orders: probe the outer gate; close the approaches as the encirclement allows
+      coalition_main:
+        commander: lord_cassian
+        units:
+          border_levies: {role: spear, tier: T1, source: levy, count: 140, condition: steady, marks: 0}
+          hired_companies: {role: heavy_foot, tier: T2, source: hired, count: 80, condition: steady, marks: 0}
+          outriders: {role: light_horse, tier: T2, source: hired, count: 30, condition: steady, marks: 0}
+        supply: {tracking: usage_die, usage_die: d8}
+        position: Vane coalition forward assembly and supporting groups
+        orders: hold the camp and roads; feed the vanguard
     discovered_information: {}
 quests:
   greyfen_boundary:
@@ -535,7 +573,7 @@ active_world_pressures:
   ration_shortage:
     name: Greywatch stores running low
     origin: Harvest failure, arrears and Aldren's assassination interrupting the historical supply compact.
-    state: {current: Three days normal rations for all 162 present people; controlled storehouse, no hidden reserve.}
+    state: {current: Three days normal rations for all 162 present people; controlled storehouse; no hidden reserve.}
     actors: [master_orlo, captain_joram]
     trajectory: Without resupply, relief or altered consumption, supplies decline and people must negotiate, forage, ration or depart.
     clock:                         # a shortage paced in days, faster than a zone can move (engine §13.5)

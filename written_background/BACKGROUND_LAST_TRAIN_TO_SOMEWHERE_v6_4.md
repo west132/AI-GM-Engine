@@ -1,6 +1,6 @@
-# BACKGROUND — The Last Train to Somewhere v6.0
+# BACKGROUND — The Last Train to Somewhere v6.4
 
-For `NEW ENGINE v6.0`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, hidden rule scopes, Rule 4, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v6.4`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, hidden rule scopes, Rule 4, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -275,6 +275,7 @@ content_bounds:
 enabled_modules:
   numeric_level_xp: true
   flexible_item_entitlement: true
+  mass_battle: true
 
 narrative_theme:
   initial:
@@ -363,7 +364,7 @@ quests:
     source_ref: pc
     objective: Work out which ticket rules to trust — and deal with whoever is taking tickets in the night.
     quest_level: 3
-    status: locked_until_triggered
+    status: blocked
     trigger: the PC reads both R1 and R2, or a ticket goes missing, or Kroll walks carriage 3
     end: the PC has acted on a reading of the ticket rules and the Kroll matter has settled one way or another
     routes: [compare uniforms with the handbook, ask Halvard about re-validation, watch who asks after the bell,
@@ -376,7 +377,7 @@ quests:
     source_ref: pc
     objective: Notices run 1, 2, 3, 5, 6 — find out what Rule 4 was.
     quest_level: 4
-    status: locked_until_triggered
+    status: blocked
     trigger: the PC notices the numbering gap, reads a foot-of-notice fragment, or hears "withdrawn 1974"
     end: the PC knows Rule 4 (whether or not they use it), or gives up on it
     routes: [read the dialect small print on each notice (needs Mira, Ilse, Albin Strand or learned dialect), find the
@@ -389,7 +390,7 @@ quests:
     source_ref: noor_aziz
     objective: Help Noor get the recordings she came for — or talk her out of the trades she makes for them.
     quest_level: 2
-    status: locked_until_triggered
+    status: blocked
     trigger: Noor asks the PC to help her record something (first ask Day 2)
     end: Noor has the recordings she came for, gives up on them, or leaves the train
   kessel_halt:
@@ -399,7 +400,8 @@ quests:
     objective: The six-hour stop at Kessel Halt, where saying "this is mine" while touching an unclaimed thing makes it
       yours.
     quest_level: 2
-    status: locked_until_arrival
+    status: blocked
+    trigger: the train arrives at Kessel Halt (Day 2 14:00)
     end: the train leaves Kessel Halt; claims, losses, fates and boarders recorded
     routes: [claim your own bags first, barter with claimed goods, help or ignore the Østergaard sisters' house dispute
       (Dana's chosen room is in it), ask Albin Strand about the train, stay aboard]
@@ -410,7 +412,8 @@ quests:
     objective: The overnight stop at Ferrow Weir, where an event three people vouch for is true and one fewer than three
       witnessed fades from memory by next dawn.
     quest_level: 3
-    status: locked_until_arrival
+    status: blocked
+    trigger: the train arrives at Ferrow Weir (Day 4 09:00)
     end: the train leaves Ferrow Weir; Aldo Brenn's boat case judged, dropped or left hanging
     routes: [find a third witness, become one, prove Brenn's own memory, take it to the weir-reeve, ignore it]
     support_refs: [ferrow_case]
@@ -421,7 +424,8 @@ quests:
     objective: The eight-hour stop at Stillwater Junction, where anything moving faster than walking pace grows heavy
       and slow; a stalled freight blocks the junction.
     quest_level: 4
-    status: locked_until_arrival
+    status: blocked
+    trigger: the train arrives at Stillwater Junction (Day 6 11:00)
     end: the junction is cleared (the train leaves on time) or not (see stillwater_case)
     routes: [salvage work with Marta's crew, free the freight's brake (easier with mechanical skill), leverage and
       winches, talk or pay off the Dahl brothers, fight through them slowly, stop Lukas running]
@@ -432,7 +436,8 @@ quests:
     source_ref: halvane_midline
     objective: Arrive at Halvane Midline, Day 8 — crew change, 24-hour stand.
     quest_level: 3
-    status: locked_until_arrival
+    status: blocked
+    trigger: the train arrives at Halvane Midline (Day 8 10:00)
     end: CHAPTER BREAK — the journey so far is weighed; then the GM prompts continue or extend (new chapter by the chapter
       rebase, engine §16.8). Never a forced campaign end.
 

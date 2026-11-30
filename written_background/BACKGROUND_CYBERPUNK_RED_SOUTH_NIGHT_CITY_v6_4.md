@@ -1,6 +1,6 @@
-# BACKGROUND — Cyberpunk RED: South Night City v6.0 (Phased Test Variant)
+# BACKGROUND — Cyberpunk RED: South Night City v6.4 (Phased Test Variant)
 
-For `NEW ENGINE v6.0`. **Round-0 truth**; once play begins, this file is historical and the Ledger changes instead. **Player: customize only the `[UNASSIGNED]` entries before starting.** The GM/engine should withhold `locked_case_truths`, undiscovered NPC knowledge, and hidden faction information from the player during play.
+For `NEW ENGINE v6.4`. **Round-0 truth**; once play begins, this file is historical and the Ledger changes instead. **Player: customize only the `[UNASSIGNED]` entries before starting.** The GM/engine should withhold `locked_case_truths`, undiscovered NPC knowledge, and hidden faction information from the player during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -252,6 +252,7 @@ content_bounds:
 enabled_modules:
   numeric_level_xp: true
   flexible_item_entitlement: true
+  mass_battle: true
 
 locations:
   cargo_container_home:
@@ -268,13 +269,13 @@ locations:
     conditions:
       access: leased container with keypad; key remains valid until Yul or actual events change its status
       public_surface: stacked steel units, shared utility cables, puddles, workers changing shifts, noisy generators
-    challenge_band: {min: 1, max: 2, basis: ordinary housing with an angry landlord, not a protected safehouse}
+    challenge_band: {min: 1, max: 2, basis: ordinary housing with an angry landlord; not a protected safehouse}
   yul_gatehouse:
     name: Container Park gatehouse
     zone: cargo_container_home
     conditions:
       surface: rent kiosk, spare keys, hardcopy contracts and sightlines down the main aisle
-    challenge_band: {min: 1, max: 2, basis: controlled access, no armed squad stationed here}
+    challenge_band: {min: 1, max: 2, basis: controlled access; no armed squad stationed here}
   gull_chain:
     name: Gull & Chain, a workers' bar near Dock Lane
     surface: {baseline: -1, current: -1, tension: 0}
@@ -301,7 +302,7 @@ locations:
       - a form comes back stamped wrong
     conditions:
       surface: official intake forms, package numbers, a public counter and freight workers on break
-    challenge_band: {min: 1, max: 3, basis: paperwork and paid security, some dishonest clerks}
+    challenge_band: {min: 1, max: 3, basis: paperwork and paid security; some dishonest clerks}
   south_docks_lockup:
     name: Harbor Cop Evidence Lockup, quay service compound
     surface: {baseline: 1, current: 1, tension: 0}
@@ -327,7 +328,7 @@ locations:
     conditions:
       problem: AV-4 is down as of 07:50, distress beacon emitting, limited onboard defenses awake,
         cargo refrigeration running on backup power; Iron Sights scouts are approaching
-    challenge_band: {min: 3, max: 5, basis: unstable accident scene, gang pressure and autonomous defensive systems}
+    challenge_band: {min: 3, max: 5, basis: unstable accident scene; gang pressure and autonomous defensive systems}
   stitch_clinic:
     name: Dr. Kemi's backroom clinic, Bay Street
     surface: {baseline: -1, current: -1, tension: 0}
@@ -363,7 +364,7 @@ locations:
     conditions:
       surface: shift desks, records clerk, Vance's locked private office, holding cells and body-camera registry
       hidden: the original extortion ledger is kept offline on a local device inside Vance's office
-    challenge_band: {min: 5, max: 7, basis: functioning police authority, surveillance and armed backup}
+    challenge_band: {min: 5, max: 7, basis: functioning police authority; surveillance and armed backup}
   precinct_net:
     name: Harbor Precinct basement NET/server room
     zone: harbor_precinct
@@ -384,7 +385,7 @@ locations:
     conditions:
       surface: documented scrap intake, workers, auction lots, security patrols, an inspection hall and secured storage
       hidden: an off-ledger annex holds illicitly reclaimed cyberware, with a costly corporate support mech
-    challenge_band: {min: 7, max: 11, basis: defended industrial compound, high-value property and scarce heavy machinery}
+    challenge_band: {min: 7, max: 11, basis: defended industrial compound; high-value property and scarce heavy machinery}
 
 rights_obligations:
   container_lease:
@@ -802,7 +803,7 @@ npcs:
         hidden_stock: three rare neural-interface assemblies and ancillary parts are stored in the annex.
         source: some implants came from people who did not legally authorize removal or sale.
       channels: [corporate purchasing, security reports, personal deals]
-    capability: {overall_level: 7, institutional_reach: armored contractors, warehouse systems, one costly service mech}
+    capability: {overall_level: 7, institutional_reach: armored contractors; warehouse systems; one costly service mech}
     discovered_information: {}
   cobalt_technician:
     name: Edda Quill
@@ -917,7 +918,7 @@ factions:
       facts:
         seizure: Holt's lockup team holds the false seizure record; other precinct staff see only its official label.
       channels: [patrol radio, evidence shifts, civilian complaints, Vance's directives]
-    capability: {institutional_reach: local cars, a precinct, small armed backup teams, custody records}
+    capability: {institutional_reach: local cars; a precinct; small armed backup teams; custody records}
     discovered_information: {}
   iron_sights:
     name: The Iron Sights
@@ -963,7 +964,7 @@ factions:
       facts:
         manifest: regional dispatch knows what was carried, not which outside actor may touch it.
       channels: [dispatch telemetry, rescue crews, licensed facilities]
-    capability: {institutional_reach: armored rescue, medics, asset tracing, corporate lawyers}
+    capability: {institutional_reach: armored rescue; medics; asset tracing; corporate lawyers}
     discovered_information: {}
   cobalt_reclamation:
     name: Cobalt Reclamation
@@ -1028,7 +1029,7 @@ active_world_pressures:
   launder_clock:
     name: False-seizure transfer
     origin: Vance intends to incorporate stolen rent cash into settlement funds
-    state: {current: silver 1000eb case registered in Lockup C, not yet transferred}
+    state: {current: silver 1000eb case registered in Lockup C; not yet transferred}
     actors: [harbor_captain, deputy_holt]
     trajectory: seizure batch goes to settlement by the next morning if no one intervenes.
     clock:

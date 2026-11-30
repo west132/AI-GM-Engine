@@ -1,6 +1,6 @@
-# BACKGROUND — Skyrim: The Dragonborn v6.0
+# BACKGROUND — Skyrim: The Dragonborn v6.4
 
-For `NEW ENGINE v6.0`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. The PC is fixed by request (Torvald); the player sets nothing before starting. The GM withholds `locked_case_truths`, private NPC aims and knowledge, and hidden faction information during play.
+For `NEW ENGINE v6.4`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. The PC is fixed by request (Torvald); the player sets nothing before starting. The GM withholds `locked_case_truths`, private NPC aims and knowledge, and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, canon and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -70,7 +70,7 @@ setting_anchors:
     - Thalmor (enforce the Talos ban under the White-Gold Concordat)
     - The nine Holds, each ruled by a Jarl with a court of thanes, stewards, and housecarls; the High King's seat is vacant since Torygg's death
     - Skill trainers across Skyrim who teach for coin at journeyman, expert, and master level
-    - The Companions, College of Winterhold, Thieves Guild, Dark Brotherhood, Bards College
+    - The Companions, College of Winterhold, Thieves Guild, Dark Brotherhood; Bards College
     - The Greybeards (High Hrothgar, masters of the Voice)
     - The Blades (all but destroyed by the Thalmor)
   religions_or_beliefs: [The Eight Divines (Talos worship banned but widespread among Nords), Daedric cults, Nordic ancestor tradition, Dragon Cult (ancient, extinct)]
@@ -88,6 +88,13 @@ setting_anchors:
       beasts: flee when badly hurt if they can, unless cornered or guarding young or a lair.
       soldiers_and_guards: disciplined; they hold longer than bandits, then withdraw, rout, or surrender by orders, cohesion, and whether surrender is survivable.
       fanatics_and_bound: Forsworn, cultists, and the magically bound fight past self-preservation, as their record establishes.
+  unit_types:
+    legionaries: {as: heavy_foot, note: "Imperial Legion line soldiers, shield and sword; standing T2"}
+    stormcloak_soldiers: {as: heavy_foot, note: "Ulfric's soldiers, Nord volunteers; standing T2, fresh recruits T1"}
+    hold_guards: {as: heavy_foot, note: "a Jarl's guard; standing T1–T2"}
+    archers: {as: missile, note: "Legion and Stormcloak archers, hunters; T1–T2"}
+    battlemages: {as: missile, note: "a court wizard or Legion battlemage; few; their spells count as ranged power, T2–T3"}
+    housecarls: {as: heavy_foot, note: "a Jarl's or thane's sworn guard; sworn T3"}
   creatures_or_threats: [Wolves, bears, sabre cats, trolls, frostbite spiders, draugr, bandits, necromancers, Forsworn, falmer, dragons (newly returned)]
   mp_powers:
     draws_mp: [Magicka-based spells of the five schools]
@@ -145,6 +152,13 @@ setting_anchors:
       bow: bows and crossbows
       light_armour: hide, fur, leather, elven, scaled, glass, dragonscale
       heavy_armour: iron, steel, orcish, dwarven, ebony, daedric, dragonplate, ancient Nord
+    unit_tiers:
+      T1: raw recruits, militia, most hold guards
+      T2: Legion and Stormcloak regulars
+      T3: veterans, housecarls, the Companions in a fight
+      T4: none as a unit
+    realm_tiers:
+      field: {T1: 50, T2: 200, T3: 600, T4: 2000}   # rough host per population tier, at the game's scale (a city battle is tens to hundreds); not lore-exact
 
 # 4. What this campaign depicts
 content_bounds:
@@ -156,11 +170,12 @@ content_bounds:
 enabled_modules:
   numeric_level_xp: true
   flexible_item_entitlement: true
+  mass_battle: true
 
 # 6. Presentation
 narrative_theme:
-  initial: {tone: cold, grounded Nordic frontier with rising dread, style: plain and weathered prose, sparse description}
-  current: {tone: cold, grounded Nordic frontier with rising dread, style: plain and weathered prose, sparse description}
+  initial: {tone: cold; grounded Nordic frontier with rising dread, style: plain and weathered prose; sparse description}
+  current: {tone: cold; grounded Nordic frontier with rising dread, style: plain and weathered prose; sparse description}
 
 # 7. Spine
 premise: Torvald, a thane's younger son taken by mistake with Ulfric's rebels, rides a prisoner cart into Helgen on the morning the World-Eater returns.
@@ -191,7 +206,7 @@ quests:
     source_ref: event
     objective: Get out of Helgen alive.
     quest_level: 3
-    status: locked_until_triggered
+    status: blocked
     trigger: Alduin's attack on Helgen begins (locked_case_truths.helgen_attack)
     end: Torvald is clear of Helgen, captured again, or dead
     routes: [follow Ralof into the keep and out through the caves, follow Hadvar the same way, run for the main gate through the fire, hide until the dragon leaves, take his confiscated gear from the Legion baggage on the way out]
@@ -201,7 +216,7 @@ quests:
     source_ref: event
     objective: Someone in Riverwood asks the survivor to carry word of the Helgen dragon to Jarl Balgruuf in Whiterun.
     quest_level: 2
-    status: locked_until_triggered
+    status: blocked
     trigger: Torvald reaches Riverwood after Helgen (Gerdur if he came with Ralof, Alvor if with Hadvar, anyone who hears his story otherwise)
     end: the Jarl told, or the errand dropped
     routes: [the road to Whiterun, a carriage from Whiterun's stables back to Riverwood's news, a guard patrol already heading there]
@@ -257,13 +272,13 @@ npcs:
       status: in Solitude; expects his son to be in Windhelm within days
       plan: run the house's trade; on Bjorn's report, send men and letters through Castle Dour to find and free Torvald
       due: when Bjorn reaches Solitude (about Day 10 (Last Seed 27))
-    drives: {wants: his house's standing and trade to grow, fears: scandal, loyalties: Jarl Elisif, the Empire}
+    drives: {wants: his house's standing and trade to grow, fears: scandal, loyalties: Jarl Elisif; the Empire}
     relationships:
       player:
         tie: father
         attitude: fond but demanding
         bond: {history: raised two sons to the family trade and the sword; sent the younger east on his first real errand, means: the son he hopes will prove steady, habits: measures him against Sten and says so, wants: him back safe and the letters delivered, unsaid: he chose the eastern road knowing it ran near the war}
-    knowledge: {facts: {torvald: sent east with letters, unaware of the ambush}, channels: [couriers, the Solitude court, Legion officers at Castle Dour]}
+    knowledge: {facts: {torvald: sent east with letters; unaware of the ambush}, channels: [couriers, the Solitude court, Legion officers at Castle Dour]}
     capability: {}
     discovered_information: {}
 
@@ -278,7 +293,7 @@ npcs:
       status: in Solitude, at the warehouse by the East Empire docks
       plan: keep the house's books straight while his father courts the Jarl; go east himself if his father won't
       due: when Bjorn reaches Solitude (about Day 10 (Last Seed 27))
-    drives: {wants: the house steady, his brother home, fears: losing face at court, loyalties: his father, his brother}
+    drives: {wants: the house steady; his brother home, fears: losing face at court, loyalties: his father; his brother}
     relationships:
       player:
         tie: older brother
@@ -321,7 +336,7 @@ npcs:
       plan: keep Whiterun neutral and solvent; pay capable hands to clear bandit camps and beasts from the hold's roads
       due: routine — at Dragonsreach daily; offers bounty work when a capable fighter is known at court
       routines: {work_source: {pace: offers a bounty every 5–7 days to a known fighter, kinds: [bandit camps, giant or troll trouble, escorts, couriers]}}
-    drives: {wants: order in the hold, the treasury kept, fears: Whiterun dragged into the war}
+    drives: {wants: order in the hold; the treasury kept, fears: Whiterun dragged into the war}
     relationships: {}
     knowledge: {facts: {}, channels: [the court, guard captains, merchants]}
     capability: {}
@@ -338,7 +353,7 @@ npcs:
       status: prisoner in the same cart, bound
       plan: die well beside Ulfric if he must; if a chance comes, get out and reach his sister in Riverwood, then rejoin the Stormcloaks
       due: when the prisoners reach the block in Helgen
-    drives: {wants: to survive and serve Ulfric, fears: dying for nothing, loyalties: Ulfric, his sister Gerdur in Riverwood}
+    drives: {wants: to survive and serve Ulfric, fears: dying for nothing, loyalties: Ulfric; his sister Gerdur in Riverwood}
     relationships:
       player: {tie: fellow prisoner, attitude: sympathetic, credit: [], grievance: [], believes_identity: a young traveller caught in the wrong place}
     knowledge:
@@ -378,7 +393,7 @@ npcs:
     drives: {wants: a free Skyrim under his rule, fears: dying before the war is won}
     relationships: {}
     knowledge: {facts: {}, channels: [Stormcloak command]}
-    capability: {voice: trained in the Thu'um (Greybeard-taught), level 12}
+    capability: {voice: trained in the Thu'um (Greybeard-taught); level 12}
     discovered_information: {}
 
   hadvar:
@@ -392,7 +407,7 @@ npcs:
       status: reading the prisoner list at Helgen
       plan: carry out the execution by the list; if Helgen falls, get survivors to his uncle Alvor in Riverwood and report to Solitude
       due: when the prisoners reach the block in Helgen
-    drives: {wants: to do his duty honestly, loyalties: the Legion, his uncle Alvor in Riverwood}
+    drives: {wants: to do his duty honestly, loyalties: the Legion; his uncle Alvor in Riverwood}
     relationships:
       player: {tie: none yet, attitude: neutral}
     knowledge: {facts: {prisoner_list: Torvald is not on it}, channels: [Legion command]}
@@ -467,7 +482,7 @@ factions:
     role: Nord rebellion for independence and Talos worship
     in_disorder: thrives
     state: {status: leader captured}
-    drives: {wants: Ulfric freed, the Empire out of Skyrim}
+    drives: {wants: Ulfric freed; the Empire out of Skyrim}
     relationships: {imperial_legion: {tie: enemy, attitude: hostile}}
     knowledge: {facts: {}, channels: [sympathisers in every Nord hold]}
     capability: {}
@@ -476,7 +491,7 @@ factions:
     name: House Iron-Ring
     role: Old Nord thane house of Solitude; trade and land in Haafingar
     in_disorder: suffers
-    state: {status: prosperous, Empire-loyal}
+    state: {status: prosperous; Empire-loyal}
     drives: {wants: standing at court and profit}
     relationships: {imperial_legion: {tie: ally, attitude: loyal}, stormcloaks: {tie: enemy, attitude: hostile}}
     knowledge: {facts: {}, channels: [Solitude court, trade couriers]}
@@ -487,7 +502,7 @@ factions:
     role: Monks of the Way of the Voice at High Hrothgar
     in_disorder: neither
     state: {status: in seclusion}
-    drives: {wants: to follow the Way of the Voice, to guide a Dragonborn if one appears}
+    drives: {wants: to follow the Way of the Voice; to guide a Dragonborn if one appears}
     relationships: {}
     knowledge: {facts: {}, channels: [they feel the Voice used across Skyrim]}
     capability: {voice: masters}
@@ -496,8 +511,8 @@ factions:
     name: Jarl Balgruuf's court, Dragonsreach
     role: rulers of Whiterun Hold; neutral in the war so far
     in_disorder: suffers
-    state: {status: neutral, watched by both sides}
-    drives: {wants: Whiterun safe and neutral, fears: dragons, the war at its walls}
+    state: {status: neutral; watched by both sides}
+    drives: {wants: Whiterun safe and neutral, fears: dragons; the war at its walls}
     relationships: {}
     knowledge: {facts: {}, channels: [guards, merchants, couriers]}
     capability: {}
@@ -526,8 +541,8 @@ locations:
       ordinary:
       - the sawmill blade jams
       - gossip at the Sleeping Giant
-    conditions: {type: logging village on the White River, notes: Sawmill, the Sleeping Giant Inn, Riverwood Trader, Alvor's smithy}
-    challenge_band: {min: 1, max: 5, basis: Small village; wolves and bandits nearby, no garrison}
+    conditions: {type: logging village on the White River, notes: Sawmill; the Sleeping Giant Inn; Riverwood Trader; Alvor's smithy}
+    challenge_band: {min: 1, max: 5, basis: Small village; wolves and bandits nearby; no garrison}
   bleak_falls_barrow:
     name: Bleak Falls Barrow
     surface: {baseline: -3, current: -3, tension: 0}
@@ -542,6 +557,7 @@ locations:
   whiterun:
     name: Whiterun
     surface: {baseline: 1, current: 1, tension: 0}
+    realm: {population: T2, civil: T2, holder: whiterun_court}
     encounters:
       hostile:
       - a brawler at the Bannered Mare
@@ -550,11 +566,12 @@ locations:
       - guards' gossip about dragons
       - a merchant's offer
       - a Companion's challenge
-    conditions: {type: walled trade city, seat of Jarl Balgruuf, notes: Neutral in the war so far; the Companions; Dragonsreach}
-    challenge_band: {min: 1, max: 16, basis: Major trade city with a Jarl's court, a warrior guild, and outlying giant camps and bandit forts}
+    conditions: {type: walled trade city; seat of Jarl Balgruuf, notes: Neutral in the war so far; the Companions; Dragonsreach}
+    challenge_band: {min: 1, max: 16, basis: Major trade city with a Jarl's court; a warrior guild; and outlying giant camps and bandit forts}
   solitude:
     name: Solitude
     surface: {baseline: 1, current: 1, tension: 0}
+    realm: {population: T2, civil: T3, holder: imperial_legion}
     encounters:
       hostile:
       - a Thalmor agent's thug
@@ -563,8 +580,8 @@ locations:
       - a crowd for an execution
       - a Bards College recital
       - a courier with a letter
-    conditions: {type: capital of Haafingar and seat of the Empire in Skyrim, notes: Blue Palace, Castle Dour (Legion HQ), East Empire docks, Bards College, House Iron-Ring's hall}
-    challenge_band: {min: 1, max: 18, basis: Largest city in Skyrim; Legion headquarters, Thalmor presence, court intrigue, Wolfskull Cave and bandits in the hold}
+    conditions: {type: capital of Haafingar and seat of the Empire in Skyrim, notes: Blue Palace; Castle Dour (Legion HQ); East Empire docks; Bards College; House Iron-Ring's hall}
+    challenge_band: {min: 1, max: 18, basis: Largest city in Skyrim; Legion headquarters; Thalmor presence; court intrigue; Wolfskull Cave and bandits in the hold}
 
 # 13. Player
 player:
@@ -822,4 +839,4 @@ world_state:
 
 ---
 
-*End of Background — Skyrim: The Dragonborn v6.0*
+*End of Background — Skyrim: The Dragonborn v6.4*

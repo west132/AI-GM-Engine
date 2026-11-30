@@ -1,6 +1,6 @@
-# BACKGROUND — Call of Cthulhu: Shanghai Tides v6.0
+# BACKGROUND — Call of Cthulhu: Shanghai Tides v6.4
 
-For `NEW ENGINE v6.0`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting — read only "Before starting" and "For players"; everything below them is GM-only.** The GM withholds `locked_case_truths`, every NPC's private aims and knowledge, hidden faction information and Mythos facts during play.
+For `NEW ENGINE v6.4`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting — read only "Before starting" and "For players"; everything below them is GM-only.** The GM withholds `locked_case_truths`, every NPC's private aims and knowledge, hidden faction information and Mythos facts during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -214,6 +214,7 @@ content_bounds:
 enabled_modules:
   numeric_level_xp: true
   flexible_item_entitlement: true
+  mass_battle: true
 
 narrative_theme:
   initial:
@@ -297,7 +298,7 @@ quests:
       Wen Xiaoyun's elder sister Xiaodie, a laundry worker, did not come home from the night shift. The
       police wrote it down and did nothing. Xiaoyun has 3 yuan.
     quest_level: 3
-    status: locked_until_day_3
+    status: blocked
     trigger: Day 3, 19:00 — Xiaoyun comes to the PC's door (Auntie Zhou sent her)
     end: Xiaodie found alive, found dead, or not found by Day 5
     routes:
@@ -314,7 +315,7 @@ quests:
       Stop whatever is being done to people on the Pudong waterfront at the spring tides, or get out of
       its way.
     quest_level: 6
-    status: locked_until_triggered
+    status: blocked
     trigger: >-
       after m1 has closed — the PC sees a rite or one of the Drowned Kin, or hears a credible eyewitness
       account (Lin's, or Xiaodie's if saved), or finds a body with the gill-marks
@@ -337,7 +338,7 @@ quests:
       Dr. Harlan Whitcombe of Miskatonic University wants to know where Fan Lusheng's "Zhou bronzes"
       really came from. 15 yuan a day plus costs.
     quest_level: 3
-    status: locked_until_day_8
+    status: blocked
     trigger: Day 8, 10:00 — Whitcombe calls at the PC's office (Tang gave him the name)
     end: the source named to Whitcombe, or the job dropped
     routes: [Fan's shop records and his supplier, Little Six on the waterfront, the Water Rescue Society's
@@ -349,7 +350,7 @@ quests:
     source_ref: event
     objective: Abacus Cao wants 180 yuan from the Lin family, and anyone who gets in his way pays too.
     quest_level: 3
-    status: locked_until_triggered
+    status: blocked
     trigger: the first time Cao or his men deal with the PC, or threaten the widow while the PC is there
     end: the debt paid, cancelled, bargained down, or Cao stopped
     routes: [pay it, bargain through Tao's old contacts, fight his men, give Cao something he wants more,
@@ -478,7 +479,7 @@ locked_case_truths:
         true_cause: the Drowned Kin's touch during the offering
         does_not_establish: what made them; a coroner calls them eel bites
       lin_account:
-        shows: Lin's story of a bound woman, a ringing bell, and "a back rising out of the water like a hill"
+        shows: Lin's story of a bound woman; a ringing bell, and "a back rising out of the water like a hill"
         true_cause: he saw the summer tide offering and a glimpse of the Old Man
         does_not_establish: who led it — he saw lanterns and a boat, not faces
       bell_scripts:
@@ -500,7 +501,7 @@ locked_case_truths:
       ferry pontoon. He told his friend, who laughed. Last Thursday a stranger (Jiang) came to the pier
       asking which clerk had been there on the tide night. Frightened by both, Lin went to his girlfriend's
       room in Hongkew and has not come out.
-    state: {lin: hiding in Natalia Orlova's room above a Hongkew noodle shop, drinking, sleeping badly}
+    state: {lin: hiding in Natalia Orlova's room above a Hongkew noodle shop; drinking; sleeping badly}
     evidence:
       photograph:
         shows: a studio photo in Lin's drawer of a fair-haired woman, stamped "Venus Café, North Szechuen Road"
@@ -523,7 +524,7 @@ locked_case_truths:
       GM-ONLY. Wen Xiaodie (26), a laundry worker from Subei with no family in Shanghai but her sister, was
       taken on Day 2 night by two Brotherhood men with a Society cart after her night shift, drugged and
       held in the boathouse cellar for the Day 4 tide.
-    state: {xiaodie: drugged, in the boathouse cellar on Pudong until Day 4 23:00}
+    state: {xiaodie: drugged; in the boathouse cellar on Pudong until Day 4 23:00}
     evidence:
       cart: {shows: a neighbour saw a Water Rescue cart in the lane that night, true_cause: it carried her,
         does_not_establish: where it went}
@@ -539,7 +540,7 @@ locked_case_truths:
       earlier age — not the bell — carrying the same second script. Sheng does not know.
     state: {fan: sold two to Whitcombe; one left in his back room, little_six: wants one more sale and to leave for Ningbo}
     evidence:
-      shop_book: {shows: Fan's book lists "Zhou bronzes, river find, from L.S.", true_cause: Little Six,
+      shop_book: {shows: Fan's book lists "Zhou bronzes; river find; from L.S.", true_cause: Little Six,
         does_not_establish: which river or where}
     trajectory: if Sheng learns of the sales, Little Six disappears into the river; Fan never knows why
     discovered_information: {}
@@ -585,7 +586,7 @@ npcs:
       pc:
         tie: mentor
         attitude: dry, protective
-        bond: {history: taught the PC the trade — how to watch a door, how to read a lie, how to pay a
+        bond: {history: taught the PC the trade — how to watch a door; how to read a lie; how to pay a
           constable, means: the closest thing to a successor he has, habits: makes the PC pay for the tea
           and calls it the lesson fee, wants: the PC to stay alive and stay small, unsaid: he knew in 1911
           that the Water Rescue Society bodies were "not all river accidents" and let it go for money}
@@ -610,7 +611,7 @@ npcs:
         tie: friend
         attitude: warm, cadging
         bond: {history: met when the PC caught a pickpocket he was chasing for a story; drinking partners
-          since, means: the friend who always shows up, habits: borrows money, pays back in tips and
+          since, means: the friend who always shows up, habits: borrows money; pays back in tips and
           gossip, wants: the PC as his partner on something big, unsaid: he would sell almost any story
           except one that hurt the PC}
     knowledge: {facts: {river_bodies: knows there were three since summer; thinks "gang war"}, channels: [newspapers, police reporters, dance halls]}
@@ -671,7 +672,7 @@ npcs:
       due: Day 5 — Natalia makes him choose (Ningbo or face it); flees if anyone knocks at night
     drives: {wants: [to be safe, to be believed], fears: [Cao, the grey man, the river]}
     relationships: {natalia_orlova: {tie: lover, attitude: devoted and ashamed}}
-    knowledge: {facts: {tide_night: saw a bound woman, lanterns, a ringing bell, something huge rising; saw no faces}}
+    knowledge: {facts: {tide_night: saw a bound woman; lanterns; a ringing bell; something huge rising; saw no faces}}
     capability: {overall_level: 1}
     discovered_information: {}
   natalia_orlova:
@@ -883,10 +884,10 @@ factions:
     name: Brotherhood of the Ninth Tide (九潮会)
     role: Sheng's waterfront cult; about 25 boatmen and porters
     in_disorder: thrives
-    state: {condition: loyal on the surface, frightened underneath}
+    state: {condition: loyal on the surface; frightened underneath}
     drives: {wants: [luck on the water, Sheng's loans forgiven], fears: [Jiang, the river]}
     knowledge: {facts: {most_members: think it is He Bo worship and a mutual-aid society; only six know of the offerings}}
-    capability: {reach: the Pudong waterfront, the Society's carts and boats}
+    capability: {reach: the Pudong waterfront; the Society's carts and boats}
     discovered_information: {}
   water_rescue_society:
     name: Water Rescue Society, Pudong branch
@@ -1016,7 +1017,7 @@ locations:
       - neighbours argue over a shared hallway
       - a noodle seller has gossip
     conditions: {features: [dance hall, noodle shop with rooms above, Japanese and Russian neighbours]}
-    challenge_band: {min: 0, max: 3, basis: nightlife, petty crime}
+    challenge_band: {min: 0, max: 3, basis: nightlife; petty crime}
   the_river:
     name: The Huangpu off Pudong on a spring-tide night
     surface: {baseline: -2, current: -2, tension: 0}
@@ -1069,7 +1070,7 @@ player:
       tier: T1
       evidence: 0
       class_source: a lifetime in the city
-      abilities: [knows the three jurisdictions, how to pay a constable]
+      abilities: [knows the three jurisdictions; how to pay a constable]
     languages:
       class: NORMAL
       tier: T1

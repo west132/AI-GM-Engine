@@ -1,6 +1,6 @@
-# BACKGROUND — Tarnstead: The Drowned Marches v6.0 (Phased Test Variant)
+# BACKGROUND — Tarnstead: The Drowned Marches v6.4 (Phased Test Variant)
 
-For `NEW ENGINE v6.0`. **Round-0 truth.** Once play begins, this document is historical; changes belong to the Ledger, not the background. **Player: customize `[UNASSIGNED]` fields before Turn 1.** The engine must not expose `locked_case_truths`, private NPC knowledge, or hidden faction beliefs as character knowledge without an in-world channel.
+For `NEW ENGINE v6.4`. **Round-0 truth.** Once play begins, this document is historical; changes belong to the Ledger, not the background. **Player: customize `[UNASSIGNED]` fields before Turn 1.** The engine must not expose `locked_case_truths`, private NPC knowledge, or hidden faction beliefs as character knowledge without an in-world channel.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -280,6 +280,7 @@ content_bounds:
 enabled_modules:
   numeric_level_xp: false
   flexible_item_entitlement: true
+  mass_battle: true
 
 locations:
   rusty_boar:
@@ -311,7 +312,7 @@ locations:
     conditions:
       public_surface: Muddy stalls, timber rafts, wet stored food and a bailiff's notice post.
       connections: Road uphill to the manor, towpath to the chapel and causeway south to the mill track.
-    challenge_band: {min: 1, max: 3, basis: Civilians, trade and sometimes patrols; flood limits access.}
+    challenge_band: {min: 1, max: 3, basis: Civilians; trade and sometimes patrols; flood limits access.}
   chantry_chapel:
     name: Chantry of the Ford and Parish Record-Room
     zone: tarnstead_market
@@ -331,7 +332,7 @@ locations:
     conditions:
       public_surface: Walled hall on higher ground, stables, dry record cabinet, storerooms and armed gate.
       access: Noble private property; guarded by men with distinct commanders and purposes.
-    challenge_band: {min: 3, max: 6, basis: Layered social and physical authority, a barracks and trained guards.}
+    challenge_band: {min: 3, max: 6, basis: Layered social and physical authority; a barracks and trained guards.}
   ash_cutter_road:
     name: Charcoal Track and Crooked Alder Ford
     surface: {baseline: -1, current: -1, tension: 0}
@@ -345,7 +346,7 @@ locations:
     conditions:
       character: Narrow cart ruts, old coal pits, a footbridge and high banks that preserve some sheltered signs.
       weather: Tracks on open ground are being muddied by rain; undercuts and roofed dry patches retain evidence.
-    challenge_band: {min: 1, max: 4, basis: Wilderness, traps, isolated men and dangerous water.}
+    challenge_band: {min: 1, max: 4, basis: Wilderness; traps; isolated men and dangerous water.}
   peat_huts:
     name: Tanner's Peat Huts
     surface: {baseline: -1, current: -1, tension: 0}
@@ -392,7 +393,7 @@ locations:
       access: Half-sunken stone mill reached by a narrow timber causeway or reed-channel skiff.
       public_surface: Repaired roof, smoke from a cooking fire, rough lookout positions and wheel housing above a drain.
       hidden_surface: A recent collapse below the wheel pit leads toward a lower stair; water is gathering there.
-    challenge_band: {min: 2, max: 5, basis: About twelve poorly supplied outlaws, defended ground, flood and falls.}
+    challenge_band: {min: 2, max: 5, basis: About twelve poorly supplied outlaws; defended ground; flood and falls.}
   drowned_tomb:
     name: Drowned Tomb and Old Threshold
     surface: {baseline: -3, current: -3, tension: 0}
@@ -412,7 +413,7 @@ locations:
     conditions:
       character: Pre-feudal masonry, a sunken court, a stone setting for an absent ward and a heavy iron threshold.
       access: Millrace collapse or a tidal peat-cutters' stair; neither is safe or easily traversed in rising water.
-    challenge_band: {min: 5, max: 9, basis: Dangerous submerged structures, scattered Drowned and the bound Bog-Warden.}
+    challenge_band: {min: 5, max: 9, basis: Dangerous submerged structures; scattered Drowned and the bound Bog-Warden.}
   eastern_causeway:
     name: East Road and Ferryman's Crossing
     surface: {baseline: 0, current: 0, tension: 0}
@@ -426,7 +427,7 @@ locations:
     conditions:
       public_surface: Toll bridge and intermittent ferry leading toward a county road and, eventually, larger towns.
       access: Can close after heavy rain; neither the Baron nor outlaws can simply block every exit by declaration.
-    challenge_band: {min: 1, max: 4, basis: Travel hazards, tolls and occasional searches based on information.}
+    challenge_band: {min: 1, max: 4, basis: Travel hazards; tolls and occasional searches based on information.}
 
 rights_obligations:
   bounty_writ:
@@ -655,7 +656,7 @@ npcs:
       fears: [hunger, a siege, the mill turning into a trap]
       values: [shared labour, clear debts]
     relationships:
-      kaelen: {tie: temporary guest, attitude: conflicted sympathy, credit: [], grievance: [brought danger], believes_identity: anxious thief, not a leader}
+      kaelen: {tie: temporary guest, attitude: conflicted sympathy, credit: [], grievance: [brought danger], believes_identity: anxious thief; not a leader}
       maera: {tie: camp scout, attitude: relies on her, credit: [warned of patrols], grievance: [], believes_identity: null}
     knowledge:
       facts:
@@ -708,7 +709,7 @@ npcs:
       fears: [Tomwen finding out, the bog water, Thorne's rope]
       values: [his own skin]
     relationships:
-      kaelen: {tie: fellow camp member, attitude: sympathetic in words, indifferent in fact, credit: [], grievance: [], believes_identity: a thief who doesn't know what he's holding}
+      kaelen: {tie: fellow camp member, attitude: sympathetic in words; indifferent in fact, credit: [], grievance: [], believes_identity: a thief who doesn't know what he's holding}
       tomwen: {tie: camp quartermaster, attitude: wary of him, credit: [], grievance: [], believes_identity: null}
     knowledge:
       facts:
@@ -856,7 +857,7 @@ factions:
       facts:
         theft: Kaelen is charged under writ; his current position is not confirmed.
       channels: [manor staff, guards, warrants, levy collectors]
-    capability: {institutional_reach: Manor, village watch, road posts and a small, finite garrison.}
+    capability: {institutional_reach: Manor; village watch; road posts and a small; finite garrison.}
     discovered_information: {}
   mill_outlaws:
     name: The Mill Outlaws
@@ -875,7 +876,7 @@ factions:
       facts:
         camp: The mill shelters Kaelen and his sister but the cause of the strange water is not known to most.
       channels: [Maera, local traders, camp scouts]
-    capability: {reach: Mill approaches, small raids, reed channel, limited archery and food.}
+    capability: {reach: Mill approaches; small raids; reed channel; limited archery and food.}
     discovered_information: {}
   tarnstead_households:
     name: Tarnstead Households
@@ -891,7 +892,7 @@ factions:
       facts:
         rumours: People have noticed sour water and strange tracks but have no shared explanation.
       channels: [market, chapel, woodcutters, family messages]
-    capability: {reach: Work camps, markets, ferry, local shelter and informal food sharing.}
+    capability: {reach: Work camps; markets; ferry; local shelter and informal food sharing.}
     discovered_information: {}
   chantry_ford:
     name: Chantry of the Ford
@@ -905,7 +906,7 @@ factions:
       facts:
         warning: Fragments of an older record suggest a constructed boundary at the Old Threshold.
       channels: [registers, graveside rites, household testimony]
-    capability: {reach: Chapel, records, social authority, no standing fighting force.}
+    capability: {reach: Chapel; records; social authority; no standing fighting force.}
     discovered_information: {}
 
 quests:
@@ -996,7 +997,7 @@ active_world_pressures:
   mill_provisions:
     name: Hungry Outlaws
     origin: Twelve people under rough shelter with about four days of staples.
-    state: {current: Four days at present consumption; one working skiff, poor harvest and wet firewood.}
+    state: {current: Four days at present consumption; one working skiff; poor harvest and wet firewood.}
     actors: [tomwen, maera]
     trajectory: Hunting, barter and then risky raids become more likely if food is not found.
     clock:                         # a shortage paced in days, faster than a zone can move (engine §13.5)
@@ -1209,4 +1210,4 @@ narrative_theme:
 
 The bounty can be earned, contested, ignored or renegotiated; directions overlap and none forecloses another. Never offer them as an A–D choice.
 
-*End of Background — Tarnstead: The Drowned Marches v6.0*
+*End of Background — Tarnstead: The Drowned Marches v6.4*

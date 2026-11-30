@@ -123,9 +123,18 @@ v6.4, Nov 30 (after the CK3 Britain 867 v6.3 run)
           and realm_tiers (field: rough host per population tier), faction forces,
           location realm, module mass_battle; SAVE_TEMPLATE: faction forces as field
           paths, location realm, module mass_battle
-  backgrounds  unchanged; CK3 Britain 867 v6.4 was written for the first §E draft
-          (unit `start`, realm_tiers.field_base): read start as nothing and
-          field_base as field until it is redone
+  backgrounds  twelve brought to v6.4 (AC Syndicate, Ashfall Hunter, CK3 Britain 867,
+          CoC Shanghai Tides, Cyberpunk RED, Last Scion, Last Train, SCP Omega-99,
+          Sheet Anchor, Tarnstead, TWWH, Skyrim); background_ids kept; old files
+          removed; all: mass_battle module line; commas inside {…} that split one
+          value into stray keys made semicolons (text unchanged); quest status
+          locked_until_* → blocked with a trigger (CoC, Last Train, SCP, TWWH,
+          Skyrim; Last Train stations and SCP assignments given triggers)
+          CK3: units steady/condition, realm_tiers.field, thegns sworn T3, levies
+          one below civil; Last Scion: garrison and coalition as §E forces (counts
+          owned there), realms for Greywatch and Merewyn; Skyrim: unit types,
+          realms for Whiterun and Solitude, game-scale field sizes; AC Syndicate:
+          gang crews as unit types, gang war fights run as §E
   size  engine 90,990 → 95,770 bytes; AI_RULES 15,253 → 16,021;
           SAVE_TEMPLATE 14,784 → 15,133; BACKGROUND_TEMPLATE 37,006 →
           38,852; helper 113,167 → 113,781

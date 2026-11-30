@@ -1,6 +1,6 @@
-# BACKGROUND — Assassin's Creed Syndicate: London 1868 v6.3
+# BACKGROUND — Assassin's Creed Syndicate: London 1868 v6.4
 
-For `NEW ENGINE v6.3`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role table at Round 0.** The GM withholds `locked_case_truths`, Templar plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v6.4`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role table at Round 0.** The GM withholds `locked_case_truths`, Templar plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, the game's canon and established facts (engine I3, §13.1 CANON MODE, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill. Unsure what canon says → search if a tool exists, never guess.
 
@@ -70,7 +70,8 @@ WORK     what moves a borough is what the world there offers, never a checklist:
   removed +1, a decisive act +2); the Templar lieutenant there acts on his own plan
   meanwhile
 GANG WAR  when a borough's undercurrent rises to −1, its on_step fires: the Blighter
-  leader calls the open fight for the borough; the winner holds the streets
+  leader calls the open fight for the borough; the winner holds the streets; a fight of
+  30+ a side runs as engine §E (crews as unit_types)
 EITHER WAY  a Blighter or Templar-side PC moves the same tracks the other way; the
   twins' Rooks move them by canon_course
 ```
@@ -255,6 +256,10 @@ setting_anchors:
       templar_agents: disciplined; withdraw to report rather than die for nothing
       bribed_constables: back off when a fight turns real; never die for Starrick's money
       lieutenants: hold for their own reasons (pride, fear of Starrick); flee or bargain when cornered
+  unit_types:
+    gang_brawlers: {as: heavy_foot, note: "Blighter or Rook street crews with coshes, knives and knuckles; hired T1–T2 (paid by Starrick, or by Jacob's share)"}
+    gang_shooters: {as: missile, note: "crew members with revolvers or rifles; few; hired T1–T2"}
+    carriages: {as: light_horse, note: "carriage crews in a chase or a charge down a street; T1–T2"}
   mp_powers:
     draws_mp: []
     notes: no MP-drawing powers; Eagle Vision is a skill; Pieces of Eden are items with their own canon effects
@@ -329,6 +334,7 @@ content_bounds:
 enabled_modules:
   numeric_level_xp: true
   flexible_item_entitlement: true
+  mass_battle: true
 
 narrative_theme:
   initial:

@@ -143,13 +143,13 @@ GROUND   the English and the Army fight on foot in shield-walls; horses carry me
   fight uphill; the Army's camps are a ditch and rampart (wall) between rivers
 MORALE   engine §12 with setting norms below; a broken host scatters, a lord's hearth troop
   may die over his body; the Army behind ramparts waits rather than fights a bad battle
-TROOPS   a realm raises at most what engine §E REALM gives (helper `force --base` from
-  calibration_notes.realm_tiers.field_base); levies count in hundreds, a whole kingdom's
+TROOPS   a realm raises at most what engine §E REALM gives (rough sizes in
+  calibration_notes.realm_tiers.field); levies count in hundreds, a whole kingdom's
   muster in a few thousand; historians disagree how large these hosts were (minimalists say
   hundreds, others thousands): this file's numbers settle it for play, not sure as history
   the PC's men (player.resources.men) are one unit by role: ealdorman's hearth troop
   heavy_foot T3 sworn · thegn's sworn men heavy_foot T3 sworn · Northumbrian lord's men
-  heavy_foot T2 levy (his own tenants) · Norse crew heavy_foot T2 ship_crew · Welsh teulu
+  spear T1 levy (his own tenants; levies sit one tier below civil T2) · Norse crew heavy_foot T2 ship_crew · Welsh teulu
   skirmish T3 sworn; the ealdorman may also call his shire's fyrd when the king summons it
   (spear T1 levy, about 400: his share of Mercia's muster); a lord's own men are part of
   the realm's muster, never added on top of it
@@ -320,9 +320,9 @@ setting_anchors:
       irish_host: a king's household holds for him; the rising-out (kerns) raids and scatters; holds at its
         own border or a ford
   unit_types:
-    fyrd: {as: spear, note: "farmers called out with spear and shield; levy T1, the select fyrd of better-armed men T2"}
+    fyrd: {as: spear, note: "farmers called out with spear and shield; levy T1"}
     hearth_troop: {as: heavy_foot, note: "a lord's or king's own sworn men in mail and helmet; sworn T3, a king's best T4"}
-    thegns: {as: heavy_foot, note: "landed men riding to war, fighting on foot in the front rank; levy T2 (service for land)"}
+    thegns: {as: heavy_foot, note: "landed men riding to war, fighting on foot in the front rank; sworn T3 (bound to their lord by land and oath)"}
     army_crews: {as: heavy_foot, note: "the Great Army's ship-crews in the shield-wall; ship_crew T2, a jarl's own crew T3"}
     army_riders: {as: light_horse, note: "the Army's mounted foragers and scouts on taken horses; ship_crew T2"}
     bowmen: {as: missile, note: "a few hunters and Norse archers; never a large arm here; levy or ship_crew T1"}
@@ -400,7 +400,7 @@ setting_anchors:
         T2: the English kingdoms — ealdormen, shires, fyrd service
         T3: a kingdom with tax, burhs and a standing core (Wessex can grow to it in play)
         T4: none
-      field_base: {T1: 300, T2: 1500, T3: 4000, T4: 15000}   # this file's play numbers, not sure as history
+      field: {T1: 300, T2: 1500, T3: 4000, T4: 15000}   # rough host per population tier; this file's play numbers, not sure as history
 
 content_bounds:
   depicts:
@@ -759,9 +759,9 @@ npcs:
     drives: {wants: [what the PC holds, respect], fears: [being found out before he is strong], values: [himself,
       his own sons]}
     relationships:
-      pc: {tie: kin, attitude: friendly in public, bitter in private, grievance: ["GM sets once from the role — an old share or slight"],
+      pc: {tie: kin, attitude: friendly in public; bitter in private, grievance: ["GM sets once from the role — an old share or slight"],
         bond: {history: grew up with the PC or beside them, means: the one who got what he should have had,
-        habits: easy jokes, old stories, wants: the PC to fail without his hand being seen, unsaid: he still
+        habits: easy jokes; old stories, wants: the PC to fail without his hand being seen, unsaid: he still
         wants the PC's respect}}
     knowledge: {facts: {kin_scheme: his own plan}, channels: [his go-between, his servant]}
     capability: {overall_level: 3, skills: {persuasion: T2, sword: T1}}
@@ -1085,10 +1085,10 @@ factions:
       great_army_host:
         commander: ivar
         units:
-          jarls_crews: {role: heavy_foot, tier: T3, source: ship_crew, count: 400, start: 400, marks: 0}
-          crews: {role: heavy_foot, tier: T2, source: ship_crew, count: 1800, start: 1800, marks: 0}
-          riders: {role: light_horse, tier: T2, source: ship_crew, count: 300, start: 300, marks: 0}
-          bowmen: {role: missile, tier: T1, source: ship_crew, count: 100, start: 100, marks: 0}
+          jarls_crews: {role: heavy_foot, tier: T3, source: ship_crew, count: 400, condition: steady, marks: 0}
+          crews: {role: heavy_foot, tier: T2, source: ship_crew, count: 1800, condition: steady, marks: 0}
+          riders: {role: light_horse, tier: T2, source: ship_crew, count: 300, condition: steady, marks: 0}
+          bowmen: {role: missile, tier: T1, source: ship_crew, count: 100, condition: steady, marks: 0}
         supply: {tracking: usage_die, usage_die: d10}
         position: York
         orders: hold York; let the Northumbrians in through the broken walls and fight them in the streets
@@ -1116,7 +1116,7 @@ factions:
     name: Kingdom of Wessex
     role: the West Saxons under Æthelred, with Alfred; Kent and the south-east under them
     in_disorder: suffers
-    state: {condition: strong, untested by the Army so far}
+    state: {condition: strong; untested by the Army so far}
     drives: {wants: [Wessex whole]}
     capability: {reach: south of the Thames}
     discovered_information: {}
@@ -1131,7 +1131,7 @@ factions:
     role: archbishops of Canterbury and York, bishops, minsters; land, letters, saints
     in_disorder: suffers
     drives: {wants: [its lands and people safe, the heathens converted or gone]}
-    capability: {reach: every kingdom, through priests}
+    capability: {reach: every kingdom; through priests}
     discovered_information: {}
   gwynedd:
     name: Gwynedd (and Powys) under Rhodri
@@ -1160,9 +1160,9 @@ factions:
       dublin_fleet:
         commander: amlaib
         units:
-          kings_crews: {role: heavy_foot, tier: T3, source: ship_crew, count: 200, start: 200, marks: 0}
-          crews: {role: heavy_foot, tier: T2, source: ship_crew, count: 800, start: 800, marks: 0}
-          gall_gaedil: {role: skirmish, tier: T2, source: hired, count: 200, start: 200, marks: 0}
+          kings_crews: {role: heavy_foot, tier: T3, source: ship_crew, count: 200, condition: steady, marks: 0}
+          crews: {role: heavy_foot, tier: T2, source: ship_crew, count: 800, condition: steady, marks: 0}
+          gall_gaedil: {role: skirmish, tier: T2, source: hired, count: 200, condition: steady, marks: 0}
         supply: {tracking: usage_die, usage_die: d8}
         position: Dublin
         orders: sail north with the summer (dublin_raids)
@@ -1178,7 +1178,7 @@ factions:
       rules Munster, Dúnlaing mac Muiredaig Leinster; they fight each other and ally with or against Dublin by turns
     in_disorder: suffers
     drives: {wants: [tribute, hostages, their neighbours humbled, the Norse kept to their ports]}
-    capability: {reach: Ireland; one over-king raises one kingdom's host (realm), never all Ireland's}
+    capability: {reach: Ireland; one over-king raises one kingdom's host (realm); never all Ireland's}
     discovered_information: {}
   pc_house:
     name: '[the PC''s house — the player names it, e.g. "the house of <founder>"]'

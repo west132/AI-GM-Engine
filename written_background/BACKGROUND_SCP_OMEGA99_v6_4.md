@@ -1,6 +1,6 @@
-# BACKGROUND — SCP: Class of '99 (Agent West) v6.0
+# BACKGROUND — SCP: Class of '99 (Agent West) v6.4
 
-For `NEW ENGINE v6.0`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v6.4`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, SCP canon and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -388,6 +388,7 @@ content_bounds:
 enabled_modules:
   numeric_level_xp: true
   flexible_item_entitlement: true
+  mass_battle: true
 
 narrative_theme:
   initial:
@@ -452,7 +453,8 @@ quests:
     objective: West asks for "the 1999 file" and is handed SCP-1999 instead; assist MTF Iota-9 checking museum
       objects for "Loewes" marks in Manhattan, then deal with fresh "LOEWES" spray-paint near a Foundation op.
     quest_level: 2
-    status: locked_until_assigned
+    status: blocked
+    trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: the copycat painter is caught, identified or lost; the marked objects are logged
     routes: [museum sweep with Iota-9, stake out the next likely tag site, trace the artist through the
       gallery scene, chase on foot]
@@ -464,7 +466,8 @@ quests:
     objective: Cover a 48-hour staffing gap at SCP-4711 (a 7-Eleven in Malaysia) to 7-Eleven standards;
       keep civilians unharmed and unaware.
     quest_level: 1
-    status: locked_until_assigned
+    status: blocked
+    trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: shift handed over with no exposure, or an incident report explaining why not
   forklift_certified:
     role: SIDE
@@ -473,7 +476,8 @@ quests:
     objective: Go undercover as a forklift-certified warehouse worker in Chicago, get taken by SCP-4048 during
       sleep, sit its forklift interview, and come back with intel.
     quest_level: 3
-    status: locked_until_assigned
+    status: blocked
+    trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: one abduction survived and debriefed, or the op is pulled after two failed nights
     routes: [play the role straight, play dumb, try to talk to them about the crown, refuse the questions]
     support_refs: [forklift_case]
@@ -484,7 +488,8 @@ quests:
     objective: On loan to Site-88, help Task Force Omega-16 recontain the five SCP-3947 rubber ducks during a
       breach, and get back whatever they stole.
     quest_level: 3
-    status: locked_until_assigned
+    status: blocked
+    trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: all five back in the bathtub, and the stolen item found or written off
     routes: [brawl, bait them with someone who hates slapstick, negotiate with the Boss, find the stash first]
     support_refs: [duck_heist]
@@ -495,7 +500,8 @@ quests:
     objective: Support MTF Pi-1 when SCP-4557 manifests at a Brooklyn burglary scene; keep the witnesses calm,
       the evidence intact and the raccoons together long enough to tranquilise.
     quest_level: 2
-    status: locked_until_assigned
+    status: blocked
+    trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: SCP-4557 returned to Area-555 and witnesses amnesticised
     routes: [tranquilise, distract it with a "case", play along as its "Watson"]
   vermin_supreme:
@@ -505,7 +511,8 @@ quests:
     objective: Ride along with MTF Tau-63 out of Site-119 (Butler County, Kansas) collecting squirrel carvings
       before civilians see them; deal with a Neo squirrel cell field-testing weapons in the same woods.
     quest_level: 3
-    status: locked_until_assigned
+    status: blocked
+    trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: carvings collected and the Neo test site shut down, or the team withdraws with what it has
     routes: [fight the Neo cell, help the Proto squirrels who are already planning a raid, call in the Church of
       Patteeism contact, collect quietly and leave]
@@ -516,7 +523,8 @@ quests:
     objective: Help MTF Gamma-119 kill or capture an escaped flock of SCP-3683 pigeons near Oneida Lake before
       they recombine or mate with the raptors at a local bird sanctuary.
     quest_level: 4
-    status: locked_until_assigned
+    status: blocked
+    trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: every instance and fragment accounted for, or a hawk-mix hatches and Gamma-119 takes over
     support_refs: [pigeon_breakout]
   megs_diner:
@@ -526,7 +534,8 @@ quests:
     objective: Fill in as a waiter at Meg's Good Eatin' (SCP-1295, Outpost-618) for three days; keep the four
       regulars' routine exactly as it is and never let them learn they are contained.
     quest_level: 3
-    status: locked_until_assigned
+    status: blocked
+    trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: three days served with routine intact, or a disruption repaired before closing
     routes: [smooth talk, quiet fixes behind the counter, call in Outpost-618 "police", improvise a stand-in pie]
   ice_cream_rider:
@@ -536,7 +545,8 @@ quests:
     objective: Join the SCP-3870 surveillance team in Maryland; protect an ice-cream truck driver from the boy on
       the bike without breaking SCP-3870-1's contracts.
     quest_level: 4
-    status: locked_until_assigned
+    status: blocked
+    trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: the target survives and the contract stands — or West breaks something and lives with what follows
     routes: [protect the target physically, warn the driver off his route, talk to SCP-3870-1 through Dr. Brickston,
       sit with the comatose boy]
@@ -548,7 +558,8 @@ quests:
     objective: Help the Foundation's New Jersey team break the SCP-4968 deer network — scouts, a cell leader, then
       its coordinator — capturing rather than killing wherever the Ethics Committee rules require.
     quest_level: 5
-    status: locked_until_assigned
+    status: blocked
+    trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: the coordinator captured (or killed under allowed termination), or the network scatters
     stages: [scouts and road watch, a cell leader's ambush corridor, the coordinator in the pine barrens]
     support_refs: [stag_case, stag_network]
@@ -558,7 +569,7 @@ quests:
     source_ref: leo_brandt
     objective: Find out why Leo is scared, and stop a broker turning him into a leak.
     quest_level: 5
-    status: locked_until_triggered
+    status: blocked
     trigger: Leo's behaviour becomes noticeable (see npcs.leo_brandt due), or West notices it earlier
     end: Darrow exposed, caught, bought off or beaten; Leo safe, disciplined or gone
     support_refs: [darrow_case, darrow_scheme]
@@ -568,7 +579,8 @@ quests:
     source_ref: site19_director_office
     objective: Day 90 review before the Site-19 field board.
     quest_level: 1
-    status: locked_until_day_90
+    status: blocked
+    trigger: Day 90
     end: CHAPTER BREAK — the review is weighed and stated; then the GM prompts the player to continue or extend
       (new chapter by the chapter rebase, engine §16.8). Never a forced campaign end.
 
@@ -685,7 +697,7 @@ locked_case_truths:
       returned. The true goal of the aliens is not fixed beyond the Foundation's reading; play never confirms it.
     discovered_information: {}
   duck_heist:
-    cause: SCP-3947 (five sentient rubber ducks, slapstick powers, no permanent harm to or from them) breach their
+    cause: SCP-3947 (five sentient rubber ducks, slapstick powers; no permanent harm to or from them) breach their
       chamber at Site-88 while West is visiting to drop off paperwork. Their target this time is the site's
       confiscated-items locker, for "the stash".
     state:
@@ -704,7 +716,7 @@ locked_case_truths:
     cause: SCP-3870 is a comatose 13-year-old boy whose double on a bicycle injures ice-cream workers for
       SCP-3870-1, a deal-making entity. He agreed to work off a special contract to bring back his younger brother,
       who died in the same crash. The contract completes on about Day 58 if he finishes two more jobs.
-    state: {next_target: Dale Huxley, 52, ice-cream truck driver in Gaithersburg, Maryland; brother's return: pending}
+    state: {next_target: Dale Huxley; 52; ice-cream truck driver in Gaithersburg, Maryland; brother's return: pending}
     evidence:
       brickston: Dr. Brickston's interview transcripts (Level 3 read-in, Rosa can get the gist).
       cemetery: the boy's double visits his brother's grave once a month.
@@ -803,7 +815,7 @@ npcs:
         credit: []
         grievance: []
         believes_identity: new roommate; "finally someone who isn't Class of '99"
-        bond: {history: none yet, means: a new friend, habits: cards, late-night noodles, zip-tie fixes,
+        bond: {history: none yet, means: a new friend, habits: cards; late-night noodles; zip-tie fixes,
           wants: a friend who won't judge, unsaid: the debt}
     knowledge:
       facts:
@@ -927,7 +939,7 @@ npcs:
       fears: [MC&D seniors learning he risked a Foundation incident]
       values: [status]
     knowledge:
-      facts: {leo: Leo's debt, schedule access and fear}
+      facts: {leo: Leo's debt; schedule access and fear}
       channels: [phone, front company, two hired men]
     capability: {overall_level: 4, skills: {negotiation: T2, deception: T2}, hired_muscle: "two ex-security men, T2 firearms each"}
     discovered_information: {}
@@ -977,7 +989,7 @@ factions:
     in_disorder: suffers
     state: {cover: WHO programme, command: O5 Council}
     drives: {wants: [normalcy, containment, secrecy], fears: [exposure, uncontained Keters]}
-    capability: {institutional_reach: global sites, MTFs, amnestics, cover operations}
+    capability: {institutional_reach: global sites; MTFs; amnestics; cover operations}
     discovered_information: {}
   mtf_omega_99:
     name: MTF Omega-99 "Class of '99"
@@ -985,7 +997,7 @@ factions:
     in_disorder: suffers
     state: {members: [commander_lindqvist, rosa_delgado, dmitri_volkov, priya_raman, tomas_reyes_hart, pc], budget: tight}
     drives: {wants: [prove the unit worth keeping], fears: [being folded into a bigger MTF]}
-    capability: {reach: one van, one plane seat budget per month, borrowed specialists}
+    capability: {reach: one van; one plane seat budget per month; borrowed specialists}
     discovered_information: {}
   mcd:
     name: Marshall, Carter & Dark Ltd.
@@ -999,7 +1011,7 @@ factions:
     name: SCP-4968-C (the deer network)
     role: deer hierarchy spreading SCP-4968-B
     in_disorder: thrives
-    state: {cells: about 300, scouts mostly does, attackers rarely survive}
+    state: {cells: about 300; scouts mostly does; attackers rarely survive}
     drives: {wants: [more attacks on roads], fears: [losing cells]}
     capability: {reach: one New Jersey county}
     discovered_information: {}
@@ -1007,7 +1019,7 @@ factions:
     name: Are We Cool Yet?
     role: anomalous art collective (Group of Interest)
     in_disorder: thrives
-    state: {ollie: a hanger-on, not a real member}
+    state: {ollie: a hanger-on; not a real member}
     drives: {wants: [art, attention]}
     capability: {reach: galleries, forums}
     discovered_information: {}
@@ -1078,7 +1090,7 @@ locations:
       ordinary:
       - Omega-16 runs a drill
     conditions: {duck_chamber: high-value chamber with a bathtub; Task Force Omega-16 on site}
-    challenge_band: {min: 2, max: 4, basis: slapstick breach, no permanent harm}
+    challenge_band: {min: 2, max: 4, basis: slapstick breach; no permanent harm}
   site119:
     name: Site-119, Butler County, Kansas
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1137,8 +1149,8 @@ locations:
       ordinary:
       - a ranger stops the car
       - a vehicle bogged in the sand
-    conditions: {terrain: sand roads, pines, bogs; reinforced vehicles required}
-    challenge_band: {min: 3, max: 6, basis: coordinated deer attacks, vehicle risk}
+    conditions: {terrain: sand roads; pines; bogs; reinforced vehicles required}
+    challenge_band: {min: 3, max: 6, basis: coordinated deer attacks; vehicle risk}
   trenton_storage:
     name: Darrow's storage unit, Trenton, New Jersey
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1154,7 +1166,7 @@ rights_obligations:
   probation:
     type: employment, probationary
     parties: [pc, foundation]
-    state: {start: Day 1, review: Day 90, terms: follow orders, file reports, keep secrecy}
+    state: {start: Day 1, review: Day 90, terms: follow orders; file reports; keep secrecy}
     file: []                       # one line per notable act, good or bad; read on Day 90
   oath:
     type: non-disclosure

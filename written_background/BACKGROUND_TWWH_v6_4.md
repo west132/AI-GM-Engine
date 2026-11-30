@@ -1,6 +1,6 @@
-# BACKGROUND — The World's Worst Hero v6.0
+# BACKGROUND — The World's Worst Hero v6.4
 
-For `NEW ENGINE v6.0`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, Old Lamp's private aims, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v6.4`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, Old Lamp's private aims, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -227,6 +227,7 @@ content_bounds:
 enabled_modules:
   numeric_level_xp: true
   flexible_item_entitlement: true
+  mass_battle: true
 
 narrative_theme:
   initial:
@@ -309,7 +310,7 @@ quests:
     hook: Mara Vell needs the runaway dispatch cart found before the courier leaves at dusk.
     spine:
       question: Where did the cart go, and what made it run?
-      stake_hooks: {fallen_hero: a plain job done well, in front of the yard that will decide whether to hire him again}
+      stake_hooks: {fallen_hero: a plain job done well; in front of the yard that will decide whether to hire him again}
       pressure: the courier rides at dusk; Tovin tries to fix the brake before Mara looks; Lysa returns the parcel after dark
       end: cart and contents recovered, lost or written off; the job reported or abandoned
     quest_level: 1
@@ -327,11 +328,11 @@ quests:
     hook: Every licensed hero in the branch is called to the drill yard on Day 5 for the field captain's assessment.
     spine:
       question: Will Sera review the man in front of her, or the report she wrote?
-      stake_hooks: {fallen_hero: his licence, and the first time since Cinderbell he faces her}
+      stake_hooks: {fallen_hero: his licence; and the first time since Cinderbell he faces her}
       pressure: Sera's review (active_world_pressures.sera_review); Aurel's need to look gracious; Bram's carters watching
       end: the assessment done — passed, failed, walked out of, or turned into something else; Sera records a result
     quest_level: 2
-    status: locked_until_day_5
+    status: blocked
     trigger: Day 5, 10:00
     routes: [take the test straight, refuse it, turn it on its head, pair with Jory, answer Sera's question or don't]
     notes: three stations — a sparring bout with Aurel Penn, a field-hazard scenario that can trip the cinderbell_freeze
@@ -345,11 +346,11 @@ quests:
     hook: A Copper-grade drake contract from House Varn goes up on the board; Tin can take it only paired.
     spine:
       question: Kill the drake, or fix why it came?
-      stake_hooks: {fallen_hero: Isolde's land, Isolde's money, and a Copper partner to share it with}
+      stake_hooks: {fallen_hero: Isolde's land; Isolde's money; and a Copper partner to share it with}
       pressure: the eggs hatch Day 20 and the drake turns on the mill crew; Lord Varn wants it cheap and quiet
       end: the drake killed, driven off, the eggs moved, or the contract failed or abandoned
     quest_level: 4
-    status: locked_until_day_14
+    status: blocked
     trigger: Day 14, posted at the Registry at 09:00
     routes: [hunt it at dawn with Jory, poison the pond's eel-run, drive it into the millrace and drop the sluice, find
       why it came and move the eggs, refuse and let Jory go alone]
@@ -366,7 +367,7 @@ quests:
       pressure: Bram Haskett's carters want someone to blame for the closed road; the story repeats until answered
       end: the moment passes, whatever Rook did; who heard what is recorded
     quest_level: 2
-    status: locked_until_triggered
+    status: blocked
     trigger: after m1 has closed — the first time Rook is in a public place (Lantern Cup on a busy night, the Registry
       hall, the market) where Bram Haskett or a carter of the Fellowship is present
     routes: [correct the record, let it stand, ask who told him, joke it off, walk out, name the families, put Bram on his back]
@@ -378,11 +379,11 @@ quests:
     hook: Old Lamp has been quiet all morning. That's never good.
     spine:
       question: What does Rook do with an offer that would give him everything back at someone else's cost?
-      stake_hooks: {fallen_hero: his power, his grade, his old life — against a cost Lamp won't fully state}
+      stake_hooks: {fallen_hero: his power; his grade; his old life — against a cost Lamp won't fully state}
       pressure: Lamp's hunger (active_world_pressures.lamp_hunger); Lamp steers toward Nella
       end: Rook has answered the offer — refused, asked questions, gone looking, or taken it up
     quest_level: 2
-    status: locked_until_triggered
+    status: blocked
     trigger: after m1 has closed — the first danger or task where his old fire would clearly have mattered, or when Rook
       asks Lamp how to get the Mark back
     routes: [refuse, ask what the rite costs, ask who else knows (Marrow), test Lamp's story against others, go looking for a donor]
@@ -395,11 +396,11 @@ quests:
     hook: Someone in Brindlewick remembers the low path.
     spine:
       question: What does Rook owe the people who believe in him?
-      stake_hooks: {fallen_hero: a student, and the first public voice telling the other half of the story}
+      stake_hooks: {fallen_hero: a student; and the first public voice telling the other half of the story}
       pressure: Nella acts alone when no one teaches her; Ressa wants the truth told whole
       end: Rook has answered one of them, any way
     quest_level: 1
-    status: locked_until_triggered
+    status: blocked
     trigger: after m1 has closed — Nella's due (npcs.nella_firth) or Rook meeting Ressa at the market
     routes: [teach Nella, refuse her, take her on a job, tell Ressa the truth, avoid her]
   m7_ribbon_season:
@@ -414,7 +415,7 @@ quests:
       pressure: merrymen_season; ewan_vengeance
       end: the robbery dealt with (cargo back, crew caught, crew escaped, Rook paid off) and Ewan's first attempt survived
     quest_level: 4
-    status: locked_until_triggered
+    status: blocked
     trigger: after m1 has closed — the merrymen_season track's first advance, or a robbery victim asks Rook for help
     routes: [track the ribbons, guard the next cart, bargain with Rollo, set a decoy cargo, turn Rollo's audience against him]
   m8_success_has_witnesses:
@@ -429,7 +430,7 @@ quests:
       pressure: Sera's review; Aurel's career; Marrow's letter
       end: the harder job finished, failed or turned down
     quest_level: 5
-    status: locked_until_branch
+    status: blocked
     trigger: all of m4–m7 encountered, then a meaningful job done well before a witness who matters (Sera, Hesta, Isolde,
       Bram, a client)
     notes: Sera offers a provisional Copper review path; Marrow Thane hears of it and sends word
@@ -441,11 +442,11 @@ quests:
     hook: Something went badly wrong, and the people it hurt know his name.
     spine:
       question: Does he own it, or does it become the second story everyone knows?
-      stake_hooks: {fallen_hero: the same failure twice, in public}
+      stake_hooks: {fallen_hero: the same failure twice; in public}
       pressure: the hurt party's own plans; Lamp pushes Restore hard
       end: the damage answered — repaired, paid, contested, owned or walked away from
     quest_level: 4
-    status: locked_until_branch
+    status: blocked
     trigger: all of m4–m7 encountered, then a significant job fails, is abandoned or causes serious harm
     notes: Willa's "mark restoration" pitch lands now if not already made
   m10_better_heros_burden:
@@ -456,11 +457,11 @@ quests:
     hook: People who couldn't afford anyone better have come to him.
     spine:
       question: Is he a hero without the grade?
-      stake_hooks: {fallen_hero: people nobody else will help, including his own family}
+      stake_hooks: {fallen_hero: people nobody else will help; including his own family}
       pressure: the problem's own course; Linnet's farm
       end: the problem helped, partly helped or left
     quest_level: 5
-    status: locked_until_branch
+    status: blocked
     trigger: all of m4–m7 encountered, then Rook makes a materially costly choice to protect someone or tell the truth,
       witnessed or later verified
     notes: Linnet's hearth-sprite is part of this problem
@@ -476,7 +477,7 @@ quests:
       pressure: the client's plan goes ahead with or without him
       end: the offer taken, refused or exposed
     quest_level: 5
-    status: locked_until_branch
+    status: blocked
     trigger: all of m4–m7 encountered, then Rook exploits someone vulnerable, abuses the licence, lies in a consequential
       report, or abandons someone despite a real alternative
     notes: the client is Ewan's hired man, Sivren, or a Varn creditor — whichever fits; Old Lamp names Nella's spark
@@ -489,13 +490,13 @@ quests:
     hook: The Registry is going back up to Cinderbell.
     spine:
       question: Who goes back up the mountain, and what story comes down with them?
-      stake_hooks: {fallen_hero: the core, Dain's death, Low Cinder, the Mark, and everyone who told the story}
+      stake_hooks: {fallen_hero: the core; Dain's death; Low Cinder; the Mark; and everyone who told the story}
       pressure: cinderbell_ward; rock-wyrms; Ewan; Sera's own shame
       end: the ward-core recovered, lost or destroyed; Low Cinder saved, evacuated or buried; the Mark's fate settled
         (restored, rebuilt, remade or fallen) or left at its last state; then a full weigh-up of what Rook did, and the
         GM prompts continue or extend (new chapter, engine §16.8)
     quest_level: 7
-    status: locked_until_final
+    status: blocked
     trigger: ALWAYS — when the first of m8–m11 closes, or Day 60 at 08:00, whichever comes first; never skipped
     routes: [go with Sera, go alone first, refuse and watch it happen, go with Ewan, go with the crew, go with Bram's carters]
     support_refs: [cinderbell_dispatch, ember_mark]
@@ -511,7 +512,7 @@ quests:
       pressure: Willa sells until customers compare receipts
       end: Willa exposed, gone, paid off or still selling
     quest_level: 3
-    status: locked_until_triggered
+    status: blocked
     trigger: any time — a victim asks Rook for help, or Willa pitches her restoration service to him (her due)
     routes: [compare customers' receipts, check seals against the Registry ledger, buy the "restoration" and watch it
       fail, warn the market, let Hesta or the watch handle it]
@@ -528,7 +529,7 @@ quests:
       pressure: Sivren moves the goods out Day 4; Adel leaves Day 3 unless someone helps
       end: cookware returned, gone out of town, or Rook bought off
     quest_level: 2
-    status: locked_until_triggered
+    status: blocked
     trigger: Adel asks Rook, or Rook finds the copper shaving at the toll store
     routes: [ask the fences, watch the toll store, follow Sivren, check the caravan's inventory marks]
     support_refs: [toll_store_goods]
@@ -555,7 +556,7 @@ active_world_pressures:
   cinderbell_ward:
     name: The failing ward at Cinderbell
     origin: without its ward-core the old ward above Low Cinder is failing; the rock it holds will come down on the valley
-    state: {current: tremors felt at Low Cinder; Sera knows the timescale, the town doesn't}
+    state: {current: tremors felt at Low Cinder; Sera knows the timescale; the town doesn't}
     actors: [sera_quell, regional_registry]
     trajectory: the ward fails about Day 70 unless the core is recovered and set
     clock:
@@ -598,7 +599,7 @@ active_world_pressures:
     discovered_information: {}
   merrymen_season:
     name: Ribbon season
-    origin: the Merrymen work the long south road, busier since the pass closed
+    origin: the Merrymen work the long south road; busier since the pass closed
     state: {current: camped in Gallow Wood; watching the south road}
     actors: [rollo_cask]
     trajectory: one robbery a week near Brindlewick; Rollo wants a famous audience
@@ -745,8 +746,8 @@ npcs:
         tie: lodger in his chest
         attitude: needy, mocking, oddly proud of him when he does well
         bond: {history: was part of the spirit that blazed through him for eleven years, means: its only way to live,
-          habits: running commentary, nicknames, insults both ways, sulking silences, bad advice delivered with total
-          confidence, wants: fire, unsaid: it remembers the breath at Cinderbell too, and is afraid of what Rook will do
+          habits: running commentary; nicknames; insults both ways; sulking silences; bad advice delivered with total
+          confidence, wants: fire, unsaid: it remembers the breath at Cinderbell too; and is afraid of what Rook will do
           if he finds out it's been feeding}
     knowledge:
       facts: {routes: knows Restore and the lock; half-knows Rebuild; doesn't know about Linnet's sprite, nella: senses her spark}
@@ -771,7 +772,7 @@ npcs:
         tie: sister
         attitude: loving, unimpressed
         bond: {history: raised him after their parents died, means: her little brother who got famous and forgot to write,
-          habits: calls him "Rookie", feeds him, tells him off, wants: him home sometimes, unsaid: she was relieved when he
+          habits: calls him "Rookie"; feeds him; tells him off, wants: him home sometimes, unsaid: she was relieved when he
           lost Gold — it meant he might live}
     knowledge: {facts: {cinderbell: has heard the official story and doesn't believe a word of it, sprite: the smoky hearth (she thinks it's the chimney)}, channels: [letters, neighbours]}
     capability: {overall_level: 2}
@@ -1160,7 +1161,7 @@ factions:
     name: The Carters' Fellowship
     role: Brindlewick's guild of carters and hauliers
     in_disorder: suffers
-    state: {condition: eight months of the long south road; fewer jobs, robbed once already}
+    state: {condition: eight months of the long south road; fewer jobs; robbed once already}
     drives: {wants: [the pass reopened, safe roads], fears: [going under]}
     capability: {reach: the roads and every inn yard in the Low March}
     discovered_information: {}
@@ -1225,7 +1226,7 @@ locations:
       - a carter with a broken axle
       - a pedlar heading north
     conditions: {features: [slope, ditch, old milestone, the Carters' Fellowship yard at the town end]}
-    challenge_band: {min: 0, max: 3, basis: ordinary travel risk, busier since the pass closed}
+    challenge_band: {min: 0, max: 3, basis: ordinary travel risk; busier since the pass closed}
   cinderbell_road:
     name: Cinderbell road
     surface: {baseline: -1, current: -1, tension: 0}

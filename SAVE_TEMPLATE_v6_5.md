@@ -103,7 +103,7 @@ player:
 
 `evidence` is live state, not history: below the ceiling it pays for tiers, at the ceiling it is what has accumulated toward a class raise, and it is lost if dropped. `class_source` is history: what made the last class raise valid. It never counts as a source for the next raise (engine §11.2).
 
-`growth_period.credited` is live state, not history: it enforces one evidence credit per skill per period across saves (§11.1). Clear it when a boundary resolves.
+`growth_period.credited` is live state, not history: it enforces the per-period credit cap across saves (§11, §11.1): a skill appears once per credit. Clear it when a boundary resolves.
 
 `hp` and `mp` are current values only; maximums are derived and never saved. An actor below maximum carries its current `hp` (and `mp`) in `state`.
 

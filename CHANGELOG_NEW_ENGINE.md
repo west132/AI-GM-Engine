@@ -99,6 +99,20 @@ v6.4 → v6.5
 ## Changes
 
 ```text
+v6.5, Dec 2 (skill growth; before any v6.5 run, so the version stays)
+  engine  §11 QUALIFIES: the Difficulty route counts from 13 (was 15), in every
+          campaign; with a numeric Challenge, Difficulty 13 = base 10 + three
+          adverse conditions; §10.3 NEVER (raised for growth) unchanged
+          §11 PERIOD, §11.1, §13.1 NPC GROWTH: up to 3 evidence credits per skill
+          per growth period (was 1); the cap lives in the helper; credited lists
+          a skill once per credit
+  helper  accrue: condition gain +1 from Difficulty 13, +2 from 17 (was 15, 19);
+          PERIOD_CREDITS = 3; --credited N (times already credited this period),
+          at the cap gain 0
+  SAVE_TEMPLATE  credited note follows the cap
+  migration  none: credited keeps its shape
+  size  engine 96,401 → 96,443 bytes; helper 113,781 → 114,468; SAVE_TEMPLATE
+          15,133 → 15,157
 v6.5, Dec 2 (after the CK3 Britain 867 v6.4 London run, R1–R53)
   engine  §7 CONTINUE: "go on", "continue", "go" or the like → the GM's open
           suggestions become the player's order, cost and risk as shown (§10.4

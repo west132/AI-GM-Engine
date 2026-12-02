@@ -647,27 +647,27 @@ start  unspecified trained skill T1; higher needs explicit mastery evidence
 personal_skill_level = overall level + skill tier bonus (§A); no equipment/support;
   none without numeric progression (Difficulty route only)
 QUALIFIES  successful, materially distinct roll; skill bound as exercised before
-  dice; numeric Challenge ≥ personal_skill_level − 1, or Difficulty ≥ 15
+  dice; numeric Challenge ≥ personal_skill_level − 1, or Difficulty ≥ 13
 evidence_gain  helper `accrue`: from the numeric gap or the Difficulty, never both
 LIMITS  failure 0 · each bound exercised skill once per roll · never incidental
   skills · never another actor via this roll · routine/easy/deterministic
   use and time never advance · training only via a distinct §10
   challenge · equipment/ToolMod never change eligibility · Difficulty
   never raised for growth
-PERIOD  one credit per skill between growth boundaries
+PERIOD  credits per skill between growth boundaries capped by helper `accrue --credited`
 ```
 
 ### 11.1 Accrual and resolution
 
 ```text
-DURING PLAY, before ROUND closes: evidence += evidence_gain (once per skill per period)
+DURING PLAY, before ROUND closes: evidence += evidence_gain (§11 PERIOD)
 AT GROWTH BOUNDARY, every actor with tracked skills (player + tracked companions):
   helper `boundary` raises tiers while evidence meets the threshold, up to the class
   ceiling
 BOUNDARY  good rest · dedicated training/downtime · settled aftermath of a
   resolved arc; never ordinary time passing or a lull mid-scene
-PERIOD  growth_period: {opened: <day_index>, credited: [skill_id]}; credit adds to
-  list; boundary resolves tiers, then opens a new empty period
+PERIOD  growth_period: {opened: <day_index>, credited: [skill_id]}; each credit adds
+  the skill once more; boundary resolves tiers, then opens a new empty period
 OVERFLOW  carries while another tier remains; at ceiling keeps counting toward a class
   raise (§11.2); independent of level/XP
 NARRATE  raised tier at the boundary, as a quiet noticed change; never mid-action
@@ -878,7 +878,7 @@ NPC GROWTH  §11, no NPC special case
   trigger: a recorded activity exposing them to qualifying challenge (dangerous
   trade, active campaign, committed teacher); never time alone or player progress (I6)
   resolve per elapsed period: estimate qualifying challenge, credit at §11 rate,
-  one credit per period; tier raises at their own boundary, same thresholds/ceilings
+  credits per period as §11; tier raises at their own boundary, same thresholds/ceilings
   stops when the activity stops; learning stays
   player learns only through evidence (I5, I9)
 ROUTINES  job + local custom + daylight/season + obligations + circumstances; work,

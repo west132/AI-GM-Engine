@@ -22,6 +22,7 @@ NEXT_CLASS = {"NORMAL":"ELITE","ELITE":"LEGENDARY"}
 CLASS_THRESHOLD = {"NORMAL":20,"ELITE":40}
 TIER_ORDER = ["T1","T2","T3","T4"]
 GROWTH_THRESHOLD = {"T1":10,"T2":20,"T3":40}
+PERIOD_CREDITS = 3   # evidence credits per skill per growth period (engine §11 PERIOD)
 SCOPE = {"routine":0.0,"minor":0.5,"meaningful":1.0,"major":1.25,"exceptional":1.5}
 CONDITION_CATEGORIES = ("environment","time","sensory","position","simultaneous")
 # item points (engine §D)
@@ -229,19 +230,29 @@ def do_accrue(a):
         raise InputError("personal skill level must be >= 1")
     if a.challenge is not None and a.challenge < 1:
         raise InputError("challenge must be >= 1")
+    if a.credited < 0:
+        raise InputError("credited must be >= 0")
 
     numeric_gain = 0
     if (a.challenge is not None and a.personal_skill_level is not None
             and a.challenge >= a.personal_skill_level - 1):
         gap = a.challenge - a.personal_skill_level
         numeric_gain = 1 if gap <= 1 else 2 if gap <= 4 else 3
-    condition_gain = 2 if a.difficulty >= 19 else 1 if a.difficulty >= 15 else 0
-    gain = max(numeric_gain, condition_gain) if a.success else 0
+    condition_gain = 2 if a.difficulty >= 17 else 1 if a.difficulty >= 13 else 0
+    capped = a.credited >= PERIOD_CREDITS
+    gain = max(numeric_gain, condition_gain) if a.success and not capped else 0
     at_ceiling = tier == CEILING[cls]
-    return {"engine_version": ENGINE_VERSION, "evidence_gain": gain,
-            "numeric_gain": numeric_gain, "condition_gain": condition_gain,
-            "at_ceiling": at_ceiling, "add_to": "evidence",
-            "note": "resolve tiers and class at a growth boundary, not now"}
+    out = {"engine_version": ENGINE_VERSION, "evidence_gain": gain,
+           "numeric_gain": numeric_gain, "condition_gain": condition_gain,
+           "at_ceiling": at_ceiling, "add_to": "evidence",
+           "credits_this_period": a.credited + (1 if gain else 0),
+           "period_cap": PERIOD_CREDITS,
+           "note": "resolve tiers and class at a growth boundary, not now"}
+    if capped:
+        out["note"] = "period cap reached: no evidence until the next growth boundary"
+    elif gain:
+        out["add_to_credited"] = "add the skill to growth_period.credited once more"
+    return out
 
 
 def do_boundary(a):
@@ -2154,6 +2165,8 @@ only, no roll (engine §10.4).""")
     p.add_argument("--personal-skill-level", type=int)
     p.add_argument("--difficulty", type=int, required=True, help="1..20")
     p.add_argument("--success", action="store_true")
+    p.add_argument("--credited", type=int, default=0,
+                   help="times this skill is already in growth_period.credited this period")
 
     p = sp.add_parser("boundary", help="resolve tiers and class at a growth boundary")
     p.add_argument("--cls", required=True)

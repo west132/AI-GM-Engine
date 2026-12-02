@@ -47,6 +47,7 @@ context models handle it better.
 - Assassin's Creed Syndicate: London 1868
 - The Sheet Anchor (India, 1991)
 - Crusader Kings: Britain 867
+- The Witcher: Griffin Graduate (Toussaint)
 
 Most backgrounds include Chinese translations, but the main text is still in English.
 The Chinese fixes names and terms, so they don't come out translated differently each time.

@@ -1,6 +1,6 @@
-# BACKGROUND TEMPLATE — v6.4
+# BACKGROUND TEMPLATE — v6.5
 
-For `NEW ENGINE v6.4`.
+For `NEW ENGINE v6.5`.
 
 This file defines **Round-0 truth**: the setting, the character's starting state, and whatever the world already contains before play begins.
 
@@ -716,4 +716,4 @@ The opening is this state, `player.starting_activity` (§13), the quests active 
 
 ---
 
-*End of Background Template v6.4*
+*End of Background Template v6.5*

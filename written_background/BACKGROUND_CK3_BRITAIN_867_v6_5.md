@@ -1,6 +1,6 @@
-# BACKGROUND — Crusader Kings: Britain 867 v6.4
+# BACKGROUND — Crusader Kings: Britain 867 v6.5
 
-For `NEW ENGINE v6.4`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role and family tables at Round 0.** The GM withholds `locked_case_truths`, plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role and family tables at Round 0.** The GM withholds `locked_case_truths`, plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, recorded history and established facts (engine I3, §13.1 CANON MODE, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill. Unsure what the sources say → search if a tool exists, never guess; where historians disagree, this file says so.
 

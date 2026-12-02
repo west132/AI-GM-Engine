@@ -1,6 +1,6 @@
-# BACKGROUND — Ashfall: Hunter v6.4 (Combined Causal Test Variant)
+# BACKGROUND — Ashfall: Hunter v6.5 (Combined Causal Test Variant)
 
-For `NEW ENGINE v6.4`. Round-0 truth. Historical once play begins. Player: do not read.
+For `NEW ENGINE v6.5`. Round-0 truth. Historical once play begins. Player: do not read.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 

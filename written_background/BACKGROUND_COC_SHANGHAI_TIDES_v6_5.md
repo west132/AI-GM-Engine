@@ -1,6 +1,6 @@
-# BACKGROUND — Call of Cthulhu: Shanghai Tides v6.4
+# BACKGROUND — Call of Cthulhu: Shanghai Tides v6.5
 
-For `NEW ENGINE v6.4`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting — read only "Before starting" and "For players"; everything below them is GM-only.** The GM withholds `locked_case_truths`, every NPC's private aims and knowledge, hidden faction information and Mythos facts during play.
+For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting — read only "Before starting" and "For players"; everything below them is GM-only.** The GM withholds `locked_case_truths`, every NPC's private aims and knowledge, hidden faction information and Mythos facts during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 

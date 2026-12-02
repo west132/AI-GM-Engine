@@ -1,4 +1,4 @@
-# AI-GM-Engine (v6.4) -- 支持中文
+# AI-GM-Engine (v6.5) -- 支持中文
 
 A rule set and a small Python helper that turn a chat AI into a Game Master
 that keeps track of things.
@@ -19,8 +19,8 @@ You need a model that can run code, because the dice and math go through the
 Python helper.
 
 1. Open a new chat.
-2. Attach `NEW_ENGINE_v6_4.md`, `AI_RULES_v6_4.md`, `SAVE_TEMPLATE_v6_4.md`,
-   `engine_math_v6_4.py` and **one** background from `written_background/`.
+2. Attach `NEW_ENGINE_v6_5.md`, `AI_RULES_v6_5.md`, `SAVE_TEMPLATE_v6_5.md`,
+   `engine_math_v6_5.py` and **one** background from `written_background/`.
    If you're using a Project, put the files in the project's knowledge instead
    of the chat. The helper only needs to be there for the AI to run; it doesn't
    need to read it. The background template is only for making your own world,
@@ -54,7 +54,7 @@ The Chinese fixes names and terms, so they don't come out translated differently
 ### Making your own world
 
 Play one of the written backgrounds first so you know what a finished one looks
-like. Then attach `BACKGROUND_TEMPLATE_v6_4.md` with the engine files, tell the
+like. Then attach `BACKGROUND_TEMPLATE_v6_5.md` with the engine files, tell the
 AI the basics (genre, tone, who you play, what the story is about), and ask it
 to check its own design at least twice before you start.
 
@@ -126,11 +126,11 @@ All files share one version number. Don't mix versions.
 
 | File | Purpose |
 |---|---|
-| `NEW_ENGINE_v6_4.md` | The rules. Part 0 runs every turn, Part 1 sections open when something triggers them, Part 2 modules are on unless a background turns one off. |
-| `BACKGROUND_TEMPLATE_v6_4.md` | Template for a world: setting, character, and everything that exists before Round 1. |
-| `SAVE_TEMPLATE_v6_4.md` | Save format: a readable save plus a hidden capsule. |
-| `AI_RULES_v6_4.md` | How the AI should run the engine in a chat. No game rules here, just discipline. |
-| `engine_math_v6_4.py` | Dice, arithmetic, record merge and checks. It calculates; it never decides. |
+| `NEW_ENGINE_v6_5.md` | The rules. Part 0 runs every turn, Part 1 sections open when something triggers them, Part 2 modules are on unless a background turns one off. |
+| `BACKGROUND_TEMPLATE_v6_5.md` | Template for a world: setting, character, and everything that exists before Round 1. |
+| `SAVE_TEMPLATE_v6_5.md` | Save format: a readable save plus a hidden capsule. |
+| `AI_RULES_v6_5.md` | How the AI should run the engine in a chat. No game rules here, just discipline. |
+| `engine_math_v6_5.py` | Dice, arithmetic, record merge and checks. It calculates; it never decides. |
 | `CHANGELOG_NEW_ENGINE.md` | What changed over time, and how old saves and backgrounds are brought forward. Only needed for older files. |
 | `written_background/` | Ready-to-play worlds (list above). |
 
@@ -212,7 +212,7 @@ MIT. Fork it, change it, sell what you make with it. Your worlds belong to you.
 模型必须能运行代码，因为掷骰和计算都交给 Python 辅助程序。
 
 1. 开一个新对话。
-2. 上传 `NEW_ENGINE_v6_4.md`、`AI_RULES_v6_4.md`、`SAVE_TEMPLATE_v6_4.md`、`engine_math_v6_4.py`，加上 `written_background/` 里的**一个**背景。用 Project 的话，把文件放进 Project 知识库，不要放在对话里。辅助程序只要上传给 AI 运行就行，不用让它读。背景模板只有自己做世界时才用，更新日志只有读旧存档时才用。
+2. 上传 `NEW_ENGINE_v6_5.md`、`AI_RULES_v6_5.md`、`SAVE_TEMPLATE_v6_5.md`、`engine_math_v6_5.py`，加上 `written_background/` 里的**一个**背景。用 Project 的话，把文件放进 Project 知识库，不要放在对话里。辅助程序只要上传给 AI 运行就行，不用让它读。背景模板只有自己做世界时才用，更新日志只有读旧存档时才用。
 3. 发送：
 
    > Load the engine files, start <背景名称>.

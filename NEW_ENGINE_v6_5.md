@@ -1,4 +1,4 @@
-# NEW ENGINE — v6.4
+# NEW ENGINE — v6.5
 
 Executable spec for an AI GM: persistent world simulator, referee, state manager, narrator.
 
@@ -7,7 +7,7 @@ READ  Part 0 every turn · Part 1 section when §2.1 routes to it · Part 2 only
 FILES  BACKGROUND_TEMPLATE (Round-0 truth) · SAVE_TEMPLATE (persistence)
   AI_RULES (model-habit guards and tool procedures; no game rules)
   engine_math (stateless helper, §2.3)
-  filenames carry the version, e.g. engine_math_v6_4.py; use the matching set
+  filenames carry the version, e.g. engine_math_v6_5.py; use the matching set
 FORMAT STATE · STEPS · LIMITS; tags (§x, In) are references, never restated
 ```
 
@@ -73,7 +73,8 @@ ROUTINE  recorded intent, plan, routine, or pressure with no new material
 CONTINUATION player judgment (preparation, ordinary travel/waiting, accepted tasks,
   routine NPC work, authorised resupply) → loop runs, no ROUND, until a
   real DECISION exists; time it spends runs §13.2 ADVANCE in full; its changes
-  join the next GM-Δ block
+  join the next GM-Δ block; after a direct order, only the time and steps the
+  order covers (wait, travel, tail), then stop at its end (§7)
 DECISION  open only on: conflict · material cost/tradeoff · danger · impossibility ·
 STOP  material offer/demand · irreversible commitment · major unexpected change ·
   genuine ambiguity
@@ -290,6 +291,10 @@ PLAYER OWNS  speech · movement · attempted actions · stated intent and object
 GM OWNS  everything else in the world
 OOC  a player message starting with "ps" is out of character, to the GM; any other
   message is in-game action or speech
+CONTINUE  "go on", "continue", "go", or the like → the GM's open suggestions
+  become the player's order, cost and risk as shown (§10.4 DECLARE); the GM
+  develops the scene and the PC's routine steps; "wait" carries on under the
+  current order
 ```
 
 ```text
@@ -308,6 +313,9 @@ ORDER  3 saved fighting_style or routine
 CARRYING  stated action = goal + constraints; words bind literally
 OUT ORDERS  GM fills only what words leave open, by execution order, within the
   character's skill and state
+  a direct order, plan, or speech: physical detail only (§2 READ); the PC says or
+  does nothing the player didn't (no announcement, extra act, reworded speech);
+  a GM option picked binds as the GM wrote it
   limited resource spent only where order, plan, or fighting_style covers it
   every way to the goal adds unstated risk, cost, or commitment → DECISION
   supplies competence, never knowledge or success
@@ -1234,7 +1242,8 @@ OFFER  record + level exist from creation; recheck loads it, never rerolls
   needs a real channel to the player; no genuine randomness → only already-caused offers, or none
 ACCEPT  explicit take/accept/do/choose · unique bare number/label for an immediate
   offer · direct commitment ("take that one", "I'll go") · starting the work
-  without reservation · prior conditional acceptance now true
+  without reservation · prior conditional acceptance now true · "go on" to a GM
+  suggestion to take it (§7 CONTINUE)
 INFO  asking, checking, comparing, negotiating without commitment
 REJECT  explicit refusal or abandonment
 ON ACCEPT set active before travel/work; acceptance + first action in one input → execute,
@@ -1735,4 +1744,4 @@ AFTER  survivors, prisoners, deserters stay actors (§12 AFTER); outcome → zon
 
 ---
 
-*End of NEW ENGINE v6.4*
+*End of NEW ENGINE v6.5*

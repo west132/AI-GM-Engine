@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Stateless mechanics helper for NEW ENGINE v6.4: dice, arithmetic, record handling.
+"""Stateless mechanics helper for NEW ENGINE v6.5: dice, arithmetic, record handling.
 Owns no state and decides nothing (engine §2.3). Commands and options: --help.
 --brief / --lite print the engine §2.2 lines, to be copied into the turn verbatim."""
 from __future__ import annotations
 import argparse, json, math, re, secrets
 
-ENGINE_VERSION = "6.4"
+ENGINE_VERSION = "6.5"
 _rng = secrets.SystemRandom()
 
 XP_REQ = {
@@ -2103,7 +2103,7 @@ def do_time(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Stateless mechanics helper for NEW ENGINE v6.4")
+    ap = argparse.ArgumentParser(description="Stateless mechanics helper for NEW ENGINE v6.5")
     sp = ap.add_subparsers(dest="cmd", required=True)
 
     p = sp.add_parser("roll", help="roll NdM")

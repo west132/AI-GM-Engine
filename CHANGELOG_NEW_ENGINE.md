@@ -92,11 +92,34 @@ v6.3 → v6.4
     recorded count, never above the realm's field max without a recorded cause
   a BACKGROUND's own battle rule doing engine §E's job → engine §E, unless the
     BACKGROUND lists it in `replaces`
+v6.4 → v6.5
+  saves and BACKGROUNDs load unchanged
 ```
 
 ## Changes
 
 ```text
+v6.5, Dec 2 (after the CK3 Britain 867 v6.4 London run, R1–R53)
+  engine  §7 CONTINUE: "go on", "continue", "go" or the like → the GM's open
+          suggestions become the player's order, cost and risk as shown (§10.4
+          DECLARE), and the GM develops the scene and the PC's routine steps;
+          "wait" carries on under the current order (moved from AI_RULES)
+          §7 CARRYING OUT ORDERS: a direct order, plan or speech → physical detail
+          only (§2 READ); the PC says or does nothing the player didn't; a GM
+          option picked binds as the GM wrote it (the London run R6: "openly"
+          played as Eadric shouting his name)
+          §2 ROUTINE CONTINUATION: after a direct order, only the time and steps
+          the order covers, then stop at its end
+          §14.2 ACCEPT: "go on" to a GM suggestion to take it
+  AI_RULES  "Continue … never grants new permission" (v3.0) removed: replaced by
+          engine §7 CONTINUE; the NPC-asks-the-PC line (v6.1) holds during "go on"
+          or routine continuation only, under a direct order the PC says only the
+          player's words; "Unstated steps": under a direct order, physical detail
+          only
+  helper  version 6.5 only
+  templates, backgrounds  version only; background_ids kept
+  size  engine 95,770 → 96,401 bytes; AI_RULES 16,021 → 16,122; helper,
+          SAVE_TEMPLATE, BACKGROUND_TEMPLATE unchanged in size
 v6.4, Nov 30 (after the CK3 Britain 867 v6.3 run)
   engine  Part 2 module E Battles (mass_battle, on by default), judged by T1–T4 like
           every other power: units with role (heavy_foot · spear · heavy_horse ·

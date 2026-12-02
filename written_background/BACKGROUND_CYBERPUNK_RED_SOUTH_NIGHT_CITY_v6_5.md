@@ -1,6 +1,6 @@
-# BACKGROUND — Cyberpunk RED: South Night City v6.4 (Phased Test Variant)
+# BACKGROUND — Cyberpunk RED: South Night City v6.5 (Phased Test Variant)
 
-For `NEW ENGINE v6.4`. **Round-0 truth**; once play begins, this file is historical and the Ledger changes instead. **Player: customize only the `[UNASSIGNED]` entries before starting.** The GM/engine should withhold `locked_case_truths`, undiscovered NPC knowledge, and hidden faction information from the player during play.
+For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins, this file is historical and the Ledger changes instead. **Player: customize only the `[UNASSIGNED]` entries before starting.** The GM/engine should withhold `locked_case_truths`, undiscovered NPC knowledge, and hidden faction information from the player during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 

@@ -1,6 +1,6 @@
-# BACKGROUND — Tarnstead: The Drowned Marches v6.4 (Phased Test Variant)
+# BACKGROUND — Tarnstead: The Drowned Marches v6.5 (Phased Test Variant)
 
-For `NEW ENGINE v6.4`. **Round-0 truth.** Once play begins, this document is historical; changes belong to the Ledger, not the background. **Player: customize `[UNASSIGNED]` fields before Turn 1.** The engine must not expose `locked_case_truths`, private NPC knowledge, or hidden faction beliefs as character knowledge without an in-world channel.
+For `NEW ENGINE v6.5`. **Round-0 truth.** Once play begins, this document is historical; changes belong to the Ledger, not the background. **Player: customize `[UNASSIGNED]` fields before Turn 1.** The engine must not expose `locked_case_truths`, private NPC knowledge, or hidden faction beliefs as character knowledge without an in-world channel.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -1210,4 +1210,4 @@ narrative_theme:
 
 The bounty can be earned, contested, ignored or renegotiated; directions overlap and none forecloses another. Never offer them as an A–D choice.
 
-*End of Background — Tarnstead: The Drowned Marches v6.4*
+*End of Background — Tarnstead: The Drowned Marches v6.5*

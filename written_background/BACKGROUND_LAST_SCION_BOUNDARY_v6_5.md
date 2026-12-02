@@ -1,6 +1,6 @@
-# BACKGROUND — The Last Scion of the Boundary v6.4
+# BACKGROUND — The Last Scion of the Boundary v6.5
 
-For **NEW ENGINE v6.4**. **Round-0 truth**. Once play starts, the background is historical; actual events belong in the save/ledger. GM-only hidden truths must not be narrated as Julian's knowledge. This is a separate, original campaign.
+For **NEW ENGINE v6.5**. **Round-0 truth**. Once play starts, the background is historical; actual events belong in the save/ledger. GM-only hidden truths must not be narrated as Julian's knowledge. This is a separate, original campaign.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 

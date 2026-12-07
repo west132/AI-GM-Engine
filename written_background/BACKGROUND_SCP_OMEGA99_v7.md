@@ -1,6 +1,6 @@
-# BACKGROUND — SCP: Class of '99 (Agent West) v6.5
+# BACKGROUND — SCP: Class of '99 (Agent West) v7
 
-For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, SCP canon and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -258,124 +258,6 @@ setting_anchors:
       t1_baton: close-combat, non-lethal-leaning
       t1_vest: soft body armour; soak per engine §10.5
 
-player:
-  identity:
-    name: '[UNASSIGNED given name] West'
-    age: '[UNASSIGNED 24–30]'
-    origin: United States; recruited after a short police or EMS stint (player may choose which)
-    history:
-      - Recruited after a call where something impossible happened and West kept their head; amnesticised
-        witnesses around them, kept West.
-      - Finished the Foundation field-agent academy last week — law, cover identities, amnestic protocol,
-        firearms, first aid, containment basics.
-      - Posted to Site-19 as a probationary field agent and attached as liaison to MTF Omega-99.
-      - Born in the late 1990s — too young to be "Class of '99", which the unit will not let go.
-  appearance: '[UNASSIGNED]'
-  archetype: field agent (probationary)
-  job: Foundation field agent, Level 2, Personnel Class C, liaison to MTF Omega-99
-  belongs: [foundation, mtf_omega_99]
-  gender: '[UNASSIGNED]'
-  character: new and keen; further disposition player-defined in play
-  status: rested, Day 1 of a 90-day probation
-  starting_activity: 07:30, arriving at Site-19 dorm block C with one bag; the PA is reading a memo about the
-    cafeteria's "no feeding the anomalies" policy
-  skills:
-    field_investigation:
-      class: NORMAL
-      tier: T1
-      evidence: 0
-      class_source: academy training
-      abilities: []
-    firearms:
-      class: NORMAL
-      tier: T1
-      evidence: 0
-      class_source: academy and prior service
-      abilities: []
-    cover_and_persuasion:
-      class: NORMAL
-      tier: T1
-      evidence: 0
-      class_source: academy cover-identity training
-      abilities: []
-    first_aid:
-      class: NORMAL
-      tier: T1
-      evidence: 0
-      class_source: academy and prior service
-      abilities: []
-  traits:
-    - Probationary — every action goes in a file someone reads on Day 90.
-    - Too young for '99 — the unit's favourite target for the 1999 joke.
-  expertise:
-    established:
-      - amnestic protocol and cover stories
-      - Foundation forms, clearance rules and incident reports
-      - basic containment etiquette (do not touch, do not look, do not feed)
-    limitations:
-      - Level 2 only; not read into most projects
-      - no MTF rank; follows the op lead
-      - no anomalous equipment of their own
-  growth_period: {opened: 0, credited: []}
-  progression:
-    system: numeric_level_xp
-    state: {level: 2, xp: 0}
-  condition:
-    nerve: {baseline: 1, current: 1, tension: 0}
-    conditions: []
-    fatigue: rested
-    last_rest: full night
-  equipment:
-    - item_id: west_sidearm
-      name: '[UNASSIGNED sidearm name]'
-      type: t1_pistol
-      capability_domain: firearms
-      condition: serviceable
-      special_properties: []
-      tier: T1
-      abilities: []
-    - item_id: credentials
-      name: Foundation ID plus WHO Special Containment Programme credentials and a spare cover badge
-      type: documents
-      capability_domain: cover_and_persuasion
-      condition: serviceable
-      special_properties: [the WHO card opens doors at clinics, airports and local health offices]
-      tier: T1
-      abilities: []
-    - item_id: field_kit
-      name: field kit (radio, gloves, evidence bags, torch, two doses Class-A amnestic)
-      type: kit
-      capability_domain: field_investigation
-      condition: serviceable
-      special_properties: []
-      tier: T1
-      abilities: []
-  money:
-    cash_and_accessible_funds: 1,200
-    currency: USD
-    note: first salary paid on Day 30
-  resources:
-    amnestic_doses:
-      name: Class-A amnestic doses (resupplied from stores per op on request)
-      tracking: exact
-      count: 2
-    pistol_ammo:
-      name: sidearm rounds
-      tracking: exact
-      count: 45
-  routines: {}
-  fighting_style: []
-  knowledge:
-    facts:
-      unit: Omega-99 handles low-priority weird jobs worldwide and borrows muscle from real MTFs when needed.
-      handler: Agent Rosa Delgado is West's handler and partner.
-      meme: Everyone at Omega-99 claims the "Class of '99" saved the world as kids and signed the oath.
-      perks: Safe-class morale use exists, if you fill in the right form.
-    channels: [handler briefings, site PA and memos, cafeteria talk, case files West is read into, field contact]
-  item_points:
-    rank: working_adult
-    basis: salaried Foundation field agent with field kit
-
 content_bounds:
   depicts:
     - anomalies, containment, bureaucracy, field ops, slapstick and real fights, non-graphic injury
@@ -584,178 +466,17 @@ quests:
     end: CHAPTER BREAK — the review is weighed and stated; then the GM prompts the player to continue or extend
       (new chapter by the chapter rebase, engine §16.8). Never a forced campaign end.
 
-development_threads: {}
-
-active_world_pressures:
-  darrow_scheme:
-    name: Darrow's list
-    origin: Felix Darrow bought Leo Brandt's betting debt and wants a list of Safe items scheduled for disposal
-    state: {current: Leo has not given anything yet; Darrow wants the list by the end of week 5}
-    actors: [felix_darrow, leo_brandt]
-    trajectory: Darrow presses harder each week; if he gets the list, he arranges a buy from a disposal truck
-    clock:
-      name: squeeze
-      segments: 5
-      filled: 0
-      pace: every 7 days while Leo stays under Darrow's debt and nobody interferes
-      due: Day 8
-      on_fill: Leo hands over the list; Darrow hires two men to hit a disposal shipment on its next run
-    discovered_information: {}
-  stag_network:
-    name: The deer campaign
-    origin: SCP-4968-B memetic complex spreading among white-tailed deer in a New Jersey county
-    state: {current: attacks at about 10x the state average; one new cell forming near a highway expansion}
-    actors: [stag_coordinator, stag_cell_leader_east, foundation_nj_team]
-    trajectory: the new cell picks a target corridor and attacks during the evening rush
-    track:
-      pine_barrens:
-        layer: undercurrent
-        direction: destabilising
-        pace: every 5 days while the coordinator is free
-        due: Day 10
-        on_step:
-          -3: a coordinated multi-deer attack on the Route 9 corridor at dusk; real civilian injuries,
-            amnestic cleanup, Foundation embarrassment
-    discovered_information: {}
-  pigeon_breakout:
-    name: Pigeons out of Syracuse
-    origin: a storm let a few SCP-3683 instances through the quarantine near Oneida Lake
-    state: {current: three large instances and loose fragments near Oneida Lake}
-    actors: [mtf_gamma_119]
-    trajectory: fragments recombine; one instance heads for the raptor sanctuary
-    clock:                         # a local emergency in hours, faster than a zone can move (engine §13.5)
-      name: recombine
-      segments: 4
-      filled: 0
-      pace: every 12 hours once the quest opens
-      due: when pest_control opens
-      on_fill: a new hawk-mix egg is laid; Gamma-119 takes over and the quest closes as partial
-    discovered_information: {}
-  rosa_transfer:
-    name: Rosa's desk job
-    origin: Rosa filed for a desk post at Site-19 so she can be home for her son
-    state: {current: filed quietly; decision due Day 75}
-    actors: [rosa_delgado, commander_lindqvist]
-    trajectory: approved unless something makes her stay or the commander blocks it
-    clock:
-      name: decision
-      segments: 1
-      filled: 0
-      pace: once, on Day 75
-      due: Day 75
-      on_fill: Rosa learns the answer and tells the unit (or does not)
-    discovered_information: {}
-
-locked_case_truths:
-  incident_1999:
-    cause: In summer 1999, in El Paso, Texas, a group of five local kids aged 8–10 found a small anomalous toy
-      robot (catalogued later as a Safe item) that was slowly "repairing" every broken thing in the neighbourhood
-      into worse versions. The kids broke it with a hammer before the Foundation arrived. Field agent Augustus
-      "Gus" Pembroke wrote the report, gave the kids a mild amnestic, and the case was filed as Incident
-      1999-EP-04. One of the kids was 9-year-old Rosa Delgado.
-    prior_events:
-      - The "Class of '99" joke started years later as a cafeteria joke, unrelated; nobody links it to EP-04.
-      - Gus requested a transfer to Site-19 maintenance near retirement and quietly kept an eye on Rosa when she
-        joined the Foundation; he has never told her.
-    state: {file: sealed Level 3 folder "1999-EP-04" in RAISA archive; Rosa does not remember; Gus remembers}
-    evidence:
-      file: the sealed folder holds a photo of five kids with a hammer; Rosa is second from left.
-      gus: Gus knows; he answers only if West asks him directly and kindly, and even then he asks West to let it be.
-      rosa: Rosa has a scar on her thumb from "a hammer when I was a kid" and no memory of why.
-    routes: [request the file through proper clearance (needs Level 3 or a read-in), ask Gus, notice the scar and
-      the date, never find out]
-    trajectory: nothing changes unless someone digs; the folder may appear at the Day 90 review if West has earned
-      enough trust from the board (GM judges). Knowing changes nothing official; telling Rosa is West's choice.
-    discovered_information: {}
-  loewes_case:
-    cause: SCP-1999 marks museum objects with "Loewes" in a dead woman's handwriting (Elfa S. Loewes, d. 2009);
-      marked objects feel like someone else's property to anyone holding them. Are We Cool Yet? spray-paints
-      "LOEWES" near Foundation operations, which RAISA treats as a leak.
-    state:
-      new_marks: two new marked objects at a small Manhattan museum this week (a teapot and a guest book)
-      copycat: Oliver "Ollie" Sandoval, 23, an AWCY hanger-on, painted the newest tag
-    evidence:
-      bar: Ollie heard two off-duty Iota-9 agents say "Loewes" in a bar near the museum and thought it sounded cool.
-      gallery: Ollie posts blurred photos of his tags on an art forum under the handle "Not_Elfie".
-      marks: the real marks are ballpoint or felt-tip; the tags are spray paint — not SCP-1999 by the rules.
-    routes: [museum sweep, stake out a museum near the next op, the art forum, ask the bar staff]
-    trajectory: Ollie tags one more site in a week, then gets bored; RAISA's "leak" was two agents talking in a bar.
-    discovered_information: {}
-  forklift_case:
-    cause: SCP-4048, an invisible alien craft, abducts forklift-certified warehouse workers in Chicago and New
-      Orleans during REM sleep and interrogates them about forklift operation; 63% lose their certification.
-      The Foundation's best reading of the alien pictograms is that the craft's occupants want a claim to rule
-      approved, and the approval needs competent human forklift operators; so the Foundation keeps the training
-      programmes deliberately bad.
-    state: {cover: West is placed at a Chicago warehouse with a genuine certificate from a Foundation-run course}
-    evidence:
-      pictograms: the Foundation's pictogram reading (Level 3, Rosa can brief the gist).
-      interviewee: a real worker, Cole Peterson Jr.'s story is the known template of the interview.
-    routes: [answer honestly and well, answer badly on purpose, ask the interviewer about the crown, stay silent]
-    trajectory: if West answers like a highly competent operator, the craft's interest in Chicago rises (more
-      abductions next month — a real, small consequence); answering badly gets West "decertified" and safely
-      returned. The true goal of the aliens is not fixed beyond the Foundation's reading; play never confirms it.
-    discovered_information: {}
-  duck_heist:
-    cause: SCP-3947 (five sentient rubber ducks, slapstick powers; no permanent harm to or from them) breach their
-      chamber at Site-88 while West is visiting to drop off paperwork. Their target this time is the site's
-      confiscated-items locker, for "the stash".
-    state:
-      stolen: a confiscated item — a Level 2 researcher's grandfather's gold pocket watch (non-anomalous) —
-        which matters a lot to her and nothing to the ducks
-      stash: a ceiling crawlspace above the staff kitchen, behind the vending machine
-    evidence:
-      crumbs: cigarette ash and duck-shaped footprints in the ceiling dust.
-      natasha: the security camera loop was set by SCP-3947-4; the loop repeats a guard sneezing.
-    routes: [brawl through Tiny and Blasty, bait them with someone loudly hating cartoons, deal with the Boss,
-      follow the ash to the stash]
-    trajectory: the ducks return to their bathtub on the Boss's word once they have "the job" done; the watch
-      stays in the stash unless someone finds it.
-    discovered_information: {}
-  rider_case:
-    cause: SCP-3870 is a comatose 13-year-old boy whose double on a bicycle injures ice-cream workers for
-      SCP-3870-1, a deal-making entity. He agreed to work off a special contract to bring back his younger brother,
-      who died in the same crash. The contract completes on about Day 58 if he finishes two more jobs.
-    state: {next_target: Dale Huxley; 52; ice-cream truck driver in Gaithersburg, Maryland; brother's return: pending}
-    evidence:
-      brickston: Dr. Brickston's interview transcripts (Level 3 read-in, Rosa can get the gist).
-      cemetery: the boy's double visits his brother's grave once a month.
-      pattern: attacks injure, they do not kill; victims recover fast after SCP-3870-1's visit.
-    routes: [shield the driver, change the driver's route, bargain with SCP-3870-1 through Brickston, keep vigil
-      in the ICU]
-    trajectory: if nobody breaks the contract, the brother returns around Day 58 and the attacks stop;
-      breaking the contract stops the attacks earlier but leaves the brother dead and the entity hostile to West.
-    discovered_information: {}
-  stag_case:
-    cause: SCP-4968-B spreads through deer cells. The Foundation assumes a male coordinator (PoI-4968). The truth —
-      the coordinator is a seven-year-old doe the team has tagged as "Scout 0417" and ignored; she moves between
-      cells. Two large bucks the team suspects are only cell leaders.
-    state:
-      coordinator: Scout 0417, pine barrens, near Cedar Run
-      decoys: the bucks "Twelve-Point" and "Old Notch", real cell leaders
-    evidence:
-      collars: GPS on Scout 0417 shows her visiting every cell before each attack — logged but never read.
-      pattern: attacks follow her visits by two days.
-      bucks: both bucks behave like leaders in front of their own cells (true, but local).
-    routes: [read the collar data, catch a buck and watch the network not stop, follow scouts to a meeting,
-      ambush the next attack corridor and follow the retreat]
-    trajectory: capturing either buck slows one cell; capturing Scout 0417 breaks coordination; the network decays
-      over weeks. Termination outside the Ethics Committee's allowed cases goes in West's probation file.
-    discovered_information: {}
-  darrow_case:
-    cause: Felix Darrow, a junior acquisitions associate at Marshall, Carter & Dark, wants a promotion. He bought
-      Leo Brandt's sports-betting debt (14,000 USD) through a front and is squeezing him for a list of Safe items
-      scheduled for disposal at Site-19, to buy them off a disposal truck before destruction.
-    state: {list: not handed over, leo: scared and hiding it, darrow: renting a storage unit in Trenton NJ}
-    evidence:
-      leo: late-night calls; a new burner phone; he stops playing cards in the dorm.
-      debt: a debt-collection letter in the dorm bin, from "Pinnacle Recovery LLC" (Darrow's front).
-      storage: Darrow's storage unit holds crates labelled with Foundation disposal codes he has guessed.
-      mcd: MC&D's real management would drop Darrow fast if he caused a scene with the Foundation.
-    routes: [talk to Leo and report it properly, pay or renegotiate the debt, feed Darrow a fake list, raid the
-      storage unit with Omega-99, tip off MC&D management, fight his hired men at the truck]
-    trajectory: see darrow_scheme clock; once exposed, Darrow tries to cut a deal; he is not dangerous alone.
-    discovered_information: {}
+rights_obligations:
+  probation:
+    type: employment, probationary
+    parties: [pc, foundation]
+    state: {start: Day 1, review: Day 90, terms: follow orders; file reports; keep secrecy}
+    file: []                       # one line per notable act, good or bad; read on Day 90
+  oath:
+    type: non-disclosure
+    parties: [pc, foundation]
+    state: {status: signed; breaking it means amnestics and dismissal at best}
+active_commitments: [probation, oath]
 
 npcs:
   rosa_delgado:
@@ -1024,6 +745,179 @@ factions:
     capability: {reach: galleries, forums}
     discovered_information: {}
 
+active_world_pressures:
+  darrow_scheme:
+    name: Darrow's list
+    origin: Felix Darrow bought Leo Brandt's betting debt and wants a list of Safe items scheduled for disposal
+    state: {current: Leo has not given anything yet; Darrow wants the list by the end of week 5}
+    actors: [felix_darrow, leo_brandt]
+    trajectory: Darrow presses harder each week; if he gets the list, he arranges a buy from a disposal truck
+    clock:
+      name: squeeze
+      segments: 5
+      filled: 0
+      pace: every 7 days while Leo stays under Darrow's debt and nobody interferes
+      due: Day 8
+      on_fill: Leo hands over the list; Darrow hires two men to hit a disposal shipment on its next run
+    discovered_information: {}
+  stag_network:
+    name: The deer campaign
+    origin: SCP-4968-B memetic complex spreading among white-tailed deer in a New Jersey county
+    state: {current: attacks at about 10x the state average; one new cell forming near a highway expansion}
+    actors: [stag_coordinator, stag_cell_leader_east, foundation_nj_team]
+    trajectory: the new cell picks a target corridor and attacks during the evening rush
+    track:
+      pine_barrens:
+        layer: undercurrent
+        direction: destabilising
+        pace: every 5 days while the coordinator is free
+        due: Day 10
+        on_step:
+          -3: a coordinated multi-deer attack on the Route 9 corridor at dusk; real civilian injuries,
+            amnestic cleanup, Foundation embarrassment
+    discovered_information: {}
+  pigeon_breakout:
+    name: Pigeons out of Syracuse
+    origin: a storm let a few SCP-3683 instances through the quarantine near Oneida Lake
+    state: {current: three large instances and loose fragments near Oneida Lake}
+    actors: [mtf_gamma_119]
+    trajectory: fragments recombine; one instance heads for the raptor sanctuary
+    clock:                         # a local emergency in hours, faster than a zone can move (engine §13.5)
+      name: recombine
+      segments: 4
+      filled: 0
+      pace: every 12 hours once the quest opens
+      due: when pest_control opens
+      on_fill: a new hawk-mix egg is laid; Gamma-119 takes over and the quest closes as partial
+    discovered_information: {}
+  rosa_transfer:
+    name: Rosa's desk job
+    origin: Rosa filed for a desk post at Site-19 so she can be home for her son
+    state: {current: filed quietly; decision due Day 75}
+    actors: [rosa_delgado, commander_lindqvist]
+    trajectory: approved unless something makes her stay or the commander blocks it
+    clock:
+      name: decision
+      segments: 1
+      filled: 0
+      pace: once, on Day 75
+      due: Day 75
+      on_fill: Rosa learns the answer and tells the unit (or does not)
+    discovered_information: {}
+
+locked_case_truths:
+  incident_1999:
+    cause: In summer 1999, in El Paso, Texas, a group of five local kids aged 8–10 found a small anomalous toy
+      robot (catalogued later as a Safe item) that was slowly "repairing" every broken thing in the neighbourhood
+      into worse versions. The kids broke it with a hammer before the Foundation arrived. Field agent Augustus
+      "Gus" Pembroke wrote the report, gave the kids a mild amnestic, and the case was filed as Incident
+      1999-EP-04. One of the kids was 9-year-old Rosa Delgado.
+    prior_events:
+      - The "Class of '99" joke started years later as a cafeteria joke, unrelated; nobody links it to EP-04.
+      - Gus requested a transfer to Site-19 maintenance near retirement and quietly kept an eye on Rosa when she
+        joined the Foundation; he has never told her.
+    state: {file: sealed Level 3 folder "1999-EP-04" in RAISA archive; Rosa does not remember; Gus remembers}
+    evidence:
+      file: the sealed folder holds a photo of five kids with a hammer; Rosa is second from left.
+      gus: Gus knows; he answers only if West asks him directly and kindly, and even then he asks West to let it be.
+      rosa: Rosa has a scar on her thumb from "a hammer when I was a kid" and no memory of why.
+    routes: [request the file through proper clearance (needs Level 3 or a read-in), ask Gus, notice the scar and
+      the date, never find out]
+    trajectory: nothing changes unless someone digs; the folder may appear at the Day 90 review if West has earned
+      enough trust from the board (GM judges). Knowing changes nothing official; telling Rosa is West's choice.
+    discovered_information: {}
+  loewes_case:
+    cause: SCP-1999 marks museum objects with "Loewes" in a dead woman's handwriting (Elfa S. Loewes, d. 2009);
+      marked objects feel like someone else's property to anyone holding them. Are We Cool Yet? spray-paints
+      "LOEWES" near Foundation operations, which RAISA treats as a leak.
+    state:
+      new_marks: two new marked objects at a small Manhattan museum this week (a teapot and a guest book)
+      copycat: Oliver "Ollie" Sandoval, 23, an AWCY hanger-on, painted the newest tag
+    evidence:
+      bar: Ollie heard two off-duty Iota-9 agents say "Loewes" in a bar near the museum and thought it sounded cool.
+      gallery: Ollie posts blurred photos of his tags on an art forum under the handle "Not_Elfie".
+      marks: the real marks are ballpoint or felt-tip; the tags are spray paint — not SCP-1999 by the rules.
+    routes: [museum sweep, stake out a museum near the next op, the art forum, ask the bar staff]
+    trajectory: Ollie tags one more site in a week, then gets bored; RAISA's "leak" was two agents talking in a bar.
+    discovered_information: {}
+  forklift_case:
+    cause: SCP-4048, an invisible alien craft, abducts forklift-certified warehouse workers in Chicago and New
+      Orleans during REM sleep and interrogates them about forklift operation; 63% lose their certification.
+      The Foundation's best reading of the alien pictograms is that the craft's occupants want a claim to rule
+      approved, and the approval needs competent human forklift operators; so the Foundation keeps the training
+      programmes deliberately bad.
+    state: {cover: West is placed at a Chicago warehouse with a genuine certificate from a Foundation-run course}
+    evidence:
+      pictograms: the Foundation's pictogram reading (Level 3, Rosa can brief the gist).
+      interviewee: a real worker, Cole Peterson Jr.'s story is the known template of the interview.
+    routes: [answer honestly and well, answer badly on purpose, ask the interviewer about the crown, stay silent]
+    trajectory: if West answers like a highly competent operator, the craft's interest in Chicago rises (more
+      abductions next month — a real, small consequence); answering badly gets West "decertified" and safely
+      returned. The true goal of the aliens is not fixed beyond the Foundation's reading; play never confirms it.
+    discovered_information: {}
+  duck_heist:
+    cause: SCP-3947 (five sentient rubber ducks, slapstick powers; no permanent harm to or from them) breach their
+      chamber at Site-88 while West is visiting to drop off paperwork. Their target this time is the site's
+      confiscated-items locker, for "the stash".
+    state:
+      stolen: a confiscated item — a Level 2 researcher's grandfather's gold pocket watch (non-anomalous) —
+        which matters a lot to her and nothing to the ducks
+      stash: a ceiling crawlspace above the staff kitchen, behind the vending machine
+    evidence:
+      crumbs: cigarette ash and duck-shaped footprints in the ceiling dust.
+      natasha: the security camera loop was set by SCP-3947-4; the loop repeats a guard sneezing.
+    routes: [brawl through Tiny and Blasty, bait them with someone loudly hating cartoons, deal with the Boss,
+      follow the ash to the stash]
+    trajectory: the ducks return to their bathtub on the Boss's word once they have "the job" done; the watch
+      stays in the stash unless someone finds it.
+    discovered_information: {}
+  rider_case:
+    cause: SCP-3870 is a comatose 13-year-old boy whose double on a bicycle injures ice-cream workers for
+      SCP-3870-1, a deal-making entity. He agreed to work off a special contract to bring back his younger brother,
+      who died in the same crash. The contract completes on about Day 58 if he finishes two more jobs.
+    state: {next_target: Dale Huxley; 52; ice-cream truck driver in Gaithersburg, Maryland; brother's return: pending}
+    evidence:
+      brickston: Dr. Brickston's interview transcripts (Level 3 read-in, Rosa can get the gist).
+      cemetery: the boy's double visits his brother's grave once a month.
+      pattern: attacks injure, they do not kill; victims recover fast after SCP-3870-1's visit.
+    routes: [shield the driver, change the driver's route, bargain with SCP-3870-1 through Brickston, keep vigil
+      in the ICU]
+    trajectory: if nobody breaks the contract, the brother returns around Day 58 and the attacks stop;
+      breaking the contract stops the attacks earlier but leaves the brother dead and the entity hostile to West.
+    discovered_information: {}
+  stag_case:
+    cause: SCP-4968-B spreads through deer cells. The Foundation assumes a male coordinator (PoI-4968). The truth —
+      the coordinator is a seven-year-old doe the team has tagged as "Scout 0417" and ignored; she moves between
+      cells. Two large bucks the team suspects are only cell leaders.
+    state:
+      coordinator: Scout 0417, pine barrens, near Cedar Run
+      decoys: the bucks "Twelve-Point" and "Old Notch", real cell leaders
+    evidence:
+      collars: GPS on Scout 0417 shows her visiting every cell before each attack — logged but never read.
+      pattern: attacks follow her visits by two days.
+      bucks: both bucks behave like leaders in front of their own cells (true, but local).
+    routes: [read the collar data, catch a buck and watch the network not stop, follow scouts to a meeting,
+      ambush the next attack corridor and follow the retreat]
+    trajectory: capturing either buck slows one cell; capturing Scout 0417 breaks coordination; the network decays
+      over weeks. Termination outside the Ethics Committee's allowed cases goes in West's probation file.
+    discovered_information: {}
+  darrow_case:
+    cause: Felix Darrow, a junior acquisitions associate at Marshall, Carter & Dark, wants a promotion. He bought
+      Leo Brandt's sports-betting debt (14,000 USD) through a front and is squeezing him for a list of Safe items
+      scheduled for disposal at Site-19, to buy them off a disposal truck before destruction.
+    state: {list: not handed over, leo: scared and hiding it, darrow: renting a storage unit in Trenton NJ}
+    evidence:
+      leo: late-night calls; a new burner phone; he stops playing cards in the dorm.
+      debt: a debt-collection letter in the dorm bin, from "Pinnacle Recovery LLC" (Darrow's front).
+      storage: Darrow's storage unit holds crates labelled with Foundation disposal codes he has guessed.
+      mcd: MC&D's real management would drop Darrow fast if he caused a scene with the Foundation.
+    routes: [talk to Leo and report it properly, pay or renegotiate the debt, feed Darrow a fake list, raid the
+      storage unit with Omega-99, tip off MC&D management, fight his hired men at the truck]
+    trajectory: see darrow_scheme clock; once exposed, Darrow tries to cut a deal; he is not dangerous alone.
+    discovered_information: {}
+
+development_threads: {}
+
 locations:
   site19:
     name: Site-19
@@ -1162,17 +1056,123 @@ locations:
     conditions: {guard: two hired men when Darrow is there}
     challenge_band: {min: 3, max: 5, basis: two armed professionals; breakable}
 
-rights_obligations:
-  probation:
-    type: employment, probationary
-    parties: [pc, foundation]
-    state: {start: Day 1, review: Day 90, terms: follow orders; file reports; keep secrecy}
-    file: []                       # one line per notable act, good or bad; read on Day 90
-  oath:
-    type: non-disclosure
-    parties: [pc, foundation]
-    state: {status: signed; breaking it means amnestics and dismissal at best}
-active_commitments: [probation, oath]
+player:
+  identity:
+    name: '[UNASSIGNED given name] West'
+    age: '[UNASSIGNED 24–30]'
+    origin: United States; recruited after a short police or EMS stint (player may choose which)
+    history:
+      - Recruited after a call where something impossible happened and West kept their head; amnesticised
+        witnesses around them, kept West.
+      - Finished the Foundation field-agent academy last week — law, cover identities, amnestic protocol,
+        firearms, first aid, containment basics.
+      - Posted to Site-19 as a probationary field agent and attached as liaison to MTF Omega-99.
+      - Born in the late 1990s — too young to be "Class of '99", which the unit will not let go.
+  appearance: '[UNASSIGNED]'
+  archetype: field agent (probationary)
+  job: Foundation field agent, Level 2, Personnel Class C, liaison to MTF Omega-99
+  belongs: [foundation, mtf_omega_99]
+  gender: '[UNASSIGNED]'
+  character: new and keen; further disposition player-defined in play
+  status: rested, Day 1 of a 90-day probation
+  starting_activity: 07:30, arriving at Site-19 dorm block C with one bag; the PA is reading a memo about the
+    cafeteria's "no feeding the anomalies" policy
+  skills:
+    field_investigation:
+      class: NORMAL
+      tier: T1
+      evidence: 0
+      class_source: academy training
+      abilities: []
+    firearms:
+      class: NORMAL
+      tier: T1
+      evidence: 0
+      class_source: academy and prior service
+      abilities: []
+    cover_and_persuasion:
+      class: NORMAL
+      tier: T1
+      evidence: 0
+      class_source: academy cover-identity training
+      abilities: []
+    first_aid:
+      class: NORMAL
+      tier: T1
+      evidence: 0
+      class_source: academy and prior service
+      abilities: []
+  traits:
+    - Probationary — every action goes in a file someone reads on Day 90.
+    - Too young for '99 — the unit's favourite target for the 1999 joke.
+  expertise:
+    established:
+      - amnestic protocol and cover stories
+      - Foundation forms, clearance rules and incident reports
+      - basic containment etiquette (do not touch, do not look, do not feed)
+    limitations:
+      - Level 2 only; not read into most projects
+      - no MTF rank; follows the op lead
+      - no anomalous equipment of their own
+  growth_period: {opened: 0, credited: []}
+  progression:
+    system: numeric_level_xp
+    state: {level: 2, xp: 0}
+  condition:
+    nerve: {baseline: 1, current: 1, tension: 0}
+    conditions: []
+    fatigue: rested
+    last_rest: full night
+  equipment:
+    - item_id: west_sidearm
+      name: '[UNASSIGNED sidearm name]'
+      type: t1_pistol
+      capability_domain: firearms
+      condition: serviceable
+      special_properties: []
+      tier: T1
+      abilities: []
+    - item_id: credentials
+      name: Foundation ID plus WHO Special Containment Programme credentials and a spare cover badge
+      type: documents
+      capability_domain: cover_and_persuasion
+      condition: serviceable
+      special_properties: [the WHO card opens doors at clinics, airports and local health offices]
+      tier: T1
+      abilities: []
+    - item_id: field_kit
+      name: field kit (radio, gloves, evidence bags, torch, two doses Class-A amnestic)
+      type: kit
+      capability_domain: field_investigation
+      condition: serviceable
+      special_properties: []
+      tier: T1
+      abilities: []
+  money:
+    cash_and_accessible_funds: 1,200
+    currency: USD
+    note: first salary paid on Day 30
+  resources:
+    amnestic_doses:
+      name: Class-A amnestic doses (resupplied from stores per op on request)
+      tracking: exact
+      count: 2
+    pistol_ammo:
+      name: sidearm rounds
+      tracking: exact
+      count: 45
+  routines: {}
+  fighting_style: []
+  knowledge:
+    facts:
+      unit: Omega-99 handles low-priority weird jobs worldwide and borrows muscle from real MTFs when needed.
+      handler: Agent Rosa Delgado is West's handler and partner.
+      meme: Everyone at Omega-99 claims the "Class of '99" saved the world as kids and signed the oath.
+      perks: Safe-class morale use exists, if you fill in the right form.
+    channels: [handler briefings, site PA and memos, cafeteria talk, case files West is read into, field contact]
+  item_points:
+    rank: working_adult
+    basis: salaried Foundation field agent with field kit
 
 world_state:
   location: site19

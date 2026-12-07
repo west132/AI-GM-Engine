@@ -1,6 +1,6 @@
-# BACKGROUND — Tarnstead: The Drowned Marches v6.5 (Phased Test Variant)
+# BACKGROUND — Tarnstead: The Drowned Marches v7 (Phased Test Variant)
 
-For `NEW ENGINE v6.5`. **Round-0 truth.** Once play begins, this document is historical; changes belong to the Ledger, not the background. **Player: customize `[UNASSIGNED]` fields before Turn 1.** The engine must not expose `locked_case_truths`, private NPC knowledge, or hidden faction beliefs as character knowledge without an in-world channel.
+For `NEW ENGINE v7`. **Round-0 truth.** Once play begins, this document is historical; changes belong to the Ledger, not the background. **Player: customize `[UNASSIGNED]` fields before Turn 1.** The engine must not expose `locked_case_truths`, private NPC knowledge, or hidden faction beliefs as character knowledge without an in-world channel.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -166,104 +166,6 @@ setting_anchors:
       worn_chain_and_leather: medium protective clothing/armour; coverage and soak depend on engine §10.5 and condition
       drowned_peat_shroud: not armour; resistance to pain is not reduction of every physical hit
 
-player:
-  identity:
-    name: '[UNASSIGNED]'
-    age: '[UNASSIGNED]'
-    origin: '[UNASSIGNED: The Capital or The Free Cities]'
-    history:
-      - A road-worn former soldier or independent Crow-Catcher with real experience of violence and difficult travel.
-      - Came to Tarnstead pursuing a posted 50 ss warrant for Kaelen, accused of taking the Baron's iron reliquary.
-      - Has no stated patron, local allegiance, noble title, horse, magical gift, or authority beyond the actual writ.
-  appearance: '[UNASSIGNED: practical rain cloak, worn working armour, travel gear as approved]'
-  archetype: '[UNASSIGNED: Veteran, Ranger, Hedge-Knight, Outlaw, Exile or Crow-Catcher]'
-  job: Crow-Catcher / drifter
-  belongs: []
-  gender: '[UNASSIGNED]'
-  character: Pragmatic, weary of killing and guided by a personal code; its exact choices belong to the player.
-  status: Healthy but travel-weary, cold and hungry; a stranger in Tarnstead.
-  starting_activity: Sitting at the Rusty Boar listening to Bailiff Thorne press innkeeper Gerda about the fugitive.
-  skills:
-    bladed_combat:
-      class: NORMAL
-      tier: T2
-      evidence: 0
-      class_source: Years surviving war, hired armed work or comparable established field experience; finalize with role.
-      abilities: []
-    tracking_and_survival:
-      class: NORMAL
-      tier: T2
-      evidence: 0
-      class_source: Repeated hunts, field travel and interpreting tracks in difficult country; finalize with role.
-      abilities: []
-  traits:
-    - Hardened by mundane danger, without immunity to intimidation, fear, injury or fatigue.
-    - Outsider in Tarnstead; most residents have no prior reason to trust or personally dislike the PC.
-  expertise:
-    established:
-      - Field travel, campcraft and reading fresh, physically legible signs of passage.
-      - Handling ordinary serviceable arms, weather exposure and basic military caution.
-    limitations:
-      - No innate understanding of Old Works marks, curses or the Bog-Warden.
-      - No assured right of entry, administrative command, retinue, horse or local safehouse.
-      - No known magical ability or special means to cure disease.
-  growth_period: {opened: 0, credited: []}
-  vitality: seasoned
-  condition:
-    nerve: {baseline: 0, current: 0, tension: 0}
-    conditions: []
-    fatigue: travel-weary
-    last_rest: poor sleep on the road
-  equipment:
-    - item_id: starting_blade
-      name: '[UNASSIGNED: Arming Sword or Long Sword, or player-approved comparable blade]'
-      type: '[UNASSIGNED: arming_sword or long_sword or comparable calibrated melee class]'
-      capability_domain: bladed_combat
-      condition: serviceable
-      special_properties: []
-      tier: T2
-      abilities: []
-    - item_id: chain_and_leather
-      name: Worn Chain Shirt and Boiled Leather
-      type: worn_chain_and_leather
-      capability_domain: physical_protection
-      condition: worn
-      special_properties:
-        - Missing links reduce protection where the damaged section matters; coverage is not perfect.
-      tier: T2
-      abilities: []
-    - item_id: travelling_cloak
-      name: Rain-worn Cloak and Boots
-      type: ordinary_travel_clothing
-      capability_domain: weather_protection
-      condition: worn
-      special_properties: []
-      tier: T1
-      abilities: []
-  money:
-    cash_and_accessible_funds: 72
-    currency: cp
-    note: 3 ss and 12 cp; the 50 ss bounty is unpaid and should not be counted as accessible funds.
-  resources:
-    rations:
-      name: dried meat and hardtack, days of meals
-      tracking: exact
-      count: 3
-  fighting_style: []
-  knowledge:
-    facts:
-      bounty: The posted writ claims Kaelen stole an iron reliquary from the Baron's manor and offers 50 ss on terms.
-      thorne: Thorne commands the Baron's local armed enforcement and wants the stolen property recovered.
-      local_terrain: The Whispering Bogs hold sinkholes and tracks wash away in rain.
-      rumour: Some cutters say that old stones near the drowned mill are unlucky; this is hearsay, not proof.
-    channels:
-      - Direct observation and tracks the PC can reach
-      - Public bounty writ and conversations
-      - Personal travelling experience rather than automatic local contacts
-  item_points:
-    rank: commoner
-    basis: travelling bounty tracker living on casual work; cash-poor, no home, worn but established possessions
-
 content_bounds:
   depicts:
     - Realistic, non-graphic medieval danger, hardship and consequences.
@@ -282,152 +184,34 @@ enabled_modules:
   flexible_item_entitlement: true
   mass_battle: true
 
-locations:
-  rusty_boar:
-    name: The Rusty Boar Inn, Tarnstead
-    zone: tarnstead_market
-    conditions:
-      public_surface: Warm hearth, wet cloaks, cheap stew and people pretending not to hear Thorne questioning Gerda.
-      access: Village public house; rooms upstairs, yard behind, no secret passage established by default.
-    challenge_band: {min: 1, max: 2, basis: Social tension and a small armed escort in a public tavern.}
-  tarnstead_market:
-    name: Tarnstead Square and Log Landing
-    surface: {baseline: 0, current: -1, tension: 0}
-    undercurrent:
-      baseline: -1
-      current: -1
-      tension: 0
-      sites:
-      - the low houses by the millrace
-      hours: night
-      nature: Drowned waking through the peat channels
-    encounters:
-      hostile:
-      - a hungry deserter steals from a stall
-      - Thorne's men search roughly
-      ordinary:
-      - the log landing floods
-      - a stall-keeper sells wet food cheap
-      - a new notice goes up on the bailiff's post
-    conditions:
-      public_surface: Muddy stalls, timber rafts, wet stored food and a bailiff's notice post.
-      connections: Road uphill to the manor, towpath to the chapel and causeway south to the mill track.
-    challenge_band: {min: 1, max: 3, basis: Civilians; trade and sometimes patrols; flood limits access.}
-  chantry_chapel:
-    name: Chantry of the Ford and Parish Record-Room
-    zone: tarnstead_market
-    conditions:
-      public_surface: Modest stone chapel, store of dry herbs and burial lists with older copied warnings.
-      access: Village services open to worshippers; the written store requires the keeper's cooperation.
-    challenge_band: {min: 1, max: 3, basis: Ordinary grounds; fragile records and occasionally suspicious guards.}
-  harrow_manor:
-    name: Harrow Manor House and Bailiff's Yard
-    surface: {baseline: 1, current: 1, tension: 0}
-    encounters:
-      hostile:
-      - a gate guard who takes a bribe and then a swing
-      ordinary:
-      - a steward's errand
-      - stable gossip
-    conditions:
-      public_surface: Walled hall on higher ground, stables, dry record cabinet, storerooms and armed gate.
-      access: Noble private property; guarded by men with distinct commanders and purposes.
-    challenge_band: {min: 3, max: 6, basis: Layered social and physical authority; a barracks and trained guards.}
-  ash_cutter_road:
-    name: Charcoal Track and Crooked Alder Ford
-    surface: {baseline: -1, current: -1, tension: 0}
-    encounters:
-      hostile:
-      - wolves
-      - an isolated man with a snare and a knife
-      ordinary:
-      - a tree down across the track
-      - the ford rises
-    conditions:
-      character: Narrow cart ruts, old coal pits, a footbridge and high banks that preserve some sheltered signs.
-      weather: Tracks on open ground are being muddied by rain; undercuts and roofed dry patches retain evidence.
-    challenge_band: {min: 1, max: 4, basis: Wilderness; traps; isolated men and dangerous water.}
-  peat_huts:
-    name: Tanner's Peat Huts
-    surface: {baseline: -1, current: -1, tension: 0}
-    undercurrent:
-      baseline: -2
-      current: -2
-      tension: 0
-      sites:
-      - the old burial mound
-      - the marker stones
-      - the peat channels
-      hours: night
-      nature: Drowned waking along the old burial route
-    encounters:
-      hostile:
-      - a peat cutter who takes the stranger for a thief
-      ordinary:
-      - cutters warn strangers off the marsh
-      - mist on the ridge
-    conditions:
-      character: Half a dozen peat cutters' huts near the marsh edge; an old burial mound and marker stones beyond.
-      access: Accessible by drier northern ridge or boat from the logging landing.
-    challenge_band: {min: 1, max: 5, basis: Difficult travel; the old burial route becomes dangerous if the ward wanes.}
-  ruined_mill:
-    name: The Ruined Mill and Millrace
-    surface: {baseline: -2, current: -2, tension: 0}
-    undercurrent:
-      baseline: -2
-      current: -2
-      tension: 0
-      sites:
-      - the wheel-pit collapse
-      - the lower stair
-      hours: any
-      nature: water gathering toward the old threshold
-    encounters:
-      hostile:
-      - outlaw lookouts
-      - a hungry outlaw raiding party
-      ordinary:
-      - the millrace rises
-      - part of the causeway gives
-    conditions:
-      access: Half-sunken stone mill reached by a narrow timber causeway or reed-channel skiff.
-      public_surface: Repaired roof, smoke from a cooking fire, rough lookout positions and wheel housing above a drain.
-      hidden_surface: A recent collapse below the wheel pit leads toward a lower stair; water is gathering there.
-    challenge_band: {min: 2, max: 5, basis: About twelve poorly supplied outlaws; defended ground; flood and falls.}
-  drowned_tomb:
-    name: Drowned Tomb and Old Threshold
-    surface: {baseline: -3, current: -3, tension: 0}
-    undercurrent:
-      baseline: -3
-      current: -3
-      tension: 0
-      sites:
-      - the sunken court
-      - the iron threshold
-      hours: any
-      nature: scattered Drowned and the bound Bog-Warden
-    encounters:
-      hostile:
-      - Drowned rising from the sunken court
-      ordinary: []
-    conditions:
-      character: Pre-feudal masonry, a sunken court, a stone setting for an absent ward and a heavy iron threshold.
-      access: Millrace collapse or a tidal peat-cutters' stair; neither is safe or easily traversed in rising water.
-    challenge_band: {min: 5, max: 9, basis: Dangerous submerged structures; scattered Drowned and the bound Bog-Warden.}
-  eastern_causeway:
-    name: East Road and Ferryman's Crossing
-    surface: {baseline: 0, current: 0, tension: 0}
-    encounters:
-      hostile:
-      - toll men searching on information
-      ordinary:
-      - the ferry is late
-      - the bridge closes after rain
-      - a pedlar with news
-    conditions:
-      public_surface: Toll bridge and intermittent ferry leading toward a county road and, eventually, larger towns.
-      access: Can close after heavy rain; neither the Baron nor outlaws can simply block every exit by declaration.
-    challenge_band: {min: 1, max: 4, basis: Travel hazards; tolls and occasional searches based on information.}
+narrative_theme:
+  initial:
+    tone: Grim and intimate low fantasy; fear, hunger and compromised loyalties rather than spectacle.
+    style: Wet wool, cold iron, tired hands and sudden quiet; investigation has tangible clues; action is brief,
+      spatially clear and non-graphic. Let opposing people speak with distinct motives.
+  current:
+    tone: Grim and intimate low fantasy; fear, hunger and compromised loyalties rather than spectacle.
+    style: Wet wool, cold iron, tired hands and sudden quiet; investigation has tangible clues; action is brief,
+      spatially clear and non-graphic. Let opposing people speak with distinct motives.
+
+quests:
+  drowned_marches:
+    role: MAIN
+    type: CHAIN
+    source_ref: pc
+    objective: Discover what the theft, failing boundary and divided town mean; determine what, if anything, to do.
+    status: available
+    participants: []
+    child_quests: [q00_bounty]
+  q00_bounty:
+    role: MAIN
+    type: SHORT
+    source_ref: bailiff_thorne
+    objective: Locate Kaelen and establish the circumstances needed to pursue or abandon the posted bounty.
+    quest_level: 2
+    status: available
+    participants: []
+    support_refs: [bounty_writ, fugitive_trail]
 
 rights_obligations:
   bounty_writ:
@@ -909,26 +693,6 @@ factions:
     capability: {reach: Chapel; records; social authority; no standing fighting force.}
     discovered_information: {}
 
-quests:
-  drowned_marches:
-    role: MAIN
-    type: CHAIN
-    source_ref: pc
-    objective: Discover what the theft, failing boundary and divided town mean; determine what, if anything, to do.
-    status: available
-    participants: []
-    child_quests: [q00_bounty]
-  q00_bounty:
-    role: MAIN
-    type: SHORT
-    source_ref: bailiff_thorne
-    objective: Locate Kaelen and establish the circumstances needed to pursue or abandon the posted bounty.
-    quest_level: 2
-    status: available
-    participants: []
-    support_refs: [bounty_writ, fugitive_trail]
-development_threads: {}
-
 active_world_pressures:
   rising_water:
     name: The Rains
@@ -1098,6 +862,252 @@ locked_case_truths:
       Bog-Warden's response. Compel or recruit labour from the Baron, outlaws or villages, or undertake difficult
       work independently. A purely political settlement or defeating the Warden does not itself mend the boundary.
     discovered_information: {}
+development_threads: {}
+
+locations:
+  rusty_boar:
+    name: The Rusty Boar Inn, Tarnstead
+    zone: tarnstead_market
+    conditions:
+      public_surface: Warm hearth, wet cloaks, cheap stew and people pretending not to hear Thorne questioning Gerda.
+      access: Village public house; rooms upstairs, yard behind, no secret passage established by default.
+    challenge_band: {min: 1, max: 2, basis: Social tension and a small armed escort in a public tavern.}
+  tarnstead_market:
+    name: Tarnstead Square and Log Landing
+    surface: {baseline: 0, current: -1, tension: 0}
+    undercurrent:
+      baseline: -1
+      current: -1
+      tension: 0
+      sites:
+      - the low houses by the millrace
+      hours: night
+      nature: Drowned waking through the peat channels
+    encounters:
+      hostile:
+      - a hungry deserter steals from a stall
+      - Thorne's men search roughly
+      ordinary:
+      - the log landing floods
+      - a stall-keeper sells wet food cheap
+      - a new notice goes up on the bailiff's post
+    conditions:
+      public_surface: Muddy stalls, timber rafts, wet stored food and a bailiff's notice post.
+      connections: Road uphill to the manor, towpath to the chapel and causeway south to the mill track.
+    challenge_band: {min: 1, max: 3, basis: Civilians; trade and sometimes patrols; flood limits access.}
+  chantry_chapel:
+    name: Chantry of the Ford and Parish Record-Room
+    zone: tarnstead_market
+    conditions:
+      public_surface: Modest stone chapel, store of dry herbs and burial lists with older copied warnings.
+      access: Village services open to worshippers; the written store requires the keeper's cooperation.
+    challenge_band: {min: 1, max: 3, basis: Ordinary grounds; fragile records and occasionally suspicious guards.}
+  harrow_manor:
+    name: Harrow Manor House and Bailiff's Yard
+    surface: {baseline: 1, current: 1, tension: 0}
+    encounters:
+      hostile:
+      - a gate guard who takes a bribe and then a swing
+      ordinary:
+      - a steward's errand
+      - stable gossip
+    conditions:
+      public_surface: Walled hall on higher ground, stables, dry record cabinet, storerooms and armed gate.
+      access: Noble private property; guarded by men with distinct commanders and purposes.
+    challenge_band: {min: 3, max: 6, basis: Layered social and physical authority; a barracks and trained guards.}
+  ash_cutter_road:
+    name: Charcoal Track and Crooked Alder Ford
+    surface: {baseline: -1, current: -1, tension: 0}
+    encounters:
+      hostile:
+      - wolves
+      - an isolated man with a snare and a knife
+      ordinary:
+      - a tree down across the track
+      - the ford rises
+    conditions:
+      character: Narrow cart ruts, old coal pits, a footbridge and high banks that preserve some sheltered signs.
+      weather: Tracks on open ground are being muddied by rain; undercuts and roofed dry patches retain evidence.
+    challenge_band: {min: 1, max: 4, basis: Wilderness; traps; isolated men and dangerous water.}
+  peat_huts:
+    name: Tanner's Peat Huts
+    surface: {baseline: -1, current: -1, tension: 0}
+    undercurrent:
+      baseline: -2
+      current: -2
+      tension: 0
+      sites:
+      - the old burial mound
+      - the marker stones
+      - the peat channels
+      hours: night
+      nature: Drowned waking along the old burial route
+    encounters:
+      hostile:
+      - a peat cutter who takes the stranger for a thief
+      ordinary:
+      - cutters warn strangers off the marsh
+      - mist on the ridge
+    conditions:
+      character: Half a dozen peat cutters' huts near the marsh edge; an old burial mound and marker stones beyond.
+      access: Accessible by drier northern ridge or boat from the logging landing.
+    challenge_band: {min: 1, max: 5, basis: Difficult travel; the old burial route becomes dangerous if the ward wanes.}
+  ruined_mill:
+    name: The Ruined Mill and Millrace
+    surface: {baseline: -2, current: -2, tension: 0}
+    undercurrent:
+      baseline: -2
+      current: -2
+      tension: 0
+      sites:
+      - the wheel-pit collapse
+      - the lower stair
+      hours: any
+      nature: water gathering toward the old threshold
+    encounters:
+      hostile:
+      - outlaw lookouts
+      - a hungry outlaw raiding party
+      ordinary:
+      - the millrace rises
+      - part of the causeway gives
+    conditions:
+      access: Half-sunken stone mill reached by a narrow timber causeway or reed-channel skiff.
+      public_surface: Repaired roof, smoke from a cooking fire, rough lookout positions and wheel housing above a drain.
+      hidden_surface: A recent collapse below the wheel pit leads toward a lower stair; water is gathering there.
+    challenge_band: {min: 2, max: 5, basis: About twelve poorly supplied outlaws; defended ground; flood and falls.}
+  drowned_tomb:
+    name: Drowned Tomb and Old Threshold
+    surface: {baseline: -3, current: -3, tension: 0}
+    undercurrent:
+      baseline: -3
+      current: -3
+      tension: 0
+      sites:
+      - the sunken court
+      - the iron threshold
+      hours: any
+      nature: scattered Drowned and the bound Bog-Warden
+    encounters:
+      hostile:
+      - Drowned rising from the sunken court
+      ordinary: []
+    conditions:
+      character: Pre-feudal masonry, a sunken court, a stone setting for an absent ward and a heavy iron threshold.
+      access: Millrace collapse or a tidal peat-cutters' stair; neither is safe or easily traversed in rising water.
+    challenge_band: {min: 5, max: 9, basis: Dangerous submerged structures; scattered Drowned and the bound Bog-Warden.}
+  eastern_causeway:
+    name: East Road and Ferryman's Crossing
+    surface: {baseline: 0, current: 0, tension: 0}
+    encounters:
+      hostile:
+      - toll men searching on information
+      ordinary:
+      - the ferry is late
+      - the bridge closes after rain
+      - a pedlar with news
+    conditions:
+      public_surface: Toll bridge and intermittent ferry leading toward a county road and, eventually, larger towns.
+      access: Can close after heavy rain; neither the Baron nor outlaws can simply block every exit by declaration.
+    challenge_band: {min: 1, max: 4, basis: Travel hazards; tolls and occasional searches based on information.}
+
+player:
+  identity:
+    name: '[UNASSIGNED]'
+    age: '[UNASSIGNED]'
+    origin: '[UNASSIGNED: The Capital or The Free Cities]'
+    history:
+      - A road-worn former soldier or independent Crow-Catcher with real experience of violence and difficult travel.
+      - Came to Tarnstead pursuing a posted 50 ss warrant for Kaelen, accused of taking the Baron's iron reliquary.
+      - Has no stated patron, local allegiance, noble title, horse, magical gift, or authority beyond the actual writ.
+  appearance: '[UNASSIGNED: practical rain cloak, worn working armour, travel gear as approved]'
+  archetype: '[UNASSIGNED: Veteran, Ranger, Hedge-Knight, Outlaw, Exile or Crow-Catcher]'
+  job: Crow-Catcher / drifter
+  belongs: []
+  gender: '[UNASSIGNED]'
+  character: Pragmatic, weary of killing and guided by a personal code; its exact choices belong to the player.
+  status: Healthy but travel-weary, cold and hungry; a stranger in Tarnstead.
+  starting_activity: Sitting at the Rusty Boar listening to Bailiff Thorne press innkeeper Gerda about the fugitive.
+  skills:
+    bladed_combat:
+      class: NORMAL
+      tier: T2
+      evidence: 0
+      class_source: Years surviving war, hired armed work or comparable established field experience; finalize with role.
+      abilities: []
+    tracking_and_survival:
+      class: NORMAL
+      tier: T2
+      evidence: 0
+      class_source: Repeated hunts, field travel and interpreting tracks in difficult country; finalize with role.
+      abilities: []
+  traits:
+    - Hardened by mundane danger, without immunity to intimidation, fear, injury or fatigue.
+    - Outsider in Tarnstead; most residents have no prior reason to trust or personally dislike the PC.
+  expertise:
+    established:
+      - Field travel, campcraft and reading fresh, physically legible signs of passage.
+      - Handling ordinary serviceable arms, weather exposure and basic military caution.
+    limitations:
+      - No innate understanding of Old Works marks, curses or the Bog-Warden.
+      - No assured right of entry, administrative command, retinue, horse or local safehouse.
+      - No known magical ability or special means to cure disease.
+  growth_period: {opened: 0, credited: []}
+  vitality: seasoned
+  condition:
+    nerve: {baseline: 0, current: 0, tension: 0}
+    conditions: []
+    fatigue: travel-weary
+    last_rest: poor sleep on the road
+  equipment:
+    - item_id: starting_blade
+      name: '[UNASSIGNED: Arming Sword or Long Sword, or player-approved comparable blade]'
+      type: '[UNASSIGNED: arming_sword or long_sword or comparable calibrated melee class]'
+      capability_domain: bladed_combat
+      condition: serviceable
+      special_properties: []
+      tier: T2
+      abilities: []
+    - item_id: chain_and_leather
+      name: Worn Chain Shirt and Boiled Leather
+      type: worn_chain_and_leather
+      capability_domain: physical_protection
+      condition: worn
+      special_properties:
+        - Missing links reduce protection where the damaged section matters; coverage is not perfect.
+      tier: T2
+      abilities: []
+    - item_id: travelling_cloak
+      name: Rain-worn Cloak and Boots
+      type: ordinary_travel_clothing
+      capability_domain: weather_protection
+      condition: worn
+      special_properties: []
+      tier: T1
+      abilities: []
+  money:
+    cash_and_accessible_funds: 72
+    currency: cp
+    note: 3 ss and 12 cp; the 50 ss bounty is unpaid and should not be counted as accessible funds.
+  resources:
+    rations:
+      name: dried meat and hardtack, days of meals
+      tracking: exact
+      count: 3
+  fighting_style: []
+  knowledge:
+    facts:
+      bounty: The posted writ claims Kaelen stole an iron reliquary from the Baron's manor and offers 50 ss on terms.
+      thorne: Thorne commands the Baron's local armed enforcement and wants the stolen property recovered.
+      local_terrain: The Whispering Bogs hold sinkholes and tracks wash away in rain.
+      rumour: Some cutters say that old stones near the drowned mill are unlucky; this is hearsay, not proof.
+    channels:
+      - Direct observation and tracks the PC can reach
+      - Public bounty writ and conversations
+      - Personal travelling experience rather than automatic local contacts
+  item_points:
+    rank: commoner
+    basis: travelling bounty tracker living on casual work; cash-poor, no home, worn but established possessions
 
 world_state:
   location: rusty_boar
@@ -1189,16 +1199,6 @@ world_state:
       outcomes: Success = 成功; Failure = 失败; Difficulty = 难度
       months: Floodmonth = 洪水月
       item_points: item points = 物品点数
-
-narrative_theme:
-  initial:
-    tone: Grim and intimate low fantasy; fear, hunger and compromised loyalties rather than spectacle.
-    style: Wet wool, cold iron, tired hands and sudden quiet; investigation has tangible clues; action is brief,
-      spatially clear and non-graphic. Let opposing people speak with distinct motives.
-  current:
-    tone: Grim and intimate low fantasy; fear, hunger and compromised loyalties rather than spectacle.
-    style: Wet wool, cold iron, tired hands and sudden quiet; investigation has tangible clues; action is brief,
-      spatially clear and non-graphic. Let opposing people speak with distinct motives.
 ```
 
 ### Directions the setting supports (design intent, never a menu)
@@ -1210,4 +1210,4 @@ narrative_theme:
 
 The bounty can be earned, contested, ignored or renegotiated; directions overlap and none forecloses another. Never offer them as an A–D choice.
 
-*End of Background — Tarnstead: The Drowned Marches v6.5*
+*End of Background — Tarnstead: The Drowned Marches v7*

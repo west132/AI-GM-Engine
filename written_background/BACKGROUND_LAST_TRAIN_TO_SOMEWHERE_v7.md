@@ -1,6 +1,6 @@
-# BACKGROUND — The Last Train to Somewhere v6.5
+# BACKGROUND — The Last Train to Somewhere v7
 
-For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, hidden rule scopes, Rule 4, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, hidden rule scopes, Rule 4, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -441,174 +441,16 @@ quests:
     end: CHAPTER BREAK — the journey so far is weighed; then the GM prompts continue or extend (new chapter by the chapter
       rebase, engine §16.8). Never a forced campaign end.
 
-development_threads: {}
-
-active_world_pressures:
-  kroll_collection:
-    name: Kroll's tickets
-    origin: Ansel Kroll believes Notice No. 5 — return halves are honoured at the terminus — and takes whole tickets to
-      keep their return halves
-    state: {current: Kroll holds 31 return halves in a biscuit tin and has marked the PC and Noor at Grenze Halt}
-    actors: [ansel_kroll, bram_tolley]
-    trajectory: he "re-validates" tickets after the bell; failing that he trades with Noor; failing that Bram lifts a
-      ticket from a berth
-    clock:
-      name: collection
-      segments: 4
-      filled: 0
-      pace: one step per night aboard while Kroll is not exposed
-      due: Day 2 01:30 (first post-bell walk through carriage 3)
-      on_fill: Kroll holds the PC's or Noor's whole ticket; without a punched ticket the train will not wait for its
-        owner (R3), and Rule 4 needs a ticket to hand over
-    discovered_information: {}
-  relief_conductor:
-    name: The Relief
-    origin: locked_case_truths.relief
-    state: {current: last walked three laps ago}
-    actors: [oskar_brandvold]
-    trajectory: walks the train some nights between stations and punches every ticket offered or found
-    clock:
-      name: relief
-      segments: 3
-      filled: 0
-      pace: every 2 nights aboard
-      due: Day 3 night
-      on_fill: the Relief walks the train once (see relief); clock resets to 0
-    discovered_information: {}
-
-locked_case_truths:
-  train_rules:
-    cause: The rule documents come from five sources — VSR's numbered notices (1974), the older Night Mail rules never
-      taken down, passengers' own notes, Kroll's planted notice, and Rule 4, withdrawn and hidden.
-    state:
-      R1: {text: "Notice No. 1 — present tickets to a uniformed conductor.", true_scope: correct for the current crew
-        in dark green with brass VSR buttons — tickets are always handed back; also applies to the Relief}
-      R2: {author: Ilse Varga, true_scope: written after Kroll took her ticket years ago; right in spirit against
-        burgundy uniforms; overbroad — and it keeps people from Rule 4}
-      R3: {text: "Notice No. 2 — the train departs when all passengers are aboard.", true_scope: it departs when every
-        PUNCHED ticket is aboard; the brake will not release while a punched ticket is off the train; a ticketless
-        person is never waited for}
-      R4_plate: {text: "Do not open windows between stations.", source: enamel plate in the sleeper, true_scope: outdated steam-era
-        rule; harmless; opening one shows the year outside on station clocks as they pass}
-      R5_card: {text: "Never eat the last serving.", source: dining car card, true_scope: Agathe's joke; nothing happens}
-      R6: {text: "If the Relief conductor boards, step aside and let them work.", source: staff handbook, true_scope: obeyed it
-        keeps the crew safe and keeps passengers from Rule 4}
-      R7: {text: "REVISED NOTICE — after the departure bell, tickets are to be surrendered for re-validation and
-        returned at the next station.", author: Ansel Kroll, true_scope: deliberately deceptive; posted Day 1 23:59}
-      R8: {text: "Notice No. 3 — passengers may alight at any station.", true_scope: true; re-boarding needs a punched
-        ticket}
-      R9: {text: "Notice No. 5 — return halves will be honoured at the terminus.", true_scope: false; VSR printed it in
-        1974 to calm passengers when they learned the line had no end; there is no terminus — the source of the
-        return-half dream}
-      R10: {text: "Notice No. 6 — lost tickets cannot be replaced.", true_scope: true aboard; a station may hand out its
-        own stub (see SENT)}
-    evidence:
-      uniforms: the handbook appendix shows the 1974 green uniform and the retired burgundy; Kroll wears burgundy.
-      r7_paper: R7 is on thicker card with a Ferrow Weir print-shop stamp on the back.
-      ilse_hand: R2's handwriting matches Ilse's annotated rule card.
-      brake: Mira once saw the train refuse to leave Ferrow for forty minutes over a ticket left in a café.
-      no4: the notices run 1, 2, 3, 5, 6 in every carriage; nobody aboard remembers a No. 4.
-    discovered_information: {}
-  rule_four:
-    cause: VSR's original Notice No. 4 told passengers how to leave the line. In 1974 the referendum council ordered it
-      withdrawn so the country's few remaining travellers would stay. It was taken down, but the printers had already set
-      its text into the small print at the foot of every other notice, in Vesmark dialect, one line per notice — and the
-      handbook kept a "withdrawn" page.
-    text: "Rule 4 — A passenger who would leave the line shall hand their ticket to the conductor no one hired, and watch
-      it punched, and name aloud a station the maps still hold. They shall be set down there."
-    fragments:
-      notice_1_foot: '"…hand their ticket to the conductor no one hired…"'
-      notice_2_foot: '"…and watch it punched…"'
-      notice_3_foot: '"…and name aloud a station the maps still hold…"'
-      notice_5_foot: '"…a passenger who would leave the line…"'
-      notice_6_foot: '"…they shall be set down there."'
-      handbook: page 4 headed "No. 4 — WITHDRAWN 1974", text inked over; the ink lifts with lamp heat enough to read
-        "conductor no one hired" and "watch"
-      ilse_card: Ilse pencilled one translated line from the foot of No. 1 decades ago and forgot what it meant
-    conditions:
-      ticket: a punched or unpunched ticket of the holder's own (the outbound half; the return half does nothing)
-      relief: only the Relief counts as "the conductor no one hired"
-      watch: the holder must keep their eyes on the ticket through the punch
-      station: the holder must still hold the anchor of a real-world station (their `anchors`) and say its name
-      result: the holder is set down at that station in the real world, on the date they boarded plus the days they
-        spent aboard; what they remember of the train fades over the following week unless written by hand
-      others: one ticket, one person; a passenger can't use another's anchors
-    readers: Mira (Vesmark-born, reads dialect slowly), Ilse (reads it but doesn't look), Albin Strand at Kessel (reads
-      it easily), anyone who learns enough dialect in play
-    trajectory: nothing changes unless someone puts it together; every departure makes it harder for every outside-born
-      passenger (the fade)
-    discovered_information: {}
-  vesmark:
-    cause: In 1974 Vesmark held a referendum to "leave the map" after a border dispute nobody would settle. It worked
-      in a way no one intended — records, treaties and maps outside dropped the country, and each town began running on
-      whatever its people most firmly believed. The Vesmark Line became a closed loop; each lap runs through a
-      different year. Outside-born passengers slowly fade into the country, losing home one memory at a time, and those
-      who fade completely wake as residents of some station, believing they always lived there.
-    prior_events:
-      - Ilse Varga boarded the Night Mail in 1961; she has no anchors left but was there before the loop and does not fade
-        out — the line counts her as its own.
-      - Albin Strand, now the Kessel Halt clerk, was a passenger who faded in 1979; Ilse remembers him as a young
-        man in carriage 2.
-      - The builder's plate on carriage 1 reads 1974.
-    state: {known_to: nobody fully; Ilse knows pieces; Albin half-remembers a train}
-    evidence:
-      plate: the 1974 builder's plate.
-      ballot: a 1974 referendum ballot framed in Albin's office at Kessel.
-      clocks: station clocks through open windows show different years on different laps.
-      albin: Ilse and Albin meeting — she knows him, he doesn't know her.
-    discovered_information: {}
-  relief:
-    cause: The Relief is Oskar Brandvold, the VSR guard of 1974 whose job under the referendum law was to "count every
-      passenger aboard". The law outlived the country's map and so does he. He walks some nights and punches every
-      ticket held out to him or left in view.
-    state:
-      looked_away: holder looked away during the punch — the ticket prints SOMEWHERE and the holder loses one anchor
-      watched: holder watched — the ticket is counted, nothing else; if the holder also names a station they still
-        hold, Rule 4 applies
-      manner: silent, never harms anyone, face never quite caught in lamplight; obeys Halvard's step-aside without notice
-    evidence:
-      kroll: Kroll's ticket changed to SOMEWHERE in 1989 — he looked away.
-      halvard: Halvard has seen the Relief four times in 22 years and stepped aside each time.
-      hollis: Hollis Grey knew a guard named Brandvold in 1974.
-    trajectory: recurs per relief_conductor clock
-    discovered_information: {}
-  kroll_case:
-    cause: Ansel Kroll (61) boarded at Halvane in 1989; the Relief punched his ticket to SOMEWHERE while he looked away.
-      He believes Notice No. 5, and that a return half naming an outside station will carry him home to Harrogate from
-      "the terminus". He has collected return halves for decades in an old Night Mail burgundy uniform from the
-      baggage car. He still holds his Harrogate anchor — he could use Rule 4 and doesn't know it.
-    prior_events:
-      - He took Ilse's ticket years ago by "re-validation"; R2 is her warning.
-      - Bram Tolley owes him a debt of work and favours from cards.
-    state: {tin: biscuit tin of return halves and two whole tickets under the seat of carriage 2 compartment 5}
-    evidence:
-      uniform: burgundy, not green; a Night Mail badge.
-      tin: 31 return halves, every one with a name pencilled on the back.
-      bram: seen fetching for Kroll.
-    trajectory: see kroll_collection; at Halvane he presents his halves to the day crew and is refused; then he breaks,
-      bargains, or — if anyone tells him Rule 4 — faces the Relief
-    discovered_information: {}
-  ferrow_case:
-    cause: Aldo Brenn (fisherman, 44) is accused of stealing Sigrun Hale's boat. He took it to fetch his feverish brother
-      from upriver in the night; two people saw it. Without a third witness it fades from everyone's memory at dawn,
-      including Brenn's. Sigrun wants it to stay true as theft so she can claim Brenn's fishing quota.
-    state: {fade: dawn Day 5 as the train departs, witnesses: two}
-    evidence:
-      brother: Brenn's brother lies feverish in his house (a fact whatever is remembered).
-      mud: upriver mud on the boat's oars.
-      sigrun: Sigrun asks travellers to "be the third" in exchange for a favour owed.
-    trajectory: no third → it fades, Brenn keeps his quota but forgets saving his brother; Sigrun's version vouched →
-      Brenn loses his quota and Edda Brenn boards the train to get away
-    discovered_information: {}
-  stillwater_case:
-    cause: A freight came into Stillwater at speed, grew heavy and stopped across the points; its handbrake is jammed.
-      The Dahl brothers are stripping its cargo and don't want it cleared.
-    state: {blocked: yes, yard_boss: Marta Engvik, scavengers: Ole and Finn Dahl, rasmus: the youngest brother wants out}
-    evidence: {brake: jammed handbrake linkage — anyone with mechanical skill sees it at once; others need Marta}
-    trajectory: if nobody helps, Marta clears it in 30 hours and the train leaves late (Halvane slips a day). Lukas Brenner
-      will try to help by running a loose wagon clear — under Stillwater's rule it grows heavy and pins him; default fate dead
-      unless someone stops him or gets him out with leverage in time
-    discovered_information: {}
+rights_obligations:
+  ticket:
+    type: passage
+    parties: [pc, vsr]
+    state: {outbound: GRENZE HALT to SOMEWHERE, return: SOMEWHERE to GRENZE HALT, punched: no}
+  noor_tickets:
+    type: debt of friendship
+    parties: [pc, noor_aziz]
+    state: {note: Noor paid for both tickets; the PC said they'd pay her back "after"}
+active_commitments: [ticket]
 
 npcs:
   noor_aziz:
@@ -1110,6 +952,175 @@ factions:
     drives: {wants: [their own business]}
     discovered_information: {}
 
+active_world_pressures:
+  kroll_collection:
+    name: Kroll's tickets
+    origin: Ansel Kroll believes Notice No. 5 — return halves are honoured at the terminus — and takes whole tickets to
+      keep their return halves
+    state: {current: Kroll holds 31 return halves in a biscuit tin and has marked the PC and Noor at Grenze Halt}
+    actors: [ansel_kroll, bram_tolley]
+    trajectory: he "re-validates" tickets after the bell; failing that he trades with Noor; failing that Bram lifts a
+      ticket from a berth
+    clock:
+      name: collection
+      segments: 4
+      filled: 0
+      pace: one step per night aboard while Kroll is not exposed
+      due: Day 2 01:30 (first post-bell walk through carriage 3)
+      on_fill: Kroll holds the PC's or Noor's whole ticket; without a punched ticket the train will not wait for its
+        owner (R3), and Rule 4 needs a ticket to hand over
+    discovered_information: {}
+  relief_conductor:
+    name: The Relief
+    origin: locked_case_truths.relief
+    state: {current: last walked three laps ago}
+    actors: [oskar_brandvold]
+    trajectory: walks the train some nights between stations and punches every ticket offered or found
+    clock:
+      name: relief
+      segments: 3
+      filled: 0
+      pace: every 2 nights aboard
+      due: Day 3 night
+      on_fill: the Relief walks the train once (see relief); clock resets to 0
+    discovered_information: {}
+
+locked_case_truths:
+  train_rules:
+    cause: The rule documents come from five sources — VSR's numbered notices (1974), the older Night Mail rules never
+      taken down, passengers' own notes, Kroll's planted notice, and Rule 4, withdrawn and hidden.
+    state:
+      R1: {text: "Notice No. 1 — present tickets to a uniformed conductor.", true_scope: correct for the current crew
+        in dark green with brass VSR buttons — tickets are always handed back; also applies to the Relief}
+      R2: {author: Ilse Varga, true_scope: written after Kroll took her ticket years ago; right in spirit against
+        burgundy uniforms; overbroad — and it keeps people from Rule 4}
+      R3: {text: "Notice No. 2 — the train departs when all passengers are aboard.", true_scope: it departs when every
+        PUNCHED ticket is aboard; the brake will not release while a punched ticket is off the train; a ticketless
+        person is never waited for}
+      R4_plate: {text: "Do not open windows between stations.", source: enamel plate in the sleeper, true_scope: outdated steam-era
+        rule; harmless; opening one shows the year outside on station clocks as they pass}
+      R5_card: {text: "Never eat the last serving.", source: dining car card, true_scope: Agathe's joke; nothing happens}
+      R6: {text: "If the Relief conductor boards, step aside and let them work.", source: staff handbook, true_scope: obeyed it
+        keeps the crew safe and keeps passengers from Rule 4}
+      R7: {text: "REVISED NOTICE — after the departure bell, tickets are to be surrendered for re-validation and
+        returned at the next station.", author: Ansel Kroll, true_scope: deliberately deceptive; posted Day 1 23:59}
+      R8: {text: "Notice No. 3 — passengers may alight at any station.", true_scope: true; re-boarding needs a punched
+        ticket}
+      R9: {text: "Notice No. 5 — return halves will be honoured at the terminus.", true_scope: false; VSR printed it in
+        1974 to calm passengers when they learned the line had no end; there is no terminus — the source of the
+        return-half dream}
+      R10: {text: "Notice No. 6 — lost tickets cannot be replaced.", true_scope: true aboard; a station may hand out its
+        own stub (see SENT)}
+    evidence:
+      uniforms: the handbook appendix shows the 1974 green uniform and the retired burgundy; Kroll wears burgundy.
+      r7_paper: R7 is on thicker card with a Ferrow Weir print-shop stamp on the back.
+      ilse_hand: R2's handwriting matches Ilse's annotated rule card.
+      brake: Mira once saw the train refuse to leave Ferrow for forty minutes over a ticket left in a café.
+      no4: the notices run 1, 2, 3, 5, 6 in every carriage; nobody aboard remembers a No. 4.
+    discovered_information: {}
+  rule_four:
+    cause: VSR's original Notice No. 4 told passengers how to leave the line. In 1974 the referendum council ordered it
+      withdrawn so the country's few remaining travellers would stay. It was taken down, but the printers had already set
+      its text into the small print at the foot of every other notice, in Vesmark dialect, one line per notice — and the
+      handbook kept a "withdrawn" page.
+    text: "Rule 4 — A passenger who would leave the line shall hand their ticket to the conductor no one hired, and watch
+      it punched, and name aloud a station the maps still hold. They shall be set down there."
+    fragments:
+      notice_1_foot: '"…hand their ticket to the conductor no one hired…"'
+      notice_2_foot: '"…and watch it punched…"'
+      notice_3_foot: '"…and name aloud a station the maps still hold…"'
+      notice_5_foot: '"…a passenger who would leave the line…"'
+      notice_6_foot: '"…they shall be set down there."'
+      handbook: page 4 headed "No. 4 — WITHDRAWN 1974", text inked over; the ink lifts with lamp heat enough to read
+        "conductor no one hired" and "watch"
+      ilse_card: Ilse pencilled one translated line from the foot of No. 1 decades ago and forgot what it meant
+    conditions:
+      ticket: a punched or unpunched ticket of the holder's own (the outbound half; the return half does nothing)
+      relief: only the Relief counts as "the conductor no one hired"
+      watch: the holder must keep their eyes on the ticket through the punch
+      station: the holder must still hold the anchor of a real-world station (their `anchors`) and say its name
+      result: the holder is set down at that station in the real world, on the date they boarded plus the days they
+        spent aboard; what they remember of the train fades over the following week unless written by hand
+      others: one ticket, one person; a passenger can't use another's anchors
+    readers: Mira (Vesmark-born, reads dialect slowly), Ilse (reads it but doesn't look), Albin Strand at Kessel (reads
+      it easily), anyone who learns enough dialect in play
+    trajectory: nothing changes unless someone puts it together; every departure makes it harder for every outside-born
+      passenger (the fade)
+    discovered_information: {}
+  vesmark:
+    cause: In 1974 Vesmark held a referendum to "leave the map" after a border dispute nobody would settle. It worked
+      in a way no one intended — records, treaties and maps outside dropped the country, and each town began running on
+      whatever its people most firmly believed. The Vesmark Line became a closed loop; each lap runs through a
+      different year. Outside-born passengers slowly fade into the country, losing home one memory at a time, and those
+      who fade completely wake as residents of some station, believing they always lived there.
+    prior_events:
+      - Ilse Varga boarded the Night Mail in 1961; she has no anchors left but was there before the loop and does not fade
+        out — the line counts her as its own.
+      - Albin Strand, now the Kessel Halt clerk, was a passenger who faded in 1979; Ilse remembers him as a young
+        man in carriage 2.
+      - The builder's plate on carriage 1 reads 1974.
+    state: {known_to: nobody fully; Ilse knows pieces; Albin half-remembers a train}
+    evidence:
+      plate: the 1974 builder's plate.
+      ballot: a 1974 referendum ballot framed in Albin's office at Kessel.
+      clocks: station clocks through open windows show different years on different laps.
+      albin: Ilse and Albin meeting — she knows him, he doesn't know her.
+    discovered_information: {}
+  relief:
+    cause: The Relief is Oskar Brandvold, the VSR guard of 1974 whose job under the referendum law was to "count every
+      passenger aboard". The law outlived the country's map and so does he. He walks some nights and punches every
+      ticket held out to him or left in view.
+    state:
+      looked_away: holder looked away during the punch — the ticket prints SOMEWHERE and the holder loses one anchor
+      watched: holder watched — the ticket is counted, nothing else; if the holder also names a station they still
+        hold, Rule 4 applies
+      manner: silent, never harms anyone, face never quite caught in lamplight; obeys Halvard's step-aside without notice
+    evidence:
+      kroll: Kroll's ticket changed to SOMEWHERE in 1989 — he looked away.
+      halvard: Halvard has seen the Relief four times in 22 years and stepped aside each time.
+      hollis: Hollis Grey knew a guard named Brandvold in 1974.
+    trajectory: recurs per relief_conductor clock
+    discovered_information: {}
+  kroll_case:
+    cause: Ansel Kroll (61) boarded at Halvane in 1989; the Relief punched his ticket to SOMEWHERE while he looked away.
+      He believes Notice No. 5, and that a return half naming an outside station will carry him home to Harrogate from
+      "the terminus". He has collected return halves for decades in an old Night Mail burgundy uniform from the
+      baggage car. He still holds his Harrogate anchor — he could use Rule 4 and doesn't know it.
+    prior_events:
+      - He took Ilse's ticket years ago by "re-validation"; R2 is her warning.
+      - Bram Tolley owes him a debt of work and favours from cards.
+    state: {tin: biscuit tin of return halves and two whole tickets under the seat of carriage 2 compartment 5}
+    evidence:
+      uniform: burgundy, not green; a Night Mail badge.
+      tin: 31 return halves, every one with a name pencilled on the back.
+      bram: seen fetching for Kroll.
+    trajectory: see kroll_collection; at Halvane he presents his halves to the day crew and is refused; then he breaks,
+      bargains, or — if anyone tells him Rule 4 — faces the Relief
+    discovered_information: {}
+  ferrow_case:
+    cause: Aldo Brenn (fisherman, 44) is accused of stealing Sigrun Hale's boat. He took it to fetch his feverish brother
+      from upriver in the night; two people saw it. Without a third witness it fades from everyone's memory at dawn,
+      including Brenn's. Sigrun wants it to stay true as theft so she can claim Brenn's fishing quota.
+    state: {fade: dawn Day 5 as the train departs, witnesses: two}
+    evidence:
+      brother: Brenn's brother lies feverish in his house (a fact whatever is remembered).
+      mud: upriver mud on the boat's oars.
+      sigrun: Sigrun asks travellers to "be the third" in exchange for a favour owed.
+    trajectory: no third → it fades, Brenn keeps his quota but forgets saving his brother; Sigrun's version vouched →
+      Brenn loses his quota and Edda Brenn boards the train to get away
+    discovered_information: {}
+  stillwater_case:
+    cause: A freight came into Stillwater at speed, grew heavy and stopped across the points; its handbrake is jammed.
+      The Dahl brothers are stripping its cargo and don't want it cleared.
+    state: {blocked: yes, yard_boss: Marta Engvik, scavengers: Ole and Finn Dahl, rasmus: the youngest brother wants out}
+    evidence: {brake: jammed handbrake linkage — anyone with mechanical skill sees it at once; others need Marta}
+    trajectory: if nobody helps, Marta clears it in 30 hours and the train leaves late (Halvane slips a day). Lukas Brenner
+      will try to help by running a loose wagon clear — under Stillwater's rule it grows heavy and pins him; default fate dead
+      unless someone stops him or gets him out with leverage in time
+    discovered_information: {}
+
+development_threads: {}
+
 locations:
   grenze_halt:
     name: Grenze Halt, disused border platform
@@ -1406,17 +1417,6 @@ player_roles:          # setup only: copy the chosen role into player, then drop
     item_points: {rank: commoner, basis: out of work since resigning}
     aboard_work: Halvard — quietly asks the PC to sit in on a dispute or a missing-ticket complaint; Agathe — keeping order
       at the card table
-
-rights_obligations:
-  ticket:
-    type: passage
-    parties: [pc, vsr]
-    state: {outbound: GRENZE HALT to SOMEWHERE, return: SOMEWHERE to GRENZE HALT, punched: no}
-  noor_tickets:
-    type: debt of friendship
-    parties: [pc, noor_aziz]
-    state: {note: Noor paid for both tickets; the PC said they'd pay her back "after"}
-active_commitments: [ticket]
 
 world_state:
   location: grenze_halt

@@ -1,6 +1,6 @@
-# BACKGROUND — Call of Cthulhu: Shanghai Tides v6.5
+# BACKGROUND — Call of Cthulhu: Shanghai Tides v7
 
-For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting — read only "Before starting" and "For players"; everything below them is GM-only.** The GM withholds `locked_case_truths`, every NPC's private aims and knowledge, hidden faction information and Mythos facts during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting — read only "Before starting" and "For players"; everything below them is GM-only.** The GM withholds `locked_case_truths`, every NPC's private aims and knowledge, hidden faction information and Mythos facts during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -364,186 +364,12 @@ quests:
     quest_level: 1
     status: available
 
-development_threads: {}
-
-active_world_pressures:
-  tide_hunger:
-    name: The spring tides
-    origin: the Brotherhood rings the bell and gives the Old Man a woman at each spring tide
-    state: {current: two offerings already given this year; the next tide is Day 4}
-    actors: [sheng_hanting, jiang_ahsan, brotherhood]
-    trajectory: >-
-      each fed tide the Old Man stirs nearer the surface; the Drowned Kin grow bolder; the waterfront
-      has "good luck" — no boat lost — and odd drownings elsewhere
-    clock:                         # a count of fed tides toward a fixed target, not zone drift (engine §13.5 REUSE)
-      name: hunger
-      segments: 4
-      filled: 0
-      pace: one segment at each spring tide (Day 4, 18, 32, 47) where an offering is given; a tide with
-        no offering fills nothing
-      due: Day 4 23:00
-      on_fill: >-
-        the night of the fourth fed tide the Old Man rises enough to turn the river — a crowded Pudong
-        ferry capsizes, dozens drown, and the Drowned Kin come ashore among the Pudong godowns before
-        dawn; the city calls it a freak wave; the Brotherhood's luck and reach double for a generation
-    discovered_information: {}
-  gang_hunt:
-    name: Abacus Cao's hunt for Lin
-    origin: Lin owes the Fortune Hall 180 yuan and stopped coming to work
-    state: {current: Cao's men watching the widow's lane and the ferry pier}
-    actors: [cao_wenbin, zhang_delin]
-    trajectory: lean on the mother → find the girlfriend → find Lin and beat him → take what the family has
-    clock:
-      name: hunt
-      segments: 3
-      filled: 0
-      pace: every 2 days while Lin is hidden and the debt unpaid
-      due: Day 1 18:00
-      on_fill: Cao's men drag Lin out of Natalia's room and break his hands; the widow's stall is taken for the debt
-    discovered_information: {}
-  pryce_raid:
-    name: Pryce's gang theory
-    origin: three river bodies since summer; Pryce believes they are Green Gang executions
-    state: {current: building a case against the Fortune Hall}
-    actors: [arthur_pryce, zhang_delin, fortune_hall]
-    trajectory: >-
-      Day 10 Pryce raids the Fortune Hall's Settlement-side counting room; the gang suspects an informer
-      and looks for one; Zhang Delin, who sells them police news, panics
-    clock:
-      name: raid
-      segments: 2
-      filled: 0
-      pace: once Day 10 (raid), once Day 16 (the gang's answer)
-      due: Day 10 05:00
-      on_fill: >-
-        the gang decides someone talked; whoever was seen asking questions about the Fortune Hall is
-        "the informer" — possibly the PC — and gets a visit from four men
-    discovered_information: {}
-  professor_digging:
-    name: Whitcombe's curiosity
-    origin: Whitcombe bought two bronzes from Fan and has begun reading the second script on them
-    state: {current: translating at the Astor House hotel}
-    actors: [harlan_whitcombe, fan_lusheng, little_six]
-    trajectory: >-
-      reads further each week (sanity going); by Day 25 he hires a sampan to go to the Pudong mud himself
-      on the Day 32 tide
-    clock:
-      name: digging
-      segments: 3
-      filled: 0
-      pace: every 8 days while he has the bronzes
-      due: Day 8
-      on_fill: on the Day 32 tide Whitcombe goes to the waterfront alone; the Brotherhood takes him; his
-        notes stay in his hotel room
-    discovered_information: {}
-
-locked_case_truths:
-  ninth_tide:
-    cause: >-
-      GM-ONLY. Something vast sleeps in the deep mud off the Pudong bank — the Old Man of the River. In
-      1862 a Ningbo boatman, Sheng Hanting's grandfather, dredged up a bronze bell from that mud and rang
-      it on a spring-tide night; the river answered and his boats never sank again. He learned the price:
-      a woman given to the water at each spring tide, as the river-god bride stories said. The family
-      became rich chandlers. The rite passed father to son with the bell. Those who handle the offerings
-      for years are changed into the Drowned Kin.
-    prior_events:
-      - Sheng Hanting (52) took over the rite in 1909. He founded the Water Rescue Society branch in
-        1911; it genuinely recovers and buries drowned bodies, and also lets his men move freely along
-        the waterfront at night with carts and boats.
-      - He kept the offerings few (some years none) until 1925, when two of his ships were lost; he
-        believes the river punished him and has fed every spring tide since spring 1926.
-      - This year's offerings — two women in the spring and summer, friendless migrants; recorded by the
-        police as drownings. Three other river bodies since summer are ordinary gang killings and one
-        suicide (not his).
-      - The Brotherhood of the Ninth Tide (九潮会) has about 25 members — boatmen and porters who owe
-        Sheng money or believe in He Bo; only five, and Jiang Ahsan, take part in the offerings.
-    state:
-      bell: >-
-        a green bronze bell the size of a rice bowl, two scripts on it (seal-script Chinese, and a script
-        no human made); kept in the strongroom under Sheng's chandlery on the Pudong waterfront between
-        tides; rung at the water stairs behind the Society's boathouse on tide nights
-      rite: >-
-        the woman is drugged, carried down the boathouse water stairs at 23:00, rowed out on a sampan
-        with Sheng, Jiang and two oarsmen; the bell is rung nine times; she is given to the water
-      how_it_ends: >-
-        without the bell the rite cannot be done — the Old Man sinks back into a generation's sleep
-        (the bell broken, melted, or dropped into the deep channel away from the mud); killing Sheng
-        alone does not end it — Jiang will take the bell and go on
-    evidence:
-      society_carts:
-        shows: Water Rescue Society carts and men out at night in odd places, including where Wen Xiaodie vanished
-        true_cause: the Society moves offerings as well as bodies
-        does_not_establish: that every Society man is involved (most are honest workers)
-      gill_marks:
-        shows: a recovered body (the summer offering) has slit-like marks behind the ears
-        true_cause: the Drowned Kin's touch during the offering
-        does_not_establish: what made them; a coroner calls them eel bites
-      lin_account:
-        shows: Lin's story of a bound woman; a ringing bell, and "a back rising out of the water like a hill"
-        true_cause: he saw the summer tide offering and a glimpse of the Old Man
-        does_not_establish: who led it — he saw lanterns and a boat, not faces
-      bell_scripts:
-        shows: the seal script reads, in part, "ring to call the Lord of the River; the bride goes down"
-        true_cause: the other script is the real working; reading it costs sanity and gives mythos_knowledge
-        does_not_establish: how to stop it (Qiu's lore and the professor's notes each hold half)
-      chandlery_strongroom:
-        shows: a locked iron door under Sheng's shop, wet steps going down
-        true_cause: where the bell is kept between tides
-        does_not_establish: anything to the police without the bell in hand
-    trajectory: >-
-      the tides run as in tide_hunger; Sheng hunts for Lin (the witness) through Jiang from Day 2; if the
-      PC becomes a threat Sheng first tries money, then Yuhua (he knows their history), then Jiang at night
-    discovered_information: {}
-  lin_disappearance:
-    cause: >-
-      GM-ONLY. Lin Zhiyuan owed the Fortune Hall 180 yuan from cards and was due to pay last Friday. On the
-      summer spring tide he stayed late at the pier drinking with a friend and saw the offering from the
-      ferry pontoon. He told his friend, who laughed. Last Thursday a stranger (Jiang) came to the pier
-      asking which clerk had been there on the tide night. Frightened by both, Lin went to his girlfriend's
-      room in Hongkew and has not come out.
-    state: {lin: hiding in Natalia Orlova's room above a Hongkew noodle shop; drinking; sleeping badly}
-    evidence:
-      photograph:
-        shows: a studio photo in Lin's drawer of a fair-haired woman, stamped "Venus Café, North Szechuen Road"
-        true_cause: Natalia works there as a taxi-dancer
-        does_not_establish: where she lives
-      coworker:
-        shows: the pier's night watchman says a grey-faced stranger asked for "the clerk from the tide night"
-        true_cause: that was Jiang Ahsan
-        does_not_establish: who sent him
-      gambling:
-        shows: a Fortune Hall marker (an IOU chit) in his jacket; his mother never knew
-        true_cause: the 180-yuan debt
-        does_not_establish: that the gang has anything to do with the river
-    trajectory: >-
-      Lin stays hidden until found; on gang_hunt's second fill (Day 3) Cao finds Natalia's name; Jiang finds
-      the room on Day 6 night unless Lin has moved
-    discovered_information: {}
-  wen_abduction:
-    cause: >-
-      GM-ONLY. Wen Xiaodie (26), a laundry worker from Subei with no family in Shanghai but her sister, was
-      taken on Day 2 night by two Brotherhood men with a Society cart after her night shift, drugged and
-      held in the boathouse cellar for the Day 4 tide.
-    state: {xiaodie: drugged; in the boathouse cellar on Pudong until Day 4 23:00}
-    evidence:
-      cart: {shows: a neighbour saw a Water Rescue cart in the lane that night, true_cause: it carried her,
-        does_not_establish: where it went}
-      fortune: {shows: Xiaodie's fortune slip from Master Qiu read "beware the water on the full tide",
-        true_cause: Qiu wrote a common warning; coincidence, does_not_establish: anything}
-    trajectory: given to the water Day 4 23:00 unless the PC intervenes; if saved, she remembers a cellar,
-      a smell of the river, and a grey man's cold hands
-    discovered_information: {}
-  salvaged_bronzes:
-    cause: >-
-      GM-ONLY. Little Six, a Society boatman and Brotherhood member, has been secretly selling small bronzes
-      found in the mud near the offering place to Fan Lusheng's curio shop. They are old offerings of an
-      earlier age — not the bell — carrying the same second script. Sheng does not know.
-    state: {fan: sold two to Whitcombe; one left in his back room, little_six: wants one more sale and to leave for Ningbo}
-    evidence:
-      shop_book: {shows: Fan's book lists "Zhou bronzes; river find; from L.S.", true_cause: Little Six,
-        does_not_establish: which river or where}
-    trajectory: if Sheng learns of the sales, Little Six disappears into the river; Fan never knows why
-    discovered_information: {}
+rights_obligations:
+  rent:
+    type: lodging
+    parties: [pc, auntie_zhou]
+    state: {rent: 8 yuan a month, due: the 1st}
+active_commitments: [rent]
 
 npcs:
   # --- the PC's own people ---
@@ -920,6 +746,187 @@ factions:
     in_disorder: suffers
     discovered_information: {}
 
+active_world_pressures:
+  tide_hunger:
+    name: The spring tides
+    origin: the Brotherhood rings the bell and gives the Old Man a woman at each spring tide
+    state: {current: two offerings already given this year; the next tide is Day 4}
+    actors: [sheng_hanting, jiang_ahsan, brotherhood]
+    trajectory: >-
+      each fed tide the Old Man stirs nearer the surface; the Drowned Kin grow bolder; the waterfront
+      has "good luck" — no boat lost — and odd drownings elsewhere
+    clock:                         # a count of fed tides toward a fixed target, not zone drift (engine §13.5 REUSE)
+      name: hunger
+      segments: 4
+      filled: 0
+      pace: one segment at each spring tide (Day 4, 18, 32, 47) where an offering is given; a tide with
+        no offering fills nothing
+      due: Day 4 23:00
+      on_fill: >-
+        the night of the fourth fed tide the Old Man rises enough to turn the river — a crowded Pudong
+        ferry capsizes, dozens drown, and the Drowned Kin come ashore among the Pudong godowns before
+        dawn; the city calls it a freak wave; the Brotherhood's luck and reach double for a generation
+    discovered_information: {}
+  gang_hunt:
+    name: Abacus Cao's hunt for Lin
+    origin: Lin owes the Fortune Hall 180 yuan and stopped coming to work
+    state: {current: Cao's men watching the widow's lane and the ferry pier}
+    actors: [cao_wenbin, zhang_delin]
+    trajectory: lean on the mother → find the girlfriend → find Lin and beat him → take what the family has
+    clock:
+      name: hunt
+      segments: 3
+      filled: 0
+      pace: every 2 days while Lin is hidden and the debt unpaid
+      due: Day 1 18:00
+      on_fill: Cao's men drag Lin out of Natalia's room and break his hands; the widow's stall is taken for the debt
+    discovered_information: {}
+  pryce_raid:
+    name: Pryce's gang theory
+    origin: three river bodies since summer; Pryce believes they are Green Gang executions
+    state: {current: building a case against the Fortune Hall}
+    actors: [arthur_pryce, zhang_delin, fortune_hall]
+    trajectory: >-
+      Day 10 Pryce raids the Fortune Hall's Settlement-side counting room; the gang suspects an informer
+      and looks for one; Zhang Delin, who sells them police news, panics
+    clock:
+      name: raid
+      segments: 2
+      filled: 0
+      pace: once Day 10 (raid), once Day 16 (the gang's answer)
+      due: Day 10 05:00
+      on_fill: >-
+        the gang decides someone talked; whoever was seen asking questions about the Fortune Hall is
+        "the informer" — possibly the PC — and gets a visit from four men
+    discovered_information: {}
+  professor_digging:
+    name: Whitcombe's curiosity
+    origin: Whitcombe bought two bronzes from Fan and has begun reading the second script on them
+    state: {current: translating at the Astor House hotel}
+    actors: [harlan_whitcombe, fan_lusheng, little_six]
+    trajectory: >-
+      reads further each week (sanity going); by Day 25 he hires a sampan to go to the Pudong mud himself
+      on the Day 32 tide
+    clock:
+      name: digging
+      segments: 3
+      filled: 0
+      pace: every 8 days while he has the bronzes
+      due: Day 8
+      on_fill: on the Day 32 tide Whitcombe goes to the waterfront alone; the Brotherhood takes him; his
+        notes stay in his hotel room
+    discovered_information: {}
+
+locked_case_truths:
+  ninth_tide:
+    cause: >-
+      GM-ONLY. Something vast sleeps in the deep mud off the Pudong bank — the Old Man of the River. In
+      1862 a Ningbo boatman, Sheng Hanting's grandfather, dredged up a bronze bell from that mud and rang
+      it on a spring-tide night; the river answered and his boats never sank again. He learned the price:
+      a woman given to the water at each spring tide, as the river-god bride stories said. The family
+      became rich chandlers. The rite passed father to son with the bell. Those who handle the offerings
+      for years are changed into the Drowned Kin.
+    prior_events:
+      - Sheng Hanting (52) took over the rite in 1909. He founded the Water Rescue Society branch in
+        1911; it genuinely recovers and buries drowned bodies, and also lets his men move freely along
+        the waterfront at night with carts and boats.
+      - He kept the offerings few (some years none) until 1925, when two of his ships were lost; he
+        believes the river punished him and has fed every spring tide since spring 1926.
+      - This year's offerings — two women in the spring and summer, friendless migrants; recorded by the
+        police as drownings. Three other river bodies since summer are ordinary gang killings and one
+        suicide (not his).
+      - The Brotherhood of the Ninth Tide (九潮会) has about 25 members — boatmen and porters who owe
+        Sheng money or believe in He Bo; only five, and Jiang Ahsan, take part in the offerings.
+    state:
+      bell: >-
+        a green bronze bell the size of a rice bowl, two scripts on it (seal-script Chinese, and a script
+        no human made); kept in the strongroom under Sheng's chandlery on the Pudong waterfront between
+        tides; rung at the water stairs behind the Society's boathouse on tide nights
+      rite: >-
+        the woman is drugged, carried down the boathouse water stairs at 23:00, rowed out on a sampan
+        with Sheng, Jiang and two oarsmen; the bell is rung nine times; she is given to the water
+      how_it_ends: >-
+        without the bell the rite cannot be done — the Old Man sinks back into a generation's sleep
+        (the bell broken, melted, or dropped into the deep channel away from the mud); killing Sheng
+        alone does not end it — Jiang will take the bell and go on
+    evidence:
+      society_carts:
+        shows: Water Rescue Society carts and men out at night in odd places, including where Wen Xiaodie vanished
+        true_cause: the Society moves offerings as well as bodies
+        does_not_establish: that every Society man is involved (most are honest workers)
+      gill_marks:
+        shows: a recovered body (the summer offering) has slit-like marks behind the ears
+        true_cause: the Drowned Kin's touch during the offering
+        does_not_establish: what made them; a coroner calls them eel bites
+      lin_account:
+        shows: Lin's story of a bound woman; a ringing bell, and "a back rising out of the water like a hill"
+        true_cause: he saw the summer tide offering and a glimpse of the Old Man
+        does_not_establish: who led it — he saw lanterns and a boat, not faces
+      bell_scripts:
+        shows: the seal script reads, in part, "ring to call the Lord of the River; the bride goes down"
+        true_cause: the other script is the real working; reading it costs sanity and gives mythos_knowledge
+        does_not_establish: how to stop it (Qiu's lore and the professor's notes each hold half)
+      chandlery_strongroom:
+        shows: a locked iron door under Sheng's shop, wet steps going down
+        true_cause: where the bell is kept between tides
+        does_not_establish: anything to the police without the bell in hand
+    trajectory: >-
+      the tides run as in tide_hunger; Sheng hunts for Lin (the witness) through Jiang from Day 2; if the
+      PC becomes a threat Sheng first tries money, then Yuhua (he knows their history), then Jiang at night
+    discovered_information: {}
+  lin_disappearance:
+    cause: >-
+      GM-ONLY. Lin Zhiyuan owed the Fortune Hall 180 yuan from cards and was due to pay last Friday. On the
+      summer spring tide he stayed late at the pier drinking with a friend and saw the offering from the
+      ferry pontoon. He told his friend, who laughed. Last Thursday a stranger (Jiang) came to the pier
+      asking which clerk had been there on the tide night. Frightened by both, Lin went to his girlfriend's
+      room in Hongkew and has not come out.
+    state: {lin: hiding in Natalia Orlova's room above a Hongkew noodle shop; drinking; sleeping badly}
+    evidence:
+      photograph:
+        shows: a studio photo in Lin's drawer of a fair-haired woman, stamped "Venus Café, North Szechuen Road"
+        true_cause: Natalia works there as a taxi-dancer
+        does_not_establish: where she lives
+      coworker:
+        shows: the pier's night watchman says a grey-faced stranger asked for "the clerk from the tide night"
+        true_cause: that was Jiang Ahsan
+        does_not_establish: who sent him
+      gambling:
+        shows: a Fortune Hall marker (an IOU chit) in his jacket; his mother never knew
+        true_cause: the 180-yuan debt
+        does_not_establish: that the gang has anything to do with the river
+    trajectory: >-
+      Lin stays hidden until found; on gang_hunt's second fill (Day 3) Cao finds Natalia's name; Jiang finds
+      the room on Day 6 night unless Lin has moved
+    discovered_information: {}
+  wen_abduction:
+    cause: >-
+      GM-ONLY. Wen Xiaodie (26), a laundry worker from Subei with no family in Shanghai but her sister, was
+      taken on Day 2 night by two Brotherhood men with a Society cart after her night shift, drugged and
+      held in the boathouse cellar for the Day 4 tide.
+    state: {xiaodie: drugged; in the boathouse cellar on Pudong until Day 4 23:00}
+    evidence:
+      cart: {shows: a neighbour saw a Water Rescue cart in the lane that night, true_cause: it carried her,
+        does_not_establish: where it went}
+      fortune: {shows: Xiaodie's fortune slip from Master Qiu read "beware the water on the full tide",
+        true_cause: Qiu wrote a common warning; coincidence, does_not_establish: anything}
+    trajectory: given to the water Day 4 23:00 unless the PC intervenes; if saved, she remembers a cellar,
+      a smell of the river, and a grey man's cold hands
+    discovered_information: {}
+  salvaged_bronzes:
+    cause: >-
+      GM-ONLY. Little Six, a Society boatman and Brotherhood member, has been secretly selling small bronzes
+      found in the mud near the offering place to Fan Lusheng's curio shop. They are old offerings of an
+      earlier age — not the bell — carrying the same second script. Sheng does not know.
+    state: {fan: sold two to Whitcombe; one left in his back room, little_six: wants one more sale and to leave for Ningbo}
+    evidence:
+      shop_book: {shows: Fan's book lists "Zhou bronzes; river find; from L.S.", true_cause: Little Six,
+        does_not_establish: which river or where}
+    trajectory: if Sheng learns of the sales, Little Six disappears into the river; Fan never knows why
+    discovered_information: {}
+
+development_threads: {}
+
 locations:
   pc_office:
     name: the PC's room, upstairs front, Auntie Zhou's shikumen house, Fuzhou Road lane
@@ -1130,13 +1137,6 @@ player:
   item_points:
     rank: working_adult
     basis: a working professional with modest means
-
-rights_obligations:
-  rent:
-    type: lodging
-    parties: [pc, auntie_zhou]
-    state: {rent: 8 yuan a month, due: the 1st}
-active_commitments: [rent]
 
 world_state:
   location: pc_office

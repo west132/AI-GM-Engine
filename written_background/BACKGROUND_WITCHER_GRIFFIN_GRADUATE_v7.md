@@ -1,21 +1,22 @@
-# BACKGROUND — The Witcher: Griffin Graduate (Toussaint) v6.5
+# BACKGROUND — The Witcher: Griffin Graduate (Toussaint) v7
 
-For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, actor plans not yet seen, undiscovered NPC knowledge, hidden faction information and the graduation review's weighing during play. **Blind background:** the person who asked for it plays it without knowing its hidden design; never show or explain the hidden parts, in or out of character.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, actor plans not yet seen, undiscovered NPC knowledge, hidden faction information and the graduation review's weighing during play. **Blind background:** the person who asked for it plays it without knowing its hidden design; never show or explain the hidden parts, in or out of character.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, The Witcher 3 and Blood and Wine, and the real land it is laid on (engine I3) — never a gap to wait on, refuse over, or expect the engine to fill. Unsure what Witcher lore says on a monster, sign or custom → search if a tool exists, never guess.
 
-Design: a young Griffin witcher, just out of training, has up to three years to finish ten real field missions and earn full recognition from a small southern chapter. Toussaint is laid over the real land south and east of Turin: every town, village, river and hill uses its real name, and the ducal city of Beauclair stands where Turin stands. Blood and Wine is over; the duchy is rich, wounded and pretending it is not. The chapter counts only what it can verify, and what it values is not always what the client valued.
+Design: a young Griffin witcher, just out of training, has until [DEADLINE] to finish ten real field missions and earn full recognition from a small southern chapter. Toussaint is laid over the real land south and east of Turin: every town, village, river and hill uses its real name, and the ducal city of Beauclair stands where Turin stands. Blood and Wine is over; the duchy is rich, wounded and pretending it is not. The chapter counts only what it can verify, and what it values is not always what the client valued.
 
 ### Before starting
 
 - Player sets `[UNASSIGNED]` fields: the PC's name and appearance. Gender (male), age (18) and role (Southern Griffin graduate) are fixed by request.
+- `[DEADLINE]` (the compact's length) is not set yet: set it before play.
 - Freeze as Round-0 truth: no clock moves, reveals or belief changes during setup.
 
 ### For players (no spoilers)
 
 Toussaint, early autumn. A year and more has passed since the Beast of Beauclair; the duchess's city has scrubbed its streets, and the vineyards are picking the best harvest in a decade.
 
-You are one of the few new-generation Griffins — witchers made by the gentler Tempered Grasses — and your training at the chapter's old estate in the Cellarengo hills is done. What you are not yet is a full Griffin. The chapter's rule is old and simple: ten real missions, out in the world, for real clients, inside three years. The chapter's recorder writes down every one you bring back — if you bring back proof. Do more than ten, do them better, and the chapter will remember it when you stand for review.
+You are one of the few new-generation Griffins — witchers made by the gentler Tempered Grasses — and your training at the chapter's old estate in the Cellarengo hills is done. What you are not yet is a full Griffin. The chapter's rule is old and simple: ten real missions worthy of a graduate, out in the world, for real clients, inside the time the compact allows. The chapter's recorder writes down every one you bring back — if you bring back proof. Do more than ten, do them better, and the chapter will remember it when you stand for review.
 
 The roads are busy with harvest carts. Every village has a notice board, every vintner a problem, and every problem a price.
 
@@ -24,7 +25,7 @@ The roads are busy with harvest carts. Every village has a notice board, every v
 ```text
 SPINE    one big quest: the graduation (quests.main_graduation); every mission the PC
   takes is a thread on it; the PC chooses work, route, pace and how many
-TIME     three years from Round 0 (day 1095); between jobs, routine continuation runs
+TIME     [DEADLINE] from Round 0; between jobs, routine continuation runs
   the days (engine §2); harvest, winter, spring roads and festivals change what
   work exists; nothing waits for the PC
 MAP      the real land south and east of Turin, real names, real distances (below);
@@ -32,12 +33,20 @@ MAP      the real land south and east of Turin, real names, real distances (belo
 COUNT    a mission counts only once the chapter accepts it (rights_obligations.
   graduation_compact); acceptance needs the work done and proof the recorder can
   check; what the client thought of it is one input, never the whole
-REVIEW   held when the PC asks after 10 accepted missions, or at day 1095 whatever the
+REVIEW   held when the PC asks after 10 accepted missions, or at [DEADLINE] whatever the
   count; the chapter council decides from the record and from its own interests
   (factions.griffin_chapter drives) — never from a GM verdict on the PC (engine §9
   GRADE); the weighing stays hidden until the review is played
 WITCHER  monsters follow Witcher lore: kinds, weaknesses, habits; contracts are
   bargained; witchers are rare, needed and distrusted in equal measure
+WORK     postings come from monsters and curses already in each zone, inside its band;
+  the board is as full as the land's trouble, the season and rival hunters make it
+  (engine §13.1 WORK SOURCE); a job never grows harder because time has passed
+  · a monster above a graduate is the chapter's masters' work: reported to the
+  chapter, refused, or taken with a master; some jobs need two or more witchers
+  (cohort-mates, a master), and say so in the posting
+SUPPLY   item points come back at the chapter estate (Abelard's stores, to max) or
+  by buying supplies in a town (item_point_price); never by sleeping (engine §D)
 TONE     Blood and Wine's light: sun, wine, courtesy, knights errant, and under it
   money, class, old curses and people who lie to their witcher
 ```
@@ -86,6 +95,7 @@ requested:
   - A new cast generated from the idea, not the v2.1 people.
   - Places use the real names of the map south and east of Turin.
   - The PC is a male Southern Griffin graduate, 18.
+  - "(Dec 7, after the first run) Three years is too long; the length is set once the posting, downtime and band rules are tried ([DEADLINE] marks it). Only missions near the PC's level count. Shared work and work passed to an old witcher go on the record when both sides agree. Monsters above the graduates are the old witchers' work; some jobs need more than one witcher. Item points come back by gold or at a place that supplies the PC, never by resting. Zone bands raised; the duchy to 17. Jobs never grow harder over time."
 design_logic:
   mystery: {rolled_n: 8, picked: [M1, M3, M4, M5, M6, M7, M8, M9], weighted: [M3, M4]}
   spine_topic: "rolled 1 of 4 generated topics — a rule: the chapter counts only what it can verify"
@@ -125,6 +135,7 @@ setting_anchors:
     - The harvest season is rich work and rich pay; winter is lean; spring brings floods and travellers.
   economy_model: "Toussaint as Blood and Wine prices it: wealthy duchy, crowns, witcher contracts in the hundreds; everyday prices as listed (engine §15 PRICES)"
   tool_prices: standard
+  item_point_price: 10            # crowns per item point bought back in a town (engine §D)
   law_and_social_structure:
     - The duchess's law, held by the watch in towns and by reeves and estate lords outside; nobles and knights get the benefit of the doubt, nonhumans and witchers do not.
     - A witcher may not be paid for killing people; a witcher who kills a person answers to the law like anyone.
@@ -188,7 +199,7 @@ narrative_theme:
 
 ```yaml
 premise: "A newly trained Southern Griffin witcher, 18, leaves the chapter's estate below Cellarengo to find ten real missions in post-Beast Toussaint, laid over the real land south and east of Turin."
-question: "What kind of witcher does he become in three years — and does the chapter that made him still stand for him when he is done?"
+question: "What kind of witcher does he become before the review — and does the chapter that made him still stand for him when he is done?"
 storylines:
   graduation:
     kind: main
@@ -200,7 +211,7 @@ storylines:
     refs: [active_world_pressures.vellori_review, npcs.lady_gisele, npcs.doctor_falque, factions.house_vellori]
   cohort:
     kind: ordinary_life
-    line: "The PC's two cohort-mates are on the same three-year road, each with their own way of walking it."
+    line: "The PC's two cohort-mates are on the same road to review, each with their own way of walking it."
     refs: [npcs.leonie_arcand, npcs.tibault_vasse]
   poirino_ponds:
     kind: wrongdoer
@@ -232,11 +243,11 @@ quests:
     type: CHAIN
     role: MAIN
     spine:
-      question: "Does the PC earn full Griffin recognition — and on what terms — before day 1095?"
+      question: "Does the PC earn full Griffin recognition — and on what terms — before [DEADLINE]?"
       stake_hooks: {griffin_graduate: "his name on the chapter's wall, his own medallion by right, and whatever the chapter will give a graduate it is proud of; failing means the chapter decides what he is"}
-      pressure: "the three-year calendar; the season's work coming and going; other hunters (knights errant, a false witcher, his own cohort) taking the jobs he does not; House Vellori's review deciding what the chapter can afford to give"
+      pressure: "the compact's calendar ([DEADLINE]); the season's work coming and going; other hunters (knights errant, a false witcher, his own cohort) taking the jobs he does not; House Vellori's review deciding what the chapter can afford to give"
       end: "the graduation review (ending_conditions core): the council's decision and the reward it grants"
-    hook: "Ten real missions in three years, with proof the recorder accepts. More, and better, will be remembered at your review."
+    hook: "Ten real missions of a graduate's weight before [DEADLINE], with proof the recorder accepts. More, and better, will be remembered at your review."
     status: active
     objective: "10 or more missions accepted by the chapter, then the review"
     children: "each mission the PC takes is its own SHORT or LONG child quest, created when he accepts the work (engine §14.2); a mission counts for the compact only once the chapter accepts it"
@@ -288,222 +299,23 @@ quests:
     status: blocked
     trigger: "the PC reads a board at Chieri or Beauclair's Contract Office, or passes through the Chieri hills"
     level: 5
-
-development_threads:
-  full_griffin: {direction: "become a full Griffin, recognised by the chapter", origin: "training completed; provisional status", state: "0 accepted missions", status: active}
 ```
-
-### Pressures
-
 ```yaml
-active_world_pressures:
-  vellori_review:
-    name: House Vellori's review of the compact
-    origin: "Lady Gisèle de Vellori became head of the house when her uncle died in the Beast's killings; she finds the compact's cost large and its returns unmeasured"
-    state: {stage: gathering, note: "she has asked Doctor Falque for a report on the new graduates' field results by the end of the second year"}
-    actors: [npcs.lady_gisele, npcs.doctor_falque, npcs.master_severac]
-    trajectory: "a decision near day 700: keep, cut or end the House's funding of the chapter"
-    clock: {segments: 6, filled: 0, pace: "every 2 months while the House audit runs", due: "Day 60", on_fill: "Lady Gisèle decides the compact: kept in full if the graduates' recorded field results and Falque's data show the program works; cut by half if mixed; ended if poor or unmeasured — read from the record, settled, never rolled", stages: {early: 3, late: 3}, signs: {early: "Vellori clerks at the chapter counting stores; Falque asking graduates for field samples", late: "the chapter's council meeting behind closed doors; Severac riding to Beauclair often"}}
-    discovered_information: {}
-  poirino_drowners:
-    name: The drowners' nest in the Poirino ponds
-    origin: "Gaspard Ruffin's new mill dam (built last spring) backed the Rio Stellone into three old abandoned peschiere south of Poirino; standing, rotting water and a drowned body drew drowners and they bred"
-    state: {nest: "about 8 drowners and a growing brood in the flooded peschiere south of Poirino", note: "they hunt at dusk along the banks"}
-    actors: [npcs.gaspard_ruffin]
-    trajectory: "the nest grows and spreads to the next ponds while the dam stands"
-    track:
-      poirino_plateau:
-        layer: surface
-        direction: destabilising
-        pace: "every 2 weeks while the dam stands and the nest is uncleared"
-        due: "Day 14"
-        on_step: {"-1": "a third person is taken at dusk; the reeve doubles the contract and talks of draining the ponds", "-2": "the ponds near Villanova are taken over; carters stop using the Poirino road at dusk; a water hag joins the nest"}
-    discovered_information: {}
-  moncalieri_feeding:
-    name: The feeding in Moncalieri's lower town
-    origin: "an ekimmara that came to Beauclair in the chaos of Dettlaff's attack hid in Moncalieri's riverside ossuary when the city emptied of vampires; it feeds lightly, rarely kills, and is getting bolder"
-    state: {victims: "eleven fed on since spring, two dead; the watch calls it a sweating fever"}
-    actors: [npcs.the_ekimmara, npcs.mastro_paride, npcs.watch_sergeant_dora]
-    trajectory: "it feeds more often as winter shortens the nights' cover less; a death in a known family makes the watch call for the duchess's knights"
-    track:
-      moncalieri_lower_town:
-        layer: undercurrent
-        direction: destabilising
-        pace: "every 10 days while it feeds"
-        due: "Day 10"
-        on_step: {"-2": "a watchman's daughter dies; the duchess's knights are sent to burn the 'fever houses'; the ekimmara moves deeper into the ossuary", "-3": "it takes two in a night and is seen; panic in the lower town; it flees upriver toward La Loggia's gravel pits"}
-    discovered_information: {}
-  chieri_feud:
-    name: The Riva–Andezeno feud
-    origin: "the blighted slope sits on the boundary between Lord Cortazzone's Riva estate and Dame Isaure's Andezeno estate; each believes the other is to blame"
-    state: {stage: "accusations", note: "Cortazzone believes Andezeno salted his slope; Isaure believes Cortazzone plans to claim her slope as 'cleansing'"}
-    actors: [npcs.lord_cortazzone, npcs.dame_isaure, npcs.steward_fulvio]
-    trajectory: "accusations → a cut road and seized carts → a duel between knights or a lawsuit at court"
-    clock: {segments: 4, filled: 1, pace: "every 3 weeks while the slope stays blighted or blame stays unsettled", due: "Day 21", on_fill: "the estates take it to the duchess's court; whoever has a witcher's word on their side brings it, and the witcher is summoned to repeat it", stages: {early: 2, late: 2}, signs: {early: "carts turned back at the boundary; estate men drinking in separate taverns", late: "knights calling on both houses; a challenge read in Chieri's square"}}
-    discovered_information: {}
-  false_witcher:
-    name: The false witcher on the plain
-    origin: "Bastien Roux, a deserter with a dyed-eye trick, a stolen Cat medallion and some real sword skill, takes small witcher jobs from Carignano to Vigone, half-finishes them, and buys forged proof from Cesco Valfrè in Carmagnola"
-    state: {jobs: "four taken since summer; two left half-done; villages there now pay witchers half up front and never more"}
-    actors: [npcs.bastien_roux, npcs.cesco_valfre]
-    trajectory: "a half-done job kills someone; witchers' word and prices fall on the whole plain; the chapter's recorder starts doubting attestations from there"
-    clock: {segments: 6, filled: 2, pace: "every month while Roux works the plain", due: "Day 30", on_fill: "a village blames 'the witcher' for a death; the plain's reeves post that no witcher is paid without a reeve's own witness, and Brother Ansel stops accepting plain-village attestations without a second proof", stages: {early: 3, late: 3}, signs: {early: "a village that asks the PC to show his eyes up close; a reeve who mentions 'the other witcher'", late: "a broadsheet about a witcher cheat; children throwing stones at a medallion"}}
-    discovered_information: {}
-```
 
-### Hidden truth at Round 0
-
-Each `cause` and `evidence` entry below is GM truth. What a person, place or object actually shows the PC is stated as `shows:`; it is never the cause itself.
-
-```yaml
-locked_case_truths:
-  poirino_drownings:
-    cause: "Two different things. (A) The drowners' nest in the flooded peschiere is real and took the first victim, a carter's boy, at midsummer. (B) The second 'victim', Matteo Gai, was killed by his brother-in-law Ottavio Brizio with a blow to the head over a debt Ottavio could not repay; Ottavio put the body in the ponds so it would be counted as drowners."
-    prior_events:
-      - "last spring: Gaspard Ruffin dams the Rio Stellone for a new mill; three old peschiere flood"
-      - "midsummer: the carter's boy taken at dusk by the ponds (drowners)"
-      - "late summer: Ottavio owes Matteo 240 crowns borrowed for a failed hemp deal at Carmagnola; Matteo demands it before the harvest"
-      - "late summer: Ottavio kills Matteo in his barn with a mallet and carries him to the ponds at night"
-      - "the reeve posts a drowner contract for 'two lost'"
-    state: {open: true}
-    evidence:
-      matteo_body:
-        shows: "a body recovered from the ponds, gnawed; the skull broken at the back"
-        establishes: "a crushing blow from behind; drowner bites came after death (little bleeding at the bites)"
-        not_established: "who struck him"
-      the_dam:
-        shows: "a new mill dam and three flooded ponds that were dry fishponds in living memory"
-        establishes: "why the water rose and rotted"
-        not_established: "anything about Matteo"
-      nella_gai:
-        shows: "Matteo's widow; says Matteo went out to 'collect what is owed' the night he vanished and never named the debtor"
-        establishes: "Matteo left alive that evening on money business"
-        not_established: "who owed him"
-      ottavio_barn:
-        shows: "a barn with fresh straw over one corner and a mallet washed too clean"
-        establishes: "something was cleaned there"
-        not_established: "on its own, a crime"
-      carmagnola_moneylender:
-        shows: "Ser Lapo, a Carmagnola moneylender, knows Matteo lent Ottavio 240 crowns: he witnessed the note"
-        establishes: "Ottavio owed Matteo"
-        not_established: "the killing"
-      cart_track:
-        shows: "a farm cart's narrow wheel ruts from Ottavio's lane to the ponds' far bank, made on a wet night"
-        establishes: "a cart went to the ponds by the back way"
-        not_established: "what it carried"
-    routes: ["the body (any trained examiner: witcher, physician, Nadine-type healer)", "the widow, then the moneylender in Carmagnola", "Ottavio's barn and the cart track", "the drowners' nest itself shows only one set of remains near it — the boy's"]
-    trajectory: "if no one looks past drowners, the contract is paid as drowners, Ottavio keeps the farm and marries Matteo's widow within the year; if accused without proof, Ottavio swears innocence and the reeve believes the man with land"
-    discovered_information: {}
-  moncalieri_fever:
-    cause: "An ekimmara (lesser vampire) lives in the old riverside ossuary under Moncalieri's lower town since Dettlaff's night. It feeds by night on sleepers and drunks, usually leaving them weak and feverish with two small wounds it closes with its saliva; two died. The 'sweating fever' is its leavings."
-    prior_events:
-      - "Dettlaff's attack on Beauclair: lesser vampires fled the city in every direction; one went upriver to Moncalieri"
-      - "spring: the first 'fever' cases in the lower town"
-      - "summer: two deaths; the watch closes houses and burns bedding"
-      - "Mastro Paride, a charm-seller, begins selling 'fever wards' (garlic, silver wire, a saint's print) at 5 crowns and believes in them"
-    state: {open: true}
-    evidence:
-      the_victims:
-        shows: "pale, feverish people with two small healed marks on the neck or inner arm; they remember nothing or 'a heavy dream'"
-        establishes: "blood taken by a mouth, healed afterwards — a vampire's feeding"
-        not_established: "which kind, or where it lives"
-      ossuary_gate:
-        shows: "the old ossuary gate by the river, locked, but its chain greased and its grille bent outward"
-        establishes: "something goes in and out"
-        not_established: "what"
-      gravedigger_tonio:
-        shows: "old Tonio, the gravedigger, has seen 'a man walking upside down on the ossuary wall' once and drinks so nobody believes him"
-        establishes: "a sighting near the ossuary"
-        not_established: "anything a court would accept"
-      paride_ledger:
-        shows: "Mastro Paride's ledger of ward sales by house; the houses that bought late are the houses hit"
-        establishes: "the feeding moves house to house in the lower town, close to the river"
-        not_established: "Paride's guilt — he is only selling"
-      medallion:
-        shows: "the Griffin medallion trembles faintly at the ossuary gate at night"
-        establishes: "magic or a monster close"
-        not_established: "kind"
-    routes: ["the victims and their marks", "Mastro Paride's ledger", "old Tonio", "the ossuary gate and the medallion at night", "watching the river lanes by night"]
-    trajectory: "see active_world_pressures.moncalieri_feeding"
-    discovered_information: {}
-  stupinigi_kills:
-    cause: "Three independent things. (A) A young chort has moved into the reserve's southern woods from the hills, driven down by the Beast-era hunts; it kills deer, mostly at night, and has trampled a fence. (B) Poachers from Vinovo take deer too and leave carcasses dressed so they look like 'beast kills', hoping the beast takes the blame. (C) Ser Aubert de Montfaucon wants the beast's head for his name and has paid a huntsman's boy to send any witcher to the wrong woods."
-    prior_events:
-      - "late summer: chort comes down; the first trampled fence and torn deer"
-      - "the Vinovo poachers notice and start taking deer under its cover"
-      - "Ser Aubert hears of a 'monster' at Stupinigi and camps at the lodge"
-    state: {open: true}
-    evidence:
-      torn_carcasses: {shows: "deer torn open, horns used, hooves the size of a man's spread hand", establishes: "a big horned beast (chort)", not_established: "that every kill is its"}
-      dressed_carcasses: {shows: "deer with clean knife cuts under the 'claw' marks, offal taken", establishes: "people butchered these", not_established: "who"}
-      the_boy_piero: {shows: "the huntsman's boy, eager to point the way north", establishes: "nothing on its own", not_established: "that he is paid"}
-      tracks_south: {shows: "cloven tracks deep in the soft ground of the southern woods, toward the Sangone", establishes: "where the beast lairs", not_established: ""}
-    routes: ["the carcasses (tracking)", "the southern woods' tracks", "Vinovo's tavern, where venison is cheap this autumn", "Ser Aubert's own talk at the lodge"]
-    trajectory: "if no one kills it, Ser Aubert finds the chort within the month and is badly hurt or killed by it (he fights alone, by the Code); the poachers carry on until a gamekeeper catches one"
-    discovered_information: {}
-  chieri_blight:
-    cause: "(A) An archespore bed has grown in a wet gully on the slope's lower edge; its spores and roots are what kill the vines, spreading uphill each wet week. (B) Separately, Steward Fulvio of Andezeno, without his lady's knowledge, paid two day-labourers to throw salt on Riva's side once in summer, out of a grudge against Cortazzone's steward; the salt marks are real but small. (C) Dame Isaure honestly knows nothing of the salt and fears Cortazzone will use 'the blight' to claim the slope."
-    prior_events:
-      - "spring: wet weather; the archespore bed takes root in the gully"
-      - "summer: Fulvio's salting, one night"
-      - "late summer: dead vines on both sides of the boundary; accusations"
-    state: {open: true}
-    evidence:
-      dead_vines: {shows: "vines dead from the root on both estates, worst near the gully", establishes: "a root killer spreading from below", not_established: "salt"}
-      salt_crust: {shows: "a white crust on one row on Riva's side", establishes: "someone salted that row", not_established: "who; that it caused the wider death"}
-      the_gully: {shows: "a wet gully with pale pods and a sweet rot smell", establishes: "archespores (to a witcher)", not_established: ""}
-      the_labourers: {shows: "two day-labourers in Pessione spending more than a picker earns", establishes: "money from somewhere", not_established: "on their own, the salting"}
-    routes: ["the gully (witcher knowledge)", "the vines' roots", "the salt row, then the labourers in Pessione, then Fulvio", "Dame Isaure herself, if asked plainly"]
-    trajectory: "see active_world_pressures.chieri_feud; the bed spreads to both estates' best slopes by next summer if not burned"
-    discovered_information: {}
-```
-
-### Ending conditions
-
-```yaml
-ending_conditions:
-  core_conditions:
-    - "graduation review: held when the PC asks for it after 10 accepted missions, or at day 1095 whatever the count; the chapter council (Severac, Ferrand, Ansel, Abelard) decides from the record (see GRADUATION below); then continue | extend (engine §14.3, §16.8)"
-  hidden_conditions:
-    - "the chapter loses House Vellori's funding (vellori_review on_fill: ended) — the chapter still holds the review, but what it can give shrinks, and Severac may close the estate's research wing"
-  closed: []
-```
-
-```text
-GRADUATION  hidden GM procedure; never shown as numbers or a score in play
-RECORD      Brother Ansel keeps factions.griffin_chapter.knowledge.facts.mission_record:
-  one line per mission the PC reports: what, where, client, outcome, proof brought,
-  accepted or not and why
-ACCEPT      the recorder accepts a mission when: it was real paid or properly requested
-  witcher work · it reached an end (done, failed honestly, or abandoned for a real
-  reason) · the PC did it himself in the main · proof he can check: a trophy or
-  sample he can identify, a sealed or witnessed client attestation, or a witness he
-  can reach; a forged or unverifiable proof → not accepted (rumour of it reaches the
-  council); a failure done properly is accepted
-WEIGH       at the review each council member weighs the record from their own drives
-  (factions.griffin_chapter, npcs.*): Severac — the chapter's standing and
-  independence; Ferrand — skill, judgement, Sign craft; Ansel — honest records and
-  proof; Abelard — cost, gear, risk to the chapter; read, never rolled; each mission
-  counts by: real danger against the PC's level then · how it ended · what it left
-  (people alive, a curse lifted, a nest cleared, a harm made) · what it did for the
-  chapter's name in Toussaint · what Vellori gained (samples, field data to Falque)
-  · more missions widen the record, never replace quality
-DECIDE      the council's view → one band:
-  not yet (under 10, or a record the council will not sign) → the council decides
-    from its interests: a fourth provisional year, a reduced recognition (journeyman
-    of the chapter, no school rights), or release from the chapter
-  recognised → full Griffin: medallion by right, chapter lodging and library, the
-    right to take students later
-  commended → as recognised + a chapter-forged Griffin armour set (T2) + Vellori
-    laboratory access for alchemy
-  distinguished → as commended + a chapter-forged silver sword (T2) + a standing
-    Vellori retainer (paid field work, about 300 crowns a season) + the title
-    Fellow of the Chapter
-  exceptional → as distinguished + one piece of the old enhanced Griffin set (T3)
-    from the chapter's vault + Severac's letter to the duchess (an audience; a
-    knight errant may ask the PC to ride with him)
-  Vellori's funding (vellori_review) caps the gear and the retainer: cut → T2 gear only,
-    no retainer; ended → recognition and title only
+rights_obligations:
+  graduation_compact:
+    type: contract
+    parties: [pc, griffin_chapter]
+    state: {terms: "the PC holds provisional status, chapter lodging when at the estate, and library use; he owes 10 missions the chapter accepts within [DEADLINE], each reported to Brother Ansel with proof; the review is held at his request after 10, or at day 1095; the council decides", status: "active", due: "[DEADLINE]"}
+  atlas_loan:
+    type: loan
+    parties: [pc, griffin_chapter]
+    state: {terms: "Brother Ansel's field atlas, to be returned at the review", status: open, due: "at the review"}
+  gear_issue:
+    type: duty
+    parties: [pc, griffin_chapter]
+    state: {terms: "the provisional medallion stays chapter property until recognition; field gear is his own", status: open, due: "at the review"}
+active_commitments: [graduation_compact, atlas_loan, gear_issue]
 ```
 
 ## C. People
@@ -879,6 +691,176 @@ factions:
       ducal_guard: {commander: the guard's captain, units: {palace_guard: {role: heavy_foot, tier: T2, source: standing, count: 300, condition: steady, marks: 0}, knights: {role: heavy_horse, tier: T3, source: sworn, count: 60, condition: steady, marks: 0}}, supply: {tracking: usage_die, usage_die: d12}, position: Beauclair, orders: "hold the city"}
 ```
 
+### Pressures
+
+```yaml
+active_world_pressures:
+  vellori_review:
+    name: House Vellori's review of the compact
+    origin: "Lady Gisèle de Vellori became head of the house when her uncle died in the Beast's killings; she finds the compact's cost large and its returns unmeasured"
+    state: {stage: gathering, note: "she has asked Doctor Falque for a report on the new graduates' field results by the end of the second year"}
+    actors: [npcs.lady_gisele, npcs.doctor_falque, npcs.master_severac]
+    trajectory: "a decision near day 700: keep, cut or end the House's funding of the chapter"
+    clock: {segments: 6, filled: 0, pace: "every 2 months while the House audit runs", due: "Day 60", on_fill: "Lady Gisèle decides the compact: kept in full if the graduates' recorded field results and Falque's data show the program works; cut by half if mixed; ended if poor or unmeasured — read from the record, settled, never rolled", stages: {early: 3, late: 3}, signs: {early: "Vellori clerks at the chapter counting stores; Falque asking graduates for field samples", late: "the chapter's council meeting behind closed doors; Severac riding to Beauclair often"}}
+    discovered_information: {}
+  poirino_drowners:
+    name: The drowners' nest in the Poirino ponds
+    origin: "Gaspard Ruffin's new mill dam (built last spring) backed the Rio Stellone into three old abandoned peschiere south of Poirino; standing, rotting water and a drowned body drew drowners and they bred"
+    state: {nest: "about 8 drowners and a growing brood in the flooded peschiere south of Poirino", note: "they hunt at dusk along the banks"}
+    actors: [npcs.gaspard_ruffin]
+    trajectory: "the nest grows and spreads to the next ponds while the dam stands"
+    track:
+      poirino_plateau:
+        layer: surface
+        direction: destabilising
+        pace: "every 2 weeks while the dam stands and the nest is uncleared"
+        due: "Day 14"
+        on_step: {"-1": "a third person is taken at dusk; the reeve doubles the contract and talks of draining the ponds", "-2": "the ponds near Villanova are taken over; carters stop using the Poirino road at dusk; a water hag joins the nest"}
+    discovered_information: {}
+  moncalieri_feeding:
+    name: The feeding in Moncalieri's lower town
+    origin: "an ekimmara that came to Beauclair in the chaos of Dettlaff's attack hid in Moncalieri's riverside ossuary when the city emptied of vampires; it feeds lightly, rarely kills, and is getting bolder"
+    state: {victims: "eleven fed on since spring, two dead; the watch calls it a sweating fever"}
+    actors: [npcs.the_ekimmara, npcs.mastro_paride, npcs.watch_sergeant_dora]
+    trajectory: "it feeds more often as winter shortens the nights' cover less; a death in a known family makes the watch call for the duchess's knights"
+    track:
+      moncalieri_lower_town:
+        layer: undercurrent
+        direction: destabilising
+        pace: "every 10 days while it feeds"
+        due: "Day 10"
+        on_step: {"-2": "a watchman's daughter dies; the duchess's knights are sent to burn the 'fever houses'; the ekimmara moves deeper into the ossuary", "-3": "it takes two in a night and is seen; panic in the lower town; it flees upriver toward La Loggia's gravel pits"}
+    discovered_information: {}
+  chieri_feud:
+    name: The Riva–Andezeno feud
+    origin: "the blighted slope sits on the boundary between Lord Cortazzone's Riva estate and Dame Isaure's Andezeno estate; each believes the other is to blame"
+    state: {stage: "accusations", note: "Cortazzone believes Andezeno salted his slope; Isaure believes Cortazzone plans to claim her slope as 'cleansing'"}
+    actors: [npcs.lord_cortazzone, npcs.dame_isaure, npcs.steward_fulvio]
+    trajectory: "accusations → a cut road and seized carts → a duel between knights or a lawsuit at court"
+    clock: {segments: 4, filled: 1, pace: "every 3 weeks while the slope stays blighted or blame stays unsettled", due: "Day 21", on_fill: "the estates take it to the duchess's court; whoever has a witcher's word on their side brings it, and the witcher is summoned to repeat it", stages: {early: 2, late: 2}, signs: {early: "carts turned back at the boundary; estate men drinking in separate taverns", late: "knights calling on both houses; a challenge read in Chieri's square"}}
+    discovered_information: {}
+  false_witcher:
+    name: The false witcher on the plain
+    origin: "Bastien Roux, a deserter with a dyed-eye trick, a stolen Cat medallion and some real sword skill, takes small witcher jobs from Carignano to Vigone, half-finishes them, and buys forged proof from Cesco Valfrè in Carmagnola"
+    state: {jobs: "four taken since summer; two left half-done; villages there now pay witchers half up front and never more"}
+    actors: [npcs.bastien_roux, npcs.cesco_valfre]
+    trajectory: "a half-done job kills someone; witchers' word and prices fall on the whole plain; the chapter's recorder starts doubting attestations from there"
+    clock: {segments: 6, filled: 2, pace: "every month while Roux works the plain", due: "Day 30", on_fill: "a village blames 'the witcher' for a death; the plain's reeves post that no witcher is paid without a reeve's own witness, and Brother Ansel stops accepting plain-village attestations without a second proof", stages: {early: 3, late: 3}, signs: {early: "a village that asks the PC to show his eyes up close; a reeve who mentions 'the other witcher'", late: "a broadsheet about a witcher cheat; children throwing stones at a medallion"}}
+    discovered_information: {}
+```
+
+### Hidden truth at Round 0
+
+Each `cause` and `evidence` entry below is GM truth. What a person, place or object actually shows the PC is stated as `shows:`; it is never the cause itself.
+
+```yaml
+locked_case_truths:
+  poirino_drownings:
+    cause: "Two different things. (A) The drowners' nest in the flooded peschiere is real and took the first victim, a carter's boy, at midsummer. (B) The second 'victim', Matteo Gai, was killed by his brother-in-law Ottavio Brizio with a blow to the head over a debt Ottavio could not repay; Ottavio put the body in the ponds so it would be counted as drowners."
+    prior_events:
+      - "last spring: Gaspard Ruffin dams the Rio Stellone for a new mill; three old peschiere flood"
+      - "midsummer: the carter's boy taken at dusk by the ponds (drowners)"
+      - "late summer: Ottavio owes Matteo 240 crowns borrowed for a failed hemp deal at Carmagnola; Matteo demands it before the harvest"
+      - "late summer: Ottavio kills Matteo in his barn with a mallet and carries him to the ponds at night"
+      - "the reeve posts a drowner contract for 'two lost'"
+    state: {open: true}
+    evidence:
+      matteo_body:
+        shows: "a body recovered from the ponds, gnawed; the skull broken at the back"
+        establishes: "a crushing blow from behind; drowner bites came after death (little bleeding at the bites)"
+        not_established: "who struck him"
+      the_dam:
+        shows: "a new mill dam and three flooded ponds that were dry fishponds in living memory"
+        establishes: "why the water rose and rotted"
+        not_established: "anything about Matteo"
+      nella_gai:
+        shows: "Matteo's widow; says Matteo went out to 'collect what is owed' the night he vanished and never named the debtor"
+        establishes: "Matteo left alive that evening on money business"
+        not_established: "who owed him"
+      ottavio_barn:
+        shows: "a barn with fresh straw over one corner and a mallet washed too clean"
+        establishes: "something was cleaned there"
+        not_established: "on its own, a crime"
+      carmagnola_moneylender:
+        shows: "Ser Lapo, a Carmagnola moneylender, knows Matteo lent Ottavio 240 crowns: he witnessed the note"
+        establishes: "Ottavio owed Matteo"
+        not_established: "the killing"
+      cart_track:
+        shows: "a farm cart's narrow wheel ruts from Ottavio's lane to the ponds' far bank, made on a wet night"
+        establishes: "a cart went to the ponds by the back way"
+        not_established: "what it carried"
+    routes: ["the body (any trained examiner: witcher, physician, Nadine-type healer)", "the widow, then the moneylender in Carmagnola", "Ottavio's barn and the cart track", "the drowners' nest itself shows only one set of remains near it — the boy's"]
+    trajectory: "if no one looks past drowners, the contract is paid as drowners, Ottavio keeps the farm and marries Matteo's widow within the year; if accused without proof, Ottavio swears innocence and the reeve believes the man with land"
+    discovered_information: {}
+  moncalieri_fever:
+    cause: "An ekimmara (lesser vampire) lives in the old riverside ossuary under Moncalieri's lower town since Dettlaff's night. It feeds by night on sleepers and drunks, usually leaving them weak and feverish with two small wounds it closes with its saliva; two died. The 'sweating fever' is its leavings."
+    prior_events:
+      - "Dettlaff's attack on Beauclair: lesser vampires fled the city in every direction; one went upriver to Moncalieri"
+      - "spring: the first 'fever' cases in the lower town"
+      - "summer: two deaths; the watch closes houses and burns bedding"
+      - "Mastro Paride, a charm-seller, begins selling 'fever wards' (garlic, silver wire, a saint's print) at 5 crowns and believes in them"
+    state: {open: true}
+    evidence:
+      the_victims:
+        shows: "pale, feverish people with two small healed marks on the neck or inner arm; they remember nothing or 'a heavy dream'"
+        establishes: "blood taken by a mouth, healed afterwards — a vampire's feeding"
+        not_established: "which kind, or where it lives"
+      ossuary_gate:
+        shows: "the old ossuary gate by the river, locked, but its chain greased and its grille bent outward"
+        establishes: "something goes in and out"
+        not_established: "what"
+      gravedigger_tonio:
+        shows: "old Tonio, the gravedigger, has seen 'a man walking upside down on the ossuary wall' once and drinks so nobody believes him"
+        establishes: "a sighting near the ossuary"
+        not_established: "anything a court would accept"
+      paride_ledger:
+        shows: "Mastro Paride's ledger of ward sales by house; the houses that bought late are the houses hit"
+        establishes: "the feeding moves house to house in the lower town, close to the river"
+        not_established: "Paride's guilt — he is only selling"
+      medallion:
+        shows: "the Griffin medallion trembles faintly at the ossuary gate at night"
+        establishes: "magic or a monster close"
+        not_established: "kind"
+    routes: ["the victims and their marks", "Mastro Paride's ledger", "old Tonio", "the ossuary gate and the medallion at night", "watching the river lanes by night"]
+    trajectory: "see active_world_pressures.moncalieri_feeding"
+    discovered_information: {}
+  stupinigi_kills:
+    cause: "Three independent things. (A) A young chort has moved into the reserve's southern woods from the hills, driven down by the Beast-era hunts; it kills deer, mostly at night, and has trampled a fence. (B) Poachers from Vinovo take deer too and leave carcasses dressed so they look like 'beast kills', hoping the beast takes the blame. (C) Ser Aubert de Montfaucon wants the beast's head for his name and has paid a huntsman's boy to send any witcher to the wrong woods."
+    prior_events:
+      - "late summer: chort comes down; the first trampled fence and torn deer"
+      - "the Vinovo poachers notice and start taking deer under its cover"
+      - "Ser Aubert hears of a 'monster' at Stupinigi and camps at the lodge"
+    state: {open: true}
+    evidence:
+      torn_carcasses: {shows: "deer torn open, horns used, hooves the size of a man's spread hand", establishes: "a big horned beast (chort)", not_established: "that every kill is its"}
+      dressed_carcasses: {shows: "deer with clean knife cuts under the 'claw' marks, offal taken", establishes: "people butchered these", not_established: "who"}
+      the_boy_piero: {shows: "the huntsman's boy, eager to point the way north", establishes: "nothing on its own", not_established: "that he is paid"}
+      tracks_south: {shows: "cloven tracks deep in the soft ground of the southern woods, toward the Sangone", establishes: "where the beast lairs", not_established: ""}
+    routes: ["the carcasses (tracking)", "the southern woods' tracks", "Vinovo's tavern, where venison is cheap this autumn", "Ser Aubert's own talk at the lodge"]
+    trajectory: "if no one kills it, Ser Aubert finds the chort within the month and is badly hurt or killed by it (he fights alone, by the Code); the poachers carry on until a gamekeeper catches one"
+    discovered_information: {}
+  chieri_blight:
+    cause: "(A) An archespore bed has grown in a wet gully on the slope's lower edge; its spores and roots are what kill the vines, spreading uphill each wet week. (B) Separately, Steward Fulvio of Andezeno, without his lady's knowledge, paid two day-labourers to throw salt on Riva's side once in summer, out of a grudge against Cortazzone's steward; the salt marks are real but small. (C) Dame Isaure honestly knows nothing of the salt and fears Cortazzone will use 'the blight' to claim the slope."
+    prior_events:
+      - "spring: wet weather; the archespore bed takes root in the gully"
+      - "summer: Fulvio's salting, one night"
+      - "late summer: dead vines on both sides of the boundary; accusations"
+    state: {open: true}
+    evidence:
+      dead_vines: {shows: "vines dead from the root on both estates, worst near the gully", establishes: "a root killer spreading from below", not_established: "salt"}
+      salt_crust: {shows: "a white crust on one row on Riva's side", establishes: "someone salted that row", not_established: "who; that it caused the wider death"}
+      the_gully: {shows: "a wet gully with pale pods and a sweet rot smell", establishes: "archespores (to a witcher)", not_established: ""}
+      the_labourers: {shows: "two day-labourers in Pessione spending more than a picker earns", establishes: "money from somewhere", not_established: "on their own, the salting"}
+    routes: ["the gully (witcher knowledge)", "the vines' roots", "the salt row, then the labourers in Pessione, then Fulvio", "Dame Isaure herself, if asked plainly"]
+    trajectory: "see active_world_pressures.chieri_feud; the bed spreads to both estates' best slopes by next summer if not burned"
+    discovered_information: {}
+```
+```yaml
+
+development_threads:
+  full_griffin: {direction: "become a full Griffin, recognised by the chapter", origin: "training completed; provisional status", state: "0 accepted missions", status: active}
+```
+
 ## D. Places
 
 ```yaml
@@ -886,7 +868,7 @@ locations:
   toussaint:
     name: Toussaint (the duchy)
     conditions: {features: [the real land south and east of Turin, river plain, Chieri hills, Poirino plateau, Roero edge]}
-    challenge_band: {min: 2, max: 11, basis: "a rich duchy with monsters in its marshes, hills and ruins, and a few dangerous survivors of the Beast"}
+    challenge_band: {min: 2, max: 17, basis: "a rich duchy with monsters in its marshes, hills and ruins, a few dangerous survivors of the Beast, and the rare old terror that is the chapter's masters' work"}
     surface: {baseline: 1, current: 1, tension: 0}
     realm: {population: T3, civil: T3, holder: ducal_court}
     encounters: {hostile: [bandits on harvest roads, wolves, drowners at dusk by water], ordinary: [harvest carts, knights errant, pilgrims, vintners' men]}
@@ -894,7 +876,7 @@ locations:
     name: Beauclair
     zone: beauclair
     conditions: {features: ["the ducal city on Turin's site, on the Sansretour (the Po)", the Gran'place and Contract Office, the Vellori palazzo, the Silver Salamander inn, river quays, southern suburbs Lingotto, Mirafiori, Saint Rita]}
-    challenge_band: {min: 1, max: 6, basis: "a guarded capital; thieves, cults of fashion, the odd sewer necrophage"}
+    challenge_band: {min: 2, max: 8, basis: "a guarded capital; thieves, cults of fashion, sewer necrophages, the odd curse in a rich house"}
     surface: {baseline: 2, current: 2, tension: 0}
     undercurrent: {baseline: -1, current: -1, tension: 0, sites: [the old sewers, the burned houses from Dettlaff's night], hours: night, nature: "leftovers of the vampires' night: a few hiding things, many nervous people"}
     cover: ducal_court
@@ -903,7 +885,7 @@ locations:
     name: Moncalieri lower town
     zone: moncalieri_lower_town
     conditions: {features: [the duchess's summer castle on the hill above, riverside lanes, the old ossuary by the river, the ferry]}
-    challenge_band: {min: 1, max: 9, basis: "a riverside lower town with a vampire under it"}
+    challenge_band: {min: 2, max: 10, basis: "a riverside lower town with a vampire under it"}
     surface: {baseline: 0, current: -1, tension: 0}
     undercurrent: {baseline: -2, current: -2, tension: 0, sites: [the old ossuary, riverside houses], hours: "night", nature: "the ekimmara's feeding"}
     cover: watch_sergeant_dora
@@ -912,35 +894,35 @@ locations:
     name: Stupinigi reserve
     zone: stupinigi
     conditions: {features: [the ducal hunting lodge, woods and meadows to the Sangone, Nichelino, Candiolo, Vinovo, None on its edges]}
-    challenge_band: {min: 2, max: 8, basis: "a hunting reserve with a chort, wolves and poachers"}
+    challenge_band: {min: 3, max: 10, basis: "a hunting reserve with a chort, wolves and poachers"}
     surface: {baseline: 1, current: 0, tension: 0}
     encounters: {hostile: [wolves, the chort at night in the southern woods], ordinary: [gamekeepers, Ser Aubert on patrol, deer]}
   the_plain:
     name: the river plain (Carignano, Carmagnola, Vigone)
     zone: the_plain
     conditions: {features: [Carmagnola market (Tuesdays), Carignano ferry, gravel pits and side-channels of the Sansretour, hemp and grain farms]}
-    challenge_band: {min: 1, max: 6, basis: "farmland with water monsters and bandits"}
+    challenge_band: {min: 2, max: 8, basis: "farmland with water monsters and bandits"}
     surface: {baseline: 1, current: 0, tension: 0}
     encounters: {hostile: [drowners in the side-channels, bandits on the Carmagnola road, a foglet in the gravel pits], ordinary: [market carts, Bastien Roux's tales, a reeve with a problem]}
   chieri_hills:
     name: the Chieri hills
     zone: chieri_hills
     conditions: {features: [Chieri town (market Saturdays), Riva presso Chieri and Andezeno estates, Pessione, Castelnuovo Don Bosco, Freisa slopes, hill chapels]}
-    challenge_band: {min: 1, max: 6, basis: "vineyard hills; archespores, wraiths at old chapels, estate quarrels"}
+    challenge_band: {min: 2, max: 8, basis: "vineyard hills; archespores, wraiths at old chapels, estate quarrels"}
     surface: {baseline: 1, current: 1, tension: 0}
     encounters: {hostile: [archespore pods in wet gullies, a nekker warren in an old cellar], ordinary: [harvest pickers, estate men, a vintner offering a tasting]}
   poirino_plateau:
     name: the Poirino plateau
     zone: poirino_plateau
     conditions: {features: [Poirino (market Thursdays), Santena, Trofarello, Villanova d'Asti, Valfenera, hundreds of fish ponds (peschiere), Gaspard Ruffin's mill on the Rio Stellone, mist at dusk]}
-    challenge_band: {min: 1, max: 7, basis: "pond country with a growing drowner nest"}
+    challenge_band: {min: 2, max: 9, basis: "pond country with a growing drowner nest"}
     surface: {baseline: 1, current: 0, tension: 0}
     encounters: {hostile: [drowners at dusk by the ponds, a water hag (later)], ordinary: [fish carts, frog catchers, the reeve's men]}
   roero_edge:
     name: the Roero edge
     zone: roero_edge
     conditions: {features: [Pralormo, Cellarengo, Ferrere, Cisterna d'Asti, Montà, Canale, San Damiano d'Asti, Ceresole Alba, sandy ridges, gullies (rocche), chestnut woods]}
-    challenge_band: {min: 1, max: 6, basis: "quiet hill country; arachas and endregas in the gullies, wolves in winter"}
+    challenge_band: {min: 2, max: 8, basis: "quiet hill country; arachas and endregas in the gullies, wolves in winter"}
     surface: {baseline: 2, current: 2, tension: 0}
     encounters: {hostile: [an endrega nest in a rocca, winter wolves], ordinary: [chestnut gatherers, Rosalba's cart, the chapter's trainees on a run]}
   chapter_estate:
@@ -949,6 +931,59 @@ locations:
     conditions: {features: [an old vineyard estate in a shallow valley, whitewashed walls, a training yard, small infirmary, library, alchemy room, armoury, kitchen, common hall, stables, the chapter's wall of graduates' names], track: "a cart track to Pralormo and Poirino"}
     challenge_band: {min: 0, max: 1, basis: "the PC's home"}
     encounters: {hostile: [], ordinary: [trainees, Rosalba every second Monday, Falque's monthly visit]}
+```
+
+### Ending conditions
+
+```yaml
+ending_conditions:
+  core_conditions:
+    - "graduation review: held when the PC asks for it after 10 accepted missions, or at [DEADLINE] whatever the count; the chapter council (Severac, Ferrand, Ansel, Abelard) decides from the record (see GRADUATION below); then continue | extend (engine §14.3, §16.8)"
+  hidden_conditions:
+    - "the chapter loses House Vellori's funding (vellori_review on_fill: ended) — the chapter still holds the review, but what it can give shrinks, and Severac may close the estate's research wing"
+  closed: []
+```
+
+```text
+GRADUATION  hidden GM procedure; never shown as numbers or a score in play
+RECORD      Brother Ansel keeps factions.griffin_chapter.knowledge.facts.mission_record:
+  one line per mission the PC reports: what, where, client, outcome, proof brought,
+  accepted or not and why
+ACCEPT      the recorder accepts a mission when: it was real paid or properly requested
+  witcher work · of a graduate's weight: its level no more than 2 below the PC's
+  level when he took it (smaller work still pays and is worth doing, and goes in
+  the record as such, but is not counted) · it reached an end (done, failed
+  honestly, or abandoned for a real reason) · the PC did it himself in the main, or
+  shared it with another witcher (a cohort-mate, a master) and both sides agree it
+  goes on his record; the same for work he passed to a master or did under one ·
+  proof he can check: a trophy or
+  sample he can identify, a sealed or witnessed client attestation, or a witness he
+  can reach; a forged or unverifiable proof → not accepted (rumour of it reaches the
+  council); a failure done properly is accepted
+WEIGH       at the review each council member weighs the record from their own drives
+  (factions.griffin_chapter, npcs.*): Severac — the chapter's standing and
+  independence; Ferrand — skill, judgement, Sign craft; Ansel — honest records and
+  proof; Abelard — cost, gear, risk to the chapter; read, never rolled; each mission
+  counts by: real danger against the PC's level then · how it ended · what it left
+  (people alive, a curse lifted, a nest cleared, a harm made) · what it did for the
+  chapter's name in Toussaint · what Vellori gained (samples, field data to Falque)
+  · more missions widen the record, never replace quality
+DECIDE      the council's view → one band:
+  not yet (under 10, or a record the council will not sign) → the council decides
+    from its interests: a fourth provisional year, a reduced recognition (journeyman
+    of the chapter, no school rights), or release from the chapter
+  recognised → full Griffin: medallion by right, chapter lodging and library, the
+    right to take students later
+  commended → as recognised + a chapter-forged Griffin armour set (T2) + Vellori
+    laboratory access for alchemy
+  distinguished → as commended + a chapter-forged silver sword (T2) + a standing
+    Vellori retainer (paid field work, about 300 crowns a season) + the title
+    Fellow of the Chapter
+  exceptional → as distinguished + one piece of the old enhanced Griffin set (T3)
+    from the chapter's vault + Severac's letter to the duchess (an audience; a
+    knight errant may ask the PC to ride with him)
+  Vellori's funding (vellori_review) caps the gear and the retainer: cut → T2 gear only,
+    no retainer; ended → recognition and title only
 ```
 
 ## E. Player
@@ -969,7 +1004,7 @@ player:
   belongs: [griffin_chapter]
   gender: man
   character: "careful, curious, draws what he sees; prefers controlled Signs to force; practical rather than courtly"
-  status: "provisional graduate; 0 accepted missions; day 0 of the three years"
+  status: "provisional graduate; 0 accepted missions; day 0 of the compact"
   starting_activity: "the morning after graduation week at the chapter estate; Léonie leaves on Day 3, Tibault on Day 5; Rosalba's cart comes on Day 1 with flour, letters and news; the PC is free to go where he likes"
 
   skills:
@@ -1017,25 +1052,10 @@ player:
   fighting_style: []
   knowledge:
     facts:
-      compact: "10 accepted missions within three years (day 1095), with proof Brother Ansel can check; more and better count at the review"
+      compact: "10 accepted missions within [DEADLINE], with proof Brother Ansel can check; only work of a graduate's weight counts, alone or shared with the other side's agreement; more and better count at the review"
       cohort: "Léonie leaves Day 3 for the Asti road; Tibault heads to Beauclair's Contract Office Day 5"
       roads: "the land and distances in the atlas: Beauclair a half-day's ride, Poirino half a day on foot, Chieri a day"
     channels: [Rosalba's cart, notice boards, the Contract Office, letters, the chapter, inns]
-
-rights_obligations:
-  graduation_compact:
-    type: contract
-    parties: [pc, griffin_chapter]
-    state: {terms: "the PC holds provisional status, chapter lodging when at the estate, and library use; he owes 10 missions the chapter accepts within three years (day 1095), each reported to Brother Ansel with proof; the review is held at his request after 10, or at day 1095; the council decides", status: "active", due: "Day 1095"}
-  atlas_loan:
-    type: loan
-    parties: [pc, griffin_chapter]
-    state: {terms: "Brother Ansel's field atlas, to be returned at the review", status: open, due: "at the review"}
-  gear_issue:
-    type: duty
-    parties: [pc, griffin_chapter]
-    state: {terms: "the provisional medallion stays chapter property until recognition; field gear is his own", status: open, due: "at the review"}
-active_commitments: [graduation_compact, atlas_loan, gear_issue]
 ```
 
 ## F. Opening
@@ -1046,7 +1066,7 @@ world_state:
   time:
     season: early autumn (harvest)
     day_index: 0
-    date: "Day 0 of the three years; harvest month"
+    date: "Day 0 of the compact; harvest month"
     clock_minutes: 420
     daypart: morning
     precision: exact
@@ -1065,4 +1085,4 @@ The opening is the morning after graduation week at the estate below Cellarengo.
 
 ---
 
-*End of Background — The Witcher: Griffin Graduate (Toussaint) v6.5*
+*End of Background — The Witcher: Griffin Graduate (Toussaint) v7*

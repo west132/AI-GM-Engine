@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Stateless mechanics helper for NEW ENGINE v6.5: dice, arithmetic, record handling.
+"""Stateless mechanics helper for NEW ENGINE v7: dice, arithmetic, record handling.
 Owns no state and decides nothing (engine §2.3). Commands and options: --help.
 --brief / --lite print the engine §2.2 lines, to be copied into the turn verbatim."""
 from __future__ import annotations
 import argparse, json, math, re, secrets
 
-ENGINE_VERSION = "6.5"
+ENGINE_VERSION = "7"
 _rng = secrets.SystemRandom()
 
 XP_REQ = {
@@ -321,29 +321,33 @@ def do_ask(a):
 
 
 def do_points(a):
-    """Item points (engine §D): spend or refill one pool. The GM decides the cost
-    and whether a spend is valid; this does the arithmetic."""
-    if a.rank is not None:
-        if a.rank not in RANK_MAX:
-            raise InputError(f"rank must be one of {', '.join(RANK_MAX)}")
-        mx = RANK_MAX[a.rank]
-        if a.max is not None and a.max != mx:
-            raise InputError(f"rank {a.rank} sets max {mx}; pass one of --rank or --max")
-    elif a.max is not None:
-        mx = a.max
-    else:
-        raise InputError("pass --rank or --max")
-    if mx < 0:
-        raise InputError("max must be >= 0")
+    """Engine §D item points: spend; refill only by buying supplies (gold) or at a place
+    that supplies the PC — never by resting."""
+    mx = a.max if a.max is not None else RANK_MAX.get((a.rank or "").lower())
+    if mx is None:
+        raise InputError("pass --rank (" + ", ".join(RANK_MAX) + ") or --max")
     cur = mx if a.current is None else a.current
     if not 0 <= cur <= mx:
         raise InputError("current must be 0..max")
-    if (a.spend is None) == (not a.refill):
-        raise InputError("pass exactly one of --spend N or --refill")
-    if a.refill:
-        gain = min(mx // 5, mx - cur)
-        new, line = cur + gain, f"Item points {cur} +{gain} (good rest, max {mx}) → {cur + gain}"
-        out = {"engine_version": ENGINE_VERSION, "refill": gain, "current": new, "max": mx}
+    chosen = [x for x in (a.spend is not None, a.buy is not None, a.supplied) if x]
+    if len(chosen) != 1:
+        raise InputError("pass exactly one of --spend N, --buy N (with --price) or --supplied")
+    label = f" ({a.label})" if a.label else ""
+    if a.supplied:
+        gain = mx - cur
+        line = f"Item points {cur} +{gain} (resupplied{label}) → {mx}"
+        out = {"engine_version": ENGINE_VERSION, "refill": gain, "current": mx, "max": mx,
+               "how": "a place that supplies the PC (engine §D)"}
+    elif a.buy is not None:
+        if a.buy < 0:
+            raise InputError("buy must be >= 0")
+        if a.price is None or a.price < 0:
+            raise InputError("--buy needs --price: money per point (BACKGROUND item_point_price)")
+        gain = min(a.buy, mx - cur)
+        cost = gain * a.price
+        line = f"Item points {cur} +{gain} (bought{label}, cost {cost}) → {cur + gain}"
+        out = {"engine_version": ENGINE_VERSION, "refill": gain, "cost": cost,
+               "current": cur + gain, "max": mx}
     else:
         if a.spend < 0:
             raise InputError("spend must be >= 0")
@@ -353,7 +357,6 @@ def do_points(a):
                    "note": "not enough points: the spend fails and commits nothing (engine §D)"}
             return line if a.brief else out
         new = cur - a.spend
-        label = f" ({a.label})" if a.label else ""
         line = f"Item points {cur} − {a.spend}{label} → {new}"
         out = {"engine_version": ENGINE_VERSION, "spent": a.spend, "current": new, "max": mx}
     return line if a.brief else out
@@ -597,9 +600,6 @@ CAPSULE_OWNERS = {"world_state", "locations", "rights_obligations", "active_comm
                   "continuity_status"}
 FIELD_RECORD_OWNERS = {"npcs", "factions", "quests", "locations", "active_world_pressures",
                        "locked_case_truths", "rights_obligations", "development_threads"}
-# held by the readable save, not the capsule (engine §8.1)
-READABLE_PREFIXES = ("player", "world_state.time", "world_state.location",
-                     "world_state.environment", "enabled_modules", "narrative_theme")
 _CAP_INT = {k: re.compile(r"^\s*" + k + r":\s*(\d+)\s*$", re.M)
             for k in ("save_round", "supersedes_deltas_through")}
 
@@ -615,7 +615,7 @@ def _chain(path):
     for n, line in enumerate(lines, 1):
         m = _HDR.match(line)
         if m:
-            cur = {"round": int(m.group(1)), "entries": [], "line": n}
+            cur = {"round": int(m.group(1)), "entries": [], "line": n, "_note": 0}
             blocks.append(cur)
             continue
         if cur is None:
@@ -627,6 +627,13 @@ def _chain(path):
         if m:
             op, rid, text = m.groups()
             cur["entries"].append((op, rid, text, n)); continue
+        if s.startswith("·") or (line[:1].isspace() and cur.get("_note")
+                                 and len(line) - len(line.lstrip()) > cur["_note"]):
+            # a · note (and its indented continuation lines) is part of the block, not an
+            # entry and not its end
+            cur["_note"] = len(line) - len(line.lstrip()) if s.startswith("·") else cur["_note"]
+            continue
+        cur["_note"] = 0
         if re.match(r"^\s*[+~\-−]\s+\S", line):
             # looks like an entry but its id is malformed (e.g. two ids): keep the block
             # going and report it, so later entries are not silently dropped
@@ -723,38 +730,733 @@ def _same_as_bg(tree, rid, text):
     return _norm(bg) == _norm(text) or (bg is None and text.strip() in ("", "null", "~"))
 
 
+# ---------------------------------------------------------------------------
+# v7 save core: one tree per record, current value first, past values kept
+# (engine §8.1, SAVE_TEMPLATE Part B). GM-Δ lines are path operations applied
+# INTO the record's tree; the capsule is written sectioned by owner, open first.
+# ---------------------------------------------------------------------------
+
+LAYOUT = "v7"
+# owners whose record id is <owner>.<id>.<id> (three segments)
+_DEEP_OWNERS = {"world_state", "continuity_status"}
+# readable (Part A) paths; merge writes Part A from them
+READABLE_PREFIXES = ("player", "world_state.time", "world_state.location",
+                     "world_state.environment", "enabled_modules", "narrative_theme",
+                     "language", "profile", "background_ref", "index")
+# Part A paths that move every round: current value only, no history
+_NO_HISTORY = ("world_state.time", "world_state.location", "world_state.environment",
+               "index")
+# per-round bookkeeping that is not a world event (never material_history)
+_BOOKKEEPING = re.compile(
+    r"^r\d+_(clock|location|money|vitals|note\d*|notes|bolts|carried\w*|"
+    r"alchemy_materials|item_points|resources_\w+|equipment_\w+|condition_\w+|skills_\w+|"
+    r"dues\d*|offscreen|growth\w*|xp|hp|mp)$")
+_GROUPS = {   # owner -> (open label, closed label, extra label)
+    "quests": ("open", "closed"),
+    "rights_obligations": ("open", "closed", "records"),
+    "npcs": ("present", "departed"),
+    "factions": ("present", "departed"),
+    "active_world_pressures": ("running", "resolved"),
+    "locked_case_truths": ("open", "resolved"),
+    "development_threads": ("open", "closed"),
+}
+_SECTION_ORDER = ("quests", "rights_obligations", "npcs", "factions",
+                  "active_world_pressures", "locked_case_truths", "development_threads",
+                  "locations", "ending_conditions", "active_commitments", "world_state",
+                  "continuity_status")
+_GROUP_LABELS = {g for v in _GROUPS.values() for g in v}
+_REF_FIELDS = ("source_ref", "refs", "support_refs", "parent", "linked")
+
+
+def _yaml():
+    try:
+        import yaml
+    except ImportError:
+        raise InputError("the save core needs PyYAML (pip install pyyaml)")
+    return yaml
+
+
+def _base_of(rid):
+    """(record id, path inside the record)."""
+    parts = rid.split(".")
+    n = 3 if parts[0] in _DEEP_OWNERS and len(parts) >= 3 else 2
+    if len(parts) < n:
+        return rid, ""
+    return ".".join(parts[:n]), ".".join(parts[n:])
+
+
+def _parse_value(text):
+    """GM-Δ content → value: a flow mapping or list is parsed, anything else is text."""
+    body = (text or "").strip()
+    if re.fullmatch(r"-?\d+", body):
+        return int(body)
+    if re.fullmatch(r"-?\d+\.\d+", body):
+        return float(body)
+    if body in ("true", "false"):
+        return body == "true"
+    if body.startswith(("{", "[")):
+        try:
+            v = _yaml().safe_load(body)
+            if isinstance(v, (dict, list)):
+                return _mend(v)
+        except Exception:
+            pass
+    return body
+
+
+def _mend(v):
+    """Undo YAML's reading of an unquoted comma in flow text: `{position: the inn,
+    Beauclair, plan: x}` yields key `Beauclair` with no value; it goes back into the
+    value before it."""
+    if isinstance(v, list):
+        return [_mend(x) for x in v]
+    if not isinstance(v, dict):
+        return v
+    out, prev = {}, None
+    for k, x in v.items():
+        if x is None and prev is not None and isinstance(out.get(prev), str) and \
+                re.search(r"[A-Z ]", str(k)):
+            out[prev] = f"{out[prev]}, {k}"
+            continue
+        out[k] = _mend(x)
+        prev = k
+    return out
+
+
+def _flow1(v):
+    if isinstance(v, (dict, list)):
+        return _yaml().safe_dump(v, default_flow_style=True, width=10 ** 9,
+                                 allow_unicode=True, sort_keys=False).strip()
+    return "" if v is None else str(v)
+
+
+def _leaves(v, prefix=""):
+    """Every leaf path of a value: a dict is walked, a list or scalar is one leaf."""
+    if isinstance(v, dict) and v:
+        out = []
+        for k, x in v.items():
+            out += _leaves(x, f"{prefix}.{k}" if prefix else str(k))
+        return out
+    return [prefix]
+
+
+def _get(tree, path):
+    if path == "":
+        return tree
+    node = tree
+    for p in path.split("."):
+        if isinstance(node, dict) and p in node:
+            node = node[p]
+        else:
+            return _MISS
+    return node
+
+
+def _deepcopy(v):
+    return json.loads(json.dumps(v, default=str, ensure_ascii=False))
+
+
+class _Rec:
+    __slots__ = ("value", "since", "at", "was")
+
+    def __init__(self, value=None, since=0):
+        self.value = value if value is not None else {}
+        self.since, self.at, self.was = since, {}, {}
+
+
+class Model:
+    """The world as the save holds it: records (one tree each, with history), retired
+    ids, the readable part (Part A) and its history."""
+
+    def __init__(self):
+        self.recs, self.retired = {}, {}
+        self.readable, self.rhist = {}, {}
+        self.report = {k: [] for k in ("whole_on_field", "plus_on_existing", "tilde_on_missing",
+                                       "unknown_owner", "retire_nothing", "retire_refused",
+                                       "bookkeeping_refused", "scalar_over_map",
+                                       "map_over_scalar", "unreadable", "several_in_one")}
+
+    # -- history-keeping setters ------------------------------------------
+    def _set_leaf(self, rec, path, new, rnd):
+        """Set one leaf; the old value goes to `was` (newest first)."""
+        old = _get(rec.value, path) if path else rec.value
+        if old is not _MISS and old == new:
+            return False
+        if old is not _MISS and old not in (None, "", [], {}):
+            at = rec.at.get(path, rec.since)
+            rec.was.setdefault(path, []).insert(0, f"R{at}: {_flow1(old)}")
+        if path == "":
+            rec.value = new
+        else:
+            parts = path.split(".")
+            node = rec.value
+            for i, p in enumerate(parts[:-1]):
+                nxt = node.get(p) if isinstance(node, dict) else None
+                if not isinstance(nxt, dict):
+                    if nxt not in (None, "", [], {}):
+                        self.report["map_over_scalar"].append(
+                            ".".join(parts[:i + 1]))
+                        nxt = {"text": nxt}
+                    else:
+                        nxt = {}
+                    node[p] = nxt
+                node = nxt
+            node[parts[-1]] = new
+        rec.at[path] = rnd
+        return True
+
+    def _set(self, rec, path, value, rnd, where):
+        """Apply a value at a path inside a record: a map merges leaf by leaf (nothing
+        is dropped), a list item named by id is appended, a scalar replaces."""
+        cur = _get(rec.value, path) if path else rec.value
+        if isinstance(value, dict):
+            if cur is not _MISS and not isinstance(cur, dict) and cur not in (None, "", [], {}):
+                self.report["map_over_scalar"].append(where)
+                self._set_leaf(rec, path, {"text": cur}, rnd)
+            if not value:
+                return
+            for k, v in value.items():
+                self._set(rec, f"{path}.{k}" if path else str(k), v, rnd, where)
+            return
+        if isinstance(cur, dict) and cur and not isinstance(value, dict):
+            self.report["scalar_over_map"].append(where)
+            self._set_leaf(rec, f"{path}.note" if path else "note", value, rnd)
+            return
+        # a path that runs through a list: the item is added to that list
+        parts = path.split(".") if path else []
+        for i in range(len(parts) - 1, 0, -1):
+            parent = _get(rec.value, ".".join(parts[:i]))
+            if isinstance(parent, list):
+                lst = ".".join(parts[:i])
+                if value not in parent:
+                    self._set_leaf(rec, lst, parent + [value], rnd)
+                return
+        self._set_leaf(rec, path, value, rnd)
+
+    # -- operations ---------------------------------------------------------
+    def seed(self, rid, value, since=0):
+        if rid not in self.recs:
+            self.recs[rid] = _Rec(_deepcopy(value) if isinstance(value, (dict, list)) else value,
+                                  since)
+        return self.recs[rid]
+
+    def apply(self, op, rid, text, rnd, bg=None, where="", migrating=False):
+        op = op.replace("−", "-")
+        if any(rid == p or rid.startswith(p + ".") for p in READABLE_PREFIXES):
+            return self._apply_readable(op, rid, text, rnd, where)
+        owner = rid.split(".")[0]
+        if owner not in CAPSULE_OWNERS:
+            self.report["unknown_owner"].append(f"{where} {rid}")
+            return
+        if re.search(r"\s[a-z_]+\.[\w.]+\s*::", text or ""):
+            self.report["several_in_one"].append(f"{where} {rid}")
+        base, path = _base_of(rid)
+        if not migrating and base.startswith("world_state.material_history.") and \
+                _BOOKKEEPING.match(base.split(".")[2]) and base not in self.recs:
+            self.report["bookkeeping_refused"].append(f"{where} {rid}")
+            return
+        if op == "-":
+            return self._retire(base, path, text, rnd, bg, where)
+        value = _parse_value(text)
+        rec = self.recs.get(base)
+        if rec is None:
+            bgv = _bg_get(bg, base) if bg is not None else _MISS
+            if bgv is not _MISS:
+                rec = self.seed(base, bgv, 0)
+            else:
+                if op == "~" and path == "":
+                    self.report["tilde_on_missing"].append(f"{where} {rid}")
+                rec = self.seed(base, {} if path else None, rnd)
+                if path == "":
+                    rec.value = value if not isinstance(value, dict) else {}
+                    if not isinstance(value, dict):
+                        rec.since = rnd
+                        return
+        elif op == "+" and path == "" and rec.value not in (None, "", {}, []):
+            self.report["plus_on_existing"].append(f"{where} {rid}")
+        if path == "" and isinstance(rec.value, dict) and rec.value and not isinstance(value, dict):
+            self.report["whole_on_field"].append(f"{where} {rid}")
+        self._set(rec, path, value, rnd, f"{where} {rid}")
+
+    def _referenced(self, base):
+        hits = []
+        for k, r in self.recs.items():
+            if k == base:
+                continue
+            if base in _flow1(r.value):
+                hits.append(k)
+        return hits
+
+    def _retire(self, base, path, reason, rnd, bg, where):
+        rid = base + (f".{path}" if path else "")
+        if path:   # a detail inside a record: it no longer holds; the old value is kept
+            rec = self.recs.get(base)
+            if rec is None and bg is not None and _bg_get(bg, base) is not _MISS:
+                rec = self.seed(base, _bg_get(bg, base), 0)
+            if rec is None or _get(rec.value, path) is _MISS:
+                self.report["retire_nothing"].append(f"{where} {rid}")
+                return
+            self._set_leaf(rec, path, f"no longer holds — {reason}", rnd)
+            return
+        refs = self._referenced(base)
+        if refs and base in self.recs:
+            # RESTRICT: a record something still points to is closed, never removed
+            rec = self.recs[base]
+            owner = base.split(".")[0]
+            target = "state.status" if owner == "rights_obligations" else "status"
+            self._set(rec, target, f"closed — {reason}", rnd, f"{where} {rid}")
+            self.report["retire_refused"].append(f"{where} {rid} (linked from {refs[0]})")
+            return
+        if base in self.recs or (bg is not None and _bg_get(bg, base) is not _MISS):
+            self.recs.pop(base, None)
+            self.retired[base] = reason or "retired"
+        else:
+            self.report["retire_nothing"].append(f"{where} {rid}")
+
+    def _apply_readable(self, op, rid, text, rnd, where, value=_MISS):
+        if value is _MISS:
+            value = _parse_value(text)
+        keep = not rid.startswith(_NO_HISTORY)
+        parts = rid.split(".")
+        if op == "-":
+            for i in range(len(parts) - 1, 0, -1):
+                parent = _get(self.readable, ".".join(parts[:i]))
+                if isinstance(parent, list):
+                    lst, key = ".".join(parts[:i]), parts[i]
+                    gone = [x for x in parent if isinstance(x, dict) and x.get("item_id") == key]
+                    if gone:
+                        if keep:
+                            self.rhist.setdefault(lst, []).insert(
+                                0, f"R{rnd}: removed {key} — {text}; was {_flow1(gone[0])}")
+                        node = self.readable
+                        for p in parts[:i - 1]:
+                            node = node.setdefault(p, {})
+                        node[parts[i - 1]] = [x for x in parent if x not in gone]
+                    return
+            old = _get(self.readable, rid)
+            if old is _MISS:
+                return
+            if keep:
+                self.rhist.setdefault(rid, []).insert(0, f"R{rnd}: removed — {text}; was {_flow1(old)}")
+            node = self.readable
+            for p in parts[:-1]:
+                node = node.get(p, {}) if isinstance(node, dict) else {}
+            if isinstance(node, dict):
+                node.pop(parts[-1], None)
+            return
+        if op == "-":
+            return
+        # a list item named by id (e.g. player.equipment.drowner_head): added or replaced
+        for i in range(len(parts) - 1, 0, -1):
+            parent = _get(self.readable, ".".join(parts[:i]))
+            if isinstance(parent, list):
+                lst, key = ".".join(parts[:i]), parts[i]
+                if i < len(parts) - 1:   # a field of one item
+                    for x in parent:
+                        if isinstance(x, dict) and x.get("item_id") == key:
+                            sub = ".".join(parts[i + 1:])
+                            old = _get(x, sub)
+                            if keep and old is not _MISS and old != value:
+                                self.rhist.setdefault(f"{lst}.{key}.{sub}", []).insert(
+                                    0, f"before R{rnd}: {_flow1(old)}")
+                            node = x
+                            for p in parts[i + 1:-1]:
+                                node = node.setdefault(p, {})
+                            node[parts[-1]] = value
+                    return
+                old = next((x for x in parent if isinstance(x, dict) and x.get("item_id") == key), None)
+                if isinstance(value, dict):
+                    value = dict(value)
+                    value.setdefault("item_id", key)
+                if old == value:
+                    return
+                new = [value if (isinstance(x, dict) and x.get("item_id") == key) else x
+                       for x in parent] if old is not None else parent + [value]
+                if keep:
+                    self.rhist.setdefault(lst, []).insert(
+                        0, f"R{rnd}: {'changed ' + key + ' (was ' + _flow1(old) + ')' if old is not None else 'added ' + key}")
+                node = self.readable
+                for p in parts[:i - 1]:
+                    node = node.setdefault(p, {})
+                node[parts[i - 1]] = new
+                return
+        if isinstance(value, dict):
+            for k, v in value.items():
+                self._apply_readable(op, f"{rid}.{k}", "", rnd, where, value=v)
+            if not value:
+                self._put_readable(rid, {}, rnd, keep)
+            return
+        self._put_readable(rid, value, rnd, keep)
+
+    def _put_readable(self, rid, value, rnd, keep):
+        old = _get(self.readable, rid)
+        if old is not _MISS and old == value:
+            return
+        if keep and old is not _MISS and old not in (None, "", [], {}):
+            self.rhist.setdefault(rid, []).insert(0, f"before R{rnd}: {_flow1(old)}")
+        parts = rid.split(".")
+        node = self.readable
+        for p in parts[:-1]:
+            nxt = node.get(p)
+            if not isinstance(nxt, dict):
+                nxt = {} if nxt in (None, "", [], {}) else {"text": nxt}
+                node[p] = nxt
+            node = nxt
+        node[parts[-1]] = value
+
+    # -- views ----------------------------------------------------------------
+    def flat(self):
+        """Records as the older field-path list (for dues, audit and checks): each record
+        whole (current values) and each leaf, stamped with its round."""
+        out = []
+        for base, r in self.recs.items():
+            last = max([r.since] + list(r.at.values()))
+            out.append({"source": "capsule", "id": base, "entry": f"R{last}: {_flow1(r.value)}"})
+            if isinstance(r.value, dict):
+                for leaf in _leaves(r.value):
+                    if leaf == "":
+                        continue
+                    v = _get(r.value, leaf)
+                    out.append({"source": "capsule", "id": f"{base}.{leaf}",
+                                "entry": f"R{r.at.get(leaf, r.since)}: {_flow1(v)}"})
+        return out
+
+    def retired_list(self):
+        return [{"id": k, "reason": v} for k, v in self.retired.items()]
+
+    def current(self, bg, base):
+        """A record's current value: the capsule's, else BACKGROUND's."""
+        if base in self.recs:
+            return self.recs[base].value
+        if base in self.retired:
+            return _MISS
+        return _bg_get(bg, base) if bg is not None else _MISS
+
+
+def _first_word(v):
+    m = re.match(r"\s*([A-Za-z_]+)", str(v or ""))
+    return m.group(1).lower() if m else ""
+
+
+def _group(owner, value):
+    """Which list a record sits in: open before closed (layout only; ids do not change)."""
+    labels = _GROUPS.get(owner)
+    if not labels or not isinstance(value, dict):
+        return None
+    st = value.get("state") if isinstance(value.get("state"), dict) else {}
+    if owner == "quests":
+        return labels[0] if _first_word(value.get("status")) in ("available", "active", "blocked", "") \
+            else labels[1]
+    if owner == "development_threads":
+        return labels[1] if _first_word(value.get("status")) in ("completed", "abandoned") else labels[0]
+    if owner == "rights_obligations":
+        status = str(st.get("status", value.get("status", "")))
+        if re.search(r"\b(running|open|owed|active|due)\b", status, re.I):
+            return labels[0]
+        if re.search(r"\b(closed|discharged|paid|done|kept|void|failed|lapsed|expired|"
+                     r"completed|delivered|handed)\b", status, re.I):
+            return labels[1]
+        if str(value.get("type", "")).lower() in ("record", "document"):
+            return labels[2]
+        return labels[0]
+    if owner in ("npcs", "factions"):
+        s = " ".join(str(st.get(k, "")) for k in ("status", "position"))
+        return labels[1] if re.search(r"\b(dead|killed|died|destroyed|departed|gone for good|"
+                                      r"left the setting)\b", s, re.I) else labels[0]
+    if owner == "active_world_pressures":
+        s = " ".join(str(st.get(k, "")) for k in ("status", "stage"))
+        return labels[1] if re.search(r"\b(stopped|ended|resolved|closed)\b", s, re.I) else labels[0]
+    if owner == "locked_case_truths":
+        o = st.get("open")
+        return labels[1] if o is False or str(o).lower().startswith("false") else labels[0]
+    return None
+
+
+def _dump_yaml(data, indent=0):
+    """Readable YAML: maps as blocks, lists of plain items in flow style."""
+    yaml = _yaml()
+
+    class D(yaml.SafeDumper):
+        pass
+
+    def rep_list(d, v):
+        flow = all(not isinstance(x, (dict, list)) for x in v)
+        return d.represent_sequence("tag:yaml.org,2002:seq", v, flow_style=flow)
+
+    def rep_dict(d, v):
+        flat = v and all(not isinstance(x, dict) and not (isinstance(x, list) and
+                         any(isinstance(y, (dict, list)) for y in x)) for x in v.values())
+        flow = bool(flat) and len(_flow1(v)) <= 140 and not any(str(k).startswith("_") for k in v)
+        return d.represent_mapping("tag:yaml.org,2002:map", v.items(), flow_style=flow)
+
+    D.add_representer(list, rep_list)
+    D.add_representer(dict, rep_dict)
+    text = yaml.dump(data, Dumper=D, allow_unicode=True, sort_keys=False, width=10 ** 9,
+                     default_flow_style=False)
+    if indent:
+        text = "".join(" " * indent + ln if ln.strip() else ln
+                       for ln in text.splitlines(True))
+    return text
+
+
+def _rec_out(r):
+    """A record as written: its current tree, then _since / _at / _was."""
+    if not isinstance(r.value, dict):
+        v = f"R{max([r.since] + list(r.at.values()))}: {_flow1(r.value)}"
+        if r.was:
+            return {"value": v, "_was": r.was.get("", [])}
+        return v
+    out = dict(r.value)
+    out["_since"] = r.since
+    at = {k: v for k, v in r.at.items() if v != r.since}
+    if at:
+        out["_at"] = dict(sorted(at.items()))
+    if r.was:
+        out["_was"] = dict(sorted(r.was.items()))
+    return out
+
+
+def _capsule_text(model, bg, save_round, supersedes):
+    cap = {"layout": LAYOUT, "save_round": save_round}
+    if bg is not None:
+        cap["delta_of"] = bg.get("background_id")
+    cap["supersedes_deltas_through"] = supersedes
+    by_owner = {}
+    for base, r in sorted(model.recs.items(), key=lambda kv: _seg_key(kv[0])):
+        owner = base.split(".")[0]
+        by_owner.setdefault(owner, []).append((base, r))
+    for owner in _SECTION_ORDER + tuple(sorted(set(by_owner) - set(_SECTION_ORDER))):
+        items = by_owner.get(owner)
+        if not items:
+            continue
+        sec = {}
+        if owner in _GROUPS:
+            for lab in _GROUPS[owner]:
+                sec[lab] = {}
+            for base, r in items:
+                g = _group(owner, r.value) or _GROUPS[owner][0]
+                sec[g][base.split(".", 1)[1]] = _rec_out(r)
+            sec = {k: v for k, v in sec.items() if v}
+        elif owner in _DEEP_OWNERS:
+            for base, r in items:
+                _, mid, key = base.split(".", 2) if base.count(".") >= 2 else (owner, base.split(".")[1], "")
+                if key:
+                    sec.setdefault(mid, {})[key] = _rec_out(r)
+                else:
+                    sec[mid] = _rec_out(r)
+        else:
+            for base, r in items:
+                sec[base.split(".", 1)[1]] = _rec_out(r)
+        cap[owner] = sec
+    if model.retired:
+        cap["retired"] = dict(model.retired)
+    if model.rhist:
+        cap["player_history"] = dict(sorted(model.rhist.items()))
+    body = _dump_yaml(cap)
+    return "capsule:\n" + "".join("  " + ln + "\n" if ln.strip() else "\n"
+                                   for ln in body.rstrip("\n").split("\n"))
+
+
+def _load_v7(cap):
+    """Model from a v7 capsule mapping."""
+    m = Model()
+    for owner, sec in cap.items():
+        if owner in ("layout", "save_round", "delta_of", "supersedes_deltas_through"):
+            continue
+        if owner == "retired":
+            m.retired = {str(k): str(v) for k, v in (sec or {}).items()}
+            continue
+        if owner == "player_history":
+            m.rhist = {str(k): list(v or []) for k, v in (sec or {}).items()}
+            continue
+        if not isinstance(sec, dict):
+            continue
+        entries = []
+        if owner in _GROUPS:
+            for lab, recs in sec.items():
+                if lab in _GROUP_LABELS and isinstance(recs, dict):
+                    entries += [(f"{owner}.{k}", v) for k, v in recs.items()]
+                else:
+                    entries.append((f"{owner}.{lab}", recs))
+        elif owner in _DEEP_OWNERS:
+            for mid, recs in sec.items():
+                if isinstance(recs, dict) and "_since" not in recs:
+                    entries += [(f"{owner}.{mid}.{k}", v) for k, v in recs.items()]
+                else:
+                    entries.append((f"{owner}.{mid}", recs))
+        else:
+            entries = [(f"{owner}.{k}", v) for k, v in sec.items()]
+        for base, v in entries:
+            r = _Rec()
+            if isinstance(v, dict) and "_since" in v:
+                v = dict(v)
+                r.since = int(v.pop("_since") or 0)
+                r.at = {str(k): int(x) for k, x in (v.pop("_at", None) or {}).items()}
+                r.was = {str(k): list(x or []) for k, x in (v.pop("_was", None) or {}).items()}
+                r.value = v
+            else:
+                if isinstance(v, dict) and set(v) <= {"value", "_was"} and "value" in v:
+                    r.was = {"": list(v.get("_was") or [])}
+                    v = v["value"]
+                mm = re.match(r"^R(\d+):\s*", str(v)) if not isinstance(v, (dict, list)) else None
+                r.since = int(mm.group(1)) if mm else 0
+                r.value = _parse_value(str(v)[mm.end():]) if mm else v
+            m.recs[base] = r
+    return m
+
+
+def _load_v65(caps, retired, bg):
+    """Model from an older flat capsule: every record applied in round order (unstamped
+    first), so a field written after its whole record replaces that field, and the older
+    value is kept under `was`. Dated notes `a | R12: b` keep `a` as the older value."""
+    m = Model()
+    rows = []
+    for i, r in enumerate(caps):
+        t = _text_of(r)
+        if t is None:
+            m.report["unreadable"].append(r["id"])
+            continue
+        segs = re.split(r"\s\|\s(?=R\d+:)", t)
+        first = segs[0]
+        mm = _STAMP.match(first)
+        rnd = int(mm.group(1)) if mm else 0
+        body = first[mm.end():] if mm else first
+        rows.append((rnd, r["id"].count("."), i, r["id"], body))
+        for s in segs[1:]:
+            mm2 = _STAMP.match(s)
+            rows.append((int(mm2.group(1)), r["id"].count("."), i, r["id"], s[mm2.end():]))
+    for rnd, _, _, rid, body in sorted(rows):
+        base, path = _base_of(rid)
+        if base in m.recs or (bg is not None and _bg_get(bg, base) is not _MISS):
+            m.apply("~", rid, body, rnd, bg, f"R{rnd}", migrating=True)
+        else:
+            m.apply("+", rid, body, rnd, bg, f"R{rnd}", migrating=True)
+    m.retired.update({r["id"]: r["reason"] or "retired" for r in retired})
+    return m
+
+
+def _capsule_block(path):
+    text = open(path, encoding="utf-8").read()
+    at = re.search(r"^\s*capsule:\s*$", text, re.M)
+    return text[at.start():] if at else ""
+
+
+def _load_save(path, bg=None):
+    """A save's capsule as a Model (v7 or older layout) + its readable tree."""
+    try:
+        open(path, encoding="utf-8").close()
+    except OSError as e:
+        raise InputError(f"cannot read {path}: {e}")
+    block = _capsule_block(path)
+    m = None
+    if re.search(r"^\s*layout:\s*v7\s*$", block, re.M):
+        try:
+            data = _yaml().safe_load(block)
+        except Exception as e:
+            raise InputError(f"capsule in {path} will not parse: {e}")
+        m = _load_v7((data or {}).get("capsule") or {})
+    else:
+        found, retired = _scan(path, want_retired=True)
+        m = _load_v65([r for r in found if r["source"] == "capsule"], retired, bg)
+    tree = _readable_tree(path)
+    m.readable = {k: v for k, v in tree.items() if k not in ("round", "readable_unparsed")}
+    return m
+
+
+def _cap_meta(path):
+    block = _capsule_block(path)
+    m = _CAP_INT["supersedes_deltas_through"].search(block) or _CAP_INT["save_round"].search(block)
+    return int(m.group(1)) if m else None
+
+
+def _readable_from_bg(bg):
+    keep = {}
+    for k in ("player", "enabled_modules", "narrative_theme"):
+        if k in bg:
+            keep[k] = _deepcopy(bg[k])
+    ws = bg.get("world_state") or {}
+    keep["world_state"] = {k: _deepcopy(ws[k]) for k in ("location", "time", "environment") if k in ws}
+    keep["background_ref"] = {"id": bg.get("background_id")}
+    return keep
+
+
+def _index_status(model, bg, owner, rid):
+    v = model.current(bg, f"{owner}.{rid}")
+    if v is _MISS or not isinstance(v, dict):
+        return None
+    if owner == "rights_obligations":
+        st = (v.get("state") or {}).get("status") if isinstance(v.get("state"), dict) else v.get("status")
+    else:
+        st = v.get("status")
+    st = str(st or "").strip()
+    return re.split(r"\s+[—-]\s+|[,;(]", st)[0].strip() if st else None
+
+
+def _refresh_index(model, bg):
+    """Part A index: GM-written lines; a quest's, right's or thread's status is read from
+    its record, so the index can never disagree with the capsule."""
+    idx = model.readable.get("index")
+    if not isinstance(idx, dict):
+        return []
+    fixed = []
+    for owner in ("quests", "rights_obligations", "development_threads"):
+        sec = idx.get(owner)
+        if not isinstance(sec, dict):
+            continue
+        for rid, line in list(sec.items()):
+            st = _index_status(model, bg, owner, rid)
+            if not st:
+                continue
+            segs = str(line).split(" — ")
+            if len(segs) == 3 and segs[2] == st and segs[1].endswith(st):
+                segs = segs[:2]   # repair a status appended twice by an earlier merge
+                line = " — ".join(segs)
+                sec[rid] = line
+            if segs[-1].strip() == st or (len(segs) < 3 and owner == "rights_obligations"
+                                          and segs[-1].rstrip().endswith(st)):
+                continue
+            want = 3 if owner == "rights_obligations" else 2
+            head = " — ".join(segs[:-1]) if len(segs) >= want else str(line)
+            new = f"{head} — {st}"
+            if new != line:
+                sec[rid] = new
+                fixed.append(f"index.{owner}.{rid}")
+    return fixed
+
+
+def _readable_text(model, title):
+    yaml = _yaml()
+    r = model.readable
+    bgid = (r.get("background_ref") or {}).get("id") if isinstance(r.get("background_ref"), dict) else None
+    parts = [f"# SAVE — {title}\n",
+             f"NEW ENGINE v{ENGINE_VERSION} · BACKGROUND: {bgid or '?'} (must travel with this save)\n",
+             "## Part A — Readable\n"]
+    head = {k: r[k] for k in ("background_ref", "language", "profile", "round") if k in r}
+    if "world_state" in r:
+        head["world_state"] = r["world_state"]
+    parts.append("```yaml\n" + _dump_yaml(head) + "```\n")
+    if "player" in r:
+        parts.append("```yaml\n" + _dump_yaml({"player": r["player"]}) + "```\n")
+    mt = {k: r[k] for k in ("enabled_modules", "narrative_theme") if k in r}
+    if mt:
+        parts.append("```yaml\n" + _dump_yaml(mt) + "```\n")
+    if "index" in r:
+        parts.append("```yaml\n" + _dump_yaml({"index": r["index"]}) + "```\n")
+    return "\n".join(parts)
+
+
 def do_merge(a):
-    """Next capsule = base save's capsule + GM-Δ chain; behaviour: merge --help."""
+    """Next save = previous save + GM-Δ chain; behaviour: merge --help."""
     bg = _bg_tree(a.background) if a.background else None
     if a.base:
-        caps, base_retired = _capsule_records(a.base)
-        if not caps and bg is None:
-            raise InputError(f"no capsule records in {a.base} — "
-                             "use merge --background with no --base for a first capsule")
-        base_text = open(a.base, encoding="utf-8").read()
-        cap_at = re.search(r"^\s*capsule:\s*$", base_text, re.M)
-        cap_text = base_text[cap_at.start():] if cap_at else base_text
-        m = _CAP_INT["supersedes_deltas_through"].search(cap_text)
-        folded = int(m.group(1)) if m else None
-        if folded is None:
-            m = _CAP_INT["save_round"].search(cap_text)
-            folded = int(m.group(1)) if m else None
+        model = _load_save(a.base, bg)
+        folded = _cap_meta(a.base)
     elif bg is not None:
-        caps, base_retired, folded = [], [], None
+        model, folded = Model(), None
+        model.readable = _readable_from_bg(bg)
     else:
         raise InputError("merge needs --base, or --background for a campaign's first save")
 
-    records, degraded = {}, []
-    for r in caps:
-        t = _text_of(r)
-        if t is None:
-            degraded.append({"id": r["id"], "error": "base record unreadable — restore it "
-                             "from an earlier save, else mark it degraded"})
-            records[r["id"]] = "degraded: unreadable in the previous save"
-        else:
-            records[r["id"]] = t
-
-    # chain: order, replays, folded blocks
     kept, replays, skipped = [], [], []
     for b in _chain(a.deltas):
         if folded is not None and b["round"] <= folded:
@@ -769,96 +1471,50 @@ def do_merge(a):
     first = (folded + 1) if folded is not None else kept[0]["round"]
     have = {b["round"] for b in kept}
     gaps = [n for n in range(first, kept[-1]["round"] + 1) if n not in have]
-
-    added, changed, appended, retired = [], [], [], []
-    if bg is not None:   # delta capsule: retirements of BACKGROUND paths must persist
-        retired = [(r["id"], r["reason"] or "retired") for r in base_retired]
-    readable_skipped = 0
-    notes = {"whole_record_update": [], "plus_on_existing": [], "tilde_on_missing": [],
-             "unknown_owner": [], "retire_nothing": [], "several_in_one": []}
+    degraded = []
+    applied = 0
     for b in kept:
-        stamp = f"R{b['round']}"
         for op, rid, entry, lineno in b["entries"]:
-            op = op.replace("−", "-")
             where = f"R{b['round']} line {lineno}"
             if op == "?":
                 degraded.append({"at": where, "entry": rid,
                                  "error": "unreadable entry (one id per entry: "
-                                          "<op> <owner>.<id>.<field> :: <content>) — "
-                                          "rewrite it in the deltas file, else mark degraded"})
+                                          "<op> <owner>.<id>.<field> :: <content>)"})
                 continue
             d = _read_entry(entry)
             if not d["ok"]:
                 degraded.append({"at": where, "id": rid, "error": d["error"]}); continue
-            text = d["text"]
-            if any(rid == p or rid.startswith(p + ".") for p in READABLE_PREFIXES):
-                readable_skipped += 1; continue
-            owner = rid.split(".")[0]
-            if re.search(r"\s[a-z_]+\.[\w.]+\s*::", text):
-                notes["several_in_one"].append(f"{where} {rid}")
-            if owner not in CAPSULE_OWNERS and owner not in notes["unknown_owner"]:
-                notes["unknown_owner"].append(owner)
-            deeper = [k for k in records if k.startswith(rid + ".")]
-            bgv = _bg_get(bg, rid) if bg is not None else _MISS
-            if bgv is not _MISS and rid not in records and op == "~" and isinstance(bgv, dict):
-                # whole BACKGROUND record: keep its Round-0 fields, add a dated note beside them
-                nk = rid + ".notes"
-                records[nk] = f"{records[nk]} | {stamp}: {text}" if nk in records else f"{stamp}: {text}"
-                appended.append(rid); notes["whole_record_update"].append(f"{where} {rid}")
-                continue
-            parts = rid.split(".")
-            ancestor = next((".".join(parts[:i]) for i in range(len(parts) - 1, 0, -1)
-                             if ".".join(parts[:i]) in records), None)
-            if op == "+" and rid in records:
-                notes["plus_on_existing"].append(f"{where} {rid}")
-                op = "~"
-            if op == "+":
-                records[rid] = f"{stamp}: {text}"; added.append(rid)
-            elif op == "~":
-                whole = owner in FIELD_RECORD_OWNERS and rid.count(".") == 1
-                if rid in records and (whole or deeper):
-                    # never replace a record that holds more than this one field
-                    records[rid] = f"{records[rid]} | {stamp}: {text}"; appended.append(rid)
-                    notes["whole_record_update"].append(f"{where} {rid}")
-                elif rid in records:
-                    records[rid] = f"{stamp}: {text}"; changed.append(rid)
-                else:
-                    records[rid] = f"{stamp}: {text}"; added.append(rid)
-                    if not ancestor and not deeper and bgv is _MISS:
-                        notes["tilde_on_missing"].append(f"{where} {rid}")
-            else:
-                gone = [k for k in list(records) if k == rid or k.startswith(rid + ".")]
-                if gone or bgv is not _MISS:
-                    for k in gone:
-                        del records[k]
-                    retired = [r for r in retired if not r[0].startswith(rid + ".")]
-                    retired.append((rid, text))
-                elif ancestor:
-                    records[rid] = f"{stamp}: no longer holds — {text}"; added.append(rid)
-                else:
-                    notes["retire_nothing"].append(f"{where} {rid}")
+            model.apply(op, rid, d["text"], b["round"], bg, where)
+            applied += 1
 
-    out = {"engine_version": ENGINE_VERSION, "base": a.base, "deltas": a.deltas,
-           "folded_before": folded, "applied_rounds": [kept[0]["round"], kept[-1]["round"]],
-           "added": len(set(added)), "changed": len(set(changed)),
-           "appended_notes": len(appended), "retired": [r[0] for r in retired]}
+    save_round = a.save_round if a.save_round is not None else kept[-1]["round"]
+    model.readable["round"] = {"last_completed_round": kept[-1]["round"],
+                               "saved_completed_round": save_round}
+    fixed_index = _refresh_index(model, bg)
     hints = {
-        "whole_record_update": "kept the record and appended a dated note; next time name "
-                               "the field, e.g. npcs.bjorn.state.position",
-        "plus_on_existing": "applied as ~",
+        "whole_on_field": "a whole-record line held a plain text: kept under `note`; name the field",
+        "plus_on_existing": "the record already existed: applied as a change",
         "tilde_on_missing": "added as new (use +)",
-        "unknown_owner": "not an engine owner (§6): file these under their real owner",
+        "unknown_owner": "not an engine owner (§6): file it under its real owner, or player.*",
         "retire_nothing": "nothing to retire",
-        "several_in_one": "one entry holds several records' facts (all filed under the first "
-                          "id); write one entry per record",
+        "retire_refused": "still linked from another record: closed instead of removed (§8.1 RETIRE)",
+        "bookkeeping_refused": "clock, money, location, rolls and notes are not world events: "
+                               "player.* or world_state.time lines, or a · note (§6 FILING)",
+        "scalar_over_map": "text written onto a record part that holds fields: kept as `note`",
+        "map_over_scalar": "fields written under a plain value: the value kept as `text`",
+        "several_in_one": "one entry holds several records' facts: one entry per record",
+        "unreadable": "unreadable in the previous save",
     }
-    w = {k: {"count": len(v), "note": hints[k], "examples": v[:3]} for k, v in notes.items() if v}
+    out = {"engine_version": ENGINE_VERSION, "layout": LAYOUT, "base": a.base, "deltas": a.deltas,
+           "folded_before": folded, "applied_rounds": [kept[0]["round"], kept[-1]["round"]],
+           "applied_entries": applied, "records": len(model.recs),
+           "retired": sorted(model.retired)}
+    w = {k: {"count": len(v), "note": hints[k], "examples": v[:4]}
+         for k, v in model.report.items() if v}
     if w:
         out["warnings"] = w
-    if readable_skipped:
-        out["skipped_readable"] = (f"{readable_skipped} entries name player, time, location, "
-                                   "environment, modules or theme — the readable save holds "
-                                   "those; not put in the capsule")
+    if fixed_index:
+        out["index_status_refreshed"] = fixed_index
     if skipped:
         out["skipped_already_folded"] = sorted(set(skipped))
     if replays:
@@ -869,27 +1525,44 @@ def do_merge(a):
                            "degraded in continuity_status (§8.1)")
     if degraded:
         out["degraded"] = degraded
-        out["degraded_note"] = ("these entries were not applied: mark each id degraded in "
-                                "continuity_status (I12)")
-    dropped_bg = 0
-    if bg is not None:
-        for k in [k for k, t in records.items() if _same_as_bg(bg, k, t)]:
-            del records[k]; dropped_bg += 1
-        out["delta_of"] = bg.get("background_id")
-        out["dropped_same_as_background"] = dropped_bg
-    recs = sorted(records.items(), key=lambda kv: _seg_key(kv[0]))
-    save_round = a.save_round if a.save_round is not None else kept[-1]["round"]
-    yaml_text = _capsule_yaml(recs, retired, save_round, kept[-1]["round"],
-                              bg.get("background_id") if bg is not None else None)
+        out["degraded_note"] = "not applied: mark each id degraded in continuity_status (I12)"
+    title = a.title or (f"{bg.get('background_id')} — R{save_round}" if bg is not None
+                        else f"R{save_round}")
+    text = (_readable_text(model, title) + "\n## Part B — Capsule\n\n"
+            + _capsule_text(model, bg, save_round, kept[-1]["round"]))
     out["valid"] = True
-    out["records"] = len(recs)
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:
-            f.write(yaml_text)
+            f.write(text)
         out["written_to"] = a.out
     else:
-        out["capsule_yaml"] = yaml_text
+        out["save_text"] = text
     return out
+
+
+def do_migrate(a):
+    """An older save (flat records) → the v7 layout, once; nothing dropped."""
+    bg = _bg_tree(a.background)
+    model = _load_save(a.save, bg)
+    moved = [k.split(".")[2] for k in model.recs if k.startswith("world_state.material_history.")
+             and _BOOKKEEPING.match(k.split(".")[2])]
+    sr = _cap_meta(a.save)
+    rd = model.readable.get("round") if isinstance(model.readable.get("round"), dict) else {}
+    model.readable["round"] = rd or {"last_completed_round": sr, "saved_completed_round": sr}
+    fixed = _refresh_index(model, bg)
+    first = open(a.save, encoding="utf-8").readline().strip()
+    title = re.sub(r"^#\s*SAVE\s*[—-]\s*", "", first) or bg.get("background_id")
+    text = (_readable_text(model, title) + "\n## Part B — Capsule\n\n"
+            + _capsule_text(model, bg, sr, sr))
+    with open(a.out, "w", encoding="utf-8") as f:
+        f.write(text)
+    w = {k: {"count": len(v), "examples": v[:4]} for k, v in model.report.items() if v}
+    return {"engine_version": ENGINE_VERSION, "from": a.save, "written_to": a.out,
+            "records": len(model.recs), "retired": len(model.retired),
+            "bookkeeping_kept": {"count": len(moved), "examples": moved[:6],
+                                 "note": "per-round bookkeeping kept in material_history as it "
+                                         "was; from now on merge refuses such lines"},
+            "index_status_refreshed": fixed, "notes": w}
 
 
 def _capsule_split(path):
@@ -903,12 +1576,6 @@ def _capsule_split(path):
             break
         readable.append((n, t))
     return readable
-
-
-def _capsule_records(path):
-    found, retired = _scan(path, want_retired=True)
-    caps = [r for r in found if r["source"] == "capsule"]
-    return caps, retired
 
 
 def _text_of(r):
@@ -960,75 +1627,6 @@ def _readable_losses(prev_path, new_path):
         return ["not checked: no player block in the previous save"]
     out = []
     _lost(p, _readable_tree(new_path).get("player"), "player", out)
-    return out
-
-
-def do_validate(a):
-    found, retired = _scan(a.file, want_retired=True)
-    ftext = open(a.file, encoding="utf-8").read()
-    dm = re.search(r"^\s*delta_of:\s*([\w\-]+)", ftext, re.M)
-    if not found and not dm:
-        raise InputError("no capsule records or GM-Δ entries found in the file")
-    degraded = []
-    for r in found:
-        res = _read_entry(r["entry"])
-        if not res["ok"]:
-            degraded.append(r["id"])
-    caps = [r for r in found if r["source"] == "capsule"]
-    ids = [r["id"] for r in caps]
-    dup_ids = sorted({i for i in ids if ids.count(i) > 1})
-    ret_ids = [r["id"] for r in retired]
-    no_reason = [r["id"] for r in retired if not r["reason"]]
-    out = {"engine_version": ENGINE_VERSION,
-           "read": {"records": len(found), "degraded": degraded},
-           "capsule": {"records": len(caps), "duplicate_ids": dup_ids,
-                       "retired": ret_ids, "retired_without_reason": no_reason}}
-    bad = bool(degraded or dup_ids or no_reason)
-
-    if a.against:
-        prev, _ = _capsule_records(a.against)
-        if not prev:
-            raise InputError(f"no capsule records in {a.against}")
-        new_by = {r["id"]: r for r in caps}
-        prev_by = {r["id"]: r for r in prev}
-        bg = _bg_tree(a.background) if a.background else None
-        def _gone(i):
-            return any(i == r or i.startswith(r + ".") for r in ret_ids)
-        dropped = sorted(i for i in set(prev_by) - set(new_by) if not _gone(i)
-                         and (bg is None or not _same_as_bg(bg, i, _text_of(prev_by[i]) or "")))
-        revived = sorted(set(ret_ids) & set(new_by))
-        changed = sorted(i for i in set(prev_by) & set(new_by)
-                         if _text_of(prev_by[i]) != _text_of(new_by[i]))
-        shrunk = sorted(i for i in changed
-                        if len(_text_of(new_by[i]) or "") < len(_text_of(prev_by[i]) or ""))
-        out["survival"] = {"against": a.against, "dropped": dropped,
-                           "retired_but_present": revived, "changed": changed,
-                           "shrunk": shrunk,
-                           "note": "every changed id needs a ~ entry; check shrunk "
-                                   "ids for detail lost without one"}
-        bad = bad or bool(dropped or revived)
-        out["readable_losses"] = {
-            "losses": _readable_losses(a.against, a.file),
-            "note": "advisory (engine §16.4): each needs its in-play cause (spent, sold, "
-                    "given, healed, broken); none → GM error, restore it before delivering"}
-    else:
-        out["survival"] = "not checked (no --against)"
-
-    if dm and not a.background:
-        out["delta_note"] = ("delta capsule without --background: the records it leaves to the "
-                             "BACKGROUND cannot be checked; pass --background")
-        bad = True
-    lint = _lint(_capsule_split(a.file))
-    out["lint"] = {k: v for k, v in lint.items() if v}
-    bad = bad or any(lint.values())
-    out["valid"] = not bad
-    vbg = _bg_tree(a.background) if a.background else None
-    if dm and vbg is not None and vbg.get("background_id") != dm.group(1):
-        out["background_mismatch"] = (f"capsule delta_of {dm.group(1)} ≠ BACKGROUND "
-                                      f"{vbg.get('background_id')}: wrong BACKGROUND, cannot load")
-        out["valid"] = False
-    srm = _CAP_INT["save_round"].search(ftext)
-    out["dues"] = _dues(a.file, caps, retired, vbg, int(srm.group(1)) if srm else None)
     return out
 
 
@@ -1320,20 +1918,19 @@ def _dues(path, caps, retired=(), bg=None, save_round=None):
     return out
 
 
-def _live(save, deltas):
-    """Capsule records now: the save's capsule (none before the first save) with every
-    GM-Δ block after it applied (a replayed round voids the blocks it replaces)."""
-    caps, retired, folded = [], [], None
+def _capsule_records(path, bg=None):
+    """Older-style view of a save's records (any layout): flat field paths + retired."""
+    m = _load_save(path, bg)
+    return m.flat(), m.retired_list()
+
+
+def _live(save, deltas, bg=None):
+    """Records now: the save (none before the first save) with every GM-Δ block after it
+    applied (a replayed round voids the blocks it replaces)."""
     if save:
-        caps, retired = _capsule_records(save)
-        text = open(save, encoding="utf-8").read()
-        at = re.search(r"^\s*capsule:\s*$", text, re.M)
-        tail = text[at.start():] if at else text
-        m = (_CAP_INT["supersedes_deltas_through"].search(tail)
-             or _CAP_INT["save_round"].search(tail))
-        folded = int(m.group(1)) if m else None
-    recs = {r["id"]: _text_of(r) or "" for r in caps}
-    gone = [(r["id"], r["reason"]) for r in retired]
+        model, folded = _load_save(save, bg), _cap_meta(save)
+    else:
+        model, folded = Model(), None
     last = None
     if deltas:
         kept = []
@@ -1346,20 +1943,232 @@ def _live(save, deltas):
         for b in kept:
             last = b["round"]
             for op, rid, entry, _ in b["entries"]:
-                op = op.replace("−", "-")
-                if op == "?" or rid.startswith(READABLE_PREFIXES):
-                    continue
                 d = _read_entry(entry)
-                if not d["ok"]:
+                if op == "?" or not d["ok"]:
                     continue
-                if op == "-":
-                    for k in [k for k in recs if k == rid or k.startswith(rid + ".")]:
-                        del recs[k]
-                    gone.append((rid, d["text"]))
+                model.apply(op, rid, d["text"], b["round"], bg)
+    return model.flat(), model.retired_list(), last
+
+
+def _leafmap(model):
+    out = {}
+    for base, r in model.recs.items():
+        if isinstance(r.value, dict) and r.value:
+            for leaf in _leaves(r.value):
+                out[f"{base}.{leaf}"] = _get(r.value, leaf)
+        else:
+            out[base] = r.value
+    return out
+
+
+def do_validate(a):
+    bg = _bg_tree(a.background) if a.background else None
+    ftext = open(a.file, encoding="utf-8").read()
+    if not re.search(r"^\s*capsule:\s*$", ftext, re.M):
+        raise InputError("no capsule found in the file")
+    v7 = bool(re.search(r"^\s*layout:\s*v7\s*$", _capsule_block(a.file), re.M))
+    model = _load_save(a.file, bg)
+    dm = re.search(r"^\s*delta_of:\s*([\w\-]+)", ftext, re.M)
+    out = {"engine_version": ENGINE_VERSION, "layout": LAYOUT if v7 else "older (flat) — run migrate",
+           "read": {"records": len(model.recs), "degraded": model.report["unreadable"]},
+           "capsule": {"records": len(model.recs), "retired": sorted(model.retired),
+                       "retired_without_reason": [k for k, v in model.retired.items() if not v]}}
+    bad = bool(model.report["unreadable"] or out["capsule"]["retired_without_reason"])
+    if a.against:
+        prev = _load_save(a.against, bg)
+        pl, nl = _leafmap(prev), _leafmap(model)
+        def gone(i):
+            return any(i == r or i.startswith(r + ".") for r in model.retired)
+        dropped = sorted(i for i in pl if i not in nl and not gone(i))
+        revived = sorted(set(model.retired) & set(model.recs))
+        history_lost = []
+        for base, r in prev.recs.items():
+            nr = model.recs.get(base)
+            if nr is None:
+                continue
+            for leaf, lst in r.was.items():
+                if len(nr.was.get(leaf, [])) < len(lst):
+                    history_lost.append(f"{base}.{leaf}" if leaf else base)
+        changed = sorted(i for i in set(pl) & set(nl) if pl[i] != nl[i])
+        out["survival"] = {"against": a.against, "dropped": dropped,
+                           "retired_but_present": revived, "history_lost": history_lost,
+                           "changed": len(changed),
+                           "note": "every value of the previous save is carried, changed (old "
+                                   "value under _was) or retired; past values are never dropped"}
+        bad = bad or bool(dropped or revived or history_lost)
+        out["readable_losses"] = {
+            "losses": _readable_losses(a.against, a.file),
+            "note": "advisory (engine §16.4): each needs its in-play cause (spent, sold, "
+                    "given, healed, broken); none → GM error, restore it before delivering"}
+    else:
+        out["survival"] = "not checked (no --against)"
+    if dm and not a.background:
+        out["delta_note"] = ("capsule without --background: records it leaves to the "
+                             "BACKGROUND cannot be checked; pass --background")
+        bad = True
+    lint = _lint(_capsule_split(a.file))
+    out["lint"] = {k: v for k, v in lint.items() if v}
+    bad = bad or any(lint.values())
+    if dm and bg is not None and bg.get("background_id") != dm.group(1):
+        out["background_mismatch"] = (f"capsule delta_of {dm.group(1)} ≠ BACKGROUND "
+                                      f"{bg.get('background_id')}: wrong BACKGROUND, cannot load")
+        bad = True
+    out["valid"] = not bad
+    srm = _CAP_INT["save_round"].search(ftext)
+    out["dues"] = _dues(a.file, model.flat(), model.retired_list(), bg,
+                        int(srm.group(1)) if srm else None)
+    return out
+
+
+_PENDING = re.compile(r"\b(not yet (answered|agreed|taken|decided|paid|sent|heard)|"
+                      r"has not (answered|agreed|decided)|awaiting an answer|undecided)\b", re.I)
+_PLANNISH = re.compile(r"\b(leaves|leaving|will|plans?|heading|going to|expects?|due|until|"
+                       r"by Day|next|waits?|meets?|arrives?|rides? (out|to))\b", re.I)
+
+
+def _day_of(path):
+    now = _now(path)
+    return now[1][0][1] if now and now[1][0][0] == "d" else None
+
+
+def do_audit(a):
+    """Engine §16.3 save audit: vouching (every change has its event), staleness, links,
+    quest closes; lists each gap for the GM to put to the player before the save."""
+    bg = _bg_tree(a.background)
+    model = _load_save(a.save, bg)
+    today = _day_of(a.save)
+    gaps = []
+
+    def add(kind, where, what):
+        gaps.append({"kind": kind, "where": where, "what": what})
+
+    # 1. vouching: the save equals the previous save + the GM-Δ blocks since it
+    if a.against and a.deltas:
+        rb_live = _load_save(a.against, bg)
+        folded = _cap_meta(a.against)
+        for b in _chain(a.deltas):
+            if folded is not None and b["round"] <= folded:
+                continue
+            for op, rid, entry, _ in b["entries"]:
+                d = _read_entry(entry)
+                if op != "?" and d["ok"]:
+                    rb_live.apply(op, rid, d["text"], b["round"], bg)
+        want, have = _leafmap(rb_live), _leafmap(model)
+        for k in sorted(set(want) | set(have)):
+            if want.get(k, _MISS) != have.get(k, _MISS):
+                if k not in want:
+                    add("no_event", k, "in the save, but no GM-Δ line made it")
+                elif k not in have:
+                    add("not_reached", k, "a GM-Δ line set it, but it is not in the save")
                 else:
-                    recs[rid] = f"R{b['round']}: {d['text']}"
-    caps = [{"source": "capsule", "id": i, "entry": t or " "} for i, t in recs.items()]
-    return caps, [{"id": i, "reason": w} for i, w in gone], last
+                    add("no_event", k, f"save has {_flow1(have[k])[:80]!r}; the GM-Δ lines give "
+                                       f"{_flow1(want[k])[:80]!r}")
+    # 2. staleness: dated plans and facts whose day has passed
+    if today is not None:
+        def scan_dated(where, text):
+            for mm in _DAYN.finditer(text or ""):
+                n = int(mm.group(1).replace("−", "-"))
+                if n < today:
+                    window = text[max(0, mm.start() - 60):mm.end() + 10]
+                    if _PLANNISH.search(window):
+                        add("stale_date", where, f"Day {n} has passed (today Day {today}): "
+                                                 f"{text[:110]!r}")
+                        return
+        facts = ((model.readable.get("player") or {}).get("knowledge") or {}).get("facts") or {}
+        if isinstance(facts, dict):
+            for k, v in facts.items():
+                scan_dated(f"player.knowledge.facts.{k}", _flow1(v))
+        idx = model.readable.get("index") or {}
+        if isinstance(idx, dict):
+            for owner, sec in idx.items():
+                if isinstance(sec, dict):
+                    for k, v in sec.items():
+                        scan_dated(f"index.{owner}.{k}", str(v))
+        for base, r in model.recs.items():
+            if base.startswith(("npcs.", "factions.")) and isinstance(r.value, dict):
+                st = r.value.get("state") if isinstance(r.value.get("state"), dict) else {}
+                if "plan" in st:
+                    scan_dated(f"{base}.state.plan", str(st["plan"]))
+    # 3. pending words left on closed records
+    for base, r in model.recs.items():
+        owner = base.split(".")[0]
+        g = _group(owner, r.value)
+        if g in ("closed", "resolved", "departed") and isinstance(r.value, dict):
+            for leaf in _leaves(r.value):
+                v = _flow1(_get(r.value, leaf))
+                if _PENDING.search(v):
+                    add("pending_on_closed", f"{base}.{leaf}", v[:110])
+    # 4. links to records that are gone
+    known = set(model.recs) | set(model.retired)
+    for owner in _BG_OWNERS:
+        for k in ((bg.get(owner) or {}) if isinstance(bg.get(owner), dict) else {}):
+            known.add(f"{owner}.{k}")
+    for base, r in model.recs.items():
+        if not isinstance(r.value, dict):
+            continue
+        for leaf in _leaves(r.value):
+            if leaf.split(".")[-1] not in _REF_FIELDS:
+                continue
+            for ref in re.findall(r"\b((?:quests|rights_obligations|npcs|factions|"
+                                  r"locked_case_truths|active_world_pressures)\.[\w\-]+)",
+                                  _flow1(_get(r.value, leaf))):
+                if ref in model.retired:
+                    add("link_to_retired", f"{base}.{leaf}", f"{ref} was retired "
+                        f"({model.retired[ref][:60]}); its record is gone")
+                elif ref not in known:
+                    add("link_to_missing", f"{base}.{leaf}", f"{ref} does not exist")
+    # 5. quest closes (engine §14.2 CLOSE): XP and the rights record
+    for base, r in model.recs.items():
+        if not base.startswith("quests.") or not isinstance(r.value, dict):
+            continue
+        st = str(r.value.get("status", ""))
+        if _first_word(st) not in ("completed", "failed"):
+            continue
+        role = str(r.value.get("role", ""))
+        if "npc" not in role.lower() and "xp_awarded" not in r.value and \
+                not re.search(r"\bXP\b", st):
+            add("close_no_xp", base, "closed, no quest XP recorded at the quest (§A, §14.2 CLOSE)")
+        src = str(r.value.get("source_ref", ""))
+        m = re.search(r"(rights_obligations\.[\w\-]+)", src)
+        if m and m.group(1) in model.recs:
+            rv = model.recs[m.group(1)].value
+            rs = (rv.get("state") or {}) if isinstance(rv, dict) else {}
+            rst = str(rs.get("status", ""))
+            if _group("rights_obligations", rv) == "open" and not re.search(r"\bowed\b", rst, re.I):
+                add("close_rights_open", m.group(1),
+                    f"quest {base} is {_first_word(st)}, its contract still reads {rst[:50]!r}")
+    # 6. index lines against the records
+    idx = model.readable.get("index") or {}
+    for owner in ("quests", "rights_obligations", "development_threads"):
+        sec = idx.get(owner) if isinstance(idx, dict) else None
+        if not isinstance(sec, dict):
+            continue
+        for rid, line in sec.items():
+            st = _index_status(model, bg, owner, rid)
+            want = 3 if owner == "rights_obligations" else 2
+            segs = str(line).split(" — ")
+            if st and len(segs) >= want and segs[-1].strip() != st:
+                add("index_differs", f"index.{owner}.{rid}",
+                    f"index {str(line).rsplit(' — ', 1)[1][:40]!r} vs record {st!r}")
+    # 7. overdue dues
+    srm = _CAP_INT["save_round"].search(open(a.save, encoding="utf-8").read())
+    dues = _dues(a.save, model.flat(), model.retired_list(), bg,
+                 int(srm.group(1)) if srm else None)
+    for d in dues.get("overdue", []):
+        add("overdue", d.split(" :: ")[0], d.split(" :: ", 1)[-1][:100])
+    out = {"engine_version": ENGINE_VERSION, "save": a.save, "today": today,
+           "gaps": len(gaps), "by_kind": {}}
+    for g in gaps:
+        out["by_kind"][g["kind"]] = out["by_kind"].get(g["kind"], 0) + 1
+    out["list"] = gaps
+    out["note"] = ("engine §16.3 AUDIT: put every gap to the player before the save is written: "
+                   "add the GM-Δ line · not an event · still true · mark degraded. The GM's own "
+                   "tracing (each round's narration against its GM-Δ) comes first (AI_RULES).")
+    if a.brief:
+        rows = [f"Audit {a.save}: {len(gaps)} gap(s)"]
+        rows += [f"{g['kind'].upper()} {g['where']} :: {g['what']}" for g in gaps]
+        return "\n".join(rows)
+    return out
 
 
 def _num(text, key):
@@ -1468,7 +2277,7 @@ def do_dues(a):
     if a.day < 0 or not 0 <= a.clock <= 1439:
         raise InputError("need --day >= 0 and --clock 0..1439")
     bg = _bg_tree(a.background)
-    caps, retired, last = _live(a.save, a.deltas)
+    caps, retired, last = _live(a.save, a.deltas, bg)
     anc = _anchor(bg, a.save)
     cur = _world(caps, retired, bg)
     for i, t in list(cur.items()):
@@ -1705,26 +2514,25 @@ def do_flatten(a):
     BACKGROUND under the capsule, retired paths removed, readable save on top."""
     import yaml
     bg = _bg_tree(a.background)
-    caps, retired = _capsule_records(a.save)
+    model = _load_save(a.save, bg)
     tree = json.loads(json.dumps(bg, default=str))
-    placed, conflicts = 0, []
-    for r in sorted(caps, key=lambda r: (r["id"].count("."), _seg_key(r["id"]))):
-        t = _text_of(r)
-        if t is None:
-            conflicts.append(f"{r['id']} :: unreadable")
-            continue
-        if _set_path(tree, r["id"], _record_value(t)):
+    placed, conflicts = 0, list(model.report["unreadable"])
+    for base, r in sorted(model.recs.items(), key=lambda kv: _seg_key(kv[0])):
+        val = _deepcopy(r.value) if isinstance(r.value, (dict, list)) else r.value
+        if _bg_get(tree, base) is not _MISS and isinstance(val, dict):
+            _del_path(tree, base)   # the save holds the whole current record
+        if _set_path(tree, base, val):
             placed += 1
         else:
-            conflicts.append(f"{r['id']} :: path blocked by a list or scalar")
+            conflicts.append(f"{base} :: path blocked by a list or scalar")
     gone = 0
-    for r in retired:
-        gone += _del_path(tree, r["id"])
+    for rid in model.retired:
+        gone += _del_path(tree, rid)
     readable = _readable_tree(a.save)
     for k, v in readable.items():
         if k in ("world_state",) and isinstance(v, dict):
             tree.setdefault("world_state", {}).update(v)
-        elif k not in ("round", "index"):
+        elif k not in ("round", "index", "language", "profile", "background_ref"):
             tree[k] = v
     out = {"engine_version": ENGINE_VERSION, "background": bg.get("background_id"),
            "save": a.save, "records_applied": placed, "retired_removed": gone}
@@ -1735,7 +2543,12 @@ def do_flatten(a):
     for owner in CHAPTER_OWNERS:
         recs = tree.get(owner)
         if isinstance(recs, dict) and recs:
-            checklist[owner] = {k: _status_of(v) for k, v in recs.items()}
+            def st(v, owner=owner):
+                g = _group(owner, v)
+                if g is None:
+                    return "open" if owner == "locations" else _status_of(v)
+                return "closed" if g in ("closed", "departed", "resolved") else "open"
+            checklist[owner] = {k: st(v) for k, v in recs.items()}
     idx = readable.get("index") if isinstance(readable.get("index"), dict) else {}
     known = {o: sorted(k for k in idx[o] if k in ids) for o, ids in checklist.items()
              if isinstance(idx.get(o), dict) and any(k in ids for k in idx[o])}
@@ -2114,7 +2927,7 @@ def do_time(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Stateless mechanics helper for NEW ENGINE v6.5")
+    ap = argparse.ArgumentParser(description="Stateless mechanics helper for NEW ENGINE v7")
     sp = ap.add_subparsers(dest="cmd", required=True)
 
     p = sp.add_parser("roll", help="roll NdM")
@@ -2176,33 +2989,68 @@ only, no roll (engine §10.4).""")
     p.add_argument("--class-source", action="store_true",
                    help="a valid class source was materially involved")
 
-    p = sp.add_parser("merge", help="next capsule: previous save's capsule + GM-Δ chain",
+    p = sp.add_parser("merge", help="next save: previous save + GM-Δ chain (both parts)",
                       formatter_class=argparse.RawDescriptionHelpFormatter, epilog="""\
-Reads every GM-Δ block after the base save's round, in order.
-  untouched records   copied verbatim
-  +  new path         added (on an existing record: applied as ~, warned)
-  ~  field record     replaced
-  ~  whole record, or a path with deeper records
-                      never replaced: a dated note is appended (warned)
-  -  path             it and everything under it move to capsule.retired
-  player, time, location, environment, modules, theme: skipped (readable save)
-Every record written is stamped with its round (R112: ...). Where records
-disagree, the later round wins; an unstamped record is older than any stamped.
-A block whose round is <= an earlier block's is a replay: earlier blocks from
-that round on are void. A round with no block is reported as a gap; an entry
-that cannot be read is reported as degraded. Nothing is dropped silently.
---background: delta capsule. Records still equal to BACKGROUND's Round-0 value
-are left out (the BACKGROUND travels with the save and supplies them); a
-retired BACKGROUND path stays in capsule.retired so it never comes back.
-A full capsule converts to a delta on its next merge.""")
-    p.add_argument("--base", help="the previous save (its capsule is the base); omit only with "
-                   "--background for a campaign's first save")
-    p.add_argument("--background", help="the campaign's BACKGROUND file: the capsule keeps only "
-                   "what differs from it (delta capsule, engine §8.1)")
+Reads every GM-Δ block after the base save's round, in order, and writes the whole
+save: Part A (readable) and Part B (capsule).
+  +/~ <owner>.<id>[.<field>...]  applied INTO that record's tree: a map merges field by
+                      field, a list item named by id is added, a value replaces;
+                      the old value is kept under the record's _was (newest first)
+                      and the round under _at; nothing is ever dropped
+  -  <owner>.<id>     retired (moved to capsule.retired with its reason); a record
+                      another record still links to is closed, never removed
+  -  <owner>.<id>.<field>   that detail no longer holds (old value kept)
+  player, world_state.time/location/environment, enabled_modules, narrative_theme,
+  language, profile, index: written into Part A; player changes keep their past
+  values in capsule.player_history
+The capsule is sectioned by owner, open first: quests open/closed, rights open/
+closed/records, npcs and factions present/departed, pressures running/resolved,
+cases open/resolved, threads open/closed. Part A index: a quest's, right's or
+thread's status is read from its record. Clock, money, location, rolls and notes
+are refused as world_state.material_history (they are player.* or world_state.time
+lines, or · notes). A replayed round voids the blocks it replaces; a round with no
+block is a gap; an unreadable entry is degraded. A save in the older flat layout is
+read as it is and written in the new one.""")
+    p.add_argument("--base", help="the previous save; omit only with --background for a "
+                   "campaign's first save")
+    p.add_argument("--background", help="the campaign's BACKGROUND (records it holds and the "
+                   "PC never touched stay there)")
     p.add_argument("--deltas", required=True,
                    help="file holding this chat's GM-Δ blocks, in order")
-    p.add_argument("--out", help="write the capsule YAML here")
+    p.add_argument("--out", help="write the whole save here")
+    p.add_argument("--title", help="the save's title line (default: background id and round)")
     p.add_argument("--save-round", type=int, help="default: the last GM-Δ round")
+
+    p = sp.add_parser("migrate", help="an older (flat) save → the sectioned layout, once",
+                      formatter_class=argparse.RawDescriptionHelpFormatter, epilog="""\
+Applies the old records in round order: a field written after its whole record
+replaces that field and the older value goes under _was. Per-round bookkeeping
+kept as world_state.material_history (clock, money, location, notes) moves to
+continuity_status.migrated_bookkeeping, kept for review. Part A index statuses
+are read from the records. Nothing is dropped.""")
+    p.add_argument("--save", required=True, help="the older save")
+    p.add_argument("--background", required=True, help="its BACKGROUND")
+    p.add_argument("--out", required=True, help="the migrated save")
+
+    p = sp.add_parser("audit", help="save audit: each gap to put to the player (engine §16.3)",
+                      formatter_class=argparse.RawDescriptionHelpFormatter, epilog="""\
+Run at save, after the GM's tracing (each round's narration against its GM-Δ lines).
+  --against + --deltas  vouching: the save must equal the previous save + the GM-Δ
+                        blocks since it; a value with no line behind it, or a line
+                        that did not reach the save, is listed
+  staleness             a plan, fact or index line naming a passed day as still to come;
+                        pending words left on a closed record
+  links                 a source_ref or ref pointing at a retired or missing record
+  quest closes          completed/failed with no quest XP, or with its contract open
+  index                 an index status that differs from its record
+  dues                  overdue dues
+Nothing is changed: the GM puts each gap to the player (add the line · not an event ·
+still true · mark degraded).""")
+    p.add_argument("--save", required=True, help="the save just built")
+    p.add_argument("--background", required=True, help="its BACKGROUND")
+    p.add_argument("--against", help="the previous save (for vouching)")
+    p.add_argument("--deltas", help="the GM-Δ blocks since the previous save (for vouching)")
+    p.add_argument("--brief", action="store_true", help="one line per gap")
 
     p = sp.add_parser("ask", help="open question: 2d10 + likelihood -> four answers")
     p.add_argument("--likelihood", type=int, required=True, help="-3..+3, each point a recorded fact; at most two facts per column, separated by ';'")
@@ -2212,17 +3060,22 @@ A full capsule converts to a delta on its next merge.""")
     p.add_argument("--brief", action="store_true", help="print the §2.2 answer line")
     p.add_argument("--lite", action="store_true", help="print the one-line lite answer line (§2.2 PROFILE)")
 
-    p = sp.add_parser("points", help="item points: spend, or refill on a good rest (engine §D)",
+    p = sp.add_parser("points", help="item points: spend, buy back with money, or resupply (engine §D)",
                       formatter_class=argparse.RawDescriptionHelpFormatter, epilog="""\
 Engine §D. Max from --rank (outcast 20 · commoner 40 · working_adult 60 ·
 well_off 90 · elite 120) or --max. --spend N takes N if current allows, else
-the spend fails and costs 0. --refill adds max // 5, never above max. The GM
-decides the cost and whether the spend is valid; this does the arithmetic.""")
+the spend fails and costs 0. Points never come back from rest: --buy N --price P
+adds N (never above max) at P money each (BACKGROUND item_point_price) where
+supplies are sold; --supplied refills to max at a place that supplies the PC
+(home base, an ally's hold, a quartermaster). The GM decides whether the place
+sells or supplies; this does the arithmetic.""")
     p.add_argument("--current", type=int, help="current points (default: full)")
     p.add_argument("--rank", help="social rank, sets max")
     p.add_argument("--max", type=int, help="max, when given directly")
     p.add_argument("--spend", type=int, help="cost to take")
-    p.add_argument("--refill", action="store_true", help="a good rest: + a fifth of max")
+    p.add_argument("--buy", type=int, help="points bought back with money")
+    p.add_argument("--price", type=int, help="money per point (BACKGROUND item_point_price)")
+    p.add_argument("--supplied", action="store_true", help="at a place that supplies the PC: to max")
     p.add_argument("--label", help="with --brief: what was bought")
     p.add_argument("--brief", action="store_true", help="one line to copy into the turn")
 
@@ -2361,6 +3214,10 @@ A pressure track's advance is one mark, signed by its direction (engine §13.5).
             out = do_merge(a)
         elif a.cmd == "validate":
             out = do_validate(a)
+        elif a.cmd == "migrate":
+            out = do_migrate(a)
+        elif a.cmd == "audit":
+            out = do_audit(a)
         elif a.cmd == "time":
             out = do_time(a)
         elif a.cmd == "dues":

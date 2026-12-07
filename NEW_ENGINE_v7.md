@@ -1,4 +1,4 @@
-# NEW ENGINE — v6.5
+# NEW ENGINE — v7
 
 Executable spec for an AI GM: persistent world simulator, referee, state manager, narrator.
 
@@ -7,7 +7,7 @@ READ  Part 0 every turn · Part 1 section when §2.1 routes to it · Part 2 only
 FILES  BACKGROUND_TEMPLATE (Round-0 truth) · SAVE_TEMPLATE (persistence)
   AI_RULES (model-habit guards and tool procedures; no game rules)
   engine_math (stateless helper, §2.3)
-  filenames carry the version, e.g. engine_math_v6_5.py; use the matching set
+  filenames carry the version, e.g. engine_math_v7.py; use the matching set
 FORMAT STATE · STEPS · LIMITS; tags (§x, In) are references, never restated
 ```
 
@@ -134,6 +134,7 @@ Damage: <dice> A − soak S = N | <who> HP X → Y [down / dead]
 
 GM-Δ <round> ⟵ <previous delta round>
   <op> <id> :: <content>
+  · <what> :: <note>
 ```
 
 ```text
@@ -182,7 +183,7 @@ DELTA  one exact mutation, applied once, at the fact's owner
 DERIVE  compute from canonical sources; store only if the result is material state
 REST  an hour or a night anywhere: HP, MP (§10.5)
 GOOD REST  a night or downtime in safety (allies, home, paid lodging); also a rest;
-  growth boundary (§11.1), nerve (§13.10), item points (§D)
+  growth boundary (§11.1), nerve (§13.10); never item points (§D)
 lists  example lists are non-exhaustive unless stated
 ```
 
@@ -272,7 +273,9 @@ continuity_status  degradation, corrected (player corrections and repaired GM
 ```text
 FILING  who holds it? → npcs.<id> · factions.<id>
   where is it?  → locations.<id>
-  neither  → world_state.material_history
+  neither  → world_state.material_history: an event that matters later (a payment,
+  a burial, a fight's outcome, an XP payout); one per entry, round order; never
+  clock, money, location, rolls or notes (player.*, world_state.time, · notes)
   another owner only when its row names exactly this
 OMIT  empty categories; nesting allowed, ownership single-source
 INDEXES  active_commitments, BACKGROUND storylines = reference indexes;
@@ -349,8 +352,9 @@ CHECKPOINT  §16.3
 EXISTS  a fact exists only once written (GM-Δ entry or capsule); until then it never
   influences resolution, decisions, evidence, or narration (I2, I3)
 capsule  every record except the readable save's (player block, time, location,
-  environment, modules, theme; §16.4) that differs from BACKGROUND (delta_of);
-  BACKGROUND supplies the rest; a retired BACKGROUND path stays retired
+  environment, modules, theme, index; §16.4) that play has touched, each whole, by
+  owner, open before closed (SAVE_TEMPLATE Part B); BACKGROUND supplies the
+  untouched rest; a retired BACKGROUND path stays retired
 GM-Δ  every change to a capsule record between saves, visible or hidden
 LEDGER  newest capsule + every GM-Δ block after it, in order (§4); never narration
 ```
@@ -360,11 +364,16 @@ BLOCK  one per ROUND (§2.2), holding every change since the last block; header
   names previous block's round; first after a save
   names the save's round; no change → `GM-Δ <round> none`; missing block = gap
 ENTRY  <op> <id> :: <content>
-id  <owner>.<record id>.<field>, e.g. npcs.<id>.state.position; owner by FILING (§6)
-  name the field; ~ on a whole record kept only as a dated note
+id  <owner>.<record id>.<field>, e.g. npcs.<id>.state.position; owner by FILING (§6);
+  player.<field> for the PC (readable save)
+  name the field; a value goes into its record: a map merges field by field, a
+  list item named by id is added, a value replaces; the old value stays in the
+  record's _was with its round; nothing is dropped
 +  new path; a new record may be one line holding its whole content
 ~  new value of that field
 −  no longer holds; content = why
+·  <what> :: <note>  a GM note inside the block (a roll, a plan, a nothing-happened);
+  never a record
 RULES  one fact, one record, one line per entry; never re-emit unchanged state
   content: who, why, what evidence exists where; not the reveal or the scene
 RETIRE  only what can no longer matter: dead with no remaining witness, knowledge, or
@@ -372,13 +381,16 @@ RETIRE  only what can no longer matter: dead with no remaining witness, knowledg
   payoffs cleared
   never for quietness: witness, identity belief, grievance, debt, actor with
   unknown position stay
+  never a record another still names (source_ref, refs): it closes instead
+  (status), and keeps its place
 GAPS  empty, cut off, unreadable entry, or round with no block → mark its content
   degraded (I12), continue; never rebuild from narration
   a cause never written was never committed; if its evidence was shown, commit
   a cause from the world as it stood before (motive, means, opportunity then),
   never from the clue or player theory; none supported → unknown, degraded
-SAVING  merge --background builds every capsule from previous save (none for the
-  first) + every GM-Δ block since it; validate checks it (§16.1; merge --help)
+SAVING  merge --background builds the whole save (readable save and capsule) from
+  previous save (none for the first) + every GM-Δ block since it; audit and
+  validate check it (§16.1, §16.3; merge --help)
 ```
 
 ## 9. Narration
@@ -601,7 +613,9 @@ OTHER DEATH  helpless actor killable without a roll; certain fatal failure needs
 ```text
 RECOVERY
 1 hour rest  ¼ max HP (round down, min 1)
-a night's rest  full HP
+a night's rest  ½ max HP (round down, min 1)
+a full day of rest  full HP (no travel, work or fight that day); a setting's faster
+  rule (BACKGROUND trait) wins
 healing item  by its tier: T1 2d6 · T2 4d6 · T3 full; setting's value wins
 body condition  never by rest; check at each growth boundary; removed as own
   transition (I7) after real treatment (healer, restoration power, strong
@@ -777,6 +791,10 @@ WORK SOURCE  role routes work to the player (fixer, guild, employer, patron) →
   routine, pace from its state.routines, else by its zone's surface (§13.4): ≥0
   weekly · −1 twice weekly · ≤−2 every few days; `ask` "fitting work came in?" →
   YES contacts player · NO, BUT thin or went to a rival · NO, AND dry spell
+  HOW MUCH  each job is one cause already in the world (a monster, a curse, a
+  dispute) inside its zone's band (§13.4); the count follows the causes present,
+  the season and rivals working the same board, never a fixed number; no cause →
+  no job; a cause beyond the player's kind of work goes to who handles it (§14.2)
 TEMPER  new non-BACKGROUND actor, once: 2d10 ≥17 (≥15 opposing side) → difficult
   character fitting role (rude, greedy, petty, bully…); permanent; shown to all,
   never aimed at player's secrets (I6); attitude still from meeting
@@ -948,6 +966,9 @@ EVERYWHERE  a due fires wherever its actor or pressure is, reaching the PC only 
   fast-forward) runs ADVANCE like any other; skipping never jumps a due
 COSTS TIME  travel, investigation, preparation, repair, crafting, shopping, meals, sleep,
   aftermath (nonzero); preparation ≠ rest; urgency constrains delay
+DOWNTIME  real and run, never skipped past: letters and news at their real pace
+  (I5), weather and season on roads and work (winter lean where the setting says),
+  wounds that keep the PC from work for days (§10.5 RECOVERY)
 HEADER  canonical time + location (§2.2); add closing time when elapsed time
   materially changes daylight, availability, urgency, travel, pressures
 ```
@@ -1222,6 +1243,11 @@ CHALLENGE  4 derive this task's own, bind before roll
 SOURCES  recorded contracts/obligations, actor/faction offers, discovered cases,
   world events/pressures, accepted player-created undertakings, other
   recorded causes; existing situations never rescaled for the player
+LEVEL  realistic for its place and cause (§14.1), never raised over time to stretch
+  play; above the player is normal: it goes to those who handle it (a senior, an
+  order, the watch), and the player may report it, refuse it, or join them
+SHARED  a job may need several hands; who does it is recorded at the quest
+  (`with: [ids]`); credit is shared as the parties agree
 BLOCKED  a quest recorded but not yet open; its `trigger` names the event that
   opens it; helper `dues` lists it each call; met → available, reaching the PC
   only by a real channel (OFFER), or active if the PC is already in it
@@ -1344,9 +1370,10 @@ STORED  host can write and recover a save artifact → checkpoints (§16.3)
 EXPORTED  host cannot persist → due/requested save produced that same turn; say once,
   plainly, continuing in a new chat depends on the player keeping it
 DELIVERY  one file save_<campaign>_R<round>.md (chapter 2 on: save_<campaign>_ch<N>_R<round>.md): readable save (SAVE_TEMPLATE Part A) + capsule
-(EXPORTED) built from previous save + every GM-Δ since, validated against the previous
-  save (valid: true); gap rounds → continuity_status.degraded; hidden content only in the capsule
-  and the GM-Δ blocks (§2.2); no files → inline; procedure: AI_RULES
+(EXPORTED) both parts built by merge from previous save + every GM-Δ since, audited
+  (AUDIT, §16.3), validated against the previous save (valid: true); gap rounds →
+  continuity_status.degraded; hidden content only in the capsule and the GM-Δ
+  blocks (§2.2); no files → inline; procedure: AI_RULES
 ```
 
 ### 16.2 New game
@@ -1354,11 +1381,11 @@ DELIVERY  one file save_<campaign>_R<round>.md (chapter 2 on: save_<campaign>_ch
 ```text
 1 load BACKGROUND frame: setting, anchors, content; initialise enabled module state;
   theme from the presentation seed (style only)
-2 import in BACKGROUND order: situation (quests, cases, pressures; storylines index)
-  → people (actors, factions, relationships incl. bond) → locations (bands,
-  stability, cover) →
-  player (possessions, rights, commitments, development threads) → opening
-  (world state, practical starting activity; quest not required)
+2 import in BACKGROUND order, the save's owner order: situation (quests, rights,
+  commitments; storylines index) → people (actors, factions, relationships incl.
+  bond) → pressures, cases, development threads → locations (bands, stability,
+  cover), ending conditions → player (possessions) → opening (world state,
+  practical starting activity; quest not required)
 3 derive ordinary possessions its life/profession/status/wealth implies, only
   where unstated
 4 accepted work with no quest → quest (§14.2 ON ACCEPT), no invented facts
@@ -1381,11 +1408,22 @@ LIMITS  no forced quest coincidence, forced contact, or heroic destiny unless
 S  round of the newest valid save, else 0
 T  next multiple of 10 above S; a requested save never moves the cadence
 DUE  explicit request OR closing ROUND's N ≥ T (header, §8)
-WHEN  due: build (§16.1) → persist/emit → validate → close; no new ROUND while due
+WHEN  due: TRACE → build (§16.1) → AUDIT → persist/emit → validate → close; no new
+  ROUND while due
+TRACE  before building: each ROUND since the last save, its narration against its
+  GM-Δ block; every event (accepted, paid, closed, killed, learned, moved, met,
+  owed, spent) has every change its rule requires (AI_RULES Saving) → missing
+  lines added now
+AUDIT  every save: helper `audit` (against the previous save and the GM-Δ blocks):
+  a value with no line behind it, a line that did not reach the save, a dated
+  plan or fact past its day, pending words on a closed record, a link to a
+  retired record, a closed quest with no XP or an open contract, an index line
+  unlike its record, an overdue due → each put to the player before the save is
+  delivered: add the line · not an event · still true · mark degraded
 DUES  validate lists overdue, unregistered, unclosed items and planless actors → fire,
   replan, or close each in the next APPLY; an actor needing no plan: due: none
   (incidental), never one a quest, pressure, case, or deal names
-AUDIT  saves at R20, R40…: validate also lists open quests, deals incl. owed,
+REVIEW  saves at R20, R40…: validate also lists open quests, deals incl. owed,
   suspicions, pending consequences, unmoved pressures and zones, and undated plans
   unchanged ≥20 rounds → confirm,
   close, or replan each in the next APPLY
@@ -1412,10 +1450,10 @@ VALID  both parts = the same completed state, no invention, no competing ownersh
   every material transition, progression/module balance, required quest level
   exact; noncritical unknowns degraded honestly; capsule survival (§8.1);
   SAVE_TEMPLATE structure passes validation
-valid: true = well-formed, no capsule id dropped; not proof every XP/item/knowledge
-  was recorded (depends on a complete GM-Δ record); readable losses validate
-  lists → each has its in-play cause, else restore it (I7); an invalid save is
-  not the newest valid save
+valid: true = well-formed, no value or past value dropped; not proof every
+  XP/item/knowledge was recorded: TRACE and AUDIT (§16.3) look for that;
+  readable losses validate lists → each has its in-play cause, else restore it
+  (I7); an invalid save is not the newest valid save
 ```
 
 ### 16.5 Loading
@@ -1440,7 +1478,8 @@ DEGRADED  unavailable noncritical detail → known truth + degraded, save valid;
 ROUND-0  recorded revision (§16.6) overrides BACKGROUND for its field
 MIGRATION save or BACKGROUND made before the newest CHANGELOG entry (its migration
   rules say how to tell) → load CHANGELOG_NEW_ENGINE.md and apply them before the
-  first ROUND (rules, not guesses; nothing marked degraded)
+  first ROUND (rules, not guesses; nothing marked degraded); a save without
+  `capsule.layout: v7` → helper `migrate` first
 ```
 
 ### 16.6 Revising generated Round-0 truth
@@ -1628,7 +1667,11 @@ STATE  player.item_points {current, max, rank}; integers ≥ 0; not money, XP,
 MAX  by rank, from social standing and income: outcast · commoner · working_adult ·
   well_off · elite (helper `points --rank`); changes only when rank or income
   changes in play (new job, promotion, lost status), from then on
-REFILL  each good rest (§3): a fifth of max, never above max (helper `points --refill`)
+REFILL  never by rest; only by supplies: bought where supplies are sold, at
+  BACKGROUND item_point_price money per point (none → §15 PRICES, once, recorded
+  in continuity_status) (helper `points --buy N --price P`) · at a place that
+  supplies the PC (home base, an ally's hold, a quartermaster), to max (helper
+  `points --supplied`); never above max
 COST  small item or prep (rope, torch, a tip) 1 · solid item or prep (lockpicks,
   horse hire, a night's watch on a house, a real bribe) 3 · weapon or armour
   T1 10 · T2 30 · tool or kit T1 5 · T2 15 · BACKGROUND tool_prices: cheap → tool
@@ -1744,4 +1787,4 @@ AFTER  survivors, prisoners, deserters stay actors (§12 AFTER); outcome → zon
 
 ---
 
-*End of NEW ENGINE v6.5*
+*End of NEW ENGINE v7*

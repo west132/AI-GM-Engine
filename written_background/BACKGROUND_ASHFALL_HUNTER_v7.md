@@ -1,6 +1,6 @@
-# BACKGROUND — Ashfall: Hunter v6.5 (Combined Causal Test Variant)
+# BACKGROUND — Ashfall: Hunter v7 (Combined Causal Test Variant)
 
-For `NEW ENGINE v6.5`. Round-0 truth. Historical once play begins. Player: do not read.
+For `NEW ENGINE v7`. Round-0 truth. Historical once play begins. Player: do not read.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -226,203 +226,6 @@ calibration_notes:
   weapon_and_armour_classes:
     nightglass_blade: one-handed weapon; 1d8 base harm under engine §10.5
     riding_jacket: light armour; soak 1 where applicable under engine §10.5
-player:
-  identity:
-    name: Rin Hale
-    age: 22
-    origin: Ashfall City
-    history:
-    - Raised in Ashfall by a human guardian who refused to explain much about Rin's absent biological parent.
-    - At sixteen, survived an encounter with a nonhuman attacker and learned that the family warning about demonic 
-      blood was literal.
-    - Spent the following years doing night courier and recovery work in rough districts, earned a private 
-      investigator licence at nineteen, and opened Hale Workshop three years ago; Rin is good at the work and known
-      for finding people; odd jobs with real demons in them reach Rin through Pike's bar.
-    - Has survived several minor demonic encounters and learned controlled use of one short demonic surge, but does
-      not know the full origin, ceiling, or future expression of the bloodline.
-  appearance: Human-passing young adult; practical dark street clothes and riding gear. During heavy demonic 
-    exertion, the eyes can briefly show an ember-like change.
-  archetype: demon-blooded urban hunter-investigator
-  job: licensed private investigator and recovery agent; night courier shifts when cases are thin
-  belongs: []
-  gender: male
-  character: quick-mouthed, dry humour, calm in a fight and careless with money; protective of bystanders; does not
-    assume an occult explanation without evidence
-  status: healthy; independent; poor but owes nobody; a good PI with a local name for finding people and things; a 
-    few regulars know Rin takes stranger jobs
-  starting_activity: Closing the rented workshop for the night while hearing a prospective client, Nadia Voss, 
-    explain that her transit-worker brother disappeared during a night maintenance call.
-  skills:
-    close_combat:
-      class: ELITE
-      tier: T2
-      evidence: 0
-      class_source: years of practical training and repeated dangerous field work
-      abilities: []
-    mobility:
-      class: ELITE
-      tier: T2
-      evidence: 0
-      class_source: years of urban courier work, climbing, pursuit, and evasive movement
-      abilities: []
-    investigation:
-      class: ELITE
-      tier: T2
-      evidence: 0
-      class_source: 'three years of licensed PI work: traces, records, interviews, surveillance'
-      abilities: []
-    streetwise:
-      class: NORMAL
-      tier: T2
-      evidence: 0
-      class_source: night work and repeated contact with Ashfall's service alleys, clubs, contractors, and informal
-        networks
-      abilities: []
-    occult_lore:
-      class: ELITE
-      tier: T1
-      evidence: 0
-      class_source: direct exposure to genuine demonic incidents plus fragmented private research
-      abilities: []
-    demonic_channeling:
-      class: LEGENDARY
-      tier: T2
-      evidence: 0
-      class_source: rare demon-blood lineage combined with several years of controlled practice under real danger
-      abilities:
-      - demonic_surge — T2 MP-drawing power. Costs 6 MP. For one exchange, established demon-blood physiology can 
-        make clearly superhuman force, speed, or movement physically feasible; the relevant skill still resolves 
-        the action normally. It grants no automatic success, extra attack, or automatic extra damage.
-    security_bypass:
-      class: NORMAL
-      tier: T1
-      evidence: 0
-      class_source: years of recovery work getting into places to get property back
-      abilities: []
-    disguise:
-      class: NORMAL
-      tier: T1
-      evidence: 0
-      class_source: surveillance and recovery work blending in as worker, rider, or tenant
-      abilities: []
-  traits:
-  - Demon-blooded and human-passing. The lineage permits supernatural progression but grants no unstated ability, 
-    resistance, regeneration, knowledge, authority, or immunity.
-  - Rin can recognize strong demonic resonance as supernatural when directly exposed to something comparable to 
-    prior experience, but cannot identify an unfamiliar demon, ritual, weakness, or lineage on sight.
-  - Normal sleep, food, injury, fatigue, law, money, equipment limits, and social consequences still apply unless 
-    an established power changes one of them.
-  expertise:
-    established:
-    - 'standard PI work: skip traces, records and licence checks, canvassing, interviews, surveillance, serving papers'
-    - moving through Ashfall at night and finding practical access routes
-    - recovering people or property through interviews, observation, and legwork
-    - distinguishing a handful of genuine demonic traces from ordinary urban damage when enough evidence is present
-    limitations:
-    - no police authority
-    - no formal ritual-magic training
-    - no comprehensive demon taxonomy
-    - no knowledge of the full bloodline origin or ceiling
-    - no automatic ability to detect hidden demons through walls, crowds, or distance
-  growth_period:
-    opened: 0
-    credited: []
-  progression:
-    system: numeric_level_xp
-    state:
-      level: 4
-      xp: 0
-  condition:
-    nerve: {baseline: 1, current: 1, tension: 0}
-    hp: 16
-    mp: 16
-    conditions: []
-    fatigue: rested
-    last_rest: full night
-  equipment:
-  - item_id: nightglass_blade
-    name: Nightglass Blade
-    type: one-handed occult-treated blade
-    capability_domain: close_combat
-    condition: serviceable
-    special_properties:
-    - Demon-reactive alloy; legal status depends on where and how it is carried.
-    tier: T2
-    abilities:
-    - Demon-reactive edge — remains physically effective against manifested demon bodies that would resist an 
-      ordinary untreated edge; it does not bypass armour, wards, distance, unique resistances, or the need to hit.
-  - item_id: riding_jacket
-    name: Reinforced Riding Jacket
-    type: protective clothing
-    capability_domain: physical_protection
-    condition: serviceable
-    special_properties:
-    - Counts as light armour where its coverage is relevant.
-    tier: T1
-    abilities: []
-  - item_id: motorcycle
-    name: Used Street Motorcycle
-    type: transport
-    capability_domain: urban_mobility
-    condition: worn
-    special_properties: []
-    tier: T1
-    abilities: []
-  - item_id: smartphone
-    name: Smartphone
-    type: communications and records access
-    capability_domain: information_access
-    condition: serviceable
-    special_properties: []
-    tier: T1
-    abilities: []
-  - item_id: first_aid_kit
-    name: Compact First-Aid Kit
-    type: medical supplies
-    capability_domain: first_aid
-    condition: serviceable
-    special_properties: []
-    tier: T1
-    abilities: []
-  money:
-    cash_and_accessible_funds: 1950
-    currency: USD
-    note: October rent paid; after rent this covers about two months of bare living (potatoes, bus fare, fuel) and 
-      nothing else
-  resources:
-    first_aid_supplies:
-      name: first-aid supplies
-      tracking: usage_die
-      usage_die: d6
-  routines:
-    pi_legwork:
-      action: standard PI legwork on an active case (records searches, phone work, canvassing, interviews, setting 
-        up surveillance) carried out competently without step-by-step orders
-      recurrence: whenever Rin is working a case
-      condition: continues until a real decision, danger, or something the routine does not cover
-      status: active
-  fighting_style: []
-  knowledge:
-    facts:
-      demons_real: Demons are real and some use the underground city as cover or territory.
-      own_blood: Rin is partly demonic and can channel a limited demonic surge.
-      surface_secrecy: Most ordinary people do not know the supernatural explanation behind Ashfall's strangest 
-        incidents.
-      nightglass: The Nightglass Blade has worked against manifested demons that ordinary material struggled to 
-        affect.
-      dangerous_underground: Some abandoned or restricted underground routes have a genuine supernatural 
-        reputation, but Rin has no complete map of them.
-      pike_job: 'Pike left a message: a laundromat job in Kettering, $400, ''something in the basement eating cats.'''
-      ada_2004: Ada once said 2004 was 'when the trouble under the Red Line ended', and changed the subject.
-    channels:
-    - direct observation
-    - phone and internet
-    - public records
-    - client interviews
-    - ordinary city contacts established through play
-  item_points:
-    rank: working_adult
-    basis: 'licensed PI with his own workshop; poor, but working and owing nobody'
 content_bounds:
   depicts:
   - modern occult investigation
@@ -443,323 +246,47 @@ enabled_modules:
   numeric_level_xp: true
   flexible_item_entitlement: true
   mass_battle: true
-locations:
-  morrow_ward:
-    name: Morrow Ward (Hale Workshop and The Last Stop)
-    surface: {baseline: 0, current: 0, tension: 0}
-    encounters:
-      hostile:
-      - a mugger working the stairs under the elevated line
-      - a drunk who wants a fight at closing time
-      ordinary:
-      - a walk-in client with a small odd job
-      - a power cut on the block
-      - the landlady wants a word about the rent
-    conditions:
-      character: mixed commercial blocks under the elevated line
-    challenge_band:
-      min: 1
-      max: 4
-      basis: ordinary city ward
-  hale_workshop:
-    name: Hale Workshop, Morrow Ward
-    zone: morrow_ward
-    conditions:
-      access: Rin rents the street-level workshop and back room; a hand-painted sign says RECOVERY & ODD JOBS
-      public_surface: ordinary mixed commercial block; landlady upstairs
-    challenge_band:
-      min: 1
-      max: 4
-      basis: ordinary urban workplace
-  the_last_stop:
-    name: The Last Stop, under the elevated line, Morrow Ward
-    zone: morrow_ward
-    conditions:
-      character: narrow bar, trains overhead every six minutes, a corkboard of odd jobs behind the counter
-    challenge_band:
-      min: 1
-      max: 3
-      basis: neighbourhood bar
-  lowfield:
-    name: Lowfield
-    surface: {baseline: 0, current: -1, tension: 0}
-    undercurrent:
-      baseline: -1
-      current: -2
-      tension: 0
-      sites:
-      - the back counter at Gallo Pawn
-      - the cab rank queue after midnight
-      - the bin alleys behind the corner stores
-      hours: night
-      nature: cinderlings drawn to cinder-glass charms; charm wearers thinning toward hollowing
-    cover: lantern_office
-    encounters:
-      hostile:
-      - a street robbery on a dark walk-up stair
-      - a charm wearer's lucky streak turns into a fight
-      ordinary:
-      - a neighbour asks Rin to find someone
-      - a transit outage strands the street
-      - a police canvass after a break-in
-    conditions:
-      character: older brick walk-ups, corner stores, transit workers' neighbourhood; Eli's flat, Tomas's flat, 
-        Gallo Pawn & Loan
-    challenge_band:
-      min: 1
-      max: 5
-      basis: working-class district; street crime; lesser demons follow the charms
-  gallo_pawn:
-    name: Gallo Pawn & Loan, Tanner Street, Lowfield
-    zone: lowfield
-    conditions:
-      surface: legitimate pawnbroker, back-counter charm sales, ordinary till receipts and customer records
-      channels: stock arrives through an Old Exchange courier; the under-counter stones are not publicly advertised
-    challenge_band:
-      min: 1
-      max: 4
-      basis: public shop, cautious owner and possible criminal intermediaries
-  lowfield_cab_rank:
-    name: Lowfield taxi rank and dispatch office
-    zone: lowfield
-    conditions:
-      surface: shared dispatch, driver shift sheets, vehicle dashcams and a small queue outside the night diner
-      problem: Imran is the longer-exposed of two identified current charm wearers; his symptoms need not point 
-        automatically to Gallo. Public disturbance is possible, not guaranteed.
-    challenge_band:
-      min: 1
-      max: 5
-      basis: ordinary public streets with a developing, not yet recognized occult hazard
-  kettering_laundromat:
-    name: Suds & Spin laundromat, Kettering
-    surface: {baseline: 0, current: 0, tension: 0}
-    undercurrent:
-      baseline: -2
-      current: -2
-      tension: 0
-      sites:
-      - the boiler basement storage recess
-      hours: any
-      nature: a cinderling nesting by Lucy Warren's stock cache
-    cover: lantern_office
-    encounters:
-      hostile:
-      - an argument over a machine turns physical
-      ordinary:
-      - the landlord's boiler man comes about the flue
-      - a tenant asks about the hot smell
-    conditions:
-      problem: a cinderling nests beside a small cache of stock held by tenant Lucy Warren for a later Ash Choir 
-        collection; the cache gives off heat and scorch marks. Warren is not guaranteed to stay or hand it over.
-      boiler: the landlord has ignored a leaking boiler flue for months; the scorched pipes above the boiler and
-        the hot smell are mostly the flue, not the demon. Scorch near the storage recess and the dead animals are
-        the cinderling.
-    challenge_band:
-      min: 2
-      max: 4
-      basis: one lesser demon in a cramped basement
-  canal_embankment:
-    name: Canal Street embankment relay huts
-    surface: {baseline: -1, current: -1, tension: 0}
-    undercurrent:
-      baseline: -1
-      current: -1
-      tension: 0
-      sites:
-      - relay hut 3
-      - the weeds along the service road
-      hours: night
-      nature: whatever the residue shard draws — cinderlings nosing for warmth
-    cover: lantern_office
-    encounters:
-      hostile:
-      - scrap thieves cutting the hut padlocks
-      - a squatter who won't share his hut
-      ordinary:
-      - a rail inspector on a rare visit
-      - kids daring each other up the embankment
-    conditions:
-      character: six padlocked brick relay huts on a disused rail embankment, weeds, a service road
-    challenge_band:
-      min: 1
-      max: 4
-      basis: derelict infrastructure; whatever the shard draws
-  ferris_yard:
-    name: Ferris Yard and Halden Lane
-    surface: {baseline: 0, current: 0, tension: 0}
-    undercurrent:
-      baseline: -1
-      current: -1
-      tension: 0
-      sites:
-      - the Halden Lane service building
-      - the freight access to door 7-B
-      hours: night
-      nature: residue dust on the crates and in the vans
-    cover: lantern_office
-    encounters:
-      hostile:
-      - Rusk's crew warning off a stranger near Halden Lane
-      - a night guard who swings first
-      ordinary:
-      - shift change at the depot
-      - a Merrow van loading late
-      - the gate camera catches a face
-    conditions:
-      surface: transit depot, night kiosk, Halden Lane service building behind chain-link with a camera on the gate
-      use: Merrow vans use Halden Lane for irregular nighttime loads. Rusk can control his local paperwork and 
-        crew, not independent Transit archives or the Mercer pump.
-      evidence: Halden gate camera and visitor sheets are Transit-controlled, not Rusk-controlled; 30-day footage 
-        retention
-    challenge_band:
-      min: 2
-      max: 5
-      basis: industrial site, night security, a small criminal crew and possible municipal responders
-  city_risk_office:
-    name: Municipal Risk Management Office, central Ashfall
-    surface: {baseline: 2, current: 2, tension: 0}
-    encounters:
-      hostile: []
-      ordinary:
-      - a new hazard report lands on Mara's desk
-      - a curious records clerk asks questions
-      - a councillor's aide wants a quiet word
-    conditions:
-      surface: public desk, hazard reports, notice board, permit index, staff offices and restricted Lantern 
-        archive
-      evidence: Mara has three independent outage summaries but no known secret culprit, authority to seize charm 
-        stock or field team capable of fighting demons. Her office can fund a verified external hunter.
-    challenge_band:
-      min: 1
-      max: 4
-      basis: ordinary bureaucracy, records controls and small covert containment resources
-  sealed_red_spur:
-    name: Sealed Red Spur
-    surface: {baseline: -2, current: -2, tension: 0}
-    undercurrent:
-      baseline: -3
-      current: -3
-      tension: 0
-      sites:
-      - door 7-B
-      - the far platform seal
-      - the cinder-glass walls
-      hours: any
-      nature: breach residue and what it draws; the spur warden
-    cover: lantern_office
-    encounters:
-      hostile:
-      - cinderlings feeding at the residue
-      - Rusk's crew moving crates, who won't be seen
-      ordinary:
-      - water rising in a pump corridor
-      - a power drop kills the work lights
-      - masonry dust falls from the patch
-    conditions:
-      access: 'two physically distinct outer approaches: door 7-B from Halden freight access, and a maintenance sump
-        via Mercer flood pump and Southport culvert. Neither crosses the active main seal; the narrow damaged bleed-drain
-        through its side patch passes only lesser-sized bodies under suitable water conditions'
-      infrastructure: three dead stations, pump corridors, patched masonry; cinder glass crusts the far tunnel 
-        walls; the seal sigil is in the masonry at the far platform
-      discovery: Halden crew traffic, Eli and cargo traces identify 7-B; Southport runoff, Mercer pump-worker 
-        sightings and an old maintenance marker can independently identify the culvert. Blocking one access does 
-        not erase the other.
-      resonance: within 20 metres of the main seal, the sealer-line mark registers; a surge elsewhere only 
-        registers if near unneutralized connected residue or old route masonry. The Surveyor does not thereby know 
-        Rin's identity.
-    challenge_band:
-      min: 3
-      max: 8
-      basis: smuggling route, lesser demons drawn to the residue, the spur warden
-  lower_works:
-    name: The Lower Works
-    surface: {baseline: -3, current: -3, tension: 0}
-    undercurrent:
-      baseline: -3
-      current: -3
-      tension: 0
-      sites:
-      - everything past the old seal
-      hours: any
-      nature: demonic territory below the city
-    encounters:
-      hostile:
-      - lesser demons holding territory
-      - a Cinder Court runner who bargains first
-      ordinary: []
-    conditions:
-      access: not on public maps; only past the old seal
-      status: older chambers below municipal construction
-    challenge_band:
-      min: 7
-      max: 14
-      basis: demonic territory
-  mercer_pump:
-    name: Mercer municipal flood pump and old overflow sump
-    surface: {baseline: 0, current: 0, tension: 0}
-    undercurrent:
-      baseline: -1
-      current: -1
-      tension: 0
-      sites:
-      - the service stairs down to the outer Red Spur gallery
-      - the overflow sump
-      hours: night
-      nature: residue in the sump water; lesser demons up from the gallery
-    cover: lantern_office
-    encounters:
-      hostile:
-      - a cinderling up from the gallery stairs
-      ordinary:
-      - the night pump worker on his round
-      - a flood alarm trips
-      - the impellers start without warning
-    conditions:
-      surface: working municipal flood-control building and rusting pump gallery south of the Red Line; staffing is
-        sparse at night
-      access: street-level locked pump room and service stairs down to an outer Red Spur gallery, independent of 
-        7-B; access requires lawful permission, a workable maintenance route or real bypass
-      hazards: automatic impellers, fluctuating water, unsecured grilles and heat/cinder residue washed from the 
-        bleed-drain; a cinderling has scavenged near the lower baffle
-      discovery: night worker has noted scorch-coloured grit and a damaged screen; runoff patterns and a faded 
-        maintenance stencil point toward Southport outfall
-      low_water: the pump cycles the sump down every second night, 03:30–05:00; next window 2026-10-08 04:00,
-        then every 48 hours while the pump schedule is unchanged; a changed schedule moves every due tied to it
-    challenge_band:
-      min: 2
-      max: 6
-      basis: maintenance access, unstable water, lesser demons only where the residue supports them
-  southport_outfall:
-    name: Southport canal outfall and storm culvert
-    surface: {baseline: -1, current: -1, tension: 0}
-    undercurrent:
-      baseline: -1
-      current: -1
-      tension: 0
-      sites:
-      - the grated runoff mouth
-      - the culvert upstream
-      hours: night at low water
-      nature: creatures using the culvert as a route
-    cover: lantern_office
-    encounters:
-      hostile:
-      - something small and hot comes out of the culvert at low water
-      - a mugger along the dark embankment
-      ordinary:
-      - a municipal inspector checks the marker
-      - a dog walker reports dead animals
-    conditions:
-      surface: open tidal embankment, grated runoff mouth and municipal inspection marker, accessible without 
-        Halden security
-      route: old culvert leads upstream into Mercer pump sump and from there the outer Red Spur gallery; the 
-        culvert is not always safely passable
-      trace: isolated black-red sediment, displaced grate fasteners and occasional animal reports; a runner needs 
-        low water and unobstructed baffles
-    challenge_band:
-      min: 2
-      max: 5
-      basis: water, cramped access and creatures emerging by a real route
+narrative_theme:
+  initial:
+    tone: stylish demon-hunter PI action and banter; traceable clues lead toward active dangers and hard decisions,
+      not a chain of office errands; calm scenes and nonviolent solutions remain possible
+    style: rain, neon, flooded pump galleries, occult freight and ordinary shop work; sharp personal dialogue, 
+      consequential physical investigation, clear cinematic non-graphic demon fights when actors meet and conflict 
+      actually arises. No scene or fight is guaranteed and no named NPC has plot armour.
+  current:
+    tone: stylish demon-hunter PI action and banter; traceable clues lead toward active dangers and hard decisions,
+      not a chain of office errands; calm scenes and nonviolent solutions remain possible
+    style: rain, neon, flooded pump galleries, occult freight and ordinary shop work; sharp personal dialogue, 
+      consequential physical investigation, clear cinematic non-graphic demon fights when actors meet and conflict 
+      actually arises. No scene or fight is guaranteed and no named NPC has plot armour.
+quests:
+  ash_beneath:
+    role: MAIN
+    type: CHAIN
+    source_ref: nadia_voss
+    objective: Find out what happened to Eli Voss and who is sending crews below the Red Line.
+    status: available
+    participants: []
+    child_quests:
+    - find_eli_voss
+  find_eli_voss:
+    role: SIDE
+    type: SHORT
+    source_ref: nadia_voss
+    objective: Find Eli Voss and get him somewhere safe.
+    quest_level: 3
+    status: available
+    participants: []
+    support_refs: []
+  laundromat_job:
+    role: SIDE
+    type: SHORT
+    source_ref: pike_adeyemi
+    objective: Clear whatever is in the Suds & Spin basement; $400 via Pike.
+    quest_level: 3
+    status: available
+    participants: []
+    support_refs: []
 rights_obligations:
   workshop_lease:
     type: leasehold
@@ -1875,35 +1402,6 @@ factions:
     capability:
       reach: strong in the lower routes; none on the surface without a breach or agent
     discovered_information: {}
-quests:
-  ash_beneath:
-    role: MAIN
-    type: CHAIN
-    source_ref: nadia_voss
-    objective: Find out what happened to Eli Voss and who is sending crews below the Red Line.
-    status: available
-    participants: []
-    child_quests:
-    - find_eli_voss
-  find_eli_voss:
-    role: SIDE
-    type: SHORT
-    source_ref: nadia_voss
-    objective: Find Eli Voss and get him somewhere safe.
-    quest_level: 3
-    status: available
-    participants: []
-    support_refs: []
-  laundromat_job:
-    role: SIDE
-    type: SHORT
-    source_ref: pike_adeyemi
-    objective: Clear whatever is in the Suds & Spin basement; $400 via Pike.
-    quest_level: 3
-    status: available
-    participants: []
-    support_refs: []
-development_threads: {}
 active_world_pressures:
   glass_spread:
     name: Luck stones in Lowfield
@@ -2143,6 +1641,521 @@ locked_case_truths:
         even when the Surveyor never speaks to Rin
     trajectory: dormant unless play opens a real channel; never revealed because of a level threshold
     discovered_information: {}
+development_threads: {}
+locations:
+  morrow_ward:
+    name: Morrow Ward (Hale Workshop and The Last Stop)
+    surface: {baseline: 0, current: 0, tension: 0}
+    encounters:
+      hostile:
+      - a mugger working the stairs under the elevated line
+      - a drunk who wants a fight at closing time
+      ordinary:
+      - a walk-in client with a small odd job
+      - a power cut on the block
+      - the landlady wants a word about the rent
+    conditions:
+      character: mixed commercial blocks under the elevated line
+    challenge_band:
+      min: 1
+      max: 4
+      basis: ordinary city ward
+  hale_workshop:
+    name: Hale Workshop, Morrow Ward
+    zone: morrow_ward
+    conditions:
+      access: Rin rents the street-level workshop and back room; a hand-painted sign says RECOVERY & ODD JOBS
+      public_surface: ordinary mixed commercial block; landlady upstairs
+    challenge_band:
+      min: 1
+      max: 4
+      basis: ordinary urban workplace
+  the_last_stop:
+    name: The Last Stop, under the elevated line, Morrow Ward
+    zone: morrow_ward
+    conditions:
+      character: narrow bar, trains overhead every six minutes, a corkboard of odd jobs behind the counter
+    challenge_band:
+      min: 1
+      max: 3
+      basis: neighbourhood bar
+  lowfield:
+    name: Lowfield
+    surface: {baseline: 0, current: -1, tension: 0}
+    undercurrent:
+      baseline: -1
+      current: -2
+      tension: 0
+      sites:
+      - the back counter at Gallo Pawn
+      - the cab rank queue after midnight
+      - the bin alleys behind the corner stores
+      hours: night
+      nature: cinderlings drawn to cinder-glass charms; charm wearers thinning toward hollowing
+    cover: lantern_office
+    encounters:
+      hostile:
+      - a street robbery on a dark walk-up stair
+      - a charm wearer's lucky streak turns into a fight
+      ordinary:
+      - a neighbour asks Rin to find someone
+      - a transit outage strands the street
+      - a police canvass after a break-in
+    conditions:
+      character: older brick walk-ups, corner stores, transit workers' neighbourhood; Eli's flat, Tomas's flat, 
+        Gallo Pawn & Loan
+    challenge_band:
+      min: 1
+      max: 5
+      basis: working-class district; street crime; lesser demons follow the charms
+  gallo_pawn:
+    name: Gallo Pawn & Loan, Tanner Street, Lowfield
+    zone: lowfield
+    conditions:
+      surface: legitimate pawnbroker, back-counter charm sales, ordinary till receipts and customer records
+      channels: stock arrives through an Old Exchange courier; the under-counter stones are not publicly advertised
+    challenge_band:
+      min: 1
+      max: 4
+      basis: public shop, cautious owner and possible criminal intermediaries
+  lowfield_cab_rank:
+    name: Lowfield taxi rank and dispatch office
+    zone: lowfield
+    conditions:
+      surface: shared dispatch, driver shift sheets, vehicle dashcams and a small queue outside the night diner
+      problem: Imran is the longer-exposed of two identified current charm wearers; his symptoms need not point 
+        automatically to Gallo. Public disturbance is possible, not guaranteed.
+    challenge_band:
+      min: 1
+      max: 5
+      basis: ordinary public streets with a developing, not yet recognized occult hazard
+  kettering_laundromat:
+    name: Suds & Spin laundromat, Kettering
+    surface: {baseline: 0, current: 0, tension: 0}
+    undercurrent:
+      baseline: -2
+      current: -2
+      tension: 0
+      sites:
+      - the boiler basement storage recess
+      hours: any
+      nature: a cinderling nesting by Lucy Warren's stock cache
+    cover: lantern_office
+    encounters:
+      hostile:
+      - an argument over a machine turns physical
+      ordinary:
+      - the landlord's boiler man comes about the flue
+      - a tenant asks about the hot smell
+    conditions:
+      problem: a cinderling nests beside a small cache of stock held by tenant Lucy Warren for a later Ash Choir 
+        collection; the cache gives off heat and scorch marks. Warren is not guaranteed to stay or hand it over.
+      boiler: the landlord has ignored a leaking boiler flue for months; the scorched pipes above the boiler and
+        the hot smell are mostly the flue, not the demon. Scorch near the storage recess and the dead animals are
+        the cinderling.
+    challenge_band:
+      min: 2
+      max: 4
+      basis: one lesser demon in a cramped basement
+  canal_embankment:
+    name: Canal Street embankment relay huts
+    surface: {baseline: -1, current: -1, tension: 0}
+    undercurrent:
+      baseline: -1
+      current: -1
+      tension: 0
+      sites:
+      - relay hut 3
+      - the weeds along the service road
+      hours: night
+      nature: whatever the residue shard draws — cinderlings nosing for warmth
+    cover: lantern_office
+    encounters:
+      hostile:
+      - scrap thieves cutting the hut padlocks
+      - a squatter who won't share his hut
+      ordinary:
+      - a rail inspector on a rare visit
+      - kids daring each other up the embankment
+    conditions:
+      character: six padlocked brick relay huts on a disused rail embankment, weeds, a service road
+    challenge_band:
+      min: 1
+      max: 4
+      basis: derelict infrastructure; whatever the shard draws
+  ferris_yard:
+    name: Ferris Yard and Halden Lane
+    surface: {baseline: 0, current: 0, tension: 0}
+    undercurrent:
+      baseline: -1
+      current: -1
+      tension: 0
+      sites:
+      - the Halden Lane service building
+      - the freight access to door 7-B
+      hours: night
+      nature: residue dust on the crates and in the vans
+    cover: lantern_office
+    encounters:
+      hostile:
+      - Rusk's crew warning off a stranger near Halden Lane
+      - a night guard who swings first
+      ordinary:
+      - shift change at the depot
+      - a Merrow van loading late
+      - the gate camera catches a face
+    conditions:
+      surface: transit depot, night kiosk, Halden Lane service building behind chain-link with a camera on the gate
+      use: Merrow vans use Halden Lane for irregular nighttime loads. Rusk can control his local paperwork and 
+        crew, not independent Transit archives or the Mercer pump.
+      evidence: Halden gate camera and visitor sheets are Transit-controlled, not Rusk-controlled; 30-day footage 
+        retention
+    challenge_band:
+      min: 2
+      max: 5
+      basis: industrial site, night security, a small criminal crew and possible municipal responders
+  city_risk_office:
+    name: Municipal Risk Management Office, central Ashfall
+    surface: {baseline: 2, current: 2, tension: 0}
+    encounters:
+      hostile: []
+      ordinary:
+      - a new hazard report lands on Mara's desk
+      - a curious records clerk asks questions
+      - a councillor's aide wants a quiet word
+    conditions:
+      surface: public desk, hazard reports, notice board, permit index, staff offices and restricted Lantern 
+        archive
+      evidence: Mara has three independent outage summaries but no known secret culprit, authority to seize charm 
+        stock or field team capable of fighting demons. Her office can fund a verified external hunter.
+    challenge_band:
+      min: 1
+      max: 4
+      basis: ordinary bureaucracy, records controls and small covert containment resources
+  sealed_red_spur:
+    name: Sealed Red Spur
+    surface: {baseline: -2, current: -2, tension: 0}
+    undercurrent:
+      baseline: -3
+      current: -3
+      tension: 0
+      sites:
+      - door 7-B
+      - the far platform seal
+      - the cinder-glass walls
+      hours: any
+      nature: breach residue and what it draws; the spur warden
+    cover: lantern_office
+    encounters:
+      hostile:
+      - cinderlings feeding at the residue
+      - Rusk's crew moving crates, who won't be seen
+      ordinary:
+      - water rising in a pump corridor
+      - a power drop kills the work lights
+      - masonry dust falls from the patch
+    conditions:
+      access: 'two physically distinct outer approaches: door 7-B from Halden freight access, and a maintenance sump
+        via Mercer flood pump and Southport culvert. Neither crosses the active main seal; the narrow damaged bleed-drain
+        through its side patch passes only lesser-sized bodies under suitable water conditions'
+      infrastructure: three dead stations, pump corridors, patched masonry; cinder glass crusts the far tunnel 
+        walls; the seal sigil is in the masonry at the far platform
+      discovery: Halden crew traffic, Eli and cargo traces identify 7-B; Southport runoff, Mercer pump-worker 
+        sightings and an old maintenance marker can independently identify the culvert. Blocking one access does 
+        not erase the other.
+      resonance: within 20 metres of the main seal, the sealer-line mark registers; a surge elsewhere only 
+        registers if near unneutralized connected residue or old route masonry. The Surveyor does not thereby know 
+        Rin's identity.
+    challenge_band:
+      min: 3
+      max: 8
+      basis: smuggling route, lesser demons drawn to the residue, the spur warden
+  lower_works:
+    name: The Lower Works
+    surface: {baseline: -3, current: -3, tension: 0}
+    undercurrent:
+      baseline: -3
+      current: -3
+      tension: 0
+      sites:
+      - everything past the old seal
+      hours: any
+      nature: demonic territory below the city
+    encounters:
+      hostile:
+      - lesser demons holding territory
+      - a Cinder Court runner who bargains first
+      ordinary: []
+    conditions:
+      access: not on public maps; only past the old seal
+      status: older chambers below municipal construction
+    challenge_band:
+      min: 7
+      max: 14
+      basis: demonic territory
+  mercer_pump:
+    name: Mercer municipal flood pump and old overflow sump
+    surface: {baseline: 0, current: 0, tension: 0}
+    undercurrent:
+      baseline: -1
+      current: -1
+      tension: 0
+      sites:
+      - the service stairs down to the outer Red Spur gallery
+      - the overflow sump
+      hours: night
+      nature: residue in the sump water; lesser demons up from the gallery
+    cover: lantern_office
+    encounters:
+      hostile:
+      - a cinderling up from the gallery stairs
+      ordinary:
+      - the night pump worker on his round
+      - a flood alarm trips
+      - the impellers start without warning
+    conditions:
+      surface: working municipal flood-control building and rusting pump gallery south of the Red Line; staffing is
+        sparse at night
+      access: street-level locked pump room and service stairs down to an outer Red Spur gallery, independent of 
+        7-B; access requires lawful permission, a workable maintenance route or real bypass
+      hazards: automatic impellers, fluctuating water, unsecured grilles and heat/cinder residue washed from the 
+        bleed-drain; a cinderling has scavenged near the lower baffle
+      discovery: night worker has noted scorch-coloured grit and a damaged screen; runoff patterns and a faded 
+        maintenance stencil point toward Southport outfall
+      low_water: the pump cycles the sump down every second night, 03:30–05:00; next window 2026-10-08 04:00,
+        then every 48 hours while the pump schedule is unchanged; a changed schedule moves every due tied to it
+    challenge_band:
+      min: 2
+      max: 6
+      basis: maintenance access, unstable water, lesser demons only where the residue supports them
+  southport_outfall:
+    name: Southport canal outfall and storm culvert
+    surface: {baseline: -1, current: -1, tension: 0}
+    undercurrent:
+      baseline: -1
+      current: -1
+      tension: 0
+      sites:
+      - the grated runoff mouth
+      - the culvert upstream
+      hours: night at low water
+      nature: creatures using the culvert as a route
+    cover: lantern_office
+    encounters:
+      hostile:
+      - something small and hot comes out of the culvert at low water
+      - a mugger along the dark embankment
+      ordinary:
+      - a municipal inspector checks the marker
+      - a dog walker reports dead animals
+    conditions:
+      surface: open tidal embankment, grated runoff mouth and municipal inspection marker, accessible without 
+        Halden security
+      route: old culvert leads upstream into Mercer pump sump and from there the outer Red Spur gallery; the 
+        culvert is not always safely passable
+      trace: isolated black-red sediment, displaced grate fasteners and occasional animal reports; a runner needs 
+        low water and unobstructed baffles
+    challenge_band:
+      min: 2
+      max: 5
+      basis: water, cramped access and creatures emerging by a real route
+player:
+  identity:
+    name: Rin Hale
+    age: 22
+    origin: Ashfall City
+    history:
+    - Raised in Ashfall by a human guardian who refused to explain much about Rin's absent biological parent.
+    - At sixteen, survived an encounter with a nonhuman attacker and learned that the family warning about demonic 
+      blood was literal.
+    - Spent the following years doing night courier and recovery work in rough districts, earned a private 
+      investigator licence at nineteen, and opened Hale Workshop three years ago; Rin is good at the work and known
+      for finding people; odd jobs with real demons in them reach Rin through Pike's bar.
+    - Has survived several minor demonic encounters and learned controlled use of one short demonic surge, but does
+      not know the full origin, ceiling, or future expression of the bloodline.
+  appearance: Human-passing young adult; practical dark street clothes and riding gear. During heavy demonic 
+    exertion, the eyes can briefly show an ember-like change.
+  archetype: demon-blooded urban hunter-investigator
+  job: licensed private investigator and recovery agent; night courier shifts when cases are thin
+  belongs: []
+  gender: male
+  character: quick-mouthed, dry humour, calm in a fight and careless with money; protective of bystanders; does not
+    assume an occult explanation without evidence
+  status: healthy; independent; poor but owes nobody; a good PI with a local name for finding people and things; a 
+    few regulars know Rin takes stranger jobs
+  starting_activity: Closing the rented workshop for the night while hearing a prospective client, Nadia Voss, 
+    explain that her transit-worker brother disappeared during a night maintenance call.
+  skills:
+    close_combat:
+      class: ELITE
+      tier: T2
+      evidence: 0
+      class_source: years of practical training and repeated dangerous field work
+      abilities: []
+    mobility:
+      class: ELITE
+      tier: T2
+      evidence: 0
+      class_source: years of urban courier work, climbing, pursuit, and evasive movement
+      abilities: []
+    investigation:
+      class: ELITE
+      tier: T2
+      evidence: 0
+      class_source: 'three years of licensed PI work: traces, records, interviews, surveillance'
+      abilities: []
+    streetwise:
+      class: NORMAL
+      tier: T2
+      evidence: 0
+      class_source: night work and repeated contact with Ashfall's service alleys, clubs, contractors, and informal
+        networks
+      abilities: []
+    occult_lore:
+      class: ELITE
+      tier: T1
+      evidence: 0
+      class_source: direct exposure to genuine demonic incidents plus fragmented private research
+      abilities: []
+    demonic_channeling:
+      class: LEGENDARY
+      tier: T2
+      evidence: 0
+      class_source: rare demon-blood lineage combined with several years of controlled practice under real danger
+      abilities:
+      - demonic_surge — T2 MP-drawing power. Costs 6 MP. For one exchange, established demon-blood physiology can 
+        make clearly superhuman force, speed, or movement physically feasible; the relevant skill still resolves 
+        the action normally. It grants no automatic success, extra attack, or automatic extra damage.
+    security_bypass:
+      class: NORMAL
+      tier: T1
+      evidence: 0
+      class_source: years of recovery work getting into places to get property back
+      abilities: []
+    disguise:
+      class: NORMAL
+      tier: T1
+      evidence: 0
+      class_source: surveillance and recovery work blending in as worker, rider, or tenant
+      abilities: []
+  traits:
+  - Demon-blooded and human-passing. The lineage permits supernatural progression but grants no unstated ability, 
+    resistance, regeneration, knowledge, authority, or immunity.
+  - Rin can recognize strong demonic resonance as supernatural when directly exposed to something comparable to 
+    prior experience, but cannot identify an unfamiliar demon, ritual, weakness, or lineage on sight.
+  - Normal sleep, food, injury, fatigue, law, money, equipment limits, and social consequences still apply unless 
+    an established power changes one of them.
+  expertise:
+    established:
+    - 'standard PI work: skip traces, records and licence checks, canvassing, interviews, surveillance, serving papers'
+    - moving through Ashfall at night and finding practical access routes
+    - recovering people or property through interviews, observation, and legwork
+    - distinguishing a handful of genuine demonic traces from ordinary urban damage when enough evidence is present
+    limitations:
+    - no police authority
+    - no formal ritual-magic training
+    - no comprehensive demon taxonomy
+    - no knowledge of the full bloodline origin or ceiling
+    - no automatic ability to detect hidden demons through walls, crowds, or distance
+  growth_period:
+    opened: 0
+    credited: []
+  progression:
+    system: numeric_level_xp
+    state:
+      level: 4
+      xp: 0
+  condition:
+    nerve: {baseline: 1, current: 1, tension: 0}
+    hp: 16
+    mp: 16
+    conditions: []
+    fatigue: rested
+    last_rest: full night
+  equipment:
+  - item_id: nightglass_blade
+    name: Nightglass Blade
+    type: one-handed occult-treated blade
+    capability_domain: close_combat
+    condition: serviceable
+    special_properties:
+    - Demon-reactive alloy; legal status depends on where and how it is carried.
+    tier: T2
+    abilities:
+    - Demon-reactive edge — remains physically effective against manifested demon bodies that would resist an 
+      ordinary untreated edge; it does not bypass armour, wards, distance, unique resistances, or the need to hit.
+  - item_id: riding_jacket
+    name: Reinforced Riding Jacket
+    type: protective clothing
+    capability_domain: physical_protection
+    condition: serviceable
+    special_properties:
+    - Counts as light armour where its coverage is relevant.
+    tier: T1
+    abilities: []
+  - item_id: motorcycle
+    name: Used Street Motorcycle
+    type: transport
+    capability_domain: urban_mobility
+    condition: worn
+    special_properties: []
+    tier: T1
+    abilities: []
+  - item_id: smartphone
+    name: Smartphone
+    type: communications and records access
+    capability_domain: information_access
+    condition: serviceable
+    special_properties: []
+    tier: T1
+    abilities: []
+  - item_id: first_aid_kit
+    name: Compact First-Aid Kit
+    type: medical supplies
+    capability_domain: first_aid
+    condition: serviceable
+    special_properties: []
+    tier: T1
+    abilities: []
+  money:
+    cash_and_accessible_funds: 1950
+    currency: USD
+    note: October rent paid; after rent this covers about two months of bare living (potatoes, bus fare, fuel) and 
+      nothing else
+  resources:
+    first_aid_supplies:
+      name: first-aid supplies
+      tracking: usage_die
+      usage_die: d6
+  routines:
+    pi_legwork:
+      action: standard PI legwork on an active case (records searches, phone work, canvassing, interviews, setting 
+        up surveillance) carried out competently without step-by-step orders
+      recurrence: whenever Rin is working a case
+      condition: continues until a real decision, danger, or something the routine does not cover
+      status: active
+  fighting_style: []
+  knowledge:
+    facts:
+      demons_real: Demons are real and some use the underground city as cover or territory.
+      own_blood: Rin is partly demonic and can channel a limited demonic surge.
+      surface_secrecy: Most ordinary people do not know the supernatural explanation behind Ashfall's strangest 
+        incidents.
+      nightglass: The Nightglass Blade has worked against manifested demons that ordinary material struggled to 
+        affect.
+      dangerous_underground: Some abandoned or restricted underground routes have a genuine supernatural 
+        reputation, but Rin has no complete map of them.
+      pike_job: 'Pike left a message: a laundromat job in Kettering, $400, ''something in the basement eating cats.'''
+      ada_2004: Ada once said 2004 was 'when the trouble under the Red Line ended', and changed the subject.
+    channels:
+    - direct observation
+    - phone and internet
+    - public records
+    - client interviews
+    - ordinary city contacts established through play
+  item_points:
+    rank: working_adult
+    basis: 'licensed PI with his own workshop; poor, but working and owing nobody'
 world_state:
   location: hale_workshop
   time:
@@ -2252,17 +2265,4 @@ world_state:
       delancey: Delancey substation = 德兰西变电站
       low_water: low water, low-water window = 低水位, 低水位窗口
       item_points: item points = 物品点数
-narrative_theme:
-  initial:
-    tone: stylish demon-hunter PI action and banter; traceable clues lead toward active dangers and hard decisions,
-      not a chain of office errands; calm scenes and nonviolent solutions remain possible
-    style: rain, neon, flooded pump galleries, occult freight and ordinary shop work; sharp personal dialogue, 
-      consequential physical investigation, clear cinematic non-graphic demon fights when actors meet and conflict 
-      actually arises. No scene or fight is guaranteed and no named NPC has plot armour.
-  current:
-    tone: stylish demon-hunter PI action and banter; traceable clues lead toward active dangers and hard decisions,
-      not a chain of office errands; calm scenes and nonviolent solutions remain possible
-    style: rain, neon, flooded pump galleries, occult freight and ordinary shop work; sharp personal dialogue, 
-      consequential physical investigation, clear cinematic non-graphic demon fights when actors meet and conflict 
-      actually arises. No scene or fight is guaranteed and no named NPC has plot armour.
 ```

@@ -1,6 +1,6 @@
-# BACKGROUND TEMPLATE — v6.5
+# BACKGROUND TEMPLATE — v7
 
-For `NEW ENGINE v6.5`.
+For `NEW ENGINE v7`.
 
 This file defines **Round-0 truth**: the setting, the character's starting state, and whatever the world already contains before play begins.
 
@@ -9,10 +9,12 @@ Once play begins this file is history. Played events change the Ledger, never th
 Fill in only what the game actually uses. Never create an empty category to satisfy the template, and never grant unstated capability, gear, or connections because they might be useful later.
 
 ```text
-PARTS  0 design logic · A frame · B situation · C people · D places · E player · F opening
-  the engine imports in this order (engine §16.2); field paths never depend on the order
+PARTS  0 design logic · A frame · B situation (quests, rights) · C people · D forces and
+  secrets (pressures, cases, threads) · E places and endings · F player · G opening
+  the same owner order as the save (SAVE_TEMPLATE Part B); field paths never depend
+  on the order
 BUILD  generating a background, or reworking one for complex quests and stories:
-  run Part 0 before filling Parts B–C
+  run Part 0 before filling Parts B–D
 ```
 
 ---
@@ -41,21 +43,21 @@ TEST  the design yields several plausible explanations, independently motivated
 
 ```text
 D1 WORLD FACTS  what happened, in time order, incl. genuine causal links and
-  which events are NOT linked → §9 cause/prior_events, §15 material_history
+  which events are NOT linked → §12 cause/prior_events, §17 material_history
 D2 ACTOR STATE  each NPC/faction: objectives, knowledge, beliefs, false beliefs,
-  secrets, resources, current plan → §11
+  secrets, resources, current plan → §10
 D3 EVIDENCE PROVENANCE  each clue: the thread it came from, what it actually
-  establishes, which readings it does NOT establish → §9 evidence
+  establishes, which readings it does NOT establish → §12 evidence
   check per clue: evidence | objectively true | plausible reading
 D4 INDEPENDENT TIMELINES  what each actor does if the PC never intervenes; every
-  step carries a due, so the world never freezes around the PC → §11 state,
-  §8 track or clock
+  step carries a due, so the world never freezes around the PC → §10 state,
+  §11 track or clock
 D5 INTERACTION POINTS  where threads can collide, where they stay separate, how
-  one actor's move changes another thread → §8 pressures (actors, trajectory)
+  one actor's move changes another thread → §11 pressures (actors, trajectory)
 D6 CONSEQUENCES  what changes when the PC acts, incl. acting on a wrong belief
-  → §11 state (if blocked), §8 on_step / on_fill
+  → §10 state (if blocked), §11 on_step / on_fill
 D7 INFORMATION BOUNDARIES  what may be revealed, what particular NPCs do not know,
-  what must not be invented as established history → §11 knowledge, §15 hidden
+  what must not be invented as established history → §10 knowledge, §17 hidden
 LIMIT  D1–D7 are the information a complex background needs to simulate
   consistently, not seven more systems for every story; fill only what it uses
 ```
@@ -209,7 +211,7 @@ WHEN  a lens applies only where the background holds that domain; its patterns
 ```text
 ROMANCE — two people live different love stories
   a relationship is not one progress bar shared by two people: each holds their
-    own meaning of it → keep each direction in its own §11 relationships entry
+    own meaning of it → keep each direction in its own §10 relationships entry
     (its own bond); never mirror one side onto the other
   patterns: one sees it as casual, the other as meaningful · real care, incompatible
     futures · an NPC falls for the PC for reasons the PC does not understand · an
@@ -223,7 +225,7 @@ ROMANCE — two people live different love stories
 
 COMBAT — winning the fight ≠ winning the situation
   a fight is one event inside the world, not an isolated victory/defeat encounter
-  each participant has their own objective and own meaning of winning → §11
+  each participant has their own objective and own meaning of winning → §10
     state (plan), drives
   patterns: the opponent is delaying, not trying to defeat · win the fight, lose
     the objective · a defeated enemy achieved their goal before the fight began ·
@@ -235,8 +237,8 @@ COMBAT — winning the fight ≠ winning the situation
   combat creates story, not only resolves obstacles
 
 FACTIONS — nobody controls the organisation as completely as they think
-  faction = official objective (§11 factions drives) + members with their own
-    interests, incomplete information, varying loyalty (§11 npcs, belongs)
+  faction = official objective (§10 factions drives) + members with their own
+    interests, incomplete information, varying loyalty (§10 npcs, belongs)
   an organisation is not a single character: its actual behaviour emerges from
     people who may agree on the objective and disagree on everything else
   patterns: a leader's order is interpreted differently by subordinates · two
@@ -255,8 +257,8 @@ CAMPAIGN  premise + question (§7) first: what this campaign is about, one line
   touches neither is cut; background is 1 big quest → question = its spine (§0.5)
 SITUATION, NOT PLOT  write what each actor does if the PC never acts (D4); never
   a sequence of scenes the PC must walk through
-STORYLINE  one reality, understandable alone (M6): its truth (§9), its actors (§11),
-  its pressure (§8), its routes; indexed in §7
+STORYLINE  one reality, understandable alone (M6): its truth (§12), its actors (§10),
+  its pressure (§11), its routes; indexed in §7
 ROUTES  a case tied to a quest: ≥3 (engine §13.6 SOLVABLE) · other storylines:
   whatever routes their own facts give, no minimum; never invent routes or
   connections to reach a count
@@ -266,11 +268,11 @@ VISIBLE STEPS  each pressure stage leaves a sign someone in the world could noti
   (a rumour, a changed place, a person acting differently): a track through its
   zone's signs (engine §13.4 SIGNS), a clock through its stages (engine §13.5)
 STORY ENGINE  how work and trouble keep reaching the PC: work sources with a pace
-  (§11), the main case's leads, the PC's own people
+  (§10), the main case's leads, the PC's own people
 MAIN LINE  the MAIN quest (§8) opens as a simple, ordinary job; what it opens into
   lives in its truth and actors, never in pre-written segments
 OWN PEOPLE  the PC has a life, not only contacts: a few people they share history
-  with (family, old friends, a mentor, an ex), each with a bond (§11)
+  with (family, old friends, a mentor, an ex), each with a bond (§10)
 ```
 
 ### 0.5 Quest spine
@@ -449,9 +451,9 @@ storylines:           # index only, never an owner (engine §6 INDEXES)
                       # active_world_pressures.<id>, npcs.<id>, factions.<id>
 ```
 
-`premise` and `question` are design notes, not facts and not a content promise: no arc is protected (engine §1). A storyline's status lives at the owners it points to and never in this index, which play never changes. Each storyline keeps its own cause-and-effect line; where two collide is recorded at the pressures (§8 actors, trajectory), never by merging them here.
+`premise` and `question` are design notes, not facts and not a content promise: no arc is protected (engine §1). A storyline's status lives at the owners it points to and never in this index, which play never changes. Each storyline keeps its own cause-and-effect line; where two collide is recorded at the pressures (§11 actors, trajectory), never by merging them here.
 
-## 8. Quests, threads, pressures
+## 8. Quests
 
 ```yaml
 quests:
@@ -460,70 +462,25 @@ quests:
     hook:                          # player-facing; never reveals locked truth
     status:                        # available | active | blocked (engine §14.2 BLOCKED)
     trigger:                       # blocked only: the event that opens it
-development_threads:
-  thread_id: {direction: , origin: , state: , status: }   # a player-development direction (engine §13.9)
-
-active_world_pressures:
-  pressure_id:
-    name:
-    origin:
-    state: {}
-    actors: []
-    trajectory:                    # expected direction if conditions continue, not a locked future
-    track:                         # bound to zones: one entry per zone it moves (engine §13.5)
-      zone_id:
-        layer:                     # surface | undercurrent
-        direction:                 # destabilising (default) | stabilising
-        pace:                      # every <interval> while <condition>
-        due:                       # first check time
-        on_step: {}                # {<step>: <what the world does when the layer reaches it>}
-    clock:                         # bound to no zone (a plan, construction, research, a tally)
-      {segments: , filled: 0, pace: every <interval> while <condition>, due: <first check time>,
-       on_fill: , stages: {early: <segments>, late: <segments>}, signs: {early: , late: }}   # stages optional
-    discovered_information: {}
 ```
 
-A pressure gets a `track` when it plays out in places (a spreading cult, a weakening seal, gang war in a ward): each advance is one mark on that zone's tension, so the zone's stability is its progress, and `on_step` says what happens when the layer reaches a step. It gets a `clock` when it is bound to no place (a rival's plan, a ritual's preparation, a debt paid down), or when it is a short emergency paced in hours or days, faster than a zone can move (a breakout, a cooling cargo, a flood). A count toward a target is a clock at the owner that wants it, not a separate record (engine §13.5 REUSE).
+A quest's Round-0 status says where the save files it: `available | active | blocked` are open (SAVE_TEMPLATE Part B).
 
-Set `pace` so the whole span fits the process: a world-scale pressure moves in weeks or months, never one advance a night (engine §13.5). Remember a zone moves at most one step a week (engine §13.4) and a step needs 3, 5, or 6 marks. `on_step` and `on_fill` are what the world does if nobody interferes, never an event aimed at the player. Zero pressures is valid.
-
-A development thread is a direction the player's character is growing in, from explicit intent or recorded history. Setting lore, perks, rumours, station seeds and other flavour are not threads: they go in the background's setting notes. A score kept on a faction or deal (`trust: {value: }`) is not a record either: standing lives in each actor's credit and grievance (§11).
-
-## 9. Hidden truth at Round 0 — optional
-
-A campaign that begins with something already true and unknown records it here. It is hidden state from the first round: it belongs in the capsule, never in the readable save.
+## 9. Rights and obligations
 
 ```yaml
-locked_case_truths:
-  case_id:
-    cause:
-    prior_events: []
-    state: {}
-    evidence: {}
-    trajectory:
-    discovered_information: {}
+rights_obligations:
+  right_id: {type: , parties: [], state: {}}   # type: owed for an earned, undelivered benefit
+active_commitments: []             # references to right_ids only
 ```
 
-A suspicion someone holds at Round 0 lives in that actor's `knowledge.suspicions` (§11).
-
-Commit the cause here and the evidence follows from it. Never write evidence whose cause is left to be decided later. Each case tied to a quest lists its routes and must pass engine §13.6 SOLVABLE.
-
-## 10. Ending conditions — optional
-
-```yaml
-ending_conditions:
-  core_conditions: []
-  hidden_conditions: []
-  closed: []
-```
-
-Open-world play needs none. A chapter's `chapter.end` is one of these (engine §14.3).
+Ownership held by someone else, custody, contracts, duties, debts owed either way, authority and its limits. A right or contract a quest names (`source_ref`) is closed by status in play, never retired.
 
 ---
 
 # PART C — PEOPLE
 
-## 11. Actors and factions
+## 10. Actors and factions
 
 Order: the PC's own people → work sources → storyline actors → factions.
 
@@ -574,9 +531,68 @@ Every actor a quest, pressure, or case names has a `plan` and `due` here: a cloc
 
 ---
 
-# PART D — PLACES
+# PART D — FORCES AND SECRETS
 
-## 12. Locations
+## 11. Pressures
+
+```yaml
+active_world_pressures:
+  pressure_id:
+    name:
+    origin:
+    state: {}
+    actors: []
+    trajectory:                    # expected direction if conditions continue, not a locked future
+    track:                         # bound to zones: one entry per zone it moves (engine §13.5)
+      zone_id:
+        layer:                     # surface | undercurrent
+        direction:                 # destabilising (default) | stabilising
+        pace:                      # every <interval> while <condition>
+        due:                       # first check time
+        on_step: {}                # {<step>: <what the world does when the layer reaches it>}
+    clock:                         # bound to no zone (a plan, construction, research, a tally)
+      {segments: , filled: 0, pace: every <interval> while <condition>, due: <first check time>,
+       on_fill: , stages: {early: <segments>, late: <segments>}, signs: {early: , late: }}   # stages optional
+    discovered_information: {}
+```
+
+A pressure gets a `track` when it plays out in places (a spreading cult, a weakening seal, gang war in a ward): each advance is one mark on that zone's tension, so the zone's stability is its progress, and `on_step` says what happens when the layer reaches a step. It gets a `clock` when it is bound to no place (a rival's plan, a ritual's preparation, a debt paid down), or when it is a short emergency paced in hours or days, faster than a zone can move (a breakout, a cooling cargo, a flood). A count toward a target is a clock at the owner that wants it, not a separate record (engine §13.5 REUSE).
+
+Set `pace` so the whole span fits the process: a world-scale pressure moves in weeks or months, never one advance a night (engine §13.5). Remember a zone moves at most one step a week (engine §13.4) and a step needs 3, 5, or 6 marks. `on_step` and `on_fill` are what the world does if nobody interferes, never an event aimed at the player. Zero pressures is valid.
+
+## 12. Hidden truth at Round 0 — optional
+
+A campaign that begins with something already true and unknown records it here. It is hidden state from the first round: it belongs in the capsule, never in the readable save.
+
+```yaml
+locked_case_truths:
+  case_id:
+    cause:
+    prior_events: []
+    state: {}
+    evidence: {}
+    trajectory:
+    discovered_information: {}
+```
+
+A suspicion someone holds at Round 0 lives in that actor's `knowledge.suspicions` (§10).
+
+Commit the cause here and the evidence follows from it. Never write evidence whose cause is left to be decided later. Each case tied to a quest lists its routes and must pass engine §13.6 SOLVABLE.
+
+## 13. Development threads
+
+```yaml
+development_threads:
+  thread_id: {direction: , origin: , state: , status: }   # a player-development direction (engine §13.9)
+```
+
+A development thread is a direction the player's character is growing in, from explicit intent or recorded history. Setting lore, perks, rumours, station seeds and other flavour are not threads: they go in the background's setting notes. A score kept on a faction or deal (`trust: {value: }`) is not a record either: standing lives in each actor's credit and grievance (§10).
+
+---
+
+# PART E — PLACES AND ENDINGS
+
+## 14. Locations
 
 ```yaml
 locations:
@@ -596,11 +612,22 @@ locations:
 
 A band constrains what causes can plausibly exist in a place; its `basis` says why. `surface` is how the place behaves openly, `undercurrent` what is hidden there; both baselines come from the place itself, never from the genre — an SCP town is Calm on top and deep underneath. List the setting's real threats in `encounters.hostile` (beasts, bandits, gangs, patrols) beside ordinary trouble, never only the harmless kind. `realm` judges how many troops a polity can raise there and how well it keeps them, so no army is sized from the PC or from how hard a fight should be: population from the land and its people (rough sizes in calibration `realm_tiers.field`), civil from how it is ruled (kin and chiefs T1 · lords and custom T2 · tax and officials T3 · empire T4), which also caps its standing troops' tier; `holder` is the faction that raises it. Record it for every zone a war can reach, including lands the PC may only travel to. A building or room names its `zone` and carries no stability of its own; give one its own stability only when it has its own control. Record only places the opening actually needs; a place first entered in play gets its band and stability then (engine §13.3, §13.4).
 
+## 15. Ending conditions — optional
+
+```yaml
+ending_conditions:
+  core_conditions: []
+  hidden_conditions: []
+  closed: []
+```
+
+Open-world play needs none. A chapter's `chapter.end` is one of these (engine §14.3).
+
 ---
 
-# PART E — PLAYER
+# PART F — PLAYER
 
-## 13. Player
+## 16. Player
 
 ```yaml
 player:
@@ -677,21 +704,11 @@ player:
 
 `hp` and `mp` start at the derived maximum unless the history says otherwise. `fighting_style` holds combat habits the player has stated for this character, in their words — what a resource is kept for, how a fight opens, how a danger is tested, where allies stand. Leave it empty if they have stated none; only the player adds or changes it (engine §7). `routines` holds only recorded in-world recurring behaviour. `channels` are how this character actually receives information (engine §13.1).
 
-## 14. Rights and obligations
-
-```yaml
-rights_obligations:
-  right_id: {type: , parties: [], state: {}}   # type: owed for an earned, undelivered benefit
-active_commitments: []             # references to right_ids only
-```
-
-Ownership held by someone else, custody, contracts, duties, debts owed either way, authority and its limits.
-
 ---
 
-# PART F — OPENING
+# PART G — OPENING
 
-## 15. World state
+## 17. World state
 
 ```yaml
 world_state:
@@ -712,8 +729,8 @@ world_state:
   glossary: {}                   # optional, per language: {zh_hans: {<id>: <English> = <form>}} (engine §9 LANGUAGE)
 ```
 
-The opening is this state, `player.starting_activity` (§13), the quests active or available at Round 0 (§8), and every actor's first due (§11): play starts with the world already moving.
+The opening is this state, `player.starting_activity` (§16), the quests active or available at Round 0 (§8), and every actor's first due (§10): play starts with the world already moving.
 
 ---
 
-*End of Background Template v6.5*
+*End of Background Template v7*

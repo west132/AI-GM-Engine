@@ -1,6 +1,6 @@
-# BACKGROUND — The Sheet Anchor: India, 1991 v6.5
+# BACKGROUND — The Sheet Anchor: India, 1991 v7
 
-For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role table at Round 0.** The GM withholds `locked_case_truths`, actor plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role table at Round 0.** The GM withholds `locked_case_truths`, actor plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, the films and games it draws on, and the history and myth it uses (engine I3) — never a gap to wait on, refuse over, or expect the engine to fill. For Lara Croft, Nathan Drake, Victor Sullivan and Asian Hawk, unsure what their source says → search if a tool exists, never guess.
 
@@ -312,123 +312,8 @@ quests:
     routes: [as a hotel guest, as film crew, over the roofs, with Vikram's help, through the old servants' tunnel]
     support_refs: [devgarh_throne]
 
-development_threads: {}
-
-active_world_pressures:
-  sterne_expedition:
-    name: Sterne's expedition
-    origin: Julian Sterne's money, men and scholar, from the auction on
-    state: {current: buying his way into the race}
-    actors: [julian_sterne, ruud_kasteel, anselm_hartog]
-    trajectory: plate → throne → cave; faster with each clue he holds, slower with each he lacks
-    clock:
-      segments: 6
-      filled: 0
-      pace: every 3 days while he holds a clue he can follow
-      due: Day 3
-      on_fill: Sterne's team reaches the cave of the bear-king with men, explosives and a buyer waiting in Karachi
-      stages: {early: 1-3, late: 4-6}
-      signs: {early: crates of "handicrafts" moving north; mercenaries in good boots at railway stations,
-        late: a helicopter hired in Delhi; a quarry's dynamite gone missing}
-    discovered_information: {}
-  monsoon:
-    name: The monsoon
-    origin: July
-    state: {current: the first rains in Bombay}
-    actors: []
-    trajectory: rivers rise, roads go, the stepwell floods, the hill passes close
-    clock:
-      segments: 6
-      filled: 0
-      pace: every 3 days
-      due: Day 6
-      on_fill: the hill road to the cave valley washes out; only by air, river or on foot; the stepwell's lower storeys flood
-      stages: {early: 1-3, late: 4-6}
-      signs: {early: knee-deep streets in Bombay; trains late, late: a bridge out; a landslide on the hill road}
-    discovered_information: {}
-
-locked_case_truths:
-  plate:
-    cause: >-
-      The plate is genuine and old — but it is a copy. The original was a Mauryan grant made at Pataliputra in two
-      scripts, Greek by a Greek scribe at court, Brahmi by an Indian one. Around AD 400, in the reign of Chandragupta
-      II of the Gupta dynasty (whom legend made "Vikramaditya"), the temple family that guarded the jewel had the
-      decaying original copied onto a new plate. The copyist reproduced the Greek letters faithfully without reading
-      them, so the Greek line still names Sandrokottos — Chandragupta Maurya. In the Brahmi he wrote his own king's
-      name and titles. Read in Greek, the plate supports the mainstream dates; read in Brahmi, it seems to support
-      the long chronology; read in both, by someone who knows Gupta copying practice, it proves nothing about dates
-      at all. Its other lines are a guardian's instructions in three steps: the throne that speaks (Vikramaditya's
-      thirty-two statues, which the Gupta copyist added in praise of his king), the well of a thousand steps, and
-      the cave of the bear-king.
-    prior_events:
-      - Found at Kumrahar, Patna, in June 1991 by Dr Meera Raghavan's dig, in a later fill above the Mauryan floor.
-      - Day −2 — taken from Meera's lab safe (lab_theft).
-    state: {plate: whole; with Bakshi in Chor Bazaar; auction Day 2 night}
-    evidence:
-      greek_line: names Sandrokottos — any Greek reader sees the Maurya
-      brahmi_line: names Chandragupta with Gupta titles — any Brahmi reader sees the Gupta
-      letter_forms: the Brahmi letter shapes are Gupta-era, not Mauryan — an epigraphist (Meera, T3) sees it at once
-      copy_marks: the Greek is copied by someone who couldn't read it (wrong letter joins) — needs Greek and epigraphy
-      instructions: three steps — the throne that speaks, the well of a thousand steps, the cave of the bear-king
-    trajectory: >-
-      on Day 2 the plate breaks in two at the auction (see bakshi); one half holds the Greek and the throne line,
-      the other the Brahmi and the well and cave lines; each holder reads a different story
-    discovered_information: {}
-  syamantaka:
-    cause: >-
-      The Syamantaka is real: a red-gold stone the size of a hen's egg, in a setting of an unknown metal. It lies in
-      the cave of the bear-king, in a hidden valley in the Himalayan foothills, where the guardian family has kept
-      it since the Gupta age. Its rule is about how it was taken, never about anyone's goodness: a keeper who
-      received it as a free gift from its last keeper finds a small heap of gold dust beside it each dawn (about ten
-      grams). A holder who took it by theft, force or trickery draws one misfortune near them each dawn, rising day
-      by day — a beast, a fall, a fire, a collapse, a sickness — real events with real causes in the place, never
-      appearing from nothing, until it is given away freely. It cannot be broken, melted or cut.
-    prior_events:
-      - The legend (Satrajit, Prasena and the lion, Jambavan, Krishna) is what the guardian family believes happened.
-      - The guardian family took it from its last ruling keeper's heirs in the Gupta age as a free gift, and has
-        given it down the line, parent to child, ever since; the current keeper is Acharya Devdutt.
-    state: {jewel: in the cave of the bear-king, keeper: Acharya Devdutt (by gift), guarded_by: the family and the cave's traps}
-    evidence:
-      legend: the Krishna stories tell the rule plainly to anyone who reads them literally
-      family_records: the guardian family's palm-leaf chronicle, in the temple, lists every keeper and every gift
-      prasena: the legend's Prasena and a 1920s British collector's death in the valley (mauled by a bear) both fit the rule
-      dawn_gold: anyone who sees Devdutt's household paying in gold dust has seen it work
-    trajectory: >-
-      whoever takes it by force starts the misfortunes the next dawn (track them as a clock at the holder,
-      6 segments, one per dawn; each filled segment = one misfortune in that place, bigger as it fills; given away
-      freely → the clock ends)
-    discovered_information: {}
-  lab_theft:
-    cause: >-
-      Ravi Kumar, Meera's research assistant, owes ₹40,000 to a card club. He knew the safe combination, took the
-      plate on Day −2, forced the lab door from inside to make it look like a break-in, and sold the plate to Bakshi
-      in Chor Bazaar for ₹60,000. He believes Bakshi will sell it to a museum. He is ashamed and frightened.
-    state:
-      ravi: back in Patna and sick with guilt
-      meera: blames the syndicate
-    evidence:
-      door: the splinters on the door frame are on the outside — forced from inside
-      safe: opened with the combination, no damage
-      club: the Patna card club knows Ravi's debt was paid off on Day −1
-      bakshi_book: Bakshi's private book records "R.K., Patna, ₹60,000"
-    trajectory: Ravi confesses if pressed kindly; runs if pressed hard
-    discovered_information: {}
-  devgarh_throne:
-    cause: >-
-      Devgarh palace has a carved throne with thirty-two small statues, each bearing an inscription — a 17th-century
-      copy of the Vikramaditya legend, real and old. In 1974, broke after the princes lost their privy purses,
-      Yuvraj Vikram's father sold the throne's statues to a dealer and had plaster replicas made for the hall. The
-      replica-maker copied every inscription — and misread one letter on the nineteenth statue, the one that names the
-      valley. The replica sends readers to the wrong valley, a day's march east. The original statues ended up as
-      old stock in a Bombay warehouse that Sterne bought last year; he doesn't know what he owns.
-    state: {throne: replicas in the palace hall, originals: crated in Sterne's Bombay warehouse, vikram: knows they are copies, ashamed}
-    evidence:
-      replicas: tap them — plaster, not stone; a careful eye sees it
-      statue_19: the replica's valley name is one letter off the old maps
-      vikram: knows; tells only someone he trusts or who saves his hotel
-      warehouse: a crate list in Sterne's warehouse reads "32 stone figures, Devgarh, 1974"
-    trajectory: whoever reads the replica goes to the wrong valley first unless they check
-    discovered_information: {}
+rights_obligations: {}
+active_commitments: []
 
 npcs:
   meera_raghavan:
@@ -657,6 +542,124 @@ factions:
     capability: {reach: one valley; very well}
     discovered_information: {}
 
+active_world_pressures:
+  sterne_expedition:
+    name: Sterne's expedition
+    origin: Julian Sterne's money, men and scholar, from the auction on
+    state: {current: buying his way into the race}
+    actors: [julian_sterne, ruud_kasteel, anselm_hartog]
+    trajectory: plate → throne → cave; faster with each clue he holds, slower with each he lacks
+    clock:
+      segments: 6
+      filled: 0
+      pace: every 3 days while he holds a clue he can follow
+      due: Day 3
+      on_fill: Sterne's team reaches the cave of the bear-king with men, explosives and a buyer waiting in Karachi
+      stages: {early: 1-3, late: 4-6}
+      signs: {early: crates of "handicrafts" moving north; mercenaries in good boots at railway stations,
+        late: a helicopter hired in Delhi; a quarry's dynamite gone missing}
+    discovered_information: {}
+  monsoon:
+    name: The monsoon
+    origin: July
+    state: {current: the first rains in Bombay}
+    actors: []
+    trajectory: rivers rise, roads go, the stepwell floods, the hill passes close
+    clock:
+      segments: 6
+      filled: 0
+      pace: every 3 days
+      due: Day 6
+      on_fill: the hill road to the cave valley washes out; only by air, river or on foot; the stepwell's lower storeys flood
+      stages: {early: 1-3, late: 4-6}
+      signs: {early: knee-deep streets in Bombay; trains late, late: a bridge out; a landslide on the hill road}
+    discovered_information: {}
+
+locked_case_truths:
+  plate:
+    cause: >-
+      The plate is genuine and old — but it is a copy. The original was a Mauryan grant made at Pataliputra in two
+      scripts, Greek by a Greek scribe at court, Brahmi by an Indian one. Around AD 400, in the reign of Chandragupta
+      II of the Gupta dynasty (whom legend made "Vikramaditya"), the temple family that guarded the jewel had the
+      decaying original copied onto a new plate. The copyist reproduced the Greek letters faithfully without reading
+      them, so the Greek line still names Sandrokottos — Chandragupta Maurya. In the Brahmi he wrote his own king's
+      name and titles. Read in Greek, the plate supports the mainstream dates; read in Brahmi, it seems to support
+      the long chronology; read in both, by someone who knows Gupta copying practice, it proves nothing about dates
+      at all. Its other lines are a guardian's instructions in three steps: the throne that speaks (Vikramaditya's
+      thirty-two statues, which the Gupta copyist added in praise of his king), the well of a thousand steps, and
+      the cave of the bear-king.
+    prior_events:
+      - Found at Kumrahar, Patna, in June 1991 by Dr Meera Raghavan's dig, in a later fill above the Mauryan floor.
+      - Day −2 — taken from Meera's lab safe (lab_theft).
+    state: {plate: whole; with Bakshi in Chor Bazaar; auction Day 2 night}
+    evidence:
+      greek_line: names Sandrokottos — any Greek reader sees the Maurya
+      brahmi_line: names Chandragupta with Gupta titles — any Brahmi reader sees the Gupta
+      letter_forms: the Brahmi letter shapes are Gupta-era, not Mauryan — an epigraphist (Meera, T3) sees it at once
+      copy_marks: the Greek is copied by someone who couldn't read it (wrong letter joins) — needs Greek and epigraphy
+      instructions: three steps — the throne that speaks, the well of a thousand steps, the cave of the bear-king
+    trajectory: >-
+      on Day 2 the plate breaks in two at the auction (see bakshi); one half holds the Greek and the throne line,
+      the other the Brahmi and the well and cave lines; each holder reads a different story
+    discovered_information: {}
+  syamantaka:
+    cause: >-
+      The Syamantaka is real: a red-gold stone the size of a hen's egg, in a setting of an unknown metal. It lies in
+      the cave of the bear-king, in a hidden valley in the Himalayan foothills, where the guardian family has kept
+      it since the Gupta age. Its rule is about how it was taken, never about anyone's goodness: a keeper who
+      received it as a free gift from its last keeper finds a small heap of gold dust beside it each dawn (about ten
+      grams). A holder who took it by theft, force or trickery draws one misfortune near them each dawn, rising day
+      by day — a beast, a fall, a fire, a collapse, a sickness — real events with real causes in the place, never
+      appearing from nothing, until it is given away freely. It cannot be broken, melted or cut.
+    prior_events:
+      - The legend (Satrajit, Prasena and the lion, Jambavan, Krishna) is what the guardian family believes happened.
+      - The guardian family took it from its last ruling keeper's heirs in the Gupta age as a free gift, and has
+        given it down the line, parent to child, ever since; the current keeper is Acharya Devdutt.
+    state: {jewel: in the cave of the bear-king, keeper: Acharya Devdutt (by gift), guarded_by: the family and the cave's traps}
+    evidence:
+      legend: the Krishna stories tell the rule plainly to anyone who reads them literally
+      family_records: the guardian family's palm-leaf chronicle, in the temple, lists every keeper and every gift
+      prasena: the legend's Prasena and a 1920s British collector's death in the valley (mauled by a bear) both fit the rule
+      dawn_gold: anyone who sees Devdutt's household paying in gold dust has seen it work
+    trajectory: >-
+      whoever takes it by force starts the misfortunes the next dawn (track them as a clock at the holder,
+      6 segments, one per dawn; each filled segment = one misfortune in that place, bigger as it fills; given away
+      freely → the clock ends)
+    discovered_information: {}
+  lab_theft:
+    cause: >-
+      Ravi Kumar, Meera's research assistant, owes ₹40,000 to a card club. He knew the safe combination, took the
+      plate on Day −2, forced the lab door from inside to make it look like a break-in, and sold the plate to Bakshi
+      in Chor Bazaar for ₹60,000. He believes Bakshi will sell it to a museum. He is ashamed and frightened.
+    state:
+      ravi: back in Patna and sick with guilt
+      meera: blames the syndicate
+    evidence:
+      door: the splinters on the door frame are on the outside — forced from inside
+      safe: opened with the combination, no damage
+      club: the Patna card club knows Ravi's debt was paid off on Day −1
+      bakshi_book: Bakshi's private book records "R.K., Patna, ₹60,000"
+    trajectory: Ravi confesses if pressed kindly; runs if pressed hard
+    discovered_information: {}
+  devgarh_throne:
+    cause: >-
+      Devgarh palace has a carved throne with thirty-two small statues, each bearing an inscription — a 17th-century
+      copy of the Vikramaditya legend, real and old. In 1974, broke after the princes lost their privy purses,
+      Yuvraj Vikram's father sold the throne's statues to a dealer and had plaster replicas made for the hall. The
+      replica-maker copied every inscription — and misread one letter on the nineteenth statue, the one that names the
+      valley. The replica sends readers to the wrong valley, a day's march east. The original statues ended up as
+      old stock in a Bombay warehouse that Sterne bought last year; he doesn't know what he owns.
+    state: {throne: replicas in the palace hall, originals: crated in Sterne's Bombay warehouse, vikram: knows they are copies, ashamed}
+    evidence:
+      replicas: tap them — plaster, not stone; a careful eye sees it
+      statue_19: the replica's valley name is one letter off the old maps
+      vikram: knows; tells only someone he trusts or who saves his hotel
+      warehouse: a crate list in Sterne's warehouse reads "32 stone figures, Devgarh, 1974"
+    trajectory: whoever reads the replica goes to the wrong valley first unless they check
+    discovered_information: {}
+
+development_threads: {}
+
 locations:
   bombay:
     name: Bombay
@@ -814,9 +817,6 @@ player:
   item_points:
     rank: '[ROLE rank from the role table]'
     basis: '[ROLE — standing and income]'
-
-rights_obligations: {}
-active_commitments: []
 
 world_state:
   location: bombay

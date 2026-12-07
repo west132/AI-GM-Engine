@@ -1,13 +1,15 @@
-# SAVE TEMPLATE — v6.5
+# SAVE TEMPLATE — v7
 
-For `NEW ENGINE v6.5`.
+For `NEW ENGINE v7`.
 
 A save is a projection of the Ledger. Every field is canonical state or an explicitly derived convenience that cannot create or strengthen anything. Save-only world facts are forbidden.
 
 Two parts, one authoritative state, no field held twice:
 
-- **Part A — Readable.** The player block, time, location, environment, modules, theme, and a one-line index of what the player knows. Written by the GM at save time.
-- **Part B — Capsule.** Every other record, visible or hidden, that differs from the BACKGROUND; one record per field path. Built by the helper: `merge --background` (previous save, none for the first + the GM-Δ blocks since it, copied from the turns) (engine §8.1, §16.1).
+- **Part A — Readable.** The player block, time, location, environment, modules, theme, and a one-line index of what the player knows.
+- **Part B — Capsule.** Every other record, visible or hidden, that play has touched: each record whole, filed under its owner, open before closed.
+
+The helper builds both parts: `merge --background` (previous save, none for the first + the GM-Δ blocks since it, copied from the turns) writes the whole save; `audit` checks it against the previous save and the blocks (engine §8.1, §16.1, §16.3). The GM writes GM-Δ lines, never the save itself.
 
 Both represent the same completed round and use the same stable IDs. Field names match the background template and the engine's owners, so nothing needs translating on load. Detail that cannot be recovered is marked degraded; neither part invents a replacement (I12).
 
@@ -113,7 +115,7 @@ player:
 
 `routines` holds only recorded in-world recurring behaviour. Never serialize a diagnostic, a state display, an output preference, an obligation, a quest, or an inferred habit as a routine.
 
-`item_points`: `current` is the unspent reserve, `max` comes from `rank` (outcast 20 · commoner 40 · working_adult 60 · well_off 90 · elite 120), and each good rest adds a fifth of `max` up to `max` (engine §D). Not money, not XP, not the value of starting gear.
+`item_points`: `current` is the unspent reserve, `max` comes from `rank` (outcast 20 · commoner 40 · working_adult 60 · well_off 90 · elite 120), and points come back only by buying supplies (BACKGROUND `item_point_price` each) or at a place that supplies the PC, never by resting (engine §D). Not money, not XP, not the value of starting gear.
 
 ## 3. Modules and theme
 
@@ -132,7 +134,7 @@ Modules are on unless the BACKGROUND sets one false (engine Part 2). A save pres
 
 ## 4. Index
 
-One line per record the player knows of, pointing into the capsule. Display only: the capsule record is authoritative, and nothing here creates, strengthens, or overrides it. Never list a record the player has not met or learned of.
+One line per record the player knows of, pointing into the capsule. Display only: the capsule record is authoritative, and nothing here creates, strengthens, or overrides it. Never list a record the player has not met or learned of. The GM writes a line once (`+ index.<owner>.<id> :: …`) and changes it when what the player knows changes; `merge` sets the status at the end of each quest, right and thread line from its record.
 
 ```yaml
 index:
@@ -151,25 +153,51 @@ Quest levels, bands, tracks, and clocks appear here only where an in-world sourc
 
 # PART B — CAPSULE
 
-Every record except those in Part A that differs from the BACKGROUND (`delta_of`); the BACKGROUND supplies the rest on load. Visible and hidden state alike; `discovered_information` inside a record is what the player has learned of it.
+Every record except those in Part A that play has touched since the BACKGROUND (`delta_of`); the BACKGROUND supplies the untouched rest on load. Visible and hidden state alike; `discovered_information` inside a record is what the player has learned of it.
 
 ```yaml
 capsule:
+  layout: v7
   save_round:
-  delta_of:                          # background_id; records equal to it are left out
-  supersedes_deltas_through:         # last GM-Δ round folded into this capsule
-  records:                           # one line each, plain text: <id> :: <content>
-    npcs.hadvar :: {"name": "Hadvar", ...}
-    npcs.hadvar.state.position :: R112: Riverwood
-  retired:                           # ids dropped by a − entry; BACKGROUND paths stay listed
-    <id> :: <reason>
+  delta_of:                          # background_id
+  supersedes_deltas_through:         # last GM-Δ round folded into this save
+  quests:              {open: {}, closed: {}}
+  rights_obligations:  {open: {}, closed: {}, records: {}}
+  npcs:                {present: {}, departed: {}}
+  factions:            {present: {}, departed: {}}
+  active_world_pressures: {running: {}, resolved: {}}
+  locked_case_truths:  {open: {}, resolved: {}}
+  development_threads: {open: {}, closed: {}}
+  locations: {}
+  ending_conditions: {}
+  world_state:         {material_history: {}, pending: {}, unowned_facts: {}}
+  continuity_status: {}
+  retired:                           # <id>: <reason>; BACKGROUND paths stay listed
+  player_history:                    # past values of the readable player block: <path>: [R<n>: was]
 ```
 
-**Records are field paths.** An id may name a whole record (`npcs.hadvar`) or one field under it (`npcs.hadvar.state.position`). `merge` stamps what it writes with its round (`R112: …`); where records disagree about a detail, the later round wins, and an unstamped record is older than any stamped one. A whole record is never overwritten: a change aimed at it is appended as a dated note. A record reading `no longer holds — <reason>` cancels that detail.
+**Sections.** `merge` files each record under its owner and, where the owner has one, the group its status puts it in: a quest `available | active | blocked` is open, any other status closed; a right `open | owed | active | due | running` is open, `closed | paid | kept | done | void | lapsed | delivered | handed …` closed, otherwise `type: record` (a paper held) is in records; an actor or faction whose status or position says `dead | killed | departed | gone for good | left the setting` is departed; a pressure `stopped | ended | resolved | closed` is resolved; a case with `state.open: false` is resolved; a thread `completed | abandoned` is closed. Open comes first so what is still going on is read first. A record moves between groups only by its status; nothing is cleared.
 
-**Building it.** `merge --background` builds every capsule, the first included; the procedure is in AI_RULES (Saving).
+**Records.** Each record is one tree, current values first. A record changed in play carries:
 
-**Survival (engine §16.4).** Every record of the previous capsule appears here verbatim, changed only by the GM-Δ blocks, appears under `retired` with its reason, or is left out because it equals the BACKGROUND. `merge` guarantees this; a missing id makes the save invalid. If a GM-Δ round between the previous save and this one is missing, `merge` reports it as a gap: list what that round committed under `continuity_status.degraded` rather than rebuilding it from narration.
+```yaml
+npcs:
+  present:
+    hadvar:
+      name: Hadvar
+      state: {position: Riverwood, plan: …}
+      _since: 12                     # round the record was first written
+      _at: {state.position: 112}     # round each field last changed, when it differs from _since
+      _was: {state.position: ['R112: Whiterun', 'R40: Helgen']}   # past values, newest first
+```
+
+`_since`, `_at` and `_was` are written by `merge`; the GM never writes them. A `−` on a field leaves `no longer holds — <reason>` in it with the old value in `_was`. A `−` on a whole record retires it (listed under `retired`), unless another record still names it (`source_ref`, `support_refs`, `active_commitments`, a quest's right): then it is closed instead (`status: closed — <reason>`) and `merge` reports the refused retire.
+
+**material_history.** Events that matter later, one per entry, `r<round>_<what>`. Never the clock, money, location, rolls or notes: those live in the player block, `world_state.time`, or a `·` note; `merge` refuses such an entry (`r12_clock`, `r12_money`, `r12_note`).
+
+**Building it.** `merge --background` builds the whole save, the first included; `migrate` turns a v6.5 save into this layout once; the procedure is in AI_RULES (Saving).
+
+**Survival (engine §16.4).** Every value and past value of the previous save appears here, changed only by the GM-Δ blocks, or under `retired` with its reason. `merge` guarantees this and `validate` checks it; a dropped value makes the save invalid. If a GM-Δ round between the previous save and this one is missing, `merge` reports it as a gap: list what that round committed under `continuity_status.degraded` rather than rebuilding it from narration.
 
 **Record schemas.** What each record holds, as paths. Populate only what is material; never create a speculative secret because the schema has a slot for it.
 
@@ -199,6 +227,7 @@ active_commitments: []             # references to right_ids only
 quests:
   quest_id:
     role: MAIN | SIDE
+    with: []                       # others who share the work, ids; credit as the parties agree
     type: SHORT | LONG | CHAIN
     source_ref:
     objective:
@@ -295,4 +324,4 @@ A pressure has a `track` (bound to zones) or a `clock` (bound to none), never bo
 - Missing noncritical detail is marked degraded and the save stays valid. A continuation-critical gap makes the save invalid until repaired from authoritative evidence.
 - This template owns layout. Meaning and state-transition authority stay in the engine.
 
-*End of Save Template v6.5*
+*End of Save Template v7*

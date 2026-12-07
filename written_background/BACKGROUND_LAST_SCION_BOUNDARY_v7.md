@@ -1,6 +1,6 @@
-# BACKGROUND — The Last Scion of the Boundary v6.5
+# BACKGROUND — The Last Scion of the Boundary v7
 
-For **NEW ENGINE v6.5**. **Round-0 truth**. Once play starts, the background is historical; actual events belong in the save/ledger. GM-only hidden truths must not be narrated as Julian's knowledge. This is a separate, original campaign.
+For **NEW ENGINE v7**. **Round-0 truth**. Once play starts, the background is historical; actual events belong in the save/ledger. GM-only hidden truths must not be narrated as Julian's knowledge. This is a separate, original campaign.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -106,63 +106,6 @@ calibration_notes:
     T4: none on this frontier
   realm_tiers:
     field: {T1: 150, T2: 600, T3: 2000, T4: 8000}   # rough host per population tier on this frontier; this file's play numbers
-player:
-  identity:
-    name: Julian Ardent
-    age: 17
-    origin: Greywatch Hold, the March of Greyfen
-    history:
-      - Last living child and immediate heir of the late Lord Edric Ardent. Raised for border stewardship but has never commanded a full siege.
-      - Edric's long-time friend Lord Aldren Merewyn supplied Greywatch with grain, wagon timber and iron under signed reciprocal accounts. Their families arranged Julian's betrothal to Aldren's daughter Elowen.
-      - Edric died in the last winter's border illness. The estate's strength and revenues have since declined.
-      - Aldren was assassinated four days ago. The supply convoys suspended movement as competing authorized signers, nervous guards and a damaged road contract obstructed deliveries.
-      - Julian took an old, heavy iron ring from Edric's locked desk last evening. His family claims the ring once brought battle victories, but he has witnessed nothing unusual from it.
-    status: Unmarried betrothed heir of a threatened minor border house; legal hold over Greywatch but no command over Merewyn.
-  appearance: Young, severe and formal despite tired eyes; practical dark riding coat over a worn, tailored brigandine; heir's signet at the collar.
-  archetype: embattled young border lord
-  job: hereditary castellan and garrison commander in law, still dependent on experienced officers in practice
-  belongs: [house_ardent]
-  gender: male
-  character: Proud, sharp-tongued and defensive, grieving and afraid of seeming incapable; these are starting tendencies, not compulsory choices. He can ask for help, change his attitude, surrender, refuse a fight or mature according to the player's decisions.
-  status: Exhausted by mourning, accounts and preparations; still on his feet, not physically injured.
-  starting_activity: At Greywatch's outer gate with Joram and a bell-ringer as scouts report Sola's leading formation approaching the causeway; no assault has yet been adjudicated.
-  skills:
-    sword_drill: {class: NORMAL, tier: T1, evidence: 0, class_source: formal noble drilling without major battlefield experience, abilities: []}
-    command: {class: NORMAL, tier: T1, evidence: 0, class_source: lessons and small household exercises, abilities: []}
-    administration: {class: NORMAL, tier: T1, evidence: 0, class_source: years of lessons reading rents and supply accounts, abilities: []}
-    heraldry_and_law: {class: NORMAL, tier: T1, evidence: 0, class_source: formal charter and kinship instruction, abilities: []}
-    riding: {class: NORMAL, tier: T1, evidence: 0, class_source: ordinary noble riding practice, abilities: []}
-  traits:
-    - Julian is the recognized Ardent heir under his own charter; allegiance is not an automatic promise of unquestioning obedience.
-    - Grief, pride and being seventeen provide neither automatic penalties nor secret tactical competence; resolve relevant circumstances normally.
-    - The old ring is silent until the opening scene; nobody but its wearer ever hears it.
-  expertise:
-    established: [reading charters and household accounts, basic sword and horse handling, recognizing heraldic banners and known frontier roads]
-    limitations: [no veteran siege command experience, cannot predict enemies, no secret magical knowledge, no authority over House Merewyn or the Crown, no guaranteed access to treasury outside household decisions]
-  growth_period: {opened: 0, credited: []}
-  vitality: ordinary
-  condition: {nerve: {baseline: 0, current: 0, tension: 0}, hp: 10, conditions: [], fatigue: underslept, last_rest: brief interrupted sleep}
-  equipment:
-    - {item_id: arden_sword, name: Father's service sword, type: arming_sword, capability_domain: sword_drill, condition: serviceable, special_properties: [], tier: T2, abilities: []}
-    - {item_id: brigandine, name: Worn fitted brigandine, type: brigandine, capability_domain: physical_protection, condition: worn, special_properties: [covers torso; light armour where applicable], tier: T2, abilities: []}
-    - {item_id: arden_ring, name: Ancient iron Ardent family ring, type: hereditary_family_ring, capability_domain: lineage_token, condition: serviceable, special_properties: [old inscription; reputed to bring victory but unproven at Round 0; latent hidden cause recorded in ring_echo], tier: T2, abilities: []}
-    - {item_id: signet, name: Ardent charter seal, type: official_signet, capability_domain: legal_identity, condition: serviceable, special_properties: [identifies house when authenticated; no jurisdiction over other nobles], tier: T1, abilities: []}
-  money: {cash_and_accessible_funds: 6, currency: sm, note: personal purse only; household treasury and debt belong to rights and obligations}
-  resources: {}
-  fighting_style: []
-  knowledge:
-    suspicions:
-      elowen_uncertain:
-        description: Julian fears Merewyn might absorb Ardent politically if he asks for help; no committed plan to do so exists at Round 0.
-        concerns_act: Requesting supplies and marriage-linked negotiation
-        attached_to: house_merewyn
-    facts:
-      ring_rumour: Stories claim that the ring helped Ardent ancestors win battles. Julian has no proof, voice, or abilities from it.
-      merewyn_tie: Aldren was his father's closest friend and helped supply Greywatch for years; Aldren was recently assassinated and shipments halted.
-      elowen: Elowen Merewyn is his fiancée; marriage and aid are not yet negotiated in the present crisis.
-      invasion: Cassian Vane asserts a rival boundary claim; Commander Sola is a former minor Ardent vassal who knows Greywatch.
-      numbers: Reliable scouts estimate about 360 Vane coalition combatants against approximately 120 armed Ardent defenders in the campaign area.
-    channels: [direct observation, household orders, Orlo's ledgers, Joram's scouts, named messengers, letters from known nobles]
 content_bounds:
   depicts: [tense frontier war, loss and grief, political pressure, feudal obligations, non-graphic armed conflict, family expectation, difficult allegiances]
   excludes: [graphic gore, prolonged injury detail, sexual content, sexual violence, detailed suicide or self-harm depiction, torture detail]
@@ -171,89 +114,30 @@ enabled_modules:
   numeric_level_xp: false
   flexible_item_entitlement: false
   mass_battle: true
-locations:
-  greywatch_hold:
-    name: Greywatch Hold
-    surface: {baseline: -1, current: -1, tension: 0}
-    realm: {population: T1, civil: T2, holder: house_ardent}
-    encounters:
-      hostile:
-      - a frightened levy turns on an officer
-      - an infiltrator over the north wall
-      ordinary:
-      - a quarrel over rations
-      - a messenger arrives
-      - the chapel bell for a funeral
-    conditions:
-      surface: Old hill fort with an occupied inner keep, battered outer curtain and a small chapel and storehouse.
-      access: Julian's soldiers command known entrances; discipline, bribes, damage and Sola's previous knowledge can change access.
-      weakness: A northern retaining wall has loose masonry; culvert sluice under the south slope can carry a small party at low water if its grate is opened.
-    challenge_band: {min: 2, max: 7, basis: defensible position with inadequate supplies and seasoned attackers}
-  outer_gate:
-    name: Greywatch outer gate and causeway
-    surface: {baseline: -2, current: -2, tension: 0}
-    encounters:
-      hostile:
-      - Sola's skirmishers probe the barricade
-      - slingers trade stones at dusk
-      ordinary:
-      - the gate fittings fail and need work
-      - rain floods the causeway drain
-    conditions:
-      surface: Narrow road over a shallow ravine; barricades, drainage, a timber gate reinforcement and a small watch tower.
-      defender: Joram's men are deployed here with slingers and limited bolts; no prepared fire trap is established.
-      attacker: Sola's immediate advance detachment is in view; it has not already won or breached.
-    challenge_band: {min: 3, max: 6, basis: trained formations; exposed approach and damaged gate fittings}
-  arden_storehouse:
-    name: Greywatch storehouse and smithy
-    zone: greywatch_hold
-    conditions:
-      state: Three days of ordinary rations for the present population at normal issue; stores and tools are inventoried but no invisible emergency cache exists.
-      smithy: One competent smith with exhausted charcoal and limited spare iron.
-    challenge_band: {min: 1, max: 3, basis: ration administration and practical equipment limits}
-  west_road:
-    name: Old Merewyn road and Greystep ford
-    surface: {baseline: -2, current: -2, tension: 0}
-    encounters:
-      hostile:
-      - coalition skirmishers at the ford
-      - deserters robbing travellers
-      ordinary:
-      - the damaged bridge shifts under weight
-      - a carter with news
-    conditions:
-      surface: Cart road through woodland to Merewyn granaries. A narrow toll bridge was damaged after the assassination.
-      access: Passable to single riders with care; loaded wagons require repairs, a detour or engineering and escort.
-    challenge_band: {min: 2, max: 5, basis: broken transport link; skirmishers; contested access}
-  merewyn_hall:
-    name: Merewyn Hall and grain mills
-    surface: {baseline: 0, current: 0, tension: 0}
-    realm: {population: T2, civil: T2, holder: house_merewyn}
-    encounters:
-      hostile:
-      - a Merewyn guard takes offence
-      ordinary:
-      - a steward asks the visitor's business
-      - mourning rites for Aldren
-      - a clerk at the charter archive
-    conditions:
-      surface: Working allied estate, charter archives and grain stores; Aldren's death has caused a succession review, not an automatic transfer to Ardent.
-      access: House Merewyn retains full authority over its own gates and soldiers.
-    challenge_band: {min: 1, max: 5, basis: political negotiation; murder aftermath; limited guard patrols}
-  vane_forward_camp:
-    name: Vane coalition forward assembly
-    surface: {baseline: -1, current: -1, tension: 0}
-    encounters:
-      hostile:
-      - a patrol challenges strangers
-      - a drunk soldier
-      ordinary:
-      - a supply wagon arrives
-      - rival commanders argue in the open
-    conditions:
-      surface: Temporary camp with cart lines, scouts, paid soldiers, food wagons and coalition pennants.
-      organization: Sola can command the engaged vanguard under Cassian's commission, not magically control all allied lords.
-    challenge_band: {min: 3, max: 7, basis: disciplined troops and rival commanders with real logistical limits}
+narrative_theme:
+  initial:
+    tone: Grim but restrained frontier drama, strained pride, real loyalty, political uncertainty, and tense defense without invincible heroes.
+    style: Wet iron, lists of stores, cold torchlight, interrupted orders, careful sightlines and distinct voices; keep violence non-graphic and consequences concrete.
+  current:
+    tone: Grim but restrained frontier drama, strained pride, real loyalty, political uncertainty, and tense defense without invincible heroes.
+    style: Wet iron, lists of stores, cold torchlight, interrupted orders, careful sightlines and distinct voices; keep violence non-graphic and consequences concrete.
+quests:
+  greyfen_boundary:
+    role: MAIN
+    type: CHAIN
+    source_ref: julian_ardent
+    objective: Determine Greywatch's future in the present invasion and settle the boundary contest through actual world events.
+    status: available
+    participants: []
+    child_quests: [outer_gate_defense]
+  outer_gate_defense:
+    role: SIDE
+    type: SHORT
+    source_ref: captain_joram
+    objective: Resolve the immediate assault threat to Greywatch's outer approach; a defense, withdrawal, surrender or other genuine military result can settle it.
+    status: available
+    participants: []
+    support_refs: [outer_gate, garrison_roster, vane_campaign_force]
 rights_obligations:
   arden_border_charter:
     type: hereditary border tenure
@@ -537,24 +421,6 @@ factions:
         position: Vane coalition forward assembly and supporting groups
         orders: hold the camp and roads; feed the vanguard
     discovered_information: {}
-quests:
-  greyfen_boundary:
-    role: MAIN
-    type: CHAIN
-    source_ref: julian_ardent
-    objective: Determine Greywatch's future in the present invasion and settle the boundary contest through actual world events.
-    status: available
-    participants: []
-    child_quests: [outer_gate_defense]
-  outer_gate_defense:
-    role: SIDE
-    type: SHORT
-    source_ref: captain_joram
-    objective: Resolve the immediate assault threat to Greywatch's outer approach; a defense, withdrawal, surrender or other genuine military result can settle it.
-    status: available
-    participants: []
-    support_refs: [outer_gate, garrison_roster, vane_campaign_force]
-development_threads: {}
 active_world_pressures:
   boundary_encirclement:
     name: Coalition isolation of Greywatch
@@ -672,6 +538,147 @@ locked_case_truths:
         access: The petition or a person authorised to share it.
         compatible_alternatives: A strategic legal claim may coexist with commercial and military motives already recorded.
     discovered_information: {}
+development_threads: {}
+locations:
+  greywatch_hold:
+    name: Greywatch Hold
+    surface: {baseline: -1, current: -1, tension: 0}
+    realm: {population: T1, civil: T2, holder: house_ardent}
+    encounters:
+      hostile:
+      - a frightened levy turns on an officer
+      - an infiltrator over the north wall
+      ordinary:
+      - a quarrel over rations
+      - a messenger arrives
+      - the chapel bell for a funeral
+    conditions:
+      surface: Old hill fort with an occupied inner keep, battered outer curtain and a small chapel and storehouse.
+      access: Julian's soldiers command known entrances; discipline, bribes, damage and Sola's previous knowledge can change access.
+      weakness: A northern retaining wall has loose masonry; culvert sluice under the south slope can carry a small party at low water if its grate is opened.
+    challenge_band: {min: 2, max: 7, basis: defensible position with inadequate supplies and seasoned attackers}
+  outer_gate:
+    name: Greywatch outer gate and causeway
+    surface: {baseline: -2, current: -2, tension: 0}
+    encounters:
+      hostile:
+      - Sola's skirmishers probe the barricade
+      - slingers trade stones at dusk
+      ordinary:
+      - the gate fittings fail and need work
+      - rain floods the causeway drain
+    conditions:
+      surface: Narrow road over a shallow ravine; barricades, drainage, a timber gate reinforcement and a small watch tower.
+      defender: Joram's men are deployed here with slingers and limited bolts; no prepared fire trap is established.
+      attacker: Sola's immediate advance detachment is in view; it has not already won or breached.
+    challenge_band: {min: 3, max: 6, basis: trained formations; exposed approach and damaged gate fittings}
+  arden_storehouse:
+    name: Greywatch storehouse and smithy
+    zone: greywatch_hold
+    conditions:
+      state: Three days of ordinary rations for the present population at normal issue; stores and tools are inventoried but no invisible emergency cache exists.
+      smithy: One competent smith with exhausted charcoal and limited spare iron.
+    challenge_band: {min: 1, max: 3, basis: ration administration and practical equipment limits}
+  west_road:
+    name: Old Merewyn road and Greystep ford
+    surface: {baseline: -2, current: -2, tension: 0}
+    encounters:
+      hostile:
+      - coalition skirmishers at the ford
+      - deserters robbing travellers
+      ordinary:
+      - the damaged bridge shifts under weight
+      - a carter with news
+    conditions:
+      surface: Cart road through woodland to Merewyn granaries. A narrow toll bridge was damaged after the assassination.
+      access: Passable to single riders with care; loaded wagons require repairs, a detour or engineering and escort.
+    challenge_band: {min: 2, max: 5, basis: broken transport link; skirmishers; contested access}
+  merewyn_hall:
+    name: Merewyn Hall and grain mills
+    surface: {baseline: 0, current: 0, tension: 0}
+    realm: {population: T2, civil: T2, holder: house_merewyn}
+    encounters:
+      hostile:
+      - a Merewyn guard takes offence
+      ordinary:
+      - a steward asks the visitor's business
+      - mourning rites for Aldren
+      - a clerk at the charter archive
+    conditions:
+      surface: Working allied estate, charter archives and grain stores; Aldren's death has caused a succession review, not an automatic transfer to Ardent.
+      access: House Merewyn retains full authority over its own gates and soldiers.
+    challenge_band: {min: 1, max: 5, basis: political negotiation; murder aftermath; limited guard patrols}
+  vane_forward_camp:
+    name: Vane coalition forward assembly
+    surface: {baseline: -1, current: -1, tension: 0}
+    encounters:
+      hostile:
+      - a patrol challenges strangers
+      - a drunk soldier
+      ordinary:
+      - a supply wagon arrives
+      - rival commanders argue in the open
+    conditions:
+      surface: Temporary camp with cart lines, scouts, paid soldiers, food wagons and coalition pennants.
+      organization: Sola can command the engaged vanguard under Cassian's commission, not magically control all allied lords.
+    challenge_band: {min: 3, max: 7, basis: disciplined troops and rival commanders with real logistical limits}
+player:
+  identity:
+    name: Julian Ardent
+    age: 17
+    origin: Greywatch Hold, the March of Greyfen
+    history:
+      - Last living child and immediate heir of the late Lord Edric Ardent. Raised for border stewardship but has never commanded a full siege.
+      - Edric's long-time friend Lord Aldren Merewyn supplied Greywatch with grain, wagon timber and iron under signed reciprocal accounts. Their families arranged Julian's betrothal to Aldren's daughter Elowen.
+      - Edric died in the last winter's border illness. The estate's strength and revenues have since declined.
+      - Aldren was assassinated four days ago. The supply convoys suspended movement as competing authorized signers, nervous guards and a damaged road contract obstructed deliveries.
+      - Julian took an old, heavy iron ring from Edric's locked desk last evening. His family claims the ring once brought battle victories, but he has witnessed nothing unusual from it.
+    status: Unmarried betrothed heir of a threatened minor border house; legal hold over Greywatch but no command over Merewyn.
+  appearance: Young, severe and formal despite tired eyes; practical dark riding coat over a worn, tailored brigandine; heir's signet at the collar.
+  archetype: embattled young border lord
+  job: hereditary castellan and garrison commander in law, still dependent on experienced officers in practice
+  belongs: [house_ardent]
+  gender: male
+  character: Proud, sharp-tongued and defensive, grieving and afraid of seeming incapable; these are starting tendencies, not compulsory choices. He can ask for help, change his attitude, surrender, refuse a fight or mature according to the player's decisions.
+  status: Exhausted by mourning, accounts and preparations; still on his feet, not physically injured.
+  starting_activity: At Greywatch's outer gate with Joram and a bell-ringer as scouts report Sola's leading formation approaching the causeway; no assault has yet been adjudicated.
+  skills:
+    sword_drill: {class: NORMAL, tier: T1, evidence: 0, class_source: formal noble drilling without major battlefield experience, abilities: []}
+    command: {class: NORMAL, tier: T1, evidence: 0, class_source: lessons and small household exercises, abilities: []}
+    administration: {class: NORMAL, tier: T1, evidence: 0, class_source: years of lessons reading rents and supply accounts, abilities: []}
+    heraldry_and_law: {class: NORMAL, tier: T1, evidence: 0, class_source: formal charter and kinship instruction, abilities: []}
+    riding: {class: NORMAL, tier: T1, evidence: 0, class_source: ordinary noble riding practice, abilities: []}
+  traits:
+    - Julian is the recognized Ardent heir under his own charter; allegiance is not an automatic promise of unquestioning obedience.
+    - Grief, pride and being seventeen provide neither automatic penalties nor secret tactical competence; resolve relevant circumstances normally.
+    - The old ring is silent until the opening scene; nobody but its wearer ever hears it.
+  expertise:
+    established: [reading charters and household accounts, basic sword and horse handling, recognizing heraldic banners and known frontier roads]
+    limitations: [no veteran siege command experience, cannot predict enemies, no secret magical knowledge, no authority over House Merewyn or the Crown, no guaranteed access to treasury outside household decisions]
+  growth_period: {opened: 0, credited: []}
+  vitality: ordinary
+  condition: {nerve: {baseline: 0, current: 0, tension: 0}, hp: 10, conditions: [], fatigue: underslept, last_rest: brief interrupted sleep}
+  equipment:
+    - {item_id: arden_sword, name: Father's service sword, type: arming_sword, capability_domain: sword_drill, condition: serviceable, special_properties: [], tier: T2, abilities: []}
+    - {item_id: brigandine, name: Worn fitted brigandine, type: brigandine, capability_domain: physical_protection, condition: worn, special_properties: [covers torso; light armour where applicable], tier: T2, abilities: []}
+    - {item_id: arden_ring, name: Ancient iron Ardent family ring, type: hereditary_family_ring, capability_domain: lineage_token, condition: serviceable, special_properties: [old inscription; reputed to bring victory but unproven at Round 0; latent hidden cause recorded in ring_echo], tier: T2, abilities: []}
+    - {item_id: signet, name: Ardent charter seal, type: official_signet, capability_domain: legal_identity, condition: serviceable, special_properties: [identifies house when authenticated; no jurisdiction over other nobles], tier: T1, abilities: []}
+  money: {cash_and_accessible_funds: 6, currency: sm, note: personal purse only; household treasury and debt belong to rights and obligations}
+  resources: {}
+  fighting_style: []
+  knowledge:
+    suspicions:
+      elowen_uncertain:
+        description: Julian fears Merewyn might absorb Ardent politically if he asks for help; no committed plan to do so exists at Round 0.
+        concerns_act: Requesting supplies and marriage-linked negotiation
+        attached_to: house_merewyn
+    facts:
+      ring_rumour: Stories claim that the ring helped Ardent ancestors win battles. Julian has no proof, voice, or abilities from it.
+      merewyn_tie: Aldren was his father's closest friend and helped supply Greywatch for years; Aldren was recently assassinated and shipments halted.
+      elowen: Elowen Merewyn is his fiancée; marriage and aid are not yet negotiated in the present crisis.
+      invasion: Cassian Vane asserts a rival boundary claim; Commander Sola is a former minor Ardent vassal who knows Greywatch.
+      numbers: Reliable scouts estimate about 360 Vane coalition combatants against approximately 120 armed Ardent defenders in the campaign area.
+    channels: [direct observation, household orders, Orlo's ledgers, Joram's scouts, named messengers, letters from known nobles]
 world_state:
   location: outer_gate
   time: {season: early autumn, day_index: 0, date: 'Day 0 (Harvestwane 18)', clock_minutes: 390, daypart: dawn, precision: exact}
@@ -735,13 +742,6 @@ world_state:
       bands: YES, AND = 是，而且; YES = 是; NO, BUT = 否，但是; NO, AND = 否，而且
       outcomes: Success = 成功; Failure = 失败; Difficulty = 难度
       months: Harvestwane = 秋收月
-narrative_theme:
-  initial:
-    tone: Grim but restrained frontier drama, strained pride, real loyalty, political uncertainty, and tense defense without invincible heroes.
-    style: Wet iron, lists of stores, cold torchlight, interrupted orders, careful sightlines and distinct voices; keep violence non-graphic and consequences concrete.
-  current:
-    tone: Grim but restrained frontier drama, strained pride, real loyalty, political uncertainty, and tense defense without invincible heroes.
-    style: Wet iron, lists of stores, cold torchlight, interrupted orders, careful sightlines and distinct voices; keep violence non-graphic and consequences concrete.
 ```
 
 ## Setting notes (GM-facing)

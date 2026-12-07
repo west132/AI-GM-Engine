@@ -1,6 +1,6 @@
-# BACKGROUND — Crusader Kings: Britain 867 v6.5
+# BACKGROUND — Crusader Kings: Britain 867 v7
 
-For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role and family tables at Round 0.** The GM withholds `locked_case_truths`, plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role and family tables at Round 0.** The GM withholds `locked_case_truths`, plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, recorded history and established facts (engine I3, §13.1 CANON MODE, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill. Unsure what the sources say → search if a tool exists, never guess; where historians disagree, this file says so.
 
@@ -591,103 +591,14 @@ quests:
     routes: [the go-between (role table), the kinsman's own servant, the token or silver he was paid, the other
       side's man who would mention it, the PC's retainer who has noticed]
 
-development_threads: {}
-
-active_world_pressures:
-  great_army_track:
-    name: The Great Army in the kingdoms
-    origin: the heathen host that landed in East Anglia in 865 and took York in 866
-    state: {current: wintering at York; foraging across Deira}
-    actors: [ivar, halfdan, ubba]
-    trajectory: it moves through the kingdoms by canon_course; where it quarters or raids, order breaks
-    track:
-      northumbria:
-        layer: surface
-        direction: destabilising
-        pace: every 30 days while the Army is quartered in or raiding Northumbria
-        due: 0867-02-01
-        on_step:
-          -3: the old rule is gone — Northumbria's thegns make their own terms with the Army or flee; the Army
-            sets a client king and takes tribute
-      mercia:
-        layer: surface
-        direction: destabilising
-        pace: every 30 days while the Army is quartered in or raiding Mercia
-        due: when the Army enters Mercia
-        on_step:
-          -2: Mercian thegns split — some pay the Army for peace, some look to Wessex, some to their own walls
-          -3: Burgred's rule breaks; the Army can set whom it likes over Mercia
-      east_anglia:
-        layer: surface
-        direction: destabilising
-        pace: every 30 days while the Army is quartered in or raiding East Anglia
-        due: when the Army enters East Anglia
-        on_step:
-          -3: the kingdom falls to the Army; its thegns submit or die
-      wessex:
-        layer: surface
-        direction: destabilising
-        pace: every 30 days while the Army is quartered in or raiding Wessex
-        due: when the Army enters Wessex
-        on_step:
-          -2: West Saxon thegns begin to submit to the Army or flee over the sea
-          -3: Wessex's king is a fugitive; the Army rules the shires it holds
-    discovered_information: {}
-  dublin_raids:
-    name: The Dublin kings' raids in the north
-    origin: Amlaíb and Ímar of Dublin raiding Alba and the Britons of the Clyde
-    state: {current: Amlaíb raided Pictland in 866 and took hostages (Irish annals)}
-    actors: [amlaib]
-    trajectory: toward Dumbarton Rock (870) as recorded
-    clock:
-      segments: 6
-      filled: 1
-      pace: every 90 days while Amlaíb's fleet is in the north
-      due: 0867-05-01
-      on_fill: Amlaíb (with Ímar if he is free) besieges Dumbarton Rock; after four months it falls unless
-        relieved; captives sold in Dublin
-      stages: {early: 1-3, late: 4-6}
-      signs: {early: Dublin ships seen off the western isles, late: the fleet gathers in the Clyde}
-    discovered_information: {}
-
-locked_case_truths:
-  kin_scheme:
-    cause:
-      mercian_ealdorman: >-
-        Beornwulf wants the ealdormanry. Through Wybrand, a Frisian trader who works the Trent, he has sent word
-        to the Army at York that if it comes up the Trent he will give it guides and fodder, in return for their
-        backing to rule the shire under whoever they set over Mercia. He has had an arm-ring of hack-silver from
-        York as a pledge.
-      west_saxon_thegn: >-
-        Osric means to take two of the PC's five hides at the shire court. He has paid a priest, Beornheard of a
-        small minster near Wantage, to swear that the PC's late father promised the land to Osric's father. The
-        PC's charter does not mention it; the old thegn Ealdred who witnessed the grant is still alive.
-      northumbrian_lord: >-
-        Eardwulf will not ride to York. When the muster comes he will plead a fever and stay home. If the kings
-        fail he means to go to the Danes and to Ecgberht and offer himself as lord of the PC's lands, saying the
-        PC rode against them. He has already sent his man Cuthred to York with a gift.
-      norse_ship_captain: >-
-        Þorbjǫrn tells the crew the PC keeps the best of the share and licks Ivar's boots. He has promised eight
-        men a larger share if they follow him; at the spring sailing he means to take Sæúlfr and join Amlaíb's
-        Dublin fleet in the north.
-      welsh_lord: >-
-        Iorwerth wants more than his share of their father's land. He has been riding to Cynan, a Mercian
-        border lord near the Dee, promising to let his men pass through the PC's land to raid in return for
-        backing when the land is divided again.
-    prior_events: ["the kinsman's grievance is old — a share, an office, a slight from the PC's father (GM sets from the role)"]
-    state: {stage: the first message has gone; nothing yet done that the PC can see}
-    evidence:
-      go_between: the go-between named above — he knows the message, not why, and will talk for silver, fear,
-        or a grudge of his own
-      servant: the kinsman's own servant or crewman, who carried or saw something and is uneasy
-      token: the pledge or payment (arm-ring, silver to the priest, gift, promised share) — found only by
-        looking where the kinsman keeps it
-      other_side: someone on the other side (an Army captain, the priest's bishop, Ecgberht's steward, Amlaíb's
-        man, Cynan's riders) who might mention it in passing
-      retainer: the PC's retainer has noticed the kinsman's absences and said nothing yet
-    trajectory: the kinsman acts at his plan's next step; a step done in the open becomes a claim the PC must
-      answer at law, in the hall, or with the sword
-    discovered_information: {}
+rights_obligations:
+  pc_lands:
+    type: holding
+    parties: [pc, '[ROLE lord — Burgred | Æthelred | Ælla | the Army''s share | Rhodri]']
+    state: {terms: '[ROLE — ealdorman: the shire held at the king''s grant, his own estates as bookland · thegn:
+      5 hides of bookland, service to the king · Northumbrian: his hall and lands for service to the king ·
+      Norse: the ship his own, a share of the Army''s loot · Welsh: his share of the family land under Rhodri]'}
+active_commitments: [pc_lands]
 
 npcs:
   # --- the PC's own people (names and ages from the family table) ---
@@ -1187,6 +1098,104 @@ factions:
     capability: {reach: the PC's lands}
     discovered_information: {}
 
+active_world_pressures:
+  great_army_track:
+    name: The Great Army in the kingdoms
+    origin: the heathen host that landed in East Anglia in 865 and took York in 866
+    state: {current: wintering at York; foraging across Deira}
+    actors: [ivar, halfdan, ubba]
+    trajectory: it moves through the kingdoms by canon_course; where it quarters or raids, order breaks
+    track:
+      northumbria:
+        layer: surface
+        direction: destabilising
+        pace: every 30 days while the Army is quartered in or raiding Northumbria
+        due: 0867-02-01
+        on_step:
+          -3: the old rule is gone — Northumbria's thegns make their own terms with the Army or flee; the Army
+            sets a client king and takes tribute
+      mercia:
+        layer: surface
+        direction: destabilising
+        pace: every 30 days while the Army is quartered in or raiding Mercia
+        due: when the Army enters Mercia
+        on_step:
+          -2: Mercian thegns split — some pay the Army for peace, some look to Wessex, some to their own walls
+          -3: Burgred's rule breaks; the Army can set whom it likes over Mercia
+      east_anglia:
+        layer: surface
+        direction: destabilising
+        pace: every 30 days while the Army is quartered in or raiding East Anglia
+        due: when the Army enters East Anglia
+        on_step:
+          -3: the kingdom falls to the Army; its thegns submit or die
+      wessex:
+        layer: surface
+        direction: destabilising
+        pace: every 30 days while the Army is quartered in or raiding Wessex
+        due: when the Army enters Wessex
+        on_step:
+          -2: West Saxon thegns begin to submit to the Army or flee over the sea
+          -3: Wessex's king is a fugitive; the Army rules the shires it holds
+    discovered_information: {}
+  dublin_raids:
+    name: The Dublin kings' raids in the north
+    origin: Amlaíb and Ímar of Dublin raiding Alba and the Britons of the Clyde
+    state: {current: Amlaíb raided Pictland in 866 and took hostages (Irish annals)}
+    actors: [amlaib]
+    trajectory: toward Dumbarton Rock (870) as recorded
+    clock:
+      segments: 6
+      filled: 1
+      pace: every 90 days while Amlaíb's fleet is in the north
+      due: 0867-05-01
+      on_fill: Amlaíb (with Ímar if he is free) besieges Dumbarton Rock; after four months it falls unless
+        relieved; captives sold in Dublin
+      stages: {early: 1-3, late: 4-6}
+      signs: {early: Dublin ships seen off the western isles, late: the fleet gathers in the Clyde}
+    discovered_information: {}
+
+locked_case_truths:
+  kin_scheme:
+    cause:
+      mercian_ealdorman: >-
+        Beornwulf wants the ealdormanry. Through Wybrand, a Frisian trader who works the Trent, he has sent word
+        to the Army at York that if it comes up the Trent he will give it guides and fodder, in return for their
+        backing to rule the shire under whoever they set over Mercia. He has had an arm-ring of hack-silver from
+        York as a pledge.
+      west_saxon_thegn: >-
+        Osric means to take two of the PC's five hides at the shire court. He has paid a priest, Beornheard of a
+        small minster near Wantage, to swear that the PC's late father promised the land to Osric's father. The
+        PC's charter does not mention it; the old thegn Ealdred who witnessed the grant is still alive.
+      northumbrian_lord: >-
+        Eardwulf will not ride to York. When the muster comes he will plead a fever and stay home. If the kings
+        fail he means to go to the Danes and to Ecgberht and offer himself as lord of the PC's lands, saying the
+        PC rode against them. He has already sent his man Cuthred to York with a gift.
+      norse_ship_captain: >-
+        Þorbjǫrn tells the crew the PC keeps the best of the share and licks Ivar's boots. He has promised eight
+        men a larger share if they follow him; at the spring sailing he means to take Sæúlfr and join Amlaíb's
+        Dublin fleet in the north.
+      welsh_lord: >-
+        Iorwerth wants more than his share of their father's land. He has been riding to Cynan, a Mercian
+        border lord near the Dee, promising to let his men pass through the PC's land to raid in return for
+        backing when the land is divided again.
+    prior_events: ["the kinsman's grievance is old — a share, an office, a slight from the PC's father (GM sets from the role)"]
+    state: {stage: the first message has gone; nothing yet done that the PC can see}
+    evidence:
+      go_between: the go-between named above — he knows the message, not why, and will talk for silver, fear,
+        or a grudge of his own
+      servant: the kinsman's own servant or crewman, who carried or saw something and is uneasy
+      token: the pledge or payment (arm-ring, silver to the priest, gift, promised share) — found only by
+        looking where the kinsman keeps it
+      other_side: someone on the other side (an Army captain, the priest's bishop, Ecgberht's steward, Amlaíb's
+        man, Cynan's riders) who might mention it in passing
+      retainer: the PC's retainer has noticed the kinsman's absences and said nothing yet
+    trajectory: the kinsman acts at his plan's next step; a step done in the open becomes a claim the PC must
+      answer at law, in the hall, or with the sword
+    discovered_information: {}
+
+development_threads: {}
+
 locations:
   northumbria:
     name: Northumbria
@@ -1385,15 +1394,6 @@ player:
   item_points:
     rank: '[ROLE rank from the role table]'
     basis: '[ROLE — standing and land]'
-
-rights_obligations:
-  pc_lands:
-    type: holding
-    parties: [pc, '[ROLE lord — Burgred | Æthelred | Ælla | the Army''s share | Rhodri]']
-    state: {terms: '[ROLE — ealdorman: the shire held at the king''s grant, his own estates as bookland · thegn:
-      5 hides of bookland, service to the king · Northumbrian: his hall and lands for service to the king ·
-      Norse: the ship his own, a share of the Army''s loot · Welsh: his share of the family land under Rhodri]'}
-active_commitments: [pc_lands]
 
 world_state:
   location: pc_home

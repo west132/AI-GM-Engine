@@ -94,11 +94,81 @@ v6.3 → v6.4
     BACKGROUND lists it in `replaces`
 v6.4 → v6.5
   saves and BACKGROUNDs load unchanged
+v6.5 → v7
+  how to tell  a save whose capsule has no `layout: v7` (records as `<id> :: <content>`
+    lines)
+  save  helper `migrate --save <old> --background <BG> --out <new>`: every record
+    folded into one tree by owner, open before closed; `old | R112: new` chains
+    and field lines become the current value with the older ones in `_was`;
+    material_history bookkeeping (clock, money, location, notes) kept where it
+    was and listed for review, never dropped; the readable part read as before
+    and written by merge from then on; validate --against the old save → valid
+  BACKGROUND  loads unchanged; top-level order is layout only
+  item points  a pool that was refilled by a good rest keeps its current value;
+    from now on it refills only by buying or at a place that supplies the PC
+  HP  a night's rest heals ½ max (was full); a wound already healing keeps the
+    time it has had
+  Witcher Griffin Graduate run  the compact's length is [DEADLINE] in the
+    BACKGROUND: a run in progress keeps day 1095 until the player sets it
 ```
 
 ## Changes
 
 ```text
+v7, Dec 7 (after the Witcher Griffin Graduate v6.5 run, R1–R134)
+  save    restructured: the helper writes the whole save; the capsule is one tree
+          per record, filed by owner, open before closed (quests open/closed,
+          rights open/closed/records, actors present/departed, pressures
+          running/resolved, cases open/resolved, threads open/closed); every
+          field keeps its past values (`_since`, `_at`, `_was`); Part A player
+          block built from `player.*` GM-Δ lines; index status read from records;
+          material_history takes events only (merge refuses clock, money,
+          location, item points, notes); `·` note lines in GM-Δ blocks; a record
+          another names cannot be retired, it closes (RESTRICT)
+          (the run: 70 shadowed field lines, 5 dangling links, 187 of 269
+          material_history entries bookkeeping, index and player block out of
+          step with the capsule)
+  engine  §3 GOOD REST no longer refills item points; §6 FILING material_history
+          defined; §8.1 entry applies into the record, `·` notes, RETIRE never a
+          named record; §16.1, §16.3 TRACE before the build, AUDIT on every save
+          with list-and-ask, REVIEW (was AUDIT) at R20, R40…; §16.4 valid means
+          no value or past value dropped; §16.2 import order follows the save
+          §D REFILL: only by buying (BACKGROUND item_point_price) or at a place
+          that supplies the PC, never by rest
+          §10.5 RECOVERY: a night's rest ½ max HP, a full day of rest full
+          §13.1 WORK SOURCE HOW MUCH: each job is a cause in the world inside its
+          zone's band; the count follows the causes, never a fixed number
+          §13.2 DOWNTIME: letters, weather, season and wounds take their time
+          §14.2 LEVEL: realistic, never raised over time; above the PC goes to
+          those who handle it; SHARED: `with: [ids]`, credit as agreed
+  helper  merge rewritten (whole save, tree apply, history, groups, RESTRICT,
+          bookkeeping refusal, index refresh); new `migrate`, new `audit`
+          (vouching, stale dates, pending words on closed records, links to
+          retired records, quest closed with no XP or open contract, index,
+          overdue); validate checks values and past values; dues and flatten
+          read the new layout; points: --refill removed, --buy N --price P and
+          --supplied added
+  SAVE_TEMPLATE  Part B redrawn for the new layout; item points text; quests `with`
+  AI_RULES  tidied by topic (records, output, play, language, narration,
+          invariants, examples, tools); saving procedure with trace, merge of the
+          whole save, migrate, audit and list-and-ask; new lines for player-block
+          GM-Δ, map merge, material_history, `·` notes, closing contracts by
+          status, downtime, item points, work at its real level; line map
+          delivered beside it
+  BACKGROUND_TEMPLATE  parts reordered to the save's owner order (quests, rights,
+          people, pressures, cases, threads, locations, endings, player, opening);
+          section numbers and cross references follow
+  backgrounds  all 13 reordered to the same order (content checked identical);
+          Witcher Griffin Graduate: zone bands raised (Beauclair 2–8, Moncalieri
+          2–10, Stupinigi 3–10, the plain 2–8, Chieri 2–8, Poirino 2–9, Roero 2–8,
+          the duchy 2–17); ACCEPT counts only work within 2 levels of the PC's,
+          shared work and work passed to a master by agreement; WORK and SUPPLY
+          lines; item_point_price 10; the compact's length left as [DEADLINE]
+  size  engine 96,443 → 99,438 bytes; AI_RULES 16,122 → 17,893; SAVE_TEMPLATE
+          15,157 → 17,586; BACKGROUND_TEMPLATE 38,852 → 39,260; helper 114,468 →
+          153,648; backgrounds ±6 bytes (version line), Witcher 75,852 → 77,766;
+          a save grows: Witcher R134 198,396 → 241,357 migrated (+22%, past
+          values kept)
 v6.5, Dec 2 (skill growth; before any v6.5 run, so the version stays)
   engine  §11 QUALIFIES: the Difficulty route counts from 13 (was 15), in every
           campaign; with a numeric Challenge, Difficulty 13 = base 10 + three

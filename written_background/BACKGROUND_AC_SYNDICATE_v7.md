@@ -1,6 +1,6 @@
-# BACKGROUND — Assassin's Creed Syndicate: London 1868 v6.5
+# BACKGROUND — Assassin's Creed Syndicate: London 1868 v7
 
-For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role table at Round 0.** The GM withholds `locked_case_truths`, Templar plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role table at Round 0.** The GM withholds `locked_case_truths`, Templar plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, the game's canon and established facts (engine I3, §13.1 CANON MODE, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill. Unsure what canon says → search if a tool exists, never guess.
 
@@ -565,175 +565,8 @@ quests:
     status: available
     routes: [the night shift, the foreman's office, the yard gate, a fire alarm, Clara's tunnel]
 
-development_threads: {}
-
-active_world_pressures:
-  templar_grip:
-    name: The Templar grip
-    origin: Starrick's companies, lieutenants and the Blighters hold London's boroughs
-    state: {current: every borough held; Whitechapel contested by the Rooks from Day 3}
-    actors: [crawford_starrick, rexford_kaylock, maxwell_roth]
-    trajectory: tightens slowly where nobody fights it; breaks where someone does
-    track:
-      whitechapel:
-        layer: undercurrent
-        direction: destabilising
-        pace: every 30 days while the Blighters hold it and the Rooks are not contesting it
-        due: Day 30
-        on_step:
-          -1: Rexford Kaylock calls the gang war for Whitechapel, his train as headquarters (tq_whitechapel's end)
-          -3: the Blighters crush every rival and squeeze the borough; protection rates double
-      lambeth:
-        layer: undercurrent
-        direction: destabilising
-        pace: every 30 days while the syrup runs and the Rooks are not contesting it
-        due: Day 30
-        on_step:
-          -1: Cletus Strain calls the gang war for Lambeth
-          -3: the syrup goes into the workhouses
-      southwark:
-        layer: undercurrent
-        direction: destabilising
-        pace: every 30 days while the omnibus lines run for Starrick and the Rooks are not contesting it
-        due: Day 30
-        on_step:
-          -1: Octavia Plumb calls the gang war for Southwark
-          -3: the omnibus fares double and the drivers go unpaid
-      city_of_london:
-        layer: undercurrent
-        direction: destabilising
-        pace: every 30 days while Twopenny's plan runs and the Rooks are not contesting it
-        due: Day 30
-        on_step:
-          -1: Bloody Nora calls the gang war for the City
-          -3: the counting houses pay protection; small banks fail
-      westminster:
-        layer: undercurrent
-        direction: destabilising
-        pace: every 30 days while Cardigan's circle holds Parliament and the Rooks are not contesting it
-        due: Day 30
-        on_step:
-          -1: Lilla Graves calls the gang war for Westminster
-          -3: bought votes carry Starrick's bills through Parliament
-      strand:
-        layer: undercurrent
-        direction: destabilising
-        pace: every 30 days while Roth holds the Strand and the Rooks are not contesting it
-        due: Day 30
-        on_step:
-          -1: Victor Lynch calls the gang war for the Strand
-          -3: the theatres pay Roth or burn
-      the_thames:
-        layer: undercurrent
-        direction: destabilising
-        pace: every 30 days while the river gangs pay Starrick and the Rooks are not contesting it
-        due: Day 30
-        on_step:
-          -1: Edith Swinebourne calls the gang war on the river
-          -3: no barge moves without Starrick's mark
-    discovered_information: {}
-  rooks_rising:
-    name: The Rooks rising
-    origin: Jacob's gang, from Day 3, taking London street by street
-    state: {current: a handful of Clinkers in Whitechapel pubs; contesting Whitechapel only}
-    actors: [jacob_frye, evie_frye, rooks]
-    trajectory: one borough at a time in canon_course.boroughs order; a borough is taken when its gang war is won;
-      the next is contested from the day after
-    track:
-      whitechapel:
-        layer: undercurrent
-        direction: stabilising
-        pace: every 4 days while the Rooks contest it (a lasting cause each time — a stronghold, a street, a mill)
-        due: Day 7
-        on_step:
-          0: the Rooks hold Whitechapel; the Blighters are gone from its streets; the Rooks contest Lambeth and Southwark next
-      lambeth:
-        layer: undercurrent
-        direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when Whitechapel is taken, +4 days
-        on_step:
-          0: the Rooks hold Lambeth
-      southwark:
-        layer: undercurrent
-        direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when Whitechapel is taken, +4 days
-        on_step:
-          0: the Rooks hold Southwark
-      city_of_london:
-        layer: undercurrent
-        direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when the Rooks hold 3 boroughs, +4 days
-        on_step:
-          0: the Rooks hold the City
-      the_thames:
-        layer: undercurrent
-        direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when the Rooks hold 3 boroughs, +4 days
-        on_step:
-          0: the Rooks hold the Thames
-      westminster:
-        layer: undercurrent
-        direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when the Rooks hold 5 boroughs, +4 days
-        on_step:
-          0: the Rooks hold Westminster
-      strand:
-        layer: undercurrent
-        direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when the Rooks hold 5 boroughs, +4 days
-        on_step:
-          0: the Rooks hold the Strand
-    discovered_information: {}
-  twins_rift:
-    name: The twins' rift
-    origin: Jacob and Evie disagree on what comes first — the gangs or the Piece of Eden
-    state: {current: sharp words in private}
-    actors: [jacob_frye, evie_frye]
-    trajectory: widens as Jacob's gang grows and Evie's search stalls, unless something brings them together
-    clock:
-      segments: 6
-      filled: 0
-      pace: every 21 days while they work apart; a shared victory or a shared loss may empty one
-      due: Day 21
-      on_fill: the twins split openly — Evie works with Henry alone, Jacob with the Rooks; each is weaker without the other
-      stages: {early: 1-3, late: 4-6}
-      signs: {early: arguments overheard on the train, late: they stop speaking in front of others}
-    discovered_information: {}
-
-locked_case_truths:
-  shroud_of_eden:
-    cause: The Shroud of Eden, a First Civilisation device that heals and preserves life, lies in a sealed vault under
-      Buckingham Palace, placed there long ago. Its location is recorded in fragments — palace records, the Tower, a
-      key. Starrick wants it to make his rule permanent; Lucy Thorne is the scholar hunting it for him.
-    prior_events:
-      - The Assassins of Crawley learned of the Templars' interest; Brewster's Piece of Eden was destroyed when Evie
-        killed him; she learned the Templars had found a new one.
-      - Ethan Frye, the twins' late father, researched Pieces of Eden in London; his notes passed to Evie.
-    state: {shroud: sealed in the vault under the palace, key: in the Tower's keeping, records: scattered (palace; Tower; Templar archive)}
-    evidence:
-      ethan_notes: what Evie carries — her father's notes, pointing to London and to a Piece hidden near the Crown
-      tower_records: Tower of London documents naming the vault and its key, read only by someone who knows what to look for
-      lucy_trail: Lucy Thorne's searches, letters and hired men — visible to anyone watching her
-      darwin: Darwin and Owen have seen enough of Templar interest in "ancient objects" to be worried
-    trajectory: Lucy reaches the key by canon_course; Starrick moves at the Queen's ball
-    discovered_information: {}
-  soothing_syrup:
-    cause: Dr John Elliotson brews Starrick's Soothing Syrup — laudanum and worse — sold at a penny a bottle to tired
-      mothers and workers across Lambeth and Whitechapel. It keeps the poor docile and buying.
-    state: {brewery: Lambeth asylum, distribution: dock crates; chemists; street sellers}
-    evidence:
-      bottles: a cheap brown bottle with Starrick's company mark — sold everywhere, proves nothing alone
-      deaths: children who sleep and don't wake, in streets where it's sold — the coroner calls it fever
-      crates: dock crates marked for the asylum
-      chemist: a Lambeth chemist who knows what's in it and is afraid
-    trajectory: spreads borough by borough unless the brewery or Elliotson is stopped
-    discovered_information: {}
+rights_obligations: {}
+active_commitments: []
 
 npcs:
   jacob_frye:
@@ -1125,6 +958,176 @@ factions:
     capability: {reach: everything; through others}
     discovered_information: {}
 
+active_world_pressures:
+  templar_grip:
+    name: The Templar grip
+    origin: Starrick's companies, lieutenants and the Blighters hold London's boroughs
+    state: {current: every borough held; Whitechapel contested by the Rooks from Day 3}
+    actors: [crawford_starrick, rexford_kaylock, maxwell_roth]
+    trajectory: tightens slowly where nobody fights it; breaks where someone does
+    track:
+      whitechapel:
+        layer: undercurrent
+        direction: destabilising
+        pace: every 30 days while the Blighters hold it and the Rooks are not contesting it
+        due: Day 30
+        on_step:
+          -1: Rexford Kaylock calls the gang war for Whitechapel, his train as headquarters (tq_whitechapel's end)
+          -3: the Blighters crush every rival and squeeze the borough; protection rates double
+      lambeth:
+        layer: undercurrent
+        direction: destabilising
+        pace: every 30 days while the syrup runs and the Rooks are not contesting it
+        due: Day 30
+        on_step:
+          -1: Cletus Strain calls the gang war for Lambeth
+          -3: the syrup goes into the workhouses
+      southwark:
+        layer: undercurrent
+        direction: destabilising
+        pace: every 30 days while the omnibus lines run for Starrick and the Rooks are not contesting it
+        due: Day 30
+        on_step:
+          -1: Octavia Plumb calls the gang war for Southwark
+          -3: the omnibus fares double and the drivers go unpaid
+      city_of_london:
+        layer: undercurrent
+        direction: destabilising
+        pace: every 30 days while Twopenny's plan runs and the Rooks are not contesting it
+        due: Day 30
+        on_step:
+          -1: Bloody Nora calls the gang war for the City
+          -3: the counting houses pay protection; small banks fail
+      westminster:
+        layer: undercurrent
+        direction: destabilising
+        pace: every 30 days while Cardigan's circle holds Parliament and the Rooks are not contesting it
+        due: Day 30
+        on_step:
+          -1: Lilla Graves calls the gang war for Westminster
+          -3: bought votes carry Starrick's bills through Parliament
+      strand:
+        layer: undercurrent
+        direction: destabilising
+        pace: every 30 days while Roth holds the Strand and the Rooks are not contesting it
+        due: Day 30
+        on_step:
+          -1: Victor Lynch calls the gang war for the Strand
+          -3: the theatres pay Roth or burn
+      the_thames:
+        layer: undercurrent
+        direction: destabilising
+        pace: every 30 days while the river gangs pay Starrick and the Rooks are not contesting it
+        due: Day 30
+        on_step:
+          -1: Edith Swinebourne calls the gang war on the river
+          -3: no barge moves without Starrick's mark
+    discovered_information: {}
+  rooks_rising:
+    name: The Rooks rising
+    origin: Jacob's gang, from Day 3, taking London street by street
+    state: {current: a handful of Clinkers in Whitechapel pubs; contesting Whitechapel only}
+    actors: [jacob_frye, evie_frye, rooks]
+    trajectory: one borough at a time in canon_course.boroughs order; a borough is taken when its gang war is won;
+      the next is contested from the day after
+    track:
+      whitechapel:
+        layer: undercurrent
+        direction: stabilising
+        pace: every 4 days while the Rooks contest it (a lasting cause each time — a stronghold, a street, a mill)
+        due: Day 7
+        on_step:
+          0: the Rooks hold Whitechapel; the Blighters are gone from its streets; the Rooks contest Lambeth and Southwark next
+      lambeth:
+        layer: undercurrent
+        direction: stabilising
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when Whitechapel is taken, +4 days
+        on_step:
+          0: the Rooks hold Lambeth
+      southwark:
+        layer: undercurrent
+        direction: stabilising
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when Whitechapel is taken, +4 days
+        on_step:
+          0: the Rooks hold Southwark
+      city_of_london:
+        layer: undercurrent
+        direction: stabilising
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when the Rooks hold 3 boroughs, +4 days
+        on_step:
+          0: the Rooks hold the City
+      the_thames:
+        layer: undercurrent
+        direction: stabilising
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when the Rooks hold 3 boroughs, +4 days
+        on_step:
+          0: the Rooks hold the Thames
+      westminster:
+        layer: undercurrent
+        direction: stabilising
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when the Rooks hold 5 boroughs, +4 days
+        on_step:
+          0: the Rooks hold Westminster
+      strand:
+        layer: undercurrent
+        direction: stabilising
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when the Rooks hold 5 boroughs, +4 days
+        on_step:
+          0: the Rooks hold the Strand
+    discovered_information: {}
+  twins_rift:
+    name: The twins' rift
+    origin: Jacob and Evie disagree on what comes first — the gangs or the Piece of Eden
+    state: {current: sharp words in private}
+    actors: [jacob_frye, evie_frye]
+    trajectory: widens as Jacob's gang grows and Evie's search stalls, unless something brings them together
+    clock:
+      segments: 6
+      filled: 0
+      pace: every 21 days while they work apart; a shared victory or a shared loss may empty one
+      due: Day 21
+      on_fill: the twins split openly — Evie works with Henry alone, Jacob with the Rooks; each is weaker without the other
+      stages: {early: 1-3, late: 4-6}
+      signs: {early: arguments overheard on the train, late: they stop speaking in front of others}
+    discovered_information: {}
+
+locked_case_truths:
+  shroud_of_eden:
+    cause: The Shroud of Eden, a First Civilisation device that heals and preserves life, lies in a sealed vault under
+      Buckingham Palace, placed there long ago. Its location is recorded in fragments — palace records, the Tower, a
+      key. Starrick wants it to make his rule permanent; Lucy Thorne is the scholar hunting it for him.
+    prior_events:
+      - The Assassins of Crawley learned of the Templars' interest; Brewster's Piece of Eden was destroyed when Evie
+        killed him; she learned the Templars had found a new one.
+      - Ethan Frye, the twins' late father, researched Pieces of Eden in London; his notes passed to Evie.
+    state: {shroud: sealed in the vault under the palace, key: in the Tower's keeping, records: scattered (palace; Tower; Templar archive)}
+    evidence:
+      ethan_notes: what Evie carries — her father's notes, pointing to London and to a Piece hidden near the Crown
+      tower_records: Tower of London documents naming the vault and its key, read only by someone who knows what to look for
+      lucy_trail: Lucy Thorne's searches, letters and hired men — visible to anyone watching her
+      darwin: Darwin and Owen have seen enough of Templar interest in "ancient objects" to be worried
+    trajectory: Lucy reaches the key by canon_course; Starrick moves at the Queen's ball
+    discovered_information: {}
+  soothing_syrup:
+    cause: Dr John Elliotson brews Starrick's Soothing Syrup — laudanum and worse — sold at a penny a bottle to tired
+      mothers and workers across Lambeth and Whitechapel. It keeps the poor docile and buying.
+    state: {brewery: Lambeth asylum, distribution: dock crates; chemists; street sellers}
+    evidence:
+      bottles: a cheap brown bottle with Starrick's company mark — sold everywhere, proves nothing alone
+      deaths: children who sleep and don't wake, in streets where it's sold — the coroner calls it fever
+      crates: dock crates marked for the asylum
+      chemist: a Lambeth chemist who knows what's in it and is afraid
+    trajectory: spreads borough by borough unless the brewery or Elliotson is stopped
+    discovered_information: {}
+
+development_threads: {}
+
 locations:
   whitechapel:
     name: Whitechapel
@@ -1290,9 +1293,6 @@ player:
   item_points:
     rank: '[ROLE rank from the role table]'
     basis: '[ROLE — standing and income]'
-
-rights_obligations: {}
-active_commitments: []
 
 world_state:
   location: whitechapel

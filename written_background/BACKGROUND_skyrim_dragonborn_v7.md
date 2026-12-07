@@ -1,6 +1,6 @@
-# BACKGROUND — Skyrim: The Dragonborn v6.5
+# BACKGROUND — Skyrim: The Dragonborn v7
 
-For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. The PC is fixed by request (Torvald); the player sets nothing before starting. The GM withholds `locked_case_truths`, private NPC aims and knowledge, and hidden faction information during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. The PC is fixed by request (Torvald); the player sets nothing before starting. The GM withholds `locked_case_truths`, private NPC aims and knowledge, and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, canon and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -220,43 +220,33 @@ quests:
     trigger: Torvald reaches Riverwood after Helgen (Gerdur if he came with Ralof, Alvor if with Hadvar, anyone who hears his story otherwise)
     end: the Jarl told, or the errand dropped
     routes: [the road to Whiterun, a carriage from Whiterun's stables back to Riverwood's news, a guard patrol already heading there]
-development_threads: {}
 
-active_world_pressures:
-  civil_war:
-    name: The Skyrim Civil War
-    origin: Ulfric's killing of High King Torygg and the Concordat's Talos ban
-    state: {front: stalemate across the holds, notes: Ulfric's capture threatens to end it}
-    actors: [imperial_legion, stormcloaks]
-    trajectory: Legion advantage if Ulfric dies; escalation if he escapes
-    clock: {name: War escalates to open battle for the holds, segments: 8, filled: 3, pace: every month while a real campaign is under way, due: "Day 31 (Heartfire 17)", on_fill: The Legion and Stormcloaks move to besiege each other's held cities; neutral holds are forced to pick sides}
-    discovered_information: {}
-  dragon_return:
-    name: The Return of the Dragons
-    origin: Alduin's return to Mundus
-    state: {dragons: none risen yet; Alduin is abroad}
-    actors: [alduin]
-    trajectory: Alduin raises dragons from their burial mounds one at a time — few at first, more over the months (canon_course)
-    clock: {name: Dragons reclaim the skies, segments: 10, filled: 0, pace: every 2 weeks while Alduin is active and can reach burial sites, due: "Day 14 (Last Seed 31)", on_fill: Enough dragons have risen that holds cannot defend their roads; travel and trade collapse and Alduin moves to feed on the souls of the dead}
-    discovered_information: {}
+# 14. Rights and obligations
+rights_obligations:
+  torvald_detention:
+    type: legal custody
+    parties: [player, imperial_legion]
+    state: {status: Held as a captured rebel, charge: taken with Ulfric's party, authority: Imperial Legion under General Tullius, note: his name is not on the Legion's list of prisoners}
+  torvald_confiscated_gear:
+    type: ownership (held by another)
+    parties: [player, imperial_legion]
+    state:
+      owner: player
+      held_by: Imperial Legion baggage, Helgen
+      items:
+        - {name: Iron-Ring family sword, type: fine steel longsword, tier: T2, condition: serviceable}
+        - {name: travelling leathers, type: light armour, tier: T1, condition: serviceable}
+        - {name: hunting bow and quiver (~15 arrows), tier: T1, condition: serviceable}
+        - {name: fine travelling clothes and cloak}
+        - {name: Iron-Ring signet ring, note: proof of his house}
+        - {name: father's sealed letters to Windhelm traders}
+        - {name: purse, amount: 180 septims}
+  torvald_house_standing:
+    type: family membership and support
+    parties: [player, house_iron_ring]
+    state: {status: younger son in good standing, authority: Thane Hall Iron-Ring, support: family stores and credit as the father permits}
 
-# 9. Hidden truth at Round 0
-locked_case_truths:
-  torvald_dragonborn:
-    cause: Torvald was born with a dragon's soul. He is Dragonborn.
-    prior_events: [None. It has never manifested.]
-    state: {known_to: nobody, manifests: a word wall teaches him its Word on sight; the soul of a dragon that dies near him passes into him and unlocks one learned Word}
-    evidence: {none_yet: There is currently no evidence anywhere.}
-    trajectory: If a dragon dies near him, he absorbs its soul and can Shout a Word he has learned. The Greybeards feel it and summon him (canon_course).
-    discovered_information: {}
-
-  helgen_attack:
-    cause: Alduin, flying from the south, attacks Helgen. He is not there for the prisoners; Helgen lies in his path and he destroys it to announce his return.
-    prior_events: [Alduin returned from beyond time]
-    state: {arrival: shortly after the prisoners are gathered in the square for the execution; the first sign is a distant roar on the mountain wind}
-    evidence: {}
-    trajectory: Alduin burns Helgen and departs; he does not pursue individuals.
-    discovered_information: {}
+active_commitments: [torvald_house_standing]
 
 
 # 11. Actors and factions — the PC's own people → work source → storyline actors → factions
@@ -518,6 +508,43 @@ factions:
     capability: {}
     discovered_information: {}
 
+active_world_pressures:
+  civil_war:
+    name: The Skyrim Civil War
+    origin: Ulfric's killing of High King Torygg and the Concordat's Talos ban
+    state: {front: stalemate across the holds, notes: Ulfric's capture threatens to end it}
+    actors: [imperial_legion, stormcloaks]
+    trajectory: Legion advantage if Ulfric dies; escalation if he escapes
+    clock: {name: War escalates to open battle for the holds, segments: 8, filled: 3, pace: every month while a real campaign is under way, due: "Day 31 (Heartfire 17)", on_fill: The Legion and Stormcloaks move to besiege each other's held cities; neutral holds are forced to pick sides}
+    discovered_information: {}
+  dragon_return:
+    name: The Return of the Dragons
+    origin: Alduin's return to Mundus
+    state: {dragons: none risen yet; Alduin is abroad}
+    actors: [alduin]
+    trajectory: Alduin raises dragons from their burial mounds one at a time — few at first, more over the months (canon_course)
+    clock: {name: Dragons reclaim the skies, segments: 10, filled: 0, pace: every 2 weeks while Alduin is active and can reach burial sites, due: "Day 14 (Last Seed 31)", on_fill: Enough dragons have risen that holds cannot defend their roads; travel and trade collapse and Alduin moves to feed on the souls of the dead}
+    discovered_information: {}
+
+# 9. Hidden truth at Round 0
+locked_case_truths:
+  torvald_dragonborn:
+    cause: Torvald was born with a dragon's soul. He is Dragonborn.
+    prior_events: [None. It has never manifested.]
+    state: {known_to: nobody, manifests: a word wall teaches him its Word on sight; the soul of a dragon that dies near him passes into him and unlocks one learned Word}
+    evidence: {none_yet: There is currently no evidence anywhere.}
+    trajectory: If a dragon dies near him, he absorbs its soul and can Shout a Word he has learned. The Greybeards feel it and summon him (canon_course).
+    discovered_information: {}
+
+  helgen_attack:
+    cause: Alduin, flying from the south, attacks Helgen. He is not there for the prisoners; Helgen lies in his path and he destroys it to announce his return.
+    prior_events: [Alduin returned from beyond time]
+    state: {arrival: shortly after the prisoners are gathered in the square for the execution; the first sign is a distant roar on the mountain wind}
+    evidence: {}
+    trajectory: Alduin burns Helgen and departs; he does not pursue individuals.
+    discovered_information: {}
+development_threads: {}
+
 # 12. Locations
 locations:
   helgen:
@@ -712,33 +739,6 @@ player:
       family: His father, his older brother Sten (the heir), and the house steward in Solitude.
     channels: [Conversation with fellow prisoners, what he sees and hears, letters and couriers to his family once free]
 
-# 14. Rights and obligations
-rights_obligations:
-  torvald_detention:
-    type: legal custody
-    parties: [player, imperial_legion]
-    state: {status: Held as a captured rebel, charge: taken with Ulfric's party, authority: Imperial Legion under General Tullius, note: his name is not on the Legion's list of prisoners}
-  torvald_confiscated_gear:
-    type: ownership (held by another)
-    parties: [player, imperial_legion]
-    state:
-      owner: player
-      held_by: Imperial Legion baggage, Helgen
-      items:
-        - {name: Iron-Ring family sword, type: fine steel longsword, tier: T2, condition: serviceable}
-        - {name: travelling leathers, type: light armour, tier: T1, condition: serviceable}
-        - {name: hunting bow and quiver (~15 arrows), tier: T1, condition: serviceable}
-        - {name: fine travelling clothes and cloak}
-        - {name: Iron-Ring signet ring, note: proof of his house}
-        - {name: father's sealed letters to Windhelm traders}
-        - {name: purse, amount: 180 septims}
-  torvald_house_standing:
-    type: family membership and support
-    parties: [player, house_iron_ring]
-    state: {status: younger son in good standing, authority: Thane Hall Iron-Ring, support: family stores and credit as the father permits}
-
-active_commitments: [torvald_house_standing]
-
 # 15. World state
 world_state:
   location: road_to_helgen
@@ -839,4 +839,4 @@ world_state:
 
 ---
 
-*End of Background — Skyrim: The Dragonborn v6.5*
+*End of Background — Skyrim: The Dragonborn v7*

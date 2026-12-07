@@ -1,6 +1,6 @@
-# BACKGROUND — Cyberpunk RED: South Night City v6.5 (Phased Test Variant)
+# BACKGROUND — Cyberpunk RED: South Night City v7 (Phased Test Variant)
 
-For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins, this file is historical and the Ledger changes instead. **Player: customize only the `[UNASSIGNED]` entries before starting.** The GM/engine should withhold `locked_case_truths`, undiscovered NPC knowledge, and hidden faction information from the player during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins, this file is historical and the Ledger changes instead. **Player: customize only the `[UNASSIGNED]` entries before starting.** The GM/engine should withhold `locked_case_truths`, undiscovered NPC knowledge, and hidden faction information from the player during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -143,100 +143,6 @@ setting_anchors:
       t1_melee: ordinary handheld melee weapon; assign base harm under engine §10.5 during pre-start setup
       basic_armor_jack: protective torso garment; soak set by engine §10.5 and actual coverage, never invulnerability
 
-player:
-  identity:
-    name: '[UNASSIGNED]'
-    age: '[UNASSIGNED]'
-    origin: Night City
-    history:
-      - Grew up or worked long enough in the southern docks to recognize the Harbor Cops and their racket.
-      - Twelve hours ago, a dirty Harbor Cop crew ambushed the PC's small crew and took a briefcase containing
-        exactly 1,000eb intended for rent. The fate of other crew members is unconfirmed, not assumed fatal.
-      - Rents a converted cargo container from Old Man Yul; the full 1,000eb is due by 08:00 April 13.
-  appearance: '[UNASSIGNED]'
-  archetype: '[UNASSIGNED: Solo / Netrunner / Tech / Medtech / Media / Rockerboy]'
-  job: independent edgerunner taking irregular gigs
-  belongs: []
-  gender: '[UNASSIGNED]'
-  character: practical and short of cash; further disposition is player-defined in play
-  status: physically rested; zero cash; rent in arrears; no corporate patron or Trauma Team coverage
-  starting_activity: waking in the container at 08:00 to the terminal's eviction notice and distant dock sirens
-  skills:
-    primary_combat:
-      class: NORMAL
-      tier: T1
-      evidence: 0
-      class_source: survival and repeated basic weapons familiarity in the South Docks
-      abilities: []
-    streetwise:
-      class: NORMAL
-      tier: T1
-      evidence: 0
-      class_source: living and looking for work among docks, stalls and cargo gangs
-      abilities: []
-  traits:
-    - Edgerunner — accustomed to suspicious clients, irregular work and dangerous streets; grants no immunity or bonus.
-    - Indebted — rent of 1,000eb is due; owing money does not subtract from nonexistent cash twice.
-  expertise:
-    established:
-      - locating ordinary dockside job brokers, public vendors and known neighborhoods
-    limitations:
-      - no police authority or corporate backup
-      - no Trauma Team subscription
-      - no automatic cyberware, cyberdeck, neural link, medical supplies, armor or transport
-      - no ability to identify all security systems, gangs or secrets on sight
-  growth_period: {opened: 0, credited: []}
-  progression:
-    system: numeric_level_xp
-    state: {level: 1, xp: 0}
-  condition:
-    nerve: {baseline: 0, current: 0, tension: 0}
-    conditions: []
-    fatigue: rested
-    last_rest: full night
-  equipment:
-    - item_id: pc_starting_weapon
-      name: '[UNASSIGNED WEAPON]'
-      type: '[UNASSIGNED T1 WEAPON CLASS]'
-      capability_domain: primary_combat
-      condition: serviceable
-      special_properties: []
-      tier: T1
-      abilities: []
-  money:
-    cash_and_accessible_funds: 0
-    currency: eb
-    note: 1000eb rent liability outstanding. Stolen funds are not in inventory.
-  resources:
-    standard_ammo:
-      name: standard rounds (weapon compatibility to be set before play)
-      tracking: exact
-      count: 30
-    humanity:
-      name: Humanity (setting cost of cyberware and care; not engine MP)
-      tracking: exact
-      count: 100
-  routines:
-    looking_for_work:
-      action: asks already known street job sources for honest or questionable paid gigs; may scavenge legal scrap
-      recurrence: while actually working downtime, not automatically while in active pursuit or combat
-      condition: requires elapsed working time, an accessible employer or recoverable scrap and an actual opportunity
-      status: active
-  fighting_style: []
-  knowledge:
-    facts:
-      ambush: Harbor Cops took the 1000eb case 12 hours ago; the PC saw their badges or identifiers.
-      probable_storage: The racket typically registers valuable seizures in the dock evidence lockup before moving them.
-      rent: Yul expects payment by 08:00 April 13 and has a posted right to shut off container access.
-      fixer: A local broker of irregular work is reachable through the Gull & Chain bar.
-    channels:
-      - direct observation and conversations
-      - neighborhood work contacts already described above
-      - public postings, local broadcasts and street rumors
-  item_points:
-    rank: commoner
-    basis: irregular gigs with no steady pay; zero cash and rent in arrears after the crew loss
-
 content_bounds:
   depicts:
     - street poverty, corruption, surveillance, corporate power and investigation
@@ -254,138 +160,38 @@ enabled_modules:
   flexible_item_entitlement: true
   mass_battle: true
 
-locations:
-  cargo_container_home:
-    name: South Docks Container Park — PC's rental
-    surface: {baseline: -1, current: -1, tension: 0}
-    encounters:
-      hostile:
-      - a booster crew checking for unlocked units
-      - a junkie with a blade between the stacks
-      ordinary:
-      - a generator dies and the stack goes dark
-      - Yul's kiosk posts a new notice
-      - chemical rain floods the aisle
-    conditions:
-      access: leased container with keypad; key remains valid until Yul or actual events change its status
-      public_surface: stacked steel units, shared utility cables, puddles, workers changing shifts, noisy generators
-    challenge_band: {min: 1, max: 2, basis: ordinary housing with an angry landlord; not a protected safehouse}
-  yul_gatehouse:
-    name: Container Park gatehouse
-    zone: cargo_container_home
-    conditions:
-      surface: rent kiosk, spare keys, hardcopy contracts and sightlines down the main aisle
-    challenge_band: {min: 1, max: 2, basis: controlled access; no armed squad stationed here}
-  gull_chain:
-    name: Gull & Chain, a workers' bar near Dock Lane
-    surface: {baseline: -1, current: -1, tension: 0}
-    encounters:
-      hostile:
-      - an Iron Sights member leaning on the broker
-      - a hustler whose scam goes wrong
-      ordinary:
-      - a job goes up on the board
-      - a shift crowd floods in
-      - a runner comes looking for the PC
-    conditions:
-      surface: a sticky counter, shift workers, job board and broker's back table
-    challenge_band: {min: 1, max: 3, basis: social hub with hustlers and intermittent gang pressure}
-  dock_registry:
-    name: Dock Intake and Claims Window
-    surface: {baseline: 0, current: 0, tension: 0}
-    encounters:
-      hostile:
-      - a dishonest clerk's friend follows the PC out
-      ordinary:
-      - the queue moves slowly
-      - a freight worker on break talks
-      - a form comes back stamped wrong
-    conditions:
-      surface: official intake forms, package numbers, a public counter and freight workers on break
-    challenge_band: {min: 1, max: 3, basis: paperwork and paid security; some dishonest clerks}
-  south_docks_lockup:
-    name: Harbor Cop Evidence Lockup, quay service compound
-    surface: {baseline: 1, current: 1, tension: 0}
-    encounters:
-      hostile:
-      - a perimeter patrol stops and searches
-      ordinary:
-      - the desk officer changes shift
-      - a van drops off seized goods
-    conditions:
-      surface: chain-link barrier; one desk officer, one perimeter patrol, electronic doors and camera coverage
-      use: seized goods including the briefcase are held here until Vance's laundering transfer
-    challenge_band: {min: 1, max: 3, basis: lightly staffed storage with local police backup within reach}
-  combat_zone_crash_site:
-    name: Trauma Team AV-4 crash site, south Combat Zone approach
-    surface: {baseline: -3, current: -3, tension: 0}
-    encounters:
-      hostile:
-      - Iron Sights scouts after the containers
-      - boostergang scavengers
-      - the AV's defensive system wakes
-      ordinary: []
-    conditions:
-      problem: AV-4 is down as of 07:50, distress beacon emitting, limited onboard defenses awake,
-        cargo refrigeration running on backup power; Iron Sights scouts are approaching
-    challenge_band: {min: 3, max: 5, basis: unstable accident scene; gang pressure and autonomous defensive systems}
-  stitch_clinic:
-    name: Dr. Kemi's backroom clinic, Bay Street
-    surface: {baseline: -1, current: -1, tension: 0}
-    encounters:
-      hostile:
-      - gang muscle wants a patient released
-      ordinary:
-      - a walk-in with a bad wound
-      - police ask about a gunshot patient
-    conditions:
-      public_surface: legal walk-in care at the front; informal street medicine arranged after hours
-    challenge_band: {min: 1, max: 3, basis: medical refuge vulnerable to gang and police pressure}
-  iron_sights_turf:
-    name: Iron Sights chop-shop and yard
-    surface: {baseline: -2, current: -2, tension: 0}
-    encounters:
-      hostile:
-      - lookouts confront a stranger
-      - a member settling a score
-      ordinary:
-      - salvage buyers haggle
-    conditions:
-      surface: busy salvage buyers, visible lookouts, contested gang hierarchy
-    challenge_band: {min: 3, max: 5, basis: armed turf with members who have different risk tolerances}
-  harbor_precinct:
-    name: Harbor Precinct, street offices and Captain Vance's suite
-    surface: {baseline: 2, current: 2, tension: 0}
-    encounters:
-      hostile: []
-      ordinary:
-      - a records clerk asks the PC's business
-      - a perp walk comes through
-    conditions:
-      surface: shift desks, records clerk, Vance's locked private office, holding cells and body-camera registry
-      hidden: the original extortion ledger is kept offline on a local device inside Vance's office
-    challenge_band: {min: 5, max: 7, basis: functioning police authority; surveillance and armed backup}
-  precinct_net:
-    name: Harbor Precinct basement NET/server room
-    zone: harbor_precinct
-    conditions:
-      surface: local architecture with camera, dispatch and visitor metadata, defended by security personnel and ICE
-      limitation: not the location of Vance's original offline extortion ledger
-    challenge_band: {min: 5, max: 7, basis: professional local cyber defenses and physical access control}
-  pier_nine:
-    name: Pier Nine, Cobalt Reclamation refurbishment yard
-    surface: {baseline: 1, current: 1, tension: 0}
-    encounters:
-      hostile:
-      - a security patrol challenges trespassers
-      - the support mech on a test walk
-      ordinary:
-      - an auction lot inspection
-      - scrap trucks queue at the gate
-    conditions:
-      surface: documented scrap intake, workers, auction lots, security patrols, an inspection hall and secured storage
-      hidden: an off-ledger annex holds illicitly reclaimed cyberware, with a costly corporate support mech
-    challenge_band: {min: 7, max: 11, basis: defended industrial compound; high-value property and scarce heavy machinery}
+narrative_theme:
+  initial:
+    tone: pressured street-level survival, moral compromise, desperate bargains, stubborn human lives; unsentimental
+      humor and no guaranteed rescue
+    style: red rain, cargo cranes, damp cables, shift changes and flickering cheap advertisements; concise dialogue,
+      readable physical stakes, concrete evidence, non-graphic conflict and clear accounting
+  current:
+    tone: pressured street-level survival, moral compromise, desperate bargains, stubborn human lives; unsentimental
+      humor and no guaranteed rescue
+    style: red rain, cargo cranes, damp cables, shift changes and flickering cheap advertisements; concise dialogue,
+      readable physical stakes, concrete evidence, non-graphic conflict and clear accounting
+
+
+quests:
+  south_docks_survival:
+    role: MAIN
+    type: CHAIN
+    source_ref: pc
+    objective: Survive the immediate debt crisis and establish what happened to the stolen case; subsequently
+      choose how deeply to enter the medical, police, and chrome conflicts.
+    status: available
+    participants: []
+    child_quests: [q00_getting_paid]
+  q00_getting_paid:
+    role: MAIN
+    type: SHORT
+    source_ref: pc
+    objective: Recover the stolen 1000eb case or secure an enforceable equivalent before the laundering transfer.
+    quest_level: 2
+    status: available
+    participants: []
+    support_refs: [briefcase_case, cargo_landlord, south_dock_harbor_cops]
 
 rights_obligations:
   container_lease:
@@ -990,26 +796,6 @@ factions:
       channels: [work orders, contractor reports, badge access logs, freight invoices]
     capability: {institutional_reach: Pier Nine security and corporate counsel; a rare heavy support mech at the annex}
     discovered_information: {}
-
-quests:
-  south_docks_survival:
-    role: MAIN
-    type: CHAIN
-    source_ref: pc
-    objective: Survive the immediate debt crisis and establish what happened to the stolen case; subsequently
-      choose how deeply to enter the medical, police, and chrome conflicts.
-    status: available
-    participants: []
-    child_quests: [q00_getting_paid]
-  q00_getting_paid:
-    role: MAIN
-    type: SHORT
-    source_ref: pc
-    objective: Recover the stolen 1000eb case or secure an enforceable equivalent before the laundering transfer.
-    quest_level: 2
-    status: available
-    participants: []
-    support_refs: [briefcase_case, cargo_landlord, south_dock_harbor_cops]
 active_world_pressures:
   rent_clock:
     name: Eviction notice
@@ -1186,6 +972,233 @@ locked_case_truths:
       people, contracts and machinery. Exposing the scheme may stop sales but does not grant chrome to the PC.
     discovered_information: {}
 
+locations:
+  cargo_container_home:
+    name: South Docks Container Park — PC's rental
+    surface: {baseline: -1, current: -1, tension: 0}
+    encounters:
+      hostile:
+      - a booster crew checking for unlocked units
+      - a junkie with a blade between the stacks
+      ordinary:
+      - a generator dies and the stack goes dark
+      - Yul's kiosk posts a new notice
+      - chemical rain floods the aisle
+    conditions:
+      access: leased container with keypad; key remains valid until Yul or actual events change its status
+      public_surface: stacked steel units, shared utility cables, puddles, workers changing shifts, noisy generators
+    challenge_band: {min: 1, max: 2, basis: ordinary housing with an angry landlord; not a protected safehouse}
+  yul_gatehouse:
+    name: Container Park gatehouse
+    zone: cargo_container_home
+    conditions:
+      surface: rent kiosk, spare keys, hardcopy contracts and sightlines down the main aisle
+    challenge_band: {min: 1, max: 2, basis: controlled access; no armed squad stationed here}
+  gull_chain:
+    name: Gull & Chain, a workers' bar near Dock Lane
+    surface: {baseline: -1, current: -1, tension: 0}
+    encounters:
+      hostile:
+      - an Iron Sights member leaning on the broker
+      - a hustler whose scam goes wrong
+      ordinary:
+      - a job goes up on the board
+      - a shift crowd floods in
+      - a runner comes looking for the PC
+    conditions:
+      surface: a sticky counter, shift workers, job board and broker's back table
+    challenge_band: {min: 1, max: 3, basis: social hub with hustlers and intermittent gang pressure}
+  dock_registry:
+    name: Dock Intake and Claims Window
+    surface: {baseline: 0, current: 0, tension: 0}
+    encounters:
+      hostile:
+      - a dishonest clerk's friend follows the PC out
+      ordinary:
+      - the queue moves slowly
+      - a freight worker on break talks
+      - a form comes back stamped wrong
+    conditions:
+      surface: official intake forms, package numbers, a public counter and freight workers on break
+    challenge_band: {min: 1, max: 3, basis: paperwork and paid security; some dishonest clerks}
+  south_docks_lockup:
+    name: Harbor Cop Evidence Lockup, quay service compound
+    surface: {baseline: 1, current: 1, tension: 0}
+    encounters:
+      hostile:
+      - a perimeter patrol stops and searches
+      ordinary:
+      - the desk officer changes shift
+      - a van drops off seized goods
+    conditions:
+      surface: chain-link barrier; one desk officer, one perimeter patrol, electronic doors and camera coverage
+      use: seized goods including the briefcase are held here until Vance's laundering transfer
+    challenge_band: {min: 1, max: 3, basis: lightly staffed storage with local police backup within reach}
+  combat_zone_crash_site:
+    name: Trauma Team AV-4 crash site, south Combat Zone approach
+    surface: {baseline: -3, current: -3, tension: 0}
+    encounters:
+      hostile:
+      - Iron Sights scouts after the containers
+      - boostergang scavengers
+      - the AV's defensive system wakes
+      ordinary: []
+    conditions:
+      problem: AV-4 is down as of 07:50, distress beacon emitting, limited onboard defenses awake,
+        cargo refrigeration running on backup power; Iron Sights scouts are approaching
+    challenge_band: {min: 3, max: 5, basis: unstable accident scene; gang pressure and autonomous defensive systems}
+  stitch_clinic:
+    name: Dr. Kemi's backroom clinic, Bay Street
+    surface: {baseline: -1, current: -1, tension: 0}
+    encounters:
+      hostile:
+      - gang muscle wants a patient released
+      ordinary:
+      - a walk-in with a bad wound
+      - police ask about a gunshot patient
+    conditions:
+      public_surface: legal walk-in care at the front; informal street medicine arranged after hours
+    challenge_band: {min: 1, max: 3, basis: medical refuge vulnerable to gang and police pressure}
+  iron_sights_turf:
+    name: Iron Sights chop-shop and yard
+    surface: {baseline: -2, current: -2, tension: 0}
+    encounters:
+      hostile:
+      - lookouts confront a stranger
+      - a member settling a score
+      ordinary:
+      - salvage buyers haggle
+    conditions:
+      surface: busy salvage buyers, visible lookouts, contested gang hierarchy
+    challenge_band: {min: 3, max: 5, basis: armed turf with members who have different risk tolerances}
+  harbor_precinct:
+    name: Harbor Precinct, street offices and Captain Vance's suite
+    surface: {baseline: 2, current: 2, tension: 0}
+    encounters:
+      hostile: []
+      ordinary:
+      - a records clerk asks the PC's business
+      - a perp walk comes through
+    conditions:
+      surface: shift desks, records clerk, Vance's locked private office, holding cells and body-camera registry
+      hidden: the original extortion ledger is kept offline on a local device inside Vance's office
+    challenge_band: {min: 5, max: 7, basis: functioning police authority; surveillance and armed backup}
+  precinct_net:
+    name: Harbor Precinct basement NET/server room
+    zone: harbor_precinct
+    conditions:
+      surface: local architecture with camera, dispatch and visitor metadata, defended by security personnel and ICE
+      limitation: not the location of Vance's original offline extortion ledger
+    challenge_band: {min: 5, max: 7, basis: professional local cyber defenses and physical access control}
+  pier_nine:
+    name: Pier Nine, Cobalt Reclamation refurbishment yard
+    surface: {baseline: 1, current: 1, tension: 0}
+    encounters:
+      hostile:
+      - a security patrol challenges trespassers
+      - the support mech on a test walk
+      ordinary:
+      - an auction lot inspection
+      - scrap trucks queue at the gate
+    conditions:
+      surface: documented scrap intake, workers, auction lots, security patrols, an inspection hall and secured storage
+      hidden: an off-ledger annex holds illicitly reclaimed cyberware, with a costly corporate support mech
+    challenge_band: {min: 7, max: 11, basis: defended industrial compound; high-value property and scarce heavy machinery}
+
+player:
+  identity:
+    name: '[UNASSIGNED]'
+    age: '[UNASSIGNED]'
+    origin: Night City
+    history:
+      - Grew up or worked long enough in the southern docks to recognize the Harbor Cops and their racket.
+      - Twelve hours ago, a dirty Harbor Cop crew ambushed the PC's small crew and took a briefcase containing
+        exactly 1,000eb intended for rent. The fate of other crew members is unconfirmed, not assumed fatal.
+      - Rents a converted cargo container from Old Man Yul; the full 1,000eb is due by 08:00 April 13.
+  appearance: '[UNASSIGNED]'
+  archetype: '[UNASSIGNED: Solo / Netrunner / Tech / Medtech / Media / Rockerboy]'
+  job: independent edgerunner taking irregular gigs
+  belongs: []
+  gender: '[UNASSIGNED]'
+  character: practical and short of cash; further disposition is player-defined in play
+  status: physically rested; zero cash; rent in arrears; no corporate patron or Trauma Team coverage
+  starting_activity: waking in the container at 08:00 to the terminal's eviction notice and distant dock sirens
+  skills:
+    primary_combat:
+      class: NORMAL
+      tier: T1
+      evidence: 0
+      class_source: survival and repeated basic weapons familiarity in the South Docks
+      abilities: []
+    streetwise:
+      class: NORMAL
+      tier: T1
+      evidence: 0
+      class_source: living and looking for work among docks, stalls and cargo gangs
+      abilities: []
+  traits:
+    - Edgerunner — accustomed to suspicious clients, irregular work and dangerous streets; grants no immunity or bonus.
+    - Indebted — rent of 1,000eb is due; owing money does not subtract from nonexistent cash twice.
+  expertise:
+    established:
+      - locating ordinary dockside job brokers, public vendors and known neighborhoods
+    limitations:
+      - no police authority or corporate backup
+      - no Trauma Team subscription
+      - no automatic cyberware, cyberdeck, neural link, medical supplies, armor or transport
+      - no ability to identify all security systems, gangs or secrets on sight
+  growth_period: {opened: 0, credited: []}
+  progression:
+    system: numeric_level_xp
+    state: {level: 1, xp: 0}
+  condition:
+    nerve: {baseline: 0, current: 0, tension: 0}
+    conditions: []
+    fatigue: rested
+    last_rest: full night
+  equipment:
+    - item_id: pc_starting_weapon
+      name: '[UNASSIGNED WEAPON]'
+      type: '[UNASSIGNED T1 WEAPON CLASS]'
+      capability_domain: primary_combat
+      condition: serviceable
+      special_properties: []
+      tier: T1
+      abilities: []
+  money:
+    cash_and_accessible_funds: 0
+    currency: eb
+    note: 1000eb rent liability outstanding. Stolen funds are not in inventory.
+  resources:
+    standard_ammo:
+      name: standard rounds (weapon compatibility to be set before play)
+      tracking: exact
+      count: 30
+    humanity:
+      name: Humanity (setting cost of cyberware and care; not engine MP)
+      tracking: exact
+      count: 100
+  routines:
+    looking_for_work:
+      action: asks already known street job sources for honest or questionable paid gigs; may scavenge legal scrap
+      recurrence: while actually working downtime, not automatically while in active pursuit or combat
+      condition: requires elapsed working time, an accessible employer or recoverable scrap and an actual opportunity
+      status: active
+  fighting_style: []
+  knowledge:
+    facts:
+      ambush: Harbor Cops took the 1000eb case 12 hours ago; the PC saw their badges or identifiers.
+      probable_storage: The racket typically registers valuable seizures in the dock evidence lockup before moving them.
+      rent: Yul expects payment by 08:00 April 13 and has a posted right to shut off container access.
+      fixer: A local broker of irregular work is reachable through the Gull & Chain bar.
+    channels:
+      - direct observation and conversations
+      - neighborhood work contacts already described above
+      - public postings, local broadcasts and street rumors
+  item_points:
+    rank: commoner
+    basis: irregular gigs with no steady pay; zero cash and rent in arrears after the crew loss
+
 world_state:
   location: cargo_container_home
   time:
@@ -1286,19 +1299,6 @@ world_state:
       bands: YES, AND = 是，而且; YES = 是; NO, BUT = 否，但是; NO, AND = 否，而且
       outcomes: Success = 成功; Failure = 失败; Difficulty = 难度
       item_points: item points = 物品点数
-
-narrative_theme:
-  initial:
-    tone: pressured street-level survival, moral compromise, desperate bargains, stubborn human lives; unsentimental
-      humor and no guaranteed rescue
-    style: red rain, cargo cranes, damp cables, shift changes and flickering cheap advertisements; concise dialogue,
-      readable physical stakes, concrete evidence, non-graphic conflict and clear accounting
-  current:
-    tone: pressured street-level survival, moral compromise, desperate bargains, stubborn human lives; unsentimental
-      humor and no guaranteed rescue
-    style: red rain, cargo cranes, damp cables, shift changes and flickering cheap advertisements; concise dialogue,
-      readable physical stakes, concrete evidence, non-graphic conflict and clear accounting
-
 ```
 
 ## Setting notes (GM-facing)

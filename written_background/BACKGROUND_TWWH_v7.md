@@ -1,6 +1,6 @@
-# BACKGROUND — The World's Worst Hero v6.5
+# BACKGROUND — The World's Worst Hero v7
 
-For `NEW ENGINE v6.5`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, Old Lamp's private aims, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set only the `[UNASSIGNED]` entries before starting.** The GM withholds `locked_case_truths`, Old Lamp's private aims, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and established facts (engine I3, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill.
 
@@ -534,193 +534,21 @@ quests:
     routes: [ask the fences, watch the toll store, follow Sivren, check the caravan's inventory marks]
     support_refs: [toll_store_goods]
 
-development_threads: {}
-
-active_world_pressures:
-  lamp_hunger:
-    name: Old Lamp feeding
-    origin: the spirit fragment in the crack feeds on what's left of the Mark to stay alive
-    state: {current: slow; Rook doesn't know}
-    actors: [old_lamp]
-    trajectory: the Mark cools; if it goes dark, Old Lamp goes with it and the Fall route closes everything
-    clock:
-      segments: 8
-      filled: 0
-      pace: every 7 days while no route is begun; every 14 days while Rebuild or New Source is begun; stops once a route
-        is completed
-      due: Day 7
-      on_fill: the Mark goes dark (Fall) — Old Lamp says goodbye, badly; routes Restore and Rebuild close
-      stages: {early: 1-4, late: 5-8}
-      signs: {early: the Mark aches cold at night; Lamp's flicker comes weaker, late: Lamp jokes less and asks for fire constantly}
-    discovered_information: {}
-  cinderbell_ward:
-    name: The failing ward at Cinderbell
-    origin: without its ward-core the old ward above Low Cinder is failing; the rock it holds will come down on the valley
-    state: {current: tremors felt at Low Cinder; Sera knows the timescale; the town doesn't}
-    actors: [sera_quell, regional_registry]
-    trajectory: the ward fails about Day 70 unless the core is recovered and set
-    clock:
-      segments: 10
-      filled: 0
-      pace: every 7 days while the core is not set
-      due: Day 7
-      on_fill: the high wall of the pass comes down on Low Cinder — evacuated if anyone warned them in time, else buried;
-        the pass is closed for years
-      stages: {early: 1-5, late: 6-10}
-      signs: {early: Low Cinder folk come down the road with stories of tremors, late: cracks in Low Cinder's walls; families leaving}
-    discovered_information: {}
-  sera_review:
-    name: Sera's review
-    origin: the regional office asked Field Captain Sera Quell to review Rook's licence within the season
-    state: {current: she arrives Day 5}
-    actors: [sera_quell, aurel_penn, hesta_vane]
-    trajectory: the review lands at The Old Days; until then she watches, tests and collects reports
-    clock:
-      segments: 1
-      filled: 0
-      pace: once, at m12's end
-      due: when m12 ends
-      on_fill: Sera states the result — Tin kept, Copper path, licence suspended, or a Gold review if a route was completed
-        and the pass was answered
-    discovered_information: {}
-  ewan_vengeance:
-    name: Ewan's grudge
-    origin: Ewan Holt blames Rook for Dain's death on the strength of the official story and has sold his brother's sword
-      to pay for help
-    state: {current: Ewan arrives in Brindlewick Day 3; money for two hired men}
-    actors: [ewan_holt]
-    trajectory: shame, then hurt, then try to kill; each try worse planned than the last
-    clock:
-      segments: 4
-      filled: 0
-      pace: every 6 days while Ewan is free and unanswered
-      due: Day 9
-      on_fill: Ewan, drunk and alone, comes for Rook with Dain's old knife at night; whatever happens, it is the end of it
-    discovered_information: {}
-  merrymen_season:
-    name: Ribbon season
-    origin: the Merrymen work the long south road; busier since the pass closed
-    state: {current: camped in Gallow Wood; watching the south road}
-    actors: [rollo_cask]
-    trajectory: one robbery a week near Brindlewick; Rollo wants a famous audience
-    track:
-      south_road:
-        layer: surface
-        direction: destabilising
-        pace: every 7 days while the crew is free (one robbery each)
-        due: Day 8
-        on_step:
-          -2: the crew moves on south for winter, leaving a ribbon on Rook's door
-    discovered_information: {}
-
-locked_case_truths:
-  ember_mark:
-    cause: Rook's Ember Mark is a pact with a fire spirit, made at Marrow Thane's forge-shrine at 19. At Cinderbell the
-      collapse overloaded a ward stone beside him and cracked the Mark. In the same moment he chose the trapped families
-      over Dain — and hesitated a full breath first. The Mark answers will; his guilt over that breath keeps it shut.
-      A splinter of the spirit, cut off in the crack, woke a few weeks ago and has been feeding on the Mark's remains to
-      stay alive. It calls itself Old Lamp.
-    state:
-      crack: physical; mends only by ember-iron worked at Marrow's forge, or by a pact-rite
-      lock: mental; opens only when Rook tells the full true story of Cinderbell in public — the families saved AND the
-        breath he waited before choosing — to people whose opinion costs him
-      lamp: Old Lamp lives while the Mark has fire; it dies if the Mark goes dark or is replaced
-    routes:
-      restore: >-
-        The Kindling Rite at a Hearth fire-shrine (Ashgrave, two days north) relights the Mark at once to full Gold power
-        by taking a living spark from another person. The donor loses it forever; a willing donor feels empty for a
-        season; an unwilling one is harmed. Nella Firth carries a spark (she doesn't know); Old Lamp senses it and steers
-        toward her. The lock stays shut (the freeze stays). Old Lamp grows strong and stays. Result: ember_mark restored
-        at ELITE T3; cost: whoever gave the spark, and what Rook knows he did.
-      rebuild: >-
-        Marrow Thane can mend the crack with ember-iron from Cinderbell Pass (only there) over three weeks of forge work;
-        the lock opens when Rook tells the true story publicly. Both done: Mark relit at ELITE T2 (grows again by play),
-        cinderbell_freeze removed, Old Lamp stays — smaller, kinder, less sure of itself. Marrow is a valid class_source.
-      new_source: >-
-        Let the Mark go out on purpose (Old Lamp dies) and bind something else: the hearth-sprite living in Linnet's farm
-        chimney (willing, small, warm — home and healing fire, not war fire), or take up a craft or a team as his strength.
-        Result: a new skill at T1 class ELITE (the new pact or the team is the class_source); the Mark is gone; the freeze
-        stays until treated.
-      fall: >-
-        The Mark goes dark (lamp_hunger fills, or Rook renounces it). Old Lamp dies. Rook stays a NORMAL-class man; his
-        T2 skills stay. A valid ending; weigh what he did with what he had left.
-    evidence:
-      lamp_talk: what Lamp says — Restore is "the only way"; never mentions the lock or Rebuild unless asked straight
-      lamp_truth: Lamp knows the lock exists and half-knows Rebuild; asked straight, it dodges, then answers sulkily
-      nella_spark: candle flames lean toward Nella; Lamp grows louder near her
-      marrow: Marrow knows the crack can be mended and suspects the lock; he says so only face to face
-      linnet_hearth: Linnet's hearth smokes "like something's living in it"; a pact-smith or Lamp would know what that means
-      willa: Willa's "restoration oil" is lamp oil and pepper; it warms the skin and does nothing
-    trajectory: lamp_hunger runs unless a route begins; Marrow, Linnet and Lamp can each be asked at any time; m8 brings
-      Marrow's letter; m10 brings Linnet's problem; m9 or m11 is where Lamp names Nella's spark
-    discovered_information: {}
-  cinderbell_dispatch:
-    cause: Eight months ago Rook (Gold), Sera Quell (Silver, his second), Dain Holt (Bronze) and two porters escorted a
-      sealed ward-core up to the failing ward above Low Cinder. Rock-wyrms drove them off the main track onto the old
-      paths. A rockfall split the pass. Rook's Mark cracked. Two Low Cinder families were trapped on the low path; Dain
-      was cut off on the high path with the core. Rook waited one breath, then went low and got the families out. Sera
-      was sent high; she judged the direct climb too dangerous and took the long way round the rockfall. She reached the
-      high path late. Dain died holding the core, and the core was lost under the second fall.
-    prior_events:
-      - Sera testified that Rook "hesitated, then abandoned the high path". Both true. She left out the families, because
-        naming them would show Rook's choice saved lives — and her own testimony would have to explain why she was late.
-      - The Registry's finding repeats her testimony. Rook was demoted to Tin; the finding was read out across the March.
-      - Sera took his field-captain post four months later.
-      - The pass has been closed since; Brindlewick's carters go the long way round by the south road.
-    state: {ward_core: buried under the high path and intact, ember_iron: in the same rockfall, ward: failing (cinderbell_ward)}
-    evidence:
-      official_finding: what the Registry record says — hesitation, abandoned post, teammate dead, core lost; no families,
-        no times
-      sera_testimony: in the Registry records room — her written account gives no time for her reaching the high path;
-        a reader who knows the ground can see the gap
-      ressa: saw him come for her family on the low path; did not see the high path
-      hamm: the porter Hamm Ostley watched from below — saw Rook wait one breath and go low, and saw Sera go the long way
-        round and reach the high path late; never asked by anyone
-      dain_letter: Ewan has Dain's last letter home — "Rook's the best there is. Nothing to worry about."
-      low_cinder: the two families still live at Low Cinder and tell the low-path story to anyone who goes up there
-    trajectory: m12 brings everyone back to the pass; cinderbell_ward runs until the core is set
-    discovered_information: {}
-  dispatch_cart_incident:
-    cause: Tovin Reed badly adjusted the cart's sticking brake yesterday and told no one. Today a horse shied at a flapping
-      awning and pulled the unattended cart out of the south yard; it struck a post near the old milestone and spilled its
-      load. Lysa Fen, a peddler, picked up a loose parcel thinking it was her own candle order, realised it was a Registry
-      dispatch, and hid it rather than admit the mistake.
-    state:
-      cart: in the ditch beyond the old milestone; one cracked wheel; brake unreliable
-      missing_parcel: wrapped in Lysa's stock cloth at her market stall
-      remaining_contents: scattered between the yard gate, the verge and the cart
-    evidence:
-      ruts: fresh ruts and a gate scrape — what they show is that the cart left fast and hit something; not whether it was stolen
-      bolt: a misaligned bolt and fresh tool marks — someone tried a repair that didn't hold; not who or why
-      wrapper: a torn Registry wrapper caught in Lysa's cloth — the parcel passed through her hands
-      witnesses: two stallholders saw the horse shy at the awning; one saw a woman stoop at the gutter afterwards
-    trajectory: Tovin tries to fix the brake before Mara inspects it (Day 0 17:00); Lysa leaves the parcel at the Registry
-      door after the courier goes (Day 0 19:00) unless confronted or offered a safe way to own up
-    discovered_information: {}
-  varnhollow_drake:
-    cause: A mire-drake was flooded out of its upstream nest by a new Varn millrace weir and moved into the mill pond with
-      four eggs; it is guarding them, not hunting. The Varns built the weir.
-    state: {drake: in the pond, eggs: in the reeds by the sluice, risk: real to anyone near the eggs}
-    evidence: {weir: new stonework upstream, tracks: drake tracks lead from the old nest}
-    trajectory: left alone, it attacks the mill crew when the eggs hatch (Day 20)
-    discovered_information: {}
-  toll_store_goods:
-    cause: Sivren Mott, a fence, stores copper cookware stolen from Adel Marr's caravan (by two thieves now gone) in the
-      disused toll store; unrelated to the cart, the Registry, or anyone else.
-    state: {goods: a dozen pots and two kettles in a stamped crate, plan: moves them out of town Day 4}
-    evidence: {shaving: copper shaving at the door, crate: stamp matches Adel's inventory mark}
-    trajectory: gone Day 4 if unchallenged; Sivren denies, bargains, then names the thieves
-    discovered_information: {}
-  brill_fraud:
-    cause: Willa Brill sells forged Registry safety seals, useless protective charms and, lately, a "mark restoration oil"
-      to anyone she hears has lost a pact. She knows all of it is false.
-    state: {location: rented front room on Market Lane from Day 2, stock: seals and charms plus oil at 5s a flask}
-    evidence:
-      seals: copied Registry mark, no ledger entry
-      receipts: identical wording and serials across customers
-      oil: lamp oil and pepper
-    trajectory: sells until exposed; then refunds the loud ones, blames a supplier, or leaves town
-    discovered_information: {}
+rights_obligations:
+  tin_licence:
+    type: professional licence (Tin)
+    parties: [pc, brindlewick_registry]
+    state: {rights: [local contracts, paired higher-grade contracts], obligations: [honest reports, obey the charter],
+      under_review: by Sera Quell this season}
+  garrick_back_wages:
+    type: debt
+    parties: [pc, garrick_sloan]
+    state: {owed_by: pc, amount: 2s, for: last season's wages as bag-carrier, status: unpaid since Cinderbell}
+  attic_lease:
+    type: lodging
+    parties: [pc, ellin_darrow]
+    state: {rent: 3s a month, paid_to: Day 10}
+active_commitments: [tin_licence, garrick_back_wages, attic_lease]
 
 npcs:
   old_lamp:
@@ -1191,6 +1019,194 @@ factions:
     drives: {wants: [standing, cheap solutions], fears: [their debts known]}
     discovered_information: {}
 
+active_world_pressures:
+  lamp_hunger:
+    name: Old Lamp feeding
+    origin: the spirit fragment in the crack feeds on what's left of the Mark to stay alive
+    state: {current: slow; Rook doesn't know}
+    actors: [old_lamp]
+    trajectory: the Mark cools; if it goes dark, Old Lamp goes with it and the Fall route closes everything
+    clock:
+      segments: 8
+      filled: 0
+      pace: every 7 days while no route is begun; every 14 days while Rebuild or New Source is begun; stops once a route
+        is completed
+      due: Day 7
+      on_fill: the Mark goes dark (Fall) — Old Lamp says goodbye, badly; routes Restore and Rebuild close
+      stages: {early: 1-4, late: 5-8}
+      signs: {early: the Mark aches cold at night; Lamp's flicker comes weaker, late: Lamp jokes less and asks for fire constantly}
+    discovered_information: {}
+  cinderbell_ward:
+    name: The failing ward at Cinderbell
+    origin: without its ward-core the old ward above Low Cinder is failing; the rock it holds will come down on the valley
+    state: {current: tremors felt at Low Cinder; Sera knows the timescale; the town doesn't}
+    actors: [sera_quell, regional_registry]
+    trajectory: the ward fails about Day 70 unless the core is recovered and set
+    clock:
+      segments: 10
+      filled: 0
+      pace: every 7 days while the core is not set
+      due: Day 7
+      on_fill: the high wall of the pass comes down on Low Cinder — evacuated if anyone warned them in time, else buried;
+        the pass is closed for years
+      stages: {early: 1-5, late: 6-10}
+      signs: {early: Low Cinder folk come down the road with stories of tremors, late: cracks in Low Cinder's walls; families leaving}
+    discovered_information: {}
+  sera_review:
+    name: Sera's review
+    origin: the regional office asked Field Captain Sera Quell to review Rook's licence within the season
+    state: {current: she arrives Day 5}
+    actors: [sera_quell, aurel_penn, hesta_vane]
+    trajectory: the review lands at The Old Days; until then she watches, tests and collects reports
+    clock:
+      segments: 1
+      filled: 0
+      pace: once, at m12's end
+      due: when m12 ends
+      on_fill: Sera states the result — Tin kept, Copper path, licence suspended, or a Gold review if a route was completed
+        and the pass was answered
+    discovered_information: {}
+  ewan_vengeance:
+    name: Ewan's grudge
+    origin: Ewan Holt blames Rook for Dain's death on the strength of the official story and has sold his brother's sword
+      to pay for help
+    state: {current: Ewan arrives in Brindlewick Day 3; money for two hired men}
+    actors: [ewan_holt]
+    trajectory: shame, then hurt, then try to kill; each try worse planned than the last
+    clock:
+      segments: 4
+      filled: 0
+      pace: every 6 days while Ewan is free and unanswered
+      due: Day 9
+      on_fill: Ewan, drunk and alone, comes for Rook with Dain's old knife at night; whatever happens, it is the end of it
+    discovered_information: {}
+  merrymen_season:
+    name: Ribbon season
+    origin: the Merrymen work the long south road; busier since the pass closed
+    state: {current: camped in Gallow Wood; watching the south road}
+    actors: [rollo_cask]
+    trajectory: one robbery a week near Brindlewick; Rollo wants a famous audience
+    track:
+      south_road:
+        layer: surface
+        direction: destabilising
+        pace: every 7 days while the crew is free (one robbery each)
+        due: Day 8
+        on_step:
+          -2: the crew moves on south for winter, leaving a ribbon on Rook's door
+    discovered_information: {}
+
+locked_case_truths:
+  ember_mark:
+    cause: Rook's Ember Mark is a pact with a fire spirit, made at Marrow Thane's forge-shrine at 19. At Cinderbell the
+      collapse overloaded a ward stone beside him and cracked the Mark. In the same moment he chose the trapped families
+      over Dain — and hesitated a full breath first. The Mark answers will; his guilt over that breath keeps it shut.
+      A splinter of the spirit, cut off in the crack, woke a few weeks ago and has been feeding on the Mark's remains to
+      stay alive. It calls itself Old Lamp.
+    state:
+      crack: physical; mends only by ember-iron worked at Marrow's forge, or by a pact-rite
+      lock: mental; opens only when Rook tells the full true story of Cinderbell in public — the families saved AND the
+        breath he waited before choosing — to people whose opinion costs him
+      lamp: Old Lamp lives while the Mark has fire; it dies if the Mark goes dark or is replaced
+    routes:
+      restore: >-
+        The Kindling Rite at a Hearth fire-shrine (Ashgrave, two days north) relights the Mark at once to full Gold power
+        by taking a living spark from another person. The donor loses it forever; a willing donor feels empty for a
+        season; an unwilling one is harmed. Nella Firth carries a spark (she doesn't know); Old Lamp senses it and steers
+        toward her. The lock stays shut (the freeze stays). Old Lamp grows strong and stays. Result: ember_mark restored
+        at ELITE T3; cost: whoever gave the spark, and what Rook knows he did.
+      rebuild: >-
+        Marrow Thane can mend the crack with ember-iron from Cinderbell Pass (only there) over three weeks of forge work;
+        the lock opens when Rook tells the true story publicly. Both done: Mark relit at ELITE T2 (grows again by play),
+        cinderbell_freeze removed, Old Lamp stays — smaller, kinder, less sure of itself. Marrow is a valid class_source.
+      new_source: >-
+        Let the Mark go out on purpose (Old Lamp dies) and bind something else: the hearth-sprite living in Linnet's farm
+        chimney (willing, small, warm — home and healing fire, not war fire), or take up a craft or a team as his strength.
+        Result: a new skill at T1 class ELITE (the new pact or the team is the class_source); the Mark is gone; the freeze
+        stays until treated.
+      fall: >-
+        The Mark goes dark (lamp_hunger fills, or Rook renounces it). Old Lamp dies. Rook stays a NORMAL-class man; his
+        T2 skills stay. A valid ending; weigh what he did with what he had left.
+    evidence:
+      lamp_talk: what Lamp says — Restore is "the only way"; never mentions the lock or Rebuild unless asked straight
+      lamp_truth: Lamp knows the lock exists and half-knows Rebuild; asked straight, it dodges, then answers sulkily
+      nella_spark: candle flames lean toward Nella; Lamp grows louder near her
+      marrow: Marrow knows the crack can be mended and suspects the lock; he says so only face to face
+      linnet_hearth: Linnet's hearth smokes "like something's living in it"; a pact-smith or Lamp would know what that means
+      willa: Willa's "restoration oil" is lamp oil and pepper; it warms the skin and does nothing
+    trajectory: lamp_hunger runs unless a route begins; Marrow, Linnet and Lamp can each be asked at any time; m8 brings
+      Marrow's letter; m10 brings Linnet's problem; m9 or m11 is where Lamp names Nella's spark
+    discovered_information: {}
+  cinderbell_dispatch:
+    cause: Eight months ago Rook (Gold), Sera Quell (Silver, his second), Dain Holt (Bronze) and two porters escorted a
+      sealed ward-core up to the failing ward above Low Cinder. Rock-wyrms drove them off the main track onto the old
+      paths. A rockfall split the pass. Rook's Mark cracked. Two Low Cinder families were trapped on the low path; Dain
+      was cut off on the high path with the core. Rook waited one breath, then went low and got the families out. Sera
+      was sent high; she judged the direct climb too dangerous and took the long way round the rockfall. She reached the
+      high path late. Dain died holding the core, and the core was lost under the second fall.
+    prior_events:
+      - Sera testified that Rook "hesitated, then abandoned the high path". Both true. She left out the families, because
+        naming them would show Rook's choice saved lives — and her own testimony would have to explain why she was late.
+      - The Registry's finding repeats her testimony. Rook was demoted to Tin; the finding was read out across the March.
+      - Sera took his field-captain post four months later.
+      - The pass has been closed since; Brindlewick's carters go the long way round by the south road.
+    state: {ward_core: buried under the high path and intact, ember_iron: in the same rockfall, ward: failing (cinderbell_ward)}
+    evidence:
+      official_finding: what the Registry record says — hesitation, abandoned post, teammate dead, core lost; no families,
+        no times
+      sera_testimony: in the Registry records room — her written account gives no time for her reaching the high path;
+        a reader who knows the ground can see the gap
+      ressa: saw him come for her family on the low path; did not see the high path
+      hamm: the porter Hamm Ostley watched from below — saw Rook wait one breath and go low, and saw Sera go the long way
+        round and reach the high path late; never asked by anyone
+      dain_letter: Ewan has Dain's last letter home — "Rook's the best there is. Nothing to worry about."
+      low_cinder: the two families still live at Low Cinder and tell the low-path story to anyone who goes up there
+    trajectory: m12 brings everyone back to the pass; cinderbell_ward runs until the core is set
+    discovered_information: {}
+  dispatch_cart_incident:
+    cause: Tovin Reed badly adjusted the cart's sticking brake yesterday and told no one. Today a horse shied at a flapping
+      awning and pulled the unattended cart out of the south yard; it struck a post near the old milestone and spilled its
+      load. Lysa Fen, a peddler, picked up a loose parcel thinking it was her own candle order, realised it was a Registry
+      dispatch, and hid it rather than admit the mistake.
+    state:
+      cart: in the ditch beyond the old milestone; one cracked wheel; brake unreliable
+      missing_parcel: wrapped in Lysa's stock cloth at her market stall
+      remaining_contents: scattered between the yard gate, the verge and the cart
+    evidence:
+      ruts: fresh ruts and a gate scrape — what they show is that the cart left fast and hit something; not whether it was stolen
+      bolt: a misaligned bolt and fresh tool marks — someone tried a repair that didn't hold; not who or why
+      wrapper: a torn Registry wrapper caught in Lysa's cloth — the parcel passed through her hands
+      witnesses: two stallholders saw the horse shy at the awning; one saw a woman stoop at the gutter afterwards
+    trajectory: Tovin tries to fix the brake before Mara inspects it (Day 0 17:00); Lysa leaves the parcel at the Registry
+      door after the courier goes (Day 0 19:00) unless confronted or offered a safe way to own up
+    discovered_information: {}
+  varnhollow_drake:
+    cause: A mire-drake was flooded out of its upstream nest by a new Varn millrace weir and moved into the mill pond with
+      four eggs; it is guarding them, not hunting. The Varns built the weir.
+    state: {drake: in the pond, eggs: in the reeds by the sluice, risk: real to anyone near the eggs}
+    evidence: {weir: new stonework upstream, tracks: drake tracks lead from the old nest}
+    trajectory: left alone, it attacks the mill crew when the eggs hatch (Day 20)
+    discovered_information: {}
+  toll_store_goods:
+    cause: Sivren Mott, a fence, stores copper cookware stolen from Adel Marr's caravan (by two thieves now gone) in the
+      disused toll store; unrelated to the cart, the Registry, or anyone else.
+    state: {goods: a dozen pots and two kettles in a stamped crate, plan: moves them out of town Day 4}
+    evidence: {shaving: copper shaving at the door, crate: stamp matches Adel's inventory mark}
+    trajectory: gone Day 4 if unchallenged; Sivren denies, bargains, then names the thieves
+    discovered_information: {}
+  brill_fraud:
+    cause: Willa Brill sells forged Registry safety seals, useless protective charms and, lately, a "mark restoration oil"
+      to anyone she hears has lost a pact. She knows all of it is false.
+    state: {location: rented front room on Market Lane from Day 2, stock: seals and charms plus oil at 5s a flask}
+    evidence:
+      seals: copied Registry mark, no ledger entry
+      receipts: identical wording and serials across customers
+      oil: lamp oil and pepper
+    trajectory: sells until exposed; then refunds the loud ones, blames a supplier, or leaves town
+    discovered_information: {}
+
+development_threads: {}
+
 locations:
   registry_hall:
     name: Registry hall and south yard
@@ -1441,22 +1457,6 @@ player:
   item_points:
     rank: working_adult
     basis: licensed Tin adventurer taking paid jobs; broke, but trained and once well-equipped
-
-rights_obligations:
-  tin_licence:
-    type: professional licence (Tin)
-    parties: [pc, brindlewick_registry]
-    state: {rights: [local contracts, paired higher-grade contracts], obligations: [honest reports, obey the charter],
-      under_review: by Sera Quell this season}
-  garrick_back_wages:
-    type: debt
-    parties: [pc, garrick_sloan]
-    state: {owed_by: pc, amount: 2s, for: last season's wages as bag-carrier, status: unpaid since Cinderbell}
-  attic_lease:
-    type: lodging
-    parties: [pc, ellin_darrow]
-    state: {rent: 3s a month, paid_to: Day 10}
-active_commitments: [tin_licence, garrick_back_wages, attic_lease]
 
 world_state:
   location: registry_hall

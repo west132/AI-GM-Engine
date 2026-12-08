@@ -86,7 +86,7 @@ setting_anchors:
     - A badge is not absolute immunity, nor is crime automatically detected or perfectly concealed.
     - Combat Zone authority is unreliable; corporate premises are protected by aggressive private enforcement.
   creatures_or_threats:
-    - Gang members, dirty patrol officers, paid investigators, independent competitors, drones and rare heavy mechs.
+    - Gang members, dirty patrol officers, paid investigators, independent competitors, drones and rare heavy mechs. By level: a combat drone 8; a heavy mech 16.
     - Environmental threats include chemical rain, unstable piers, machinery, failed power and crowded escape routes.
   norms:
     law_and_outlaws:
@@ -188,7 +188,7 @@ quests:
     type: SHORT
     source_ref: pc
     objective: Recover the stolen 1000eb case or secure an enforceable equivalent before the laundering transfer.
-    quest_level: 4   # the Harbor lockup under Deputy Holt, firearms L3+T1, with police backup in reach
+    quest_level: 6   # the Harbor lockup under Deputy Holt, firearms L5+T1, with police backup in reach
     status: available
     participants: []
     support_refs: [briefcase_case, cargo_landlord, south_dock_harbor_cops]
@@ -314,7 +314,7 @@ npcs:
           contractor; Cobalt Reclamation is not involved.
         auctions: the precinct legally buys surplus security gear at Cobalt's public auctions.
       channels: [direct patrol reports, duty phone, personal ledger, contractor representative]
-    capability: {overall_level: 6, skills: {leadership: T2, intimidation: T2, deception: T2}}
+    capability: {overall_level: 12, skills: {leadership: T2, intimidation: T2, deception: T2}}
     discovered_information: {}
   deputy_holt:
     name: Sergeant Dara Holt
@@ -345,7 +345,7 @@ npcs:
         intake: knows the case is filed under the wrong incident number and placed in Lockup C.
         transfer: an armored courier takes sealed batch custody tomorrow morning.
       channels: [custody registers, shift patrol, direct supervision]
-    capability: {overall_level: 3, skills: {administration: T2, firearms: T1}}
+    capability: {overall_level: 5, skills: {administration: T2, firearms: T1}}
     discovered_information: {}
   officer_basco:
     name: Niko Basco
@@ -372,7 +372,7 @@ npcs:
         skim: he skims seized untaxed synth-tobacco for himself and drove a load out in a Harbor van about 23:40
           April 11; nobody, Vance included, knows.
       channels: [guard log, colleagues, direct sightings]
-    capability: {overall_level: 2, skills: {observation: T1, firearms: T1}}
+    capability: {overall_level: 4, skills: {observation: T1, firearms: T1}}
     discovered_information: {}
   dock_claims_clerk:
     name: Lita Morrow
@@ -451,7 +451,7 @@ npcs:
         av: scouts saw the AV descend and heard its distress tone; cargo identity not yet confirmed.
         cobalt: hears that Cobalt's Pier Nine yard pays unusually well for fresh implants.
       channels: [scouts, chop-shop buyers, gang radio]
-    capability: {overall_level: 5, skills: {command: T2, close_combat: T2}}
+    capability: {overall_level: 8, skills: {command: T2, close_combat: T2}}
     discovered_information: {}
   sights_scout:
     name: Tavi 'Zip' Flores
@@ -609,7 +609,7 @@ npcs:
         hidden_stock: three rare neural-interface assemblies and ancillary parts are stored in the annex.
         source: some implants came from people who did not legally authorize removal or sale.
       channels: [corporate purchasing, security reports, personal deals]
-    capability: {overall_level: 7, institutional_reach: armored contractors; warehouse systems; one costly service mech}
+    capability: {overall_level: 13, institutional_reach: armored contractors; warehouse systems; one costly service mech}
     discovered_information: {}
   cobalt_technician:
     name: Edda Quill
@@ -987,13 +987,13 @@ locations:
     conditions:
       access: leased container with keypad; key remains valid until Yul or actual events change its status
       public_surface: stacked steel units, shared utility cables, puddles, workers changing shifts, noisy generators
-    challenge_band: {min: 1, max: 2, basis: ordinary housing with an angry landlord; not a protected safehouse}
+    challenge_band: {min: 1, max: 6, basis: ordinary housing with an angry landlord; not a protected safehouse}
   yul_gatehouse:
     name: Container Park gatehouse
     zone: cargo_container_home
     conditions:
       surface: rent kiosk, spare keys, hardcopy contracts and sightlines down the main aisle
-    challenge_band: {min: 1, max: 2, basis: controlled access; no armed squad stationed here}
+    challenge_band: {min: 1, max: 6, basis: controlled access; no armed squad stationed here}
   gull_chain:
     name: Gull & Chain, a workers' bar near Dock Lane
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1007,7 +1007,7 @@ locations:
       - a runner comes looking for the PC
     conditions:
       surface: a sticky counter, shift workers, job board and broker's back table
-    challenge_band: {min: 1, max: 3, basis: social hub with hustlers and intermittent gang pressure}
+    challenge_band: {min: 1, max: 6, basis: social hub with hustlers and intermittent gang pressure}
   dock_registry:
     name: Dock Intake and Claims Window
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1020,7 +1020,7 @@ locations:
       - a form comes back stamped wrong
     conditions:
       surface: official intake forms, package numbers, a public counter and freight workers on break
-    challenge_band: {min: 1, max: 3, basis: paperwork and paid security; some dishonest clerks}
+    challenge_band: {min: 1, max: 6, basis: paperwork and paid security; some dishonest clerks}
   south_docks_lockup:
     name: Harbor Cop Evidence Lockup, quay service compound
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1033,7 +1033,7 @@ locations:
     conditions:
       surface: chain-link barrier; one desk officer, one perimeter patrol, electronic doors and camera coverage
       use: seized goods including the briefcase are held here until Vance's laundering transfer
-    challenge_band: {min: 1, max: 4, basis: lightly staffed storage under Deputy Holt; local police backup within reach}
+    challenge_band: {min: 1, max: 7, basis: storage under Deputy Holt; local police backup within reach}
   combat_zone_crash_site:
     name: Trauma Team AV-4 crash site, south Combat Zone approach
     surface: {baseline: -3, current: -3, tension: 0}
@@ -1046,7 +1046,7 @@ locations:
     conditions:
       problem: AV-4 is down as of 07:50, distress beacon emitting, limited onboard defenses awake,
         cargo refrigeration running on backup power; Iron Sights scouts are approaching
-    challenge_band: {min: 3, max: 5, basis: unstable accident scene; gang pressure and autonomous defensive systems}
+    challenge_band: {min: 3, max: 8, basis: unstable accident scene; gang pressure and autonomous defensive drones}
   stitch_clinic:
     name: Dr. Kemi's backroom clinic, Bay Street
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1058,7 +1058,7 @@ locations:
       - police ask about a gunshot patient
     conditions:
       public_surface: legal walk-in care at the front; informal street medicine arranged after hours
-    challenge_band: {min: 1, max: 3, basis: medical refuge vulnerable to gang and police pressure}
+    challenge_band: {min: 1, max: 6, basis: medical refuge vulnerable to gang and police pressure}
   iron_sights_turf:
     name: Iron Sights chop-shop and yard
     surface: {baseline: -2, current: -2, tension: 0}
@@ -1070,7 +1070,7 @@ locations:
       - salvage buyers haggle
     conditions:
       surface: busy salvage buyers, visible lookouts, contested gang hierarchy
-    challenge_band: {min: 3, max: 5, basis: armed turf with members who have different risk tolerances}
+    challenge_band: {min: 3, max: 10, basis: armed turf; the Iron Sights' leader}
   harbor_precinct:
     name: Harbor Precinct, street offices and Captain Vance's suite
     surface: {baseline: 2, current: 2, tension: 0}
@@ -1082,14 +1082,14 @@ locations:
     conditions:
       surface: shift desks, records clerk, Vance's locked private office, holding cells and body-camera registry
       hidden: the original extortion ledger is kept offline on a local device inside Vance's office
-    challenge_band: {min: 5, max: 7, basis: functioning police authority; surveillance and armed backup}
+    challenge_band: {min: 5, max: 14, basis: functioning police authority under Captain Vance; surveillance and armed backup}
   precinct_net:
     name: Harbor Precinct basement NET/server room
     zone: harbor_precinct
     conditions:
       surface: local architecture with camera, dispatch and visitor metadata, defended by security personnel and ICE
       limitation: not the location of Vance's original offline extortion ledger
-    challenge_band: {min: 5, max: 7, basis: professional local cyber defenses and physical access control}
+    challenge_band: {min: 5, max: 12, basis: professional local cyber defenses and physical access control}
   pier_nine:
     name: Pier Nine, Cobalt Reclamation refurbishment yard
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1103,7 +1103,7 @@ locations:
     conditions:
       surface: documented scrap intake, workers, auction lots, security patrols, an inspection hall and secured storage
       hidden: an off-ledger annex holds illicitly reclaimed cyberware, with a costly corporate support mech
-    challenge_band: {min: 7, max: 11, basis: defended industrial compound; high-value property and scarce heavy machinery}
+    challenge_band: {min: 7, max: 16, basis: defended industrial compound; armored contractors and a heavy mech}
 
 player:
   identity:

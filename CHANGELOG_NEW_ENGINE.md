@@ -120,18 +120,22 @@ v7, Dec 8 (before any further run, so the version stays)
           the world's own threats, causes and opposition, never from the PC's
           level; the world holds work well below, near and well above the PC;
           §8 `quest_level` field; §14 band text says the same
-  backgrounds  quest levels set from each quest's own opposition (its
-          capability: level + the skill it fights or works with), bands from the
-          strongest recorded actor or threat there; levels added where a threat
-          had none (Ashfall cinderling 4, pack 7, ridden hollowed 5; CoC Drowned
-          Kin 6; TWWH mire-drake 6, lone rock-wyrm 8, the pass's wyrms 11);
-          TWWH m8–m11 set when they open; Tarnstead q00 quest_level dropped
-          (no levels in that campaign); flow-style band bases with commas quoted
-          so they parse; Last Scion, SCP Omega-99, Skyrim and the Witcher
-          unchanged (already spread, or no levels)
-  size  backgrounds +3,173 bytes in all (AC +668, Ashfall +202, CK3 +523,
-          CoC +426, Cyberpunk +99, Last Train +147, Sheet Anchor +304,
-          Tarnstead −19, TWWH +823)
+  backgrounds  every zone's band max sits 5 to 15 levels above the PC's starting
+          level (quiet places +5, the worst place up to +15); bosses, rivals and
+          top threats raised to fill those bands (e.g. AC Starrick 7 → 15, CK3
+          Ivar 7 → 15, CoC Jiang 6 → 12, Sheet Anchor Lara 9 → 15, TWWH Sera
+          9 → 15); quest levels set from each quest's own opposition (level +
+          the skill it fights or works with); threat levels added where none
+          existed (Ashfall cinderling 6, pack 10, ridden hollowed 8; CoC Drowned
+          Kin 10; Cyberpunk combat drone 8, heavy mech 16; TWWH mire-drake 11,
+          lone rock-wyrm 14, the pass's wyrms 20); TWWH m8–m11 set when they
+          open; Tarnstead q00 quest_level dropped (no levels in that campaign);
+          flow-style band bases with commas quoted so they parse; Last Scion,
+          Tarnstead bands (no levels), Sheet Anchor's two closed zones and the
+          Witcher unchanged
+  size  backgrounds +3,430 bytes in all (AC +731, Ashfall +91, CK3 +508,
+          CoC +473, Cyberpunk +119, Last Train +180, SCP +137, Sheet Anchor
+          +317, Skyrim +52, Tarnstead −19, TWWH +841)
 v7, Dec 7 (after the Witcher Griffin Graduate v6.5 run, R1–R134)
   save    restructured: the helper writes the whole save; the capsule is one tree
           per record, filed by owner, open before closed (quests open/closed,

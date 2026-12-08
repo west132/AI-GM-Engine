@@ -414,7 +414,7 @@ quests:
         blighter: your boss's war, scotland_yard: Abberline's chance to put Kaylock away, londoner: your street's rent goes to the winner}
       pressure: Kaylock's plan; templar_grip.whitechapel; the twins' plan
       end: Kaylock dead, captured or fled, or the Rooks broken; the train in someone's hands
-    quest_level: 6   # Kaylock, brawling L4+T2, and his train crew
+    quest_level: 9   # Kaylock, brawling L7+T2, and his train crew
     status: available
     routes: [take Blighter strongholds, free the child workers, hunt Kaylock's lieutenants, bounty work for Abberline,
       fight in the gang war, warn Kaylock, sell the Rooks out, stay out of it]
@@ -430,7 +430,7 @@ quests:
         blighter: the syrup money is your money, scotland_yard: a poisoning nobody will charge, londoner: someone you know drinks it}
       pressure: Elliotson's plan; templar_grip.lambeth
       end: Elliotson dead, exposed or untouched; the syrup trade broken, moved, or still running
-    quest_level: 6   # Cletus Strain's guards, L4+T2; Elliotson is no fighter
+    quest_level: 10   # Cletus Strain's guards, L8+T2; Elliotson is no fighter
     status: blocked
     trigger: beat_2 opens, or the PC's own channel hits the syrup trade (a poisoned child, a Lambeth job, Darwin's request)
     routes: [the Lambeth asylum, the docks and the syrup crates, Darwin and Owen, the chemists who sell it, the press]
@@ -447,7 +447,7 @@ quests:
         contract work, scotland_yard: contraband nobody searches, londoner: your fare; your job; your street}
       pressure: Millner's and Attaway's plans; templar_grip.southwark
       end: Millner and Attaway dead, ruined, allied or untouched
-    quest_level: 6   # Octavia Plumb's Blighters, L4+T2; Pearl's scheme
+    quest_level: 11   # Pearl Attaway, persuasion L8+T3; Octavia Plumb's Blighters
     status: blocked
     trigger: beat_3 opens, or the PC's channel touches the omnibus trade
     routes: [Millner's storage yards and trains, the omnibus company's books, Pearl's parties, the drivers' union]
@@ -463,7 +463,7 @@ quests:
         the robbery crew, scotland_yard: Abberline's case, londoner: your savings are in that bank}
       pressure: Twopenny's plan; templar_grip.city_of_london
       end: the run stopped or done; Twopenny dead, arrested or richer
-    quest_level: 6   # Bloody Nora, L4+T2; Twopenny
+    quest_level: 11   # Bloody Nora, L9+T2; Twopenny
     status: blocked
     trigger: beat_4 opens, or the PC's channel hits the bank plot; Twopenny's great robbery runs Day 110 regardless
     routes: [the vault and its security head, the forged notes, Twopenny's disguise as Plutus, Abberline's warrant]
@@ -479,7 +479,7 @@ quests:
         scotland_yard: armed men in the Tower, londoner: hired to carry or to watch}
       pressure: Lucy's plan; the twins' plan
       end: the key taken, lost or kept; Lucy dead or alive
-    quest_level: 8   # Lucy Thorne, blades L6+T2
+    quest_level: 14   # Lucy Thorne, blades L12+T2
     status: blocked
     trigger: beat_2 opens (Evie's search reaches the Kenway mansion), or the PC's channel reaches the Shroud hunt; it runs through beat_3 (St Paul's) to beat_4 (the Tower)
     support_refs: [shroud_of_eden]
@@ -496,7 +496,7 @@ quests:
         scotland_yard: protection duty, londoner: hired at Westminster}
       pressure: Cardigan's plan; templar_grip.westminster
       end: Disraeli safe or harmed; Cardigan dead, exposed or untouched
-    quest_level: 7   # the Earl of Cardigan, blades L5+T2
+    quest_level: 12   # the Earl of Cardigan, blades L10+T2
     status: blocked
     trigger: beat_5 opens, or the PC's channel reaches Westminster; Cardigan's attempt runs Day 130 regardless
     routes: [Mrs Disraeli's protection, the door password, Cardigan's men, Parliament's own guards]
@@ -512,7 +512,7 @@ quests:
         order to take them, scotland_yard: a break-in at a royal architect's, londoner: you work where the plans are kept}
       pressure: Starrick's plan; the Blighters' snatch; Henry's capture (beat_5)
       end: the plans in Assassin or Templar hands; Henry free or held
-    quest_level: 6   # Lilla Graves's Blighters, L4+T2
+    quest_level: 12   # Lilla Graves's Blighters, L10+T2
     status: blocked
     trigger: beat_5 opens
     routes: [steal the plans first, protect Henry, trail the Blighters who take them, rescue Henry instead]
@@ -528,7 +528,7 @@ quests:
         own leader has gone mad, scotland_yard: fires and a factory full of children, londoner: your child works in that factory}
       pressure: Roth's plan; templar_grip.strand
       end: Roth dead or loose; the factory and the Alhambra burned or saved; the children out or not
-    quest_level: 9   # Maxwell Roth, blades L6+T3
+    quest_level: 15   # Maxwell Roth, blades L12+T3
     status: blocked
     trigger: beat_6 opens, or Roth seeks the PC out (he courts whoever is interesting); Roth's factory runs Day 150 regardless
     routes: [the factory, the Alhambra party in disguise, Roth's own invitations, the Strand Blighters]
@@ -544,7 +544,7 @@ quests:
         order, scotland_yard: the Queen herself, londoner: you got in as staff}
       pressure: Starrick's plan; the twins' plan
       end: Starrick dead or victorious; the Shroud kept, taken or lost; then the full weigh-up and continue or extend
-    quest_level: 10   # Starrick, brawling L7+T3, with the Shroud on
+    quest_level: 18   # Starrick, brawling L15+T3, with the Shroud on
     status: blocked
     trigger: the ball is held (canon_course beat_7)
     routes: [as staff, as a guest, through the roofs, with Abberline's smuggled weapons, with the twins, against them]
@@ -585,7 +585,7 @@ npcs:
       evie_frye: {tie: twin, attitude: loving, impatient, bond: {history: raised together; trained by their father,
         means: the half of him that thinks first, habits: teasing; bets; cutting each other off, wants: her to see the
         gangs matter, unsaid: afraid she'll leave him behind}}
-    capability: {overall_level: 7, skills: {brawling: T3, freerunning: T3, blades: T2, leadership: T2}}
+    capability: {overall_level: 13, skills: {brawling: T3, freerunning: T3, blades: T2, leadership: T2}}
     discovered_information: {}
   evie_frye:
     name: Evie Frye
@@ -604,7 +604,7 @@ npcs:
         never looks before he leaps, habits: correcting him; saving him, wants: him to think, unsaid: she envies how
         easily people follow him}}
       henry_green: {tie: ally, attitude: warm, curious, bond: {history: met Day 1, means: a quiet man who knows more than he says, habits: research late in his shop, wants: him in the field beside her, unsaid: she likes him more than is useful}}
-    capability: {overall_level: 7, skills: {stealth: T3, freerunning: T3, blades: T2, scholarship: T2}}
+    capability: {overall_level: 13, skills: {stealth: T3, freerunning: T3, blades: T2, scholarship: T2}}
     discovered_information: {}
   henry_green:
     name: Henry Green (Jayadeep Mir)
@@ -618,7 +618,7 @@ npcs:
       plan: guide the twins; find the Piece of Eden; keep Whitechapel's people safe
       due: Day 1 meets the twins at his shop
     drives: {wants: [the Templars out, the Shroud safe], fears: [failing his father's name], values: [the Creed, patience]}
-    capability: {overall_level: 6, skills: {blades: T3, stealth: T2, scholarship: T3}}
+    capability: {overall_level: 11, skills: {blades: T3, stealth: T2, scholarship: T3}}
     discovered_information: {}
   frederick_abberline:
     name: Frederick Abberline
@@ -632,7 +632,7 @@ npcs:
       plan: put Kaylock away; find honest help outside the force
       due: Day 4 posts bounties on Blighter men at the station board
     drives: {wants: [a clean force, Kaylock jailed], fears: [being bought or buried], values: [the law, proof]}
-    capability: {overall_level: 4, skills: {investigation: T3, firearms: T2, brawling: T1}}
+    capability: {overall_level: 7, skills: {investigation: T3, firearms: T2, brawling: T1}}
     discovered_information: {}
   clara_odea:
     name: Clara O'Dea
@@ -690,7 +690,7 @@ npcs:
       due: when the Rooks' first mark lands on Whitechapel (rooks_rising; the first stronghold falls), hears of the new gang and orders his lieutenants to crush it
       if_blocked: brings more Templars into London; buys loyalty (raises wages); takes what he needs himself
     drives: {wants: [total control, the Shroud], fears: [disorder, losing face], values: [order, himself]}
-    capability: {overall_level: 7, skills: {command: T3, brawling: T3, wealth: T4}, note: "with the Shroud on, blows mostly fail until it is torn off (game); the Shroud is T4 and can be removed"}
+    capability: {overall_level: 15, skills: {command: T3, brawling: T3, wealth: T4}, note: "with the Shroud on, blows mostly fail until it is torn off (game); the Shroud is T4 and can be removed"}
     discovered_information: {}
   lucy_thorne:
     name: Lucy Thorne
@@ -704,7 +704,7 @@ npcs:
       plan: find the key to the Shroud vault — the Kenway mansion, St Paul's necklace, the Tower casket (canon_course)
       due: her men already hold the Kenway mansion; when beat_2 opens she searches it; when beat_3 opens she goes to St Paul's; after that, the Tower
     drives: {wants: [the Shroud, recognition in the Order], fears: [Starrick taking the credit]}
-    capability: {overall_level: 6, skills: {scholarship: T3, blades: T2}}
+    capability: {overall_level: 12, skills: {scholarship: T3, blades: T2}}
     discovered_information: {}
   rexford_kaylock:
     name: Rexford Kaylock
@@ -718,7 +718,7 @@ npcs:
       plan: hold Whitechapel; break Rook pubs; call the gang war when the grip breaks, the train as headquarters (canon_course)
       due: Day 7 his men start breaking Rook pubs
     drives: {wants: [Whitechapel, Starrick's favour], fears: [Roth's contempt]}
-    capability: {overall_level: 4, skills: {brawling: T2, intimidation: T3}, crew: "a train full of Blighters, T1–T2"}
+    capability: {overall_level: 7, skills: {brawling: T2, intimidation: T3}, crew: "a train full of Blighters, T1–T2"}
     discovered_information: {}
   cletus_strain:
     name: Cletus Strain
@@ -728,7 +728,7 @@ npcs:
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
     state: {position: Lambeth, plan: hold Lambeth for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest Lambeth (rooks_rising)}
-    capability: {overall_level: 4, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    capability: {overall_level: 8, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
     discovered_information: {}
   octavia_plumb:
     name: Octavia Plumb
@@ -738,7 +738,7 @@ npcs:
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
     state: {position: Southwark, plan: hold Southwark for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest Southwark (rooks_rising)}
-    capability: {overall_level: 4, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    capability: {overall_level: 8, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
     discovered_information: {}
   bloody_nora:
     name: Bloody Nora
@@ -748,7 +748,7 @@ npcs:
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
     state: {position: The City of London, plan: hold the City of London for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest the City of London (rooks_rising)}
-    capability: {overall_level: 4, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    capability: {overall_level: 9, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
     discovered_information: {}
   edith_swinebourne:
     name: Edith Swinebourne
@@ -758,7 +758,7 @@ npcs:
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
     state: {position: The Thames, plan: hold the Thames for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest the Thames (rooks_rising)}
-    capability: {overall_level: 4, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    capability: {overall_level: 9, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
     discovered_information: {}
   victor_lynch:
     name: Victor Lynch
@@ -768,7 +768,7 @@ npcs:
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
     state: {position: The Strand, plan: hold the Strand for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest the Strand (rooks_rising)}
-    capability: {overall_level: 4, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    capability: {overall_level: 10, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
     discovered_information: {}
   lilla_graves:
     name: Lilla Graves
@@ -778,7 +778,7 @@ npcs:
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
     state: {position: Westminster, plan: hold Westminster for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest Westminster (rooks_rising)}
-    capability: {overall_level: 4, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    capability: {overall_level: 10, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
     discovered_information: {}
   john_elliotson:
     name: Dr John Elliotson
@@ -808,7 +808,7 @@ npcs:
     character: Starrick's cousin, which she hides; gracious, ambitious, a better schemer than she shows; uses charm as a tool
     in_disorder: neither
     state: {position: Southwark, plan: pose as Starrick's rival and hire the Rooks' leader to kill Millner; then take his lines (canon_course), due: when beat_3 opens; invites the Rooks' leader to her office}
-    capability: {overall_level: 4, skills: {business: T3, persuasion: T3}}
+    capability: {overall_level: 8, skills: {business: T3, persuasion: T3}}
     discovered_information: {}
   philip_twopenny:
     name: Philip Twopenny
@@ -828,7 +828,7 @@ npcs:
     character: old soldier, arrogant, violent; hero of the Light Brigade in his own telling
     in_disorder: neither
     state: {position: Westminster, plan: have Disraeli assassinated (canon_course), due: Day 130 the attempt on Disraeli (timed_templar_plans)}
-    capability: {overall_level: 5, skills: {command: T2, blades: T2}}
+    capability: {overall_level: 10, skills: {command: T2, blades: T2}}
     discovered_information: {}
   maxwell_roth:
     name: Maxwell Roth
@@ -838,7 +838,7 @@ npcs:
     character: theatrical, witty, charming, bored, in love with chaos; founded the Blighters for Starrick and hates him for being dull; courts whoever interests him
     in_disorder: thrives
     state: {position: The Strand (the Alhambra), plan: turn on Starrick — court the Rooks' leader; wreck Starrick's goods; then blow up a factory full of children and burn the Alhambra (canon_course), due: Day 150 the factory (timed_templar_plans) — and when beat_6 opens he courts the Rooks' leader}
-    capability: {overall_level: 6, skills: {blades: T3, persuasion: T3}}
+    capability: {overall_level: 12, skills: {blades: T3, persuasion: T3}}
     discovered_information: {}
   charles_darwin:
     name: Charles Darwin
@@ -1144,7 +1144,7 @@ locations:
       - Abberline's bounty notice goes up
       - a street fight between drunks
     conditions: {features: [rail yards, Henry Green's shop, mills with child workers, Blighter pubs, the police station], activities: [Blighter strongholds, child labour at the mills, Abberline's bounties, Templar hunts]}
-    challenge_band: {min: 1, max: 6, basis: street crime and Blighter crews up to Kaylock himself}
+    challenge_band: {min: 1, max: 9, basis: street crime and Blighter crews up to Kaylock}
   lambeth:
     name: Lambeth
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1154,7 +1154,7 @@ locations:
       hostile: [Blighters guarding syrup crates, an asylum orderly who's more than that]
       ordinary: [a mother buying syrup, a chemist closing early, Nightingale's nurses at work]
     conditions: {features: [the asylum, St Thomas' Hospital, the river front], activities: [syrup warehouses, freeing asylum prisoners, Templar hunts, gang strongholds]}
-    challenge_band: {min: 1, max: 6, basis: the syrup trade's guards up to Cletus Strain}
+    challenge_band: {min: 1, max: 10, basis: the syrup trade's guards up to Cletus Strain}
   southwark:
     name: Southwark
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1164,7 +1164,7 @@ locations:
       hostile: [Blighters riding shotgun on a freight cart, a Templar agent at the depot]
       ordinary: [an omnibus race, a market crowd, drivers grumbling about pay]
     conditions: {features: [Borough Market, the omnibus depots, Millner's yards], activities: [cargo hijacks, gang strongholds, bounties, child labour at the yards]}
-    challenge_band: {min: 1, max: 6, basis: Templar transport guards up to Octavia Plumb}
+    challenge_band: {min: 1, max: 11, basis: "Templar transport guards, Octavia Plumb and Pearl Attaway"}
   city_of_london:
     name: The City of London
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1174,7 +1174,7 @@ locations:
       hostile: [a Templar agent tailing a clerk, Blighters guarding a counting house]
       ordinary: [clerks in a rush, a bank queue that's too long, a newspaper boy shouting]
     conditions: {features: [the Bank of England, St Paul's Cathedral, the Tower of London nearby], activities: [Templar hunts, bounties, gang strongholds]}
-    challenge_band: {min: 1, max: 10, basis: the money's guards and Bloody Nora; Starrick keeps his office here}
+    challenge_band: {min: 1, max: 18, basis: the money's guards and Bloody Nora; Starrick keeps his office here}
   westminster:
     name: Westminster
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1184,7 +1184,7 @@ locations:
       hostile: [Cardigan's men, a Blighter crew where it shouldn't be]
       ordinary: [a protest, a carriage jam, a minister's aide in a hurry]
     conditions: {features: [Parliament, Westminster Abbey, Buckingham Palace nearby], activities: [Templar hunts, kidnappings, bounties, gang strongholds]}
-    challenge_band: {min: 1, max: 7, basis: Lilla Graves's Blighters and Cardigan's men}
+    challenge_band: {min: 1, max: 12, basis: Lilla Graves's Blighters and Cardigan's men}
   strand:
     name: The Strand
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1194,7 +1194,7 @@ locations:
       hostile: [Roth's Blighters out for fun, a fire set for a laugh]
       ordinary: [theatre crowds, a busker, a man selling tickets he doesn't have]
     conditions: {features: [the Alhambra Music Hall, theatres, Trafalgar Square], activities: [gang strongholds, child labour, Templar hunts, bounties]}
-    challenge_band: {min: 1, max: 9, basis: "Roth's own people, up to Roth"}
+    challenge_band: {min: 1, max: 15, basis: "Roth's own people, up to Roth"}
   the_thames:
     name: The Thames
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1204,32 +1204,32 @@ locations:
       hostile: [river Blighters on a barge, a smuggler's crew]
       ordinary: [mudlarks, a steamboat race, fog]
     conditions: {features: [the docks, barges, steamboats, bridges], activities: [cargo raids, gang strongholds, bounties]}
-    challenge_band: {min: 1, max: 6, basis: river gangs and cargo guards up to Edith Swinebourne}
+    challenge_band: {min: 1, max: 11, basis: river gangs and cargo guards up to Edith Swinebourne}
   henry_greens_shop:
     name: Henry Green's shop
     zone: whitechapel
     conditions: {features: [antiquities, a back room of maps and books]}
-    challenge_band: {min: 0, max: 1, basis: a quiet shop}
+    challenge_band: {min: 0, max: 8, basis: a quiet shop in a gang borough}
   kaylocks_train:
     name: Kaylock's train
     zone: whitechapel
     conditions: {features: [a moving headquarters on the Whitechapel line, carriages of Blighters, Agnes MacBean's engine]}
-    challenge_band: {min: 3, max: 6, basis: "Kaylock's own crew, up to Kaylock"}
+    challenge_band: {min: 3, max: 9, basis: "Kaylock's own crew, up to Kaylock"}
   kenway_mansion:
     name: Kenway mansion
     zone: westminster
     conditions: {features: [Edward Kenway's old London house, a piano with a hidden hatch, Blighters and Lucy Thorne's searchers], note: which borough the game puts it in is not sure — check the game}
-    challenge_band: {min: 3, max: 8, basis: "Blighter guards and Lucy Thorne's searchers, up to Lucy"}
+    challenge_band: {min: 3, max: 14, basis: "Blighter guards and Lucy Thorne's searchers, up to Lucy"}
   buckingham_palace:
     name: Buckingham Palace
     zone: westminster
     conditions: {features: [the ballroom, the royal apartments, the sealed vault beneath]}
-    challenge_band: {min: 4, max: 10, basis: "royal guards; at the ball, Starrick in the Shroud"}
+    challenge_band: {min: 4, max: 18, basis: "royal guards; at the ball, Starrick in the Shroud"}
   tower_of_london:
     name: Tower of London
     zone: city_of_london
     conditions: {features: [the White Tower, the records, the key's keeping]}
-    challenge_band: {min: 4, max: 8, basis: Templar guards and Lucy Thorne}
+    challenge_band: {min: 4, max: 14, basis: Templar guards and Lucy Thorne}
 
 player:
   identity:

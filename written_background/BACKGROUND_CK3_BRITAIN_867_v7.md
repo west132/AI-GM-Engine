@@ -508,7 +508,7 @@ quests:
         which way the English break}
       pressure: canon_course beat_1; york_assault timed plan
       end: the assault won, lost or never made; the kings alive or dead; who rules north of the Tyne
-    quest_level: 10   # the Great Army in York under Ivar, Halfdan and Ubba; Ivar L7+T3
+    quest_level: 18   # the Great Army in York; Ivar L15+T3
     status: available
     routes: [answer Ælla's summons and fight at York, hold the walls with the Army, scout the walls and the
       breach, broker the kings' peace or break it, warn either side, make terms early, stay home]
@@ -525,7 +525,7 @@ quests:
         behind the rampart and an English host outside, welsh_lord: Mercia's eyes are turned east}
       pressure: canon_course beat_2
       end: the siege fought, failed or bought off; the Army gone north, or broken
-    quest_level: 9   # the Great Army behind its rampart; Halfdan L6+T3
+    quest_level: 16   # the Great Army behind its rampart; Halfdan L13+T3
     status: blocked
     trigger: beat_2 opens (the Army marches south from York), or the PC's own channel reaches the march
     routes: [the siege lines, Burgred's council, the West Saxon host, the Army's foragers, the rampart itself,
@@ -543,7 +543,7 @@ quests:
         silver, welsh_lord: news of a king martyred}
       pressure: canon_course beat_3; edmund timed plan
       end: Edmund alive or dead; East Anglia held, lost or shared
-    quest_level: 10   # the Great Army under Ivar and Ubba; Ivar L7+T3
+    quest_level: 18   # the Great Army under Ivar, L15+T3, and Ubba
     status: blocked
     trigger: beat_3 opens, or the PC's channel reaches the Army's march east
     routes: [ride to Edmund, guide the Army or mislead it, Thetford's winter camp, the East Anglian thegns,
@@ -564,7 +564,7 @@ quests:
         welsh_lord: if Wessex falls, who is next?
       pressure: canon_course beat_4; ashdown and aethelred_death timed plans
       end: peace bought or forced; the Army beaten, settled or gone to London; who is king of Wessex
-    quest_level: 9   # the Great Army at Reading under Halfdan, L6+T3
+    quest_level: 16   # the Great Army at Reading under Halfdan, L13+T3
     status: blocked
     trigger: beat_4 opens, or the PC's channel reaches the march on Reading
     routes: [the West Saxon host and its battles, the camp at Reading, the ealdormen of the shires, the king's
@@ -583,7 +583,7 @@ quests:
       pressure: pc_rival_kin's plan
       end: the scheme stopped, exposed, forgiven, bought off or successful; the kinsman reconciled, exiled,
         dead or in the PC's place
-    quest_level: 5   # the rival kinsman, persuasion L3+T2
+    quest_level: 8   # the rival kinsman, persuasion L6+T2
     status: blocked
     trigger: the PC meets any evidence of kin_scheme, or pc_rival_kin's plan reaches its next step in the PC's
       sight
@@ -675,7 +675,7 @@ npcs:
         habits: easy jokes; old stories, wants: the PC to fail without his hand being seen, unsaid: he still
         wants the PC's respect}}
     knowledge: {facts: {kin_scheme: his own plan}, channels: [his go-between, his servant]}
-    capability: {overall_level: 3, skills: {persuasion: T2, sword: T1}}
+    capability: {overall_level: 6, skills: {persuasion: T2, sword: T1}}
     discovered_information: {}
   pc_retainer:
     name: '[ROLE family table — retainer]'
@@ -716,7 +716,7 @@ npcs:
       if_blocked: falls back to the ships; buys time with hostages; finds a weaker kingdom
     drives: {wants: [land and silver for the Army, kings broken], fears: [the Army splitting], values: [victory,
       cunning]}
-    capability: {overall_level: 7, skills: {command: T3, axe: T2, guile: T3}}
+    capability: {overall_level: 15, skills: {command: T3, axe: T2, guile: T3}}
     discovered_information: {}
   halfdan:
     name: Halfdan (Hálfdan)
@@ -730,7 +730,7 @@ npcs:
       plan: hold York with Ivar; after the Northumbrians are broken, take the Army south (canon_course)
       due: 0867-03-21 the defence of York (beat_1)
     drives: {wants: [a kingdom of his own], fears: [growing old on campaign]}
-    capability: {overall_level: 6, skills: {command: T2, sword: T3}}
+    capability: {overall_level: 13, skills: {command: T2, sword: T3}}
     discovered_information: {}
   ubba:
     name: Ubba
@@ -744,7 +744,7 @@ npcs:
       plan: hold York; take the riders out foraging across Deira
       due: 0867-02-10 a foraging ride north of York
     drives: {wants: [loot, fame], fears: [nothing he admits]}
-    capability: {overall_level: 5, skills: {command: T2, axe: T3}}
+    capability: {overall_level: 12, skills: {command: T2, axe: T3}}
     discovered_information: {}
 
   # --- Northumbria ---
@@ -762,7 +762,7 @@ npcs:
       plan: make peace with Osberht; gather every spear; take York back in the spring (canon_course)
       due: 0867-02-15 sends the summons to every thegn of Northumbria to muster against York
     drives: {wants: [York, his crown], fears: [being remembered as the king who lost York]}
-    capability: {overall_level: 5, skills: {command: T2, sword: T2}}
+    capability: {overall_level: 9, skills: {command: T2, sword: T2}}
     discovered_information: {}
   osberht:
     name: Osberht
@@ -777,7 +777,7 @@ npcs:
       plan: stand with Ælla against the Danes this once; take back his share after
       due: 0867-03-21 the attack on York (beat_1)
     drives: {wants: [his throne], fears: [Ælla's treachery]}
-    capability: {overall_level: 4, skills: {command: T2}}
+    capability: {overall_level: 8, skills: {command: T2}}
     discovered_information: {}
   ecgberht:
     name: Ecgberht
@@ -824,7 +824,7 @@ npcs:
     drives: {wants: [Mercia whole, his soul saved], fears: [the Army, a great battle lost]}
     relationships:
       aethelred: {tie: brother-in-law and ally, attitude: trusting}
-    capability: {overall_level: 4, skills: {command: T2, diplomacy: T2}}
+    capability: {overall_level: 8, skills: {command: T2, diplomacy: T2}}
     discovered_information: {}
   aethelswith:
     name: Æthelswith
@@ -873,7 +873,7 @@ npcs:
       alfred: {tie: brother and heir, attitude: trusting, bond: {history: the last two of five brothers, means:
         the one man he can rely on, habits: rule and fight side by side, wants: Alfred to keep the kingdom
         whole, unsaid: worries what Alfred will do about the boys}}
-    capability: {overall_level: 5, skills: {command: T2, sword: T2}}
+    capability: {overall_level: 10, skills: {command: T2, sword: T2}}
     discovered_information: {}
   alfred:
     name: Alfred
@@ -889,7 +889,7 @@ npcs:
       plan: stand by his brother; make a good marriage; fight the Army (canon_course)
       due: when the West Saxon host goes to Mercia, rides with it; the match with Ealhswith is made then
     drives: {wants: [to be worthy, to learn, Wessex to stand], fears: [his illness, God's judgement]}
-    capability: {overall_level: 3, skills: {command: T1, hunting: T2, sword: T1}}
+    capability: {overall_level: 7, skills: {command: T1, hunting: T2, sword: T1}}
     discovered_information: {}
 
   # --- East Anglia ---
@@ -906,7 +906,7 @@ npcs:
       plan: rebuild after the Army's first winter; fight if it comes again (canon_course)
       due: when the Army enters East Anglia, gathers his thegns to meet it
     drives: {wants: [his kingdom free, God's favour], fears: [renouncing Christ]}
-    capability: {overall_level: 4, skills: {command: T1}}
+    capability: {overall_level: 8, skills: {command: T1}}
     discovered_information: {}
 
   # --- the Church ---
@@ -940,7 +940,7 @@ npcs:
       due: 0867-02-02 calls his lords to Aberffraw at Candlemas over the Norse in York and ships off Môn (not
         recorded; this file's placing)
     drives: {wants: [a greater Wales under his house], fears: [the English and the Norse together]}
-    capability: {overall_level: 6, skills: {command: T3, spear: T2}}
+    capability: {overall_level: 12, skills: {command: T3, spear: T2}}
     discovered_information: {}
   constantine:
     name: Causantín mac Cináeda (Constantine)
@@ -954,7 +954,7 @@ npcs:
       plan: hold Alba against Dublin; keep Strathclyde weak (canon_course)
       due: 0867-05-01 musters against the Dublin fleet's summer raids
     drives: {wants: [Alba safe and his], fears: [Amlaíb]}
-    capability: {overall_level: 5, skills: {command: T2}}
+    capability: {overall_level: 9, skills: {command: T2}}
     discovered_information: {}
   artgal:
     name: Artgal
@@ -967,7 +967,7 @@ npcs:
       position: Dumbarton Rock
       plan: hold the Rock and the Clyde (canon_course)
       due: when the Dublin fleet comes to the Clyde, shuts himself in the Rock
-    capability: {overall_level: 4, skills: {command: T2}}
+    capability: {overall_level: 8, skills: {command: T2}}
     discovered_information: {}
   amlaib:
     name: Amlaíb (Óláfr)
@@ -981,7 +981,7 @@ npcs:
       plan: raid Alba and the Britons; take Dumbarton Rock (dublin_raids, canon_course)
       due: 0867-05-01 the summer fleet sails north
     drives: {wants: [slaves and silver, kings bending the knee], fears: [Irish kings uniting]}
-    capability: {overall_level: 6, skills: {command: T3, seafaring: T3}}
+    capability: {overall_level: 13, skills: {command: T3, seafaring: T3}}
     discovered_information: {}
 
 factions:
@@ -1203,7 +1203,7 @@ locations:
     realm: {population: T3, civil: T2, holder: northumbria}
     conditions: {features: [York and its old Roman walls, the minsters of Deira, the Tyne, Bernicia's
       strongholds], activities: [the kings' muster, the Army's foraging, refugees, monks hiding treasures]}
-    challenge_band: {min: 1, max: 10, basis: the kings' war and the Army raiding out of York}
+    challenge_band: {min: 1, max: 18, basis: the kings' war and the Army raiding out of York}
     encounters:
       hostile: [Army riders foraging, outlaws among the refugees, a thegn's men who think you a spy]
       ordinary: [refugees with carts, a monk carrying relics north, a thegn riding to the muster]
@@ -1213,7 +1213,7 @@ locations:
     realm: {population: T3, civil: T2, holder: mercia}
     conditions: {features: [Tamworth, the Trent, Nottingham, Repton minster, the Fosse Way], activities:
       [Burgred's councils, trade on the Trent, tribute talk]}
-    challenge_band: {min: 1, max: 6, basis: a kingdom at peace and afraid; outlaws up to the king's own war-band}
+    challenge_band: {min: 1, max: 10, basis: a kingdom at peace and afraid; outlaws up to Burgred's war-band}
     encounters:
       hostile: [a border feud flaring, robbers on the Fosse Way]
       ordinary: [Frisian traders on the river, a king's reeve collecting dues, a pilgrim]
@@ -1223,7 +1223,7 @@ locations:
     realm: {population: T2, civil: T2, holder: east_anglia}
     conditions: {features: [Thetford, the fens, the minsters, the coast], activities: [rebuilding after the
       Army's winter, horse-breeding, coastal watch]}
-    challenge_band: {min: 1, max: 5, basis: a small kingdom once raided; Edmund's war-band}
+    challenge_band: {min: 1, max: 9, basis: a small kingdom once raided; Edmund's war-band}
     encounters:
       hostile: [a lone raiding ship on the coast, fen outlaws]
       ordinary: [horse-traders, monks, fishermen]
@@ -1233,7 +1233,7 @@ locations:
     realm: {population: T3, civil: T2, holder: wessex}
     conditions: {features: [Winchester, Reading, the Thames, Wiltshire downs, Kent's coast], activities: [the
       shire courts, the king's progress, hunting, coastal watch]}
-    challenge_band: {min: 1, max: 7, basis: a strong kingdom untouched so far; Æthelred's war-band}
+    challenge_band: {min: 1, max: 12, basis: a strong kingdom untouched so far; Æthelred's war-band}
     encounters:
       hostile: [a feud at a shire court, a raiding ship on the Kentish coast]
       ordinary: [the king's messengers, a minster's fair, a thegn's hunting party]
@@ -1243,7 +1243,7 @@ locations:
     realm: {population: T2, civil: T1, holder: gwynedd}
     conditions: {features: [Aberffraw on Môn, Arfon, the mountains, the Menai strait], activities: [Rhodri's
       court, cattle-raids, the Norse ships off Môn]}
-    challenge_band: {min: 1, max: 9, basis: a strong Welsh kingdom on a raided coast; Rhodri's war-band}
+    challenge_band: {min: 1, max: 15, basis: a strong Welsh kingdom on a raided coast; Rhodri's war-band}
     encounters:
       hostile: [a cattle-raid from Powys or the English side, a Norse landing party]
       ordinary: [a bard on the road, drovers, a monk of Bangor]
@@ -1253,7 +1253,7 @@ locations:
     realm: {population: T1, civil: T1, holder: dublin}
     conditions: {features: [the longphort on the Liffey, the slave market, the fleet], activities: [trade,
       slaving, the kings' councils]}
-    challenge_band: {min: 2, max: 9, basis: a Norse war-port under Amlaíb}
+    challenge_band: {min: 2, max: 16, basis: a Norse war-port under Amlaíb}
     encounters:
       hostile: [a brawl among ship-crews, slavers who see a likely captive]
       ordinary: [traders from everywhere, a skald, a ship coming in]
@@ -1263,7 +1263,7 @@ locations:
     realm: {population: T2, civil: T1, holder: alba}
     conditions: {features: [Fortriu, Dunkeld, the eastern coast], activities: [musters against Dublin, cattle,
       the Church of Columba]}
-    challenge_band: {min: 2, max: 7, basis: raided by Dublin last year; Constantine's war-band}
+    challenge_band: {min: 2, max: 11, basis: raided by Dublin last year; Constantine's war-band}
     encounters:
       hostile: [a Norse raiding party, a kin-feud]
       ordinary: [monks of Columba, drovers]
@@ -1272,7 +1272,7 @@ locations:
     surface: {baseline: 0, current: 0, tension: 0}
     realm: {population: T2, civil: T1, holder: strathclyde}
     conditions: {features: [Dumbarton Rock, the Clyde], activities: [Artgal's court, river trade]}
-    challenge_band: {min: 1, max: 6, basis: a small kingdom with a great fortress; Artgal's war-band}
+    challenge_band: {min: 1, max: 10, basis: a small kingdom with a great fortress; Artgal's war-band}
     encounters:
       hostile: [a border raid]
       ordinary: [river traders, herdsmen]
@@ -1284,7 +1284,7 @@ locations:
       of Armagh and Clonmacnoise], activities: [kings' hostings and cattle-raids, tribute, Norse raids from the
       ports], note: "the realm is ONE over-kingdom's raising (about 750 at most); a host bigger than that needs a
       recorded alliance of kings"}
-    challenge_band: {min: 2, max: 5, basis: kings at war with each other and with Dublin}
+    challenge_band: {min: 2, max: 10, basis: kings at war with each other and with Dublin}
     encounters:
       hostile: [a king's hosting on a cattle-raid, kerns who take a stranger for a Norse spy, Norse raiders up a river]
       ordinary: [monks and scholars, a king's poet, cattle-drovers, traders bound for Dublin]
@@ -1293,39 +1293,39 @@ locations:
     zone: northumbria
     conditions: {features: [the old Roman walls, broken in places; the minster; the river Ouse; the Army's
       camp and ships], holder: the Great Army}
-    challenge_band: {min: 4, max: 10, basis: the Army's main camp and its leaders}
+    challenge_band: {min: 4, max: 18, basis: the Army's main camp and its leaders}
   nottingham:
     name: Nottingham (Snotengaham)
     zone: mercia
     conditions: {features: [a small burh on a bluff over the Trent], note: the Army will dig a ditch and rampart
       here if it comes}
-    challenge_band: {min: 1, max: 3, basis: a quiet place for now}
+    challenge_band: {min: 1, max: 8, basis: a quiet place for now}
   tamworth:
     name: Tamworth
     zone: mercia
     conditions: {features: [the Mercian kings' hall]}
-    challenge_band: {min: 0, max: 6, basis: the king's own seat and his hearth-troop}
+    challenge_band: {min: 0, max: 10, basis: the king's own seat and his hearth-troop}
   winchester:
     name: Winchester
     zone: wessex
     conditions: {features: [the West Saxon kings' city, the Old Minster]}
-    challenge_band: {min: 0, max: 7, basis: the king's own seat and his hearth-troop}
+    challenge_band: {min: 0, max: 12, basis: the king's own seat and his hearth-troop}
   aberffraw:
     name: Aberffraw
     zone: gwynedd
     conditions: {features: [Rhodri's llys on Môn]}
-    challenge_band: {min: 0, max: 9, basis: the king's own seat and his teulu}
+    challenge_band: {min: 0, max: 15, basis: the king's own seat and his teulu}
   dumbarton_rock:
     name: Dumbarton Rock (Alt Clut)
     zone: strathclyde
     conditions: {features: [a fortress on a twin-peaked rock over the Clyde; one well]}
-    challenge_band: {min: 2, max: 6, basis: the Britons' stronghold under Artgal}
+    challenge_band: {min: 2, max: 10, basis: the Britons' stronghold under Artgal}
   pc_home:
     name: '[ROLE home from the role table]'
     zone: '[ROLE zone from the role table]'
     conditions: {features: '[ROLE — a timber hall, byres, a church or shrine, fields and woods; the Norse PC''s
       is the ship and the crew''s booths in the Army''s camp]'}
-    challenge_band: {min: 0, max: 2, basis: the PC's own home}
+    challenge_band: {min: 0, max: 8, basis: the PC's own home}
 
 player:
   identity:

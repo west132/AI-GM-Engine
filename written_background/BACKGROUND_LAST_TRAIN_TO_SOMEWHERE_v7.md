@@ -363,7 +363,7 @@ quests:
     type: LONG
     source_ref: pc
     objective: Work out which ticket rules to trust — and deal with whoever is taking tickets in the night.
-    quest_level: 5   # whoever takes tickets on Relief nights; Oskar Brandvold L5
+    quest_level: 15   # whoever takes tickets on Relief nights; Oskar Brandvold, the Relief, L15
     status: blocked
     trigger: the PC reads both R1 and R2, or a ticket goes missing, or Kroll walks carriage 3
     end: the PC has acted on a reading of the ticket rules and the Kroll matter has settled one way or another
@@ -423,7 +423,7 @@ quests:
     source_ref: station_arrival
     objective: The eight-hour stop at Stillwater Junction, where anything moving faster than walking pace grows heavy
       and slow; a stalled freight blocks the junction.
-    quest_level: 5   # the Dahl brothers at the stalled freight, brawling L3+T2
+    quest_level: 9   # the Dahl brothers at the stalled freight; Ole, brawling L7+T2
     status: blocked
     trigger: the train arrives at Stillwater Junction (Day 6 11:00)
     end: the junction is cleared (the train leaves on time) or not (see stillwater_case)
@@ -787,7 +787,7 @@ npcs:
     character: silent, patient, never quite seen; counts
     in_disorder: neither
     state: {position: anywhere aboard on Relief nights, plan: count every passenger, due: when the relief_conductor clock fills}
-    capability: {overall_level: 5}
+    capability: {overall_level: 15}
     discovered_information: {}
   ruth_engel:
     name: Ruth Engel
@@ -908,7 +908,7 @@ npcs:
     character: 40, eldest, greedy, patient in a slow fight
     in_disorder: thrives
     state: {position: the stalled freight, plan: strip the cargo before it's cleared, due: Day 6}
-    capability: {overall_level: 3, skills: {brawling: T2}}
+    capability: {overall_level: 7, skills: {brawling: T2}}
     discovered_information: {}
   finn_dahl:
     name: Finn Dahl
@@ -1131,7 +1131,7 @@ locations:
       - the rain gets worse
       - the timetable board clicks over
     conditions: {night: one lamp and rain and a 1974 timetable board still working}
-    challenge_band: {min: 1, max: 1, basis: boarding; ordinary}
+    challenge_band: {min: 1, max: 8, basis: boarding; ordinary}
   the_train:
     name: The Vesmark Line night train (eight cars, engine first)
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1163,7 +1163,7 @@ locations:
       timetable: depart Grenze Halt Day 1 23:52 · Kessel Halt Day 2 14:00–20:00 · Ferrow Weir Day 4 09:00 to Day 5 dawn ·
         Stillwater Junction Day 6 11:00–19:00 · Halvane Midline Day 8 10:00 (24-hour stand, crew change)
       economy: no money; shifts for meals; barter for everything else
-    challenge_band: {min: 1, max: 5, basis: "home; trouble is people, misread rules and the fade; Relief nights"}
+    challenge_band: {min: 1, max: 15, basis: "home; trouble is people, misread rules and the fade; the Relief on its nights"}
   kessel_halt:
     name: Kessel Halt, hill town
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1189,7 +1189,7 @@ locations:
         means to claim it first
       default_fates: Dana alighted · Albin may recognise Ilse (and she him) · boarding — Sunniva Rask (doctor, 44, woman,
         outside-born, fleeing a malpractice case — GM fills her in)
-    challenge_band: {min: 1, max: 2, basis: social strangeness and no violence}
+    challenge_band: {min: 1, max: 8, basis: social strangeness and no violence}
   ferrow_weir:
     name: Ferrow Weir, river town
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1213,7 +1213,7 @@ locations:
       situation: ferrow_case
       default_fates: Greta faded at dawn departure (unless her anchor is shared) · Edda Brenn boards if Aldo loses ·
         Fenna sent to the 1981 lap if she sleeps holding the stub
-    challenge_band: {min: 2, max: 3, basis: social and memory stakes}
+    challenge_band: {min: 2, max: 8, basis: social and memory stakes}
   stillwater_junction:
     name: Stillwater Junction, rail yard and village
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1237,7 +1237,7 @@ locations:
       situation: stillwater_case
       default_fates: Lukas dead (unless saved) · Tomasz alighted to scatter the ashes and stay · Hollis faded at departure
         (unless shared) · Rasmus Dahl boards
-    challenge_band: {min: 2, max: 5, basis: slow fights with the Dahl scavengers; heavy machinery}
+    challenge_band: {min: 2, max: 9, basis: slow fights with the Dahl scavengers; heavy machinery}
   halvane_midline:
     name: Halvane Midline, junction town
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1261,7 +1261,7 @@ locations:
         tea-house if she faded
       default_fates: Kroll alighted · Fenna returns if she was sent · day crew boards, night crew (except Agathe, who stays
         aboard) rests here
-    challenge_band: {min: 1, max: 3, basis: social; the chapter break}
+    challenge_band: {min: 1, max: 8, basis: social; the chapter break}
 
 player:
   identity:

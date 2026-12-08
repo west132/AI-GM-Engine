@@ -269,6 +269,10 @@ VISIBLE STEPS  each pressure stage leaves a sign someone in the world could noti
   zone's signs (engine §13.4 SIGNS), a clock through its stages (engine §13.5)
 STORY ENGINE  how work and trouble keep reaching the PC: work sources with a pace
   (§10), the main case's leads, the PC's own people
+CHALLENGE  location bands (§14) and quest levels (§8) come from the world's own
+  threats, causes, and opposition (engine §14.1 DERIVE); the PC's level is never
+  an input; the world holds places and work well below, near, and well above
+  the PC, so play does not run out of challenge as the PC grows
 MAIN LINE  the MAIN quest (§8) opens as a simple, ordinary job; what it opens into
   lives in its truth and actors, never in pre-written segments
 OWN PEOPLE  the PC has a life, not only contacts: a few people they share history
@@ -460,6 +464,7 @@ quests:
   quest_id:
     spine: {question: , stake_hooks: {<role>: <hook>}, pressure: , end: }   # GM truth (§0.5)
     hook:                          # player-facing; never reveals locked truth
+    quest_level:                   # numeric_level_xp on: from cause, task, opposition, inside the location's band (engine §14.1); never from the PC's level
     status:                        # available | active | blocked (engine §14.2 BLOCKED)
     trigger:                       # blocked only: the event that opens it
 ```
@@ -610,7 +615,7 @@ locations:
       ordinary: []
 ```
 
-A band constrains what causes can plausibly exist in a place; its `basis` says why. `surface` is how the place behaves openly, `undercurrent` what is hidden there; both baselines come from the place itself, never from the genre — an SCP town is Calm on top and deep underneath. List the setting's real threats in `encounters.hostile` (beasts, bandits, gangs, patrols) beside ordinary trouble, never only the harmless kind. `realm` judges how many troops a polity can raise there and how well it keeps them, so no army is sized from the PC or from how hard a fight should be: population from the land and its people (rough sizes in calibration `realm_tiers.field`), civil from how it is ruled (kin and chiefs T1 · lords and custom T2 · tax and officials T3 · empire T4), which also caps its standing troops' tier; `holder` is the faction that raises it. Record it for every zone a war can reach, including lands the PC may only travel to. A building or room names its `zone` and carries no stability of its own; give one its own stability only when it has its own control. Record only places the opening actually needs; a place first entered in play gets its band and stability then (engine §13.3, §13.4).
+A band constrains what causes can plausibly exist in a place; its `basis` says why. `min`–`max` come from what actually lives, operates, or threatens there, never from the PC's level or what the opening needs: a place's band is the same whoever the PC is. Across the background, bands spread well below and well above the PC (a quiet village, a contested road, a lair the PC cannot yet face). `surface` is how the place behaves openly, `undercurrent` what is hidden there; both baselines come from the place itself, never from the genre — an SCP town is Calm on top and deep underneath. List the setting's real threats in `encounters.hostile` (beasts, bandits, gangs, patrols) beside ordinary trouble, never only the harmless kind. `realm` judges how many troops a polity can raise there and how well it keeps them, so no army is sized from the PC or from how hard a fight should be: population from the land and its people (rough sizes in calibration `realm_tiers.field`), civil from how it is ruled (kin and chiefs T1 · lords and custom T2 · tax and officials T3 · empire T4), which also caps its standing troops' tier; `holder` is the faction that raises it. Record it for every zone a war can reach, including lands the PC may only travel to. A building or room names its `zone` and carries no stability of its own; give one its own stability only when it has its own control. Record only places the opening actually needs; a place first entered in play gets its band and stability then (engine §13.3, §13.4).
 
 ## 15. Ending conditions — optional
 

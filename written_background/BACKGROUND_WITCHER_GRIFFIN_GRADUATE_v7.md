@@ -4,19 +4,18 @@ For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history an
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, The Witcher 3 and Blood and Wine, and the real land it is laid on (engine I3) — never a gap to wait on, refuse over, or expect the engine to fill. Unsure what Witcher lore says on a monster, sign or custom → search if a tool exists, never guess.
 
-Design: a young Griffin witcher, just out of training, has until [DEADLINE] to finish ten real field missions and earn full recognition from a small southern chapter. Toussaint is laid over the real land south and east of Turin: every town, village, river and hill uses its real name, and the ducal city of Beauclair stands where Turin stands. Blood and Wine is over; the duchy is rich, wounded and pretending it is not. The chapter counts only what it can verify, and what it values is not always what the client valued.
+Design: a young Griffin witcher, just out of training, has one year to finish ten real field missions and earn full recognition from a small southern chapter. Toussaint is laid over the real land south and east of Turin: every town, village, river and hill uses its real name, and the ducal city of Beauclair stands where Turin stands. Blood and Wine is over; the duchy is rich, wounded and pretending it is not. The chapter counts only what it can verify, and what it values is not always what the client valued.
 
 ### Before starting
 
 - Player sets `[UNASSIGNED]` fields: the PC's name and appearance. Gender (male), age (18) and role (Southern Griffin graduate) are fixed by request.
-- `[DEADLINE]` (the compact's length) is not set yet: set it before play.
 - Freeze as Round-0 truth: no clock moves, reveals or belief changes during setup.
 
 ### For players (no spoilers)
 
 Toussaint, early autumn. A year and more has passed since the Beast of Beauclair; the duchess's city has scrubbed its streets, and the vineyards are picking the best harvest in a decade.
 
-You are one of the few new-generation Griffins — witchers made by the gentler Tempered Grasses — and your training at the chapter's old estate in the Cellarengo hills is done. What you are not yet is a full Griffin. The chapter's rule is old and simple: ten real missions worthy of a graduate, out in the world, for real clients, inside the time the compact allows. The chapter's recorder writes down every one you bring back — if you bring back proof. Do more than ten, do them better, and the chapter will remember it when you stand for review.
+You are one of the few new-generation Griffins — witchers made by the gentler Tempered Grasses — and your training at the chapter's old estate in the Cellarengo hills is done. What you are not yet is a full Griffin. The chapter's rule is old and simple: ten real missions worthy of a graduate, out in the world, for real clients, inside the compact's one year. The chapter's recorder writes down every one you bring back — if you bring back proof. Do more than ten, do them better, and the chapter will remember it when you stand for review.
 
 The roads are busy with harvest carts. Every village has a notice board, every vintner a problem, and every problem a price.
 
@@ -25,7 +24,7 @@ The roads are busy with harvest carts. Every village has a notice board, every v
 ```text
 SPINE    one big quest: the graduation (quests.main_graduation); every mission the PC
   takes is a thread on it; the PC chooses work, route, pace and how many
-TIME     [DEADLINE] from Round 0; between jobs, routine continuation runs
+TIME     one year (Day 365) from Round 0; between jobs, routine continuation runs
   the days (engine §2); harvest, winter, spring roads and festivals change what
   work exists; nothing waits for the PC
 MAP      the real land south and east of Turin, real names, real distances (below);
@@ -33,8 +32,9 @@ MAP      the real land south and east of Turin, real names, real distances (belo
 COUNT    a mission counts only once the chapter accepts it (rights_obligations.
   graduation_compact); acceptance needs the work done and proof the recorder can
   check; what the client thought of it is one input, never the whole
-REVIEW   held when the PC asks after 10 accepted missions, or at [DEADLINE] whatever the
-  count; the chapter council decides from the record and from its own interests
+REVIEW   held when the PC asks after 10 accepted missions (the council sits within ten
+  days of the request and never holds a ready graduate back for its own politics), or
+  at Day 365 whatever the count; the chapter council decides from the record and from its own interests
   (factions.griffin_chapter drives) — never from a GM verdict on the PC (engine §9
   GRADE); the weighing stays hidden until the review is played
 WITCHER  monsters follow Witcher lore: kinds, weaknesses, habits; contracts are
@@ -75,6 +75,12 @@ THE ROERO EDGE  further south-east: Pralormo, Cellarengo, Ferrere, Cisterna d'As
   Montà, Canale, San Damiano d'Asti, Ceresole Alba; sandy ridges, gullies (rocche),
   chestnut woods, wine; the chapter's estate sits in a shallow valley below
   Cellarengo (35 km from Beauclair)
+THE WEST  the Susa valley: Avigliana and its lakes (25 km), the Sacra di San Michele, Susa
+  (53 km) under Rocciamelone, Novalesa and the Moncenisio pass road; Giaveno in Val Sangone
+THE NORTH  Venaria and the walled woods of La Mandria (10 km); Ciriè; Lanzo (30 km) and the
+  three Lanzo valleys (Viù, Ala, Val Grande), iron mines and forges
+THE SOUTH-WEST  Pinerolo (38 km) and the Val Chisone up to Fenestrelle; high pastures
+THE LANGHE  south of the Roero: Bra, Alba (60 km) on the Tanaro, Diano d'Alba; truffle woods
 ROADS     Beauclair–Moncalieri–Trofarello–Poirino–Villanova (the east road); Beauclair–
   Carignano–Carmagnola (the south road); Chieri–Poirino; Poirino–Pralormo–Cellarengo
   (a cart track to the chapter); river ferries at Moncalieri, La Loggia, Carignano
@@ -95,7 +101,8 @@ requested:
   - A new cast generated from the idea, not the v2.1 people.
   - Places use the real names of the map south and east of Turin.
   - The PC is a male Southern Griffin graduate, 18.
-  - "(Dec 7, after the first run) Three years is too long; the length is set once the posting, downtime and band rules are tried ([DEADLINE] marks it). Only missions near the PC's level count. Shared work and work passed to an old witcher go on the record when both sides agree. Monsters above the graduates are the old witchers' work; some jobs need more than one witcher. Item points come back by gold or at a place that supplies the PC, never by resting. Zone bands raised; the duchy to 17. Jobs never grow harder over time."
+  - "(Dec 8) The compact is one year (Day 365). Events are spread across the year by cause and season, not all in the first month; later trouble is given as cause and truth for the GM to develop."
+  - "(Dec 7, after the first run) Three years is too long; the length is set once the posting, downtime and band rules are tried (Day 365 marks it). Only missions near the PC's level count. Shared work and work passed to an old witcher go on the record when both sides agree. Monsters above the graduates are the old witchers' work; some jobs need more than one witcher. Item points come back by gold or at a place that supplies the PC, never by resting. Zone bands raised; the duchy to 17. Jobs never grow harder over time."
 design_logic:
   mystery: {rolled_n: 8, picked: [M1, M3, M4, M5, M6, M7, M8, M9], weighted: [M3, M4]}
   spine_topic: "rolled 1 of 4 generated topics — a rule: the chapter counts only what it can verify"
@@ -243,11 +250,11 @@ quests:
     type: CHAIN
     role: MAIN
     spine:
-      question: "Does the PC earn full Griffin recognition — and on what terms — before [DEADLINE]?"
+      question: "Does the PC earn full Griffin recognition — and on what terms — before Day 365?"
       stake_hooks: {griffin_graduate: "his name on the chapter's wall, his own medallion by right, and whatever the chapter will give a graduate it is proud of; failing means the chapter decides what he is"}
-      pressure: "the compact's calendar ([DEADLINE]); the season's work coming and going; other hunters (knights errant, a false witcher, his own cohort) taking the jobs he does not; House Vellori's review deciding what the chapter can afford to give"
+      pressure: "the compact's calendar (Day 365); the season's work coming and going; other hunters (knights errant, a false witcher, his own cohort) taking the jobs he does not; House Vellori's review deciding what the chapter can afford to give"
       end: "the graduation review (ending_conditions core): the council's decision and the reward it grants"
-    hook: "Ten real missions of a graduate's weight before [DEADLINE], with proof the recorder accepts. More, and better, will be remembered at your review."
+    hook: "Ten real missions of a graduate's weight before Day 365, with proof the recorder accepts. More, and better, will be remembered at your review."
     status: active
     objective: "10 or more missions accepted by the chapter, then the review"
     children: "each mission the PC takes is its own SHORT or LONG child quest, created when he accepts the work (engine §14.2); a mission counts for the compact only once the chapter accepts it"
@@ -306,7 +313,7 @@ rights_obligations:
   graduation_compact:
     type: contract
     parties: [pc, griffin_chapter]
-    state: {terms: "the PC holds provisional status, chapter lodging when at the estate, and library use; he owes 10 missions the chapter accepts within [DEADLINE], each reported to Brother Ansel with proof; the review is held at his request after 10, or at day 1095; the council decides", status: "active", due: "[DEADLINE]"}
+    state: {terms: "the PC holds provisional status, chapter lodging when at the estate, and library use; he owes 10 missions the chapter accepts within Day 365, each reported to Brother Ansel with proof; the review is held at his request after 10, or at Day 365; the council decides", status: "active", due: "Day 365"}
   atlas_loan:
     type: loan
     parties: [pc, griffin_chapter]
@@ -399,7 +406,7 @@ npcs:
     gender: woman
     character: "quick, funny, reckless with her own skin, careful with others'; better sword than him, worse Signs; wants the road more than the record"
     in_disorder: neither
-    state: {position: the chapter estate, plan: "leave on Day 3 with a vintner's convoy to San Damiano d'Asti; take whatever work comes along the Asti road", due: "Day 3"}
+    state: {position: the chapter estate, plan: "leave on Day 3 with a vintner's convoy to San Damiano d'Asti; take whatever work comes along the Asti road", due: "Day 3", later: "the Silver Salamander at the midwinter fair (about Day 95); at midsummer (about Day 280) she means to take the road out of Toussaint unless something gives her a reason to stay"}
     drives: {wants: "to see more than Toussaint", fears: "dying unremembered", loyalties: [the PC, the cohort]}
     relationships:
       pc:
@@ -417,7 +424,7 @@ npcs:
     gender: man
     character: "ambitious, methodical, polite, keeps a ledger of his own missions; wants the best review the chapter has ever given and says so"
     in_disorder: neither
-    state: {position: the chapter estate, plan: "take only contracts posted at Beauclair's Contract Office, for the visibility; report each with sealed attestations", due: "Day 5 Beauclair"}
+    state: {position: the chapter estate, plan: "take only contracts posted at Beauclair's Contract Office, for the visibility; report each with sealed attestations", due: "Day 5 Beauclair", later: "from Day 270: if his record is not the cohort's best, takes the Canale forktail alone (about Day 280)"}
     drives: {wants: "to be the chapter's first 'exceptional' graduate", fears: "being outshone by the PC, whom he thinks more talented", loyalties: [himself, the chapter]}
     relationships:
       pc: {tie: "cohort rival", attitude: "friendly, competitive", credit: [], grievance: ["the PC beat him in the final theory examination"]}
@@ -455,7 +462,7 @@ npcs:
     gender: woman
     character: "cool, exact, grieving in private; a merchant's mind in a noble's gown; fair if shown numbers"
     in_disorder: suffers
-    state: {position: "the Vellori palazzo in Beauclair", plan: "review the Griffin compact; require Falque's report by the end of the second year", due: "Day 60"}
+    state: {position: "the Vellori palazzo in Beauclair", plan: "review the Griffin compact; require Falque's report by Day 240", due: "Day 60"}
     drives: {wants: "the House solvent and respected after her uncle's death", fears: "paying for a dead man's hobby", values: [measurable returns]}
     relationships:
       master_severac: {tie: "partner by compact", attitude: "wary", credit: [], grievance: []}
@@ -468,7 +475,7 @@ npcs:
     gender: man
     character: "curious, kind to patients, cold to theories; collects samples like a magpie"
     in_disorder: neither
-    state: {position: "Vellori laboratory in Beauclair; visits the chapter monthly", plan: "gather field samples and injury notes from the graduates for his report to Lady Gisèle", due: "Day 25 at the chapter"}
+    state: {position: "Vellori laboratory in Beauclair; visits the chapter monthly", plan: "gather field samples and injury notes from the graduates for his report to Lady Gisèle; keep his Lingotto specimen cellar secret (locked_case_truths.lingotto_cellar)", due: "Day 25 at the chapter; Day 128 night the Lingotto breakout"}
     drives: {wants: "data that proves the program", fears: "losing his laboratory", loyalties: [the program, Lady Gisèle]}
     relationships:
       pc: {tie: "his physician since the mutation", attitude: "friendly", credit: [], grievance: []}
@@ -566,7 +573,7 @@ npcs:
     gender: man
     character: "practical, weathered, wants the problem gone before the court comes to hunt"
     in_disorder: suffers
-    state: {position: "the lodge at Stupinigi", plan: "post a witcher contract at the Contract Office; pay whoever brings proof", due: "Day 1 contract posted"}
+    state: {position: "the lodge at Stupinigi", plan: "keep the deer losses from the court while the keepers try; post a witcher contract at the Contract Office when they fail; pay whoever brings proof", due: "Day 12 contract posted"}
     drives: {wants: "the reserve quiet before the duchess's hunt", fears: "the chamberlain"}
     relationships: {}
     knowledge: {facts: {}, channels: [lodge, Contract Office]}
@@ -698,10 +705,10 @@ active_world_pressures:
   vellori_review:
     name: House Vellori's review of the compact
     origin: "Lady Gisèle de Vellori became head of the house when her uncle died in the Beast's killings; she finds the compact's cost large and its returns unmeasured"
-    state: {stage: gathering, note: "she has asked Doctor Falque for a report on the new graduates' field results by the end of the second year"}
+    state: {stage: gathering, note: "she has asked Doctor Falque for a report on the new graduates' field results by Day 240"}
     actors: [npcs.lady_gisele, npcs.doctor_falque, npcs.master_severac]
-    trajectory: "a decision near day 700: keep, cut or end the House's funding of the chapter"
-    clock: {segments: 6, filled: 0, pace: "every 2 months while the House audit runs", due: "Day 60", on_fill: "Lady Gisèle decides the compact: kept in full if the graduates' recorded field results and Falque's data show the program works; cut by half if mixed; ended if poor or unmeasured — read from the record, settled, never rolled", stages: {early: 3, late: 3}, signs: {early: "Vellori clerks at the chapter counting stores; Falque asking graduates for field samples", late: "the chapter's council meeting behind closed doors; Severac riding to Beauclair often"}}
+    trajectory: "a decision near Day 280: keep, cut or end the House's funding of the chapter"
+    clock: {segments: 6, filled: 0, pace: "every 40 days while the House audit runs", due: "Day 60", on_fill: "Lady Gisèle decides the compact: kept in full if the graduates' recorded field results and Falque's data show the program works; cut by half if mixed; ended if poor or unmeasured — read from the record, settled, never rolled", stages: {early: 3, late: 3}, signs: {early: "Vellori clerks at the chapter counting stores; Falque asking graduates for field samples", late: "the chapter's council meeting behind closed doors; Severac riding to Beauclair often"}}
     discovered_information: {}
   poirino_drowners:
     name: The drowners' nest in the Poirino ponds
@@ -727,8 +734,8 @@ active_world_pressures:
       moncalieri_lower_town:
         layer: undercurrent
         direction: destabilising
-        pace: "every 10 days while it feeds"
-        due: "Day 10"
+        pace: "every 20 days while it feeds"
+        due: "Day 20"
         on_step: {"-2": "a watchman's daughter dies; the duchess's knights are sent to burn the 'fever houses'; the ekimmara moves deeper into the ossuary", "-3": "it takes two in a night and is seen; panic in the lower town; it flees upriver toward La Loggia's gravel pits"}
     discovered_information: {}
   chieri_feud:
@@ -933,12 +940,494 @@ locations:
     encounters: {hostile: [], ordinary: [trainees, Rosalba every second Monday, Falque's monthly visit]}
 ```
 
+
+## H. Later in the year — causes and truths
+
+Built by Part 0 (hidden reality first, actors on their own timelines): each entry is a cause
+and its truth, the people in it and when they act. Hooks, words, evidence, routes and scenes
+are the GM's to develop in play. Region entries reach the PC by real channels (a posting, a
+letter, talk on the road) or when he goes there; nothing here waits for him.
+
+```yaml
+npcs:
+  brother_grato:
+    name: Brother Grato Bellone
+    job: canon of the Moncenisio hospice, wintering at the abbey of Novalesa
+    belongs:
+    - cult_of_lebioda
+    gender: man
+    character: old, soft-spoken, stubborn; ashamed of nothing he does and of everything he cannot say
+    in_disorder: neither
+    state:
+      position: the abbey of Novalesa, Susa valley
+      plan: carry bread and wine up to the shepherds' huts every third evening; say nothing — the abbot forbade
+        it
+      due: Day 101 evening; then every 3 days
+    drives:
+      wants: the two trolls left alone till spring
+      fears: the abbot, and men with spears
+    knowledge:
+      facts:
+        trolls: two rock trolls, a mother and her grown son, live in the old huts above Novalesa; they guard the
+          abbey's mule-sheds from wolves for his bread; they have killed no one
+        bodies: he saw the Bertolo brothers' cart on the ravine track the night of Day 95 and has not put it together
+    capability: {}
+  bertolo_brothers:
+    name: Gioan and Pinot Bertolo
+    job: muleteers of Venaus, idle in winter
+    belongs: []
+    gender: men
+    character: hard, careful, well liked in the taverns; Gioan plans, Pinot drinks
+    in_disorder: thrives
+    state:
+      position: Venaus, their father's mule-yard
+      plan: let the trolls carry the blame; rob one more rich traveller on the valley road before the thaw, then
+        go over the pass in spring
+      due: Day 135 dusk on the Novalesa road
+    drives:
+      wants: money to buy their own mule-train
+      fears: the garrison's rope
+    knowledge:
+      facts:
+        murder: robbed and killed the cloth merchant Ercole Fassi and his servant on the Novalesa road Day 95 at
+          dusk; threw both down the ravine below the trolls' huts
+    capability:
+      level: 5
+      combat: level 5 and 4, HP 18/16, long knives 1d8, mule-whips; break when one falls
+  capitano_rocci:
+    name: Aimo Rocci
+    job: captain of the ducal garrison at Susa
+    belongs:
+    - ducal_court
+    gender: man
+    character: square, weathered, practical; counts mules and men
+    in_disorder: suffers
+    state:
+      position: the castle, Susa
+      plan: post 120 crowns on the Novalesa trolls at Susa castle Day 112, and send the posting down to the Beauclair
+        Contract Office (on the board Day 116)
+      due: Day 112
+    drives:
+      wants: the valley road open
+      fears: a merchant's guild complaint to the court
+    knowledge:
+      facts: {}
+    capability: {}
+  ratcatcher_gros:
+    name: Bertin Gros
+    job: ratcatcher and dog-catcher, Saint Rita
+    belongs: []
+    gender: man
+    character: cheerful, greedy, brave with rats and nothing else
+    in_disorder: thrives
+    state:
+      position: his yard behind the Saint Rita tanneries
+      plan: supply live necrophages to Doctor Falque's cellar at 40 crowns a head; sell the parts of any that die
+        to apothecaries
+      due: 'Day 128 night: told to recapture what broke out; fails, says nothing'
+    drives:
+      wants: Falque's money to keep coming
+      fears: the watch, and the alghoul
+    knowledge:
+      facts:
+        cellar: has carried six ghouls and an alghoul in nets to the Vellori laboratory annex in Lingotto since
+          late summer
+    capability:
+      level: 3
+  mine_master_castagneri:
+    name: Bernardo Castagneri
+    job: mine-master of the Viù iron mines
+    belongs: []
+    gender: man
+    character: big, grey, proud; loves his son past reason
+    in_disorder: neither
+    state:
+      position: Viù, the mine-master's house above the forges
+      plan: chain his son in the old adit each full moon; blame wolves; pay the dead men's families quietly
+      due: each full moon (next Day 114, then about every 29 days)
+    drives:
+      wants: his son alive and the mines his
+      fears: the rope for his son
+    knowledge:
+      facts:
+        son: knows Ugo is cursed and what he does at the full moon; does not know who cursed him
+    capability: {}
+  ugo_castagneri:
+    name: Ugo Castagneri
+    job: the mine-master's son, overseer of the new shaft
+    belongs: []
+    gender: man
+    character: quick, vain, frightened sick of himself now
+    in_disorder: suffers
+    state:
+      position: Viù
+      plan: drink through the days before each full moon; let his father chain him
+      due: each full moon
+    drives:
+      wants: the curse gone and no one to know
+      fears: what he does, and the widow Re
+    knowledge:
+      facts:
+        shaft: cut the timbering in the new shaft to pocket the money; it fell Day 68 and killed the forge-hand
+          Andrea Re
+    capability:
+      level: 10
+      notes: a werewolf at the full moon per Witcher lore (level 10, HP 32, claws 2d6, heals fast unless silver,
+        flees when badly hurt); a man otherwise
+  widow_re:
+    name: Margherita Re
+    job: forge-hand's widow, Viù
+    belongs: []
+    gender: woman
+    character: small, hard, unforgiving; knows her grandmother's words
+    in_disorder: suffers
+    state:
+      position: Viù, a cottage by the forges
+      plan: watch the Castagneri house; say nothing
+      due: none (incidental)
+    drives:
+      wants: the man who killed her husband to pay
+      fears: nothing she will admit
+    knowledge:
+      facts:
+        curse: cursed Ugo Castagneri at her husband's grave Day 75 with her grandmother's words; did not believe
+          it would take; now she does
+    capability: {}
+  ponte_godling:
+    name: Bricco
+    job: a godling living under the Ponte del Diavolo at Lanzo
+    belongs: []
+    gender: unknown
+    character: shy, mischievous, older than the bridge's tale; harms no one
+    in_disorder: neither
+    state:
+      position: under the Ponte del Diavolo, Lanzo
+      plan: play tricks on night travellers; hide when men come with torches
+      due: 'Day 120 night: Lanzo men come to burn out ''the devil under the bridge'''
+    drives:
+      wants: to be left alone and fed now and then
+      fears: fire, dogs
+    knowledge:
+      facts:
+        beast: has seen a great wolf-man run the Stura bank at the full moon, going back up toward Viù
+    capability:
+      level: 2
+  bastian_sobrero:
+    name: Bastian Sobrero
+    job: truffle hunter of Diano d'Alba
+    belongs: []
+    gender: man
+    character: affable, sweating, generous at the tavern since autumn
+    in_disorder: thrives
+    state:
+      position: Diano d'Alba
+      plan: work his dead partner's oaks in the Sinio wood by day only; sell to the Alba merchants
+      due: none (incidental)
+    drives:
+      wants: the best oaks for himself
+      fears: the wood at night, and the dead man's wife
+    knowledge:
+      facts:
+        killing: killed his partner Lorenzo Cauda with a truffle spade in the Sinio wood Day 70 over the best oaks;
+          buried him under the great oak there
+    capability:
+      level: 2
+  rosina_cauda:
+    name: Rosina Cauda
+    job: Lorenzo Cauda's wife, Diano d'Alba
+    belongs: []
+    gender: woman
+    character: proud, angry, sure she was left
+    in_disorder: suffers
+    state:
+      position: Diano d'Alba
+      plan: tell anyone who asks that Lorenzo ran off to Genoa with a woman
+      due: none (incidental)
+    drives:
+      wants: her husband back to shout at
+      fears: being pitied
+    knowledge:
+      facts:
+        dogs: Lorenzo's two truffle dogs never came home either
+    capability: {}
+  don_pietro_diano:
+    name: Don Pietro Ferrero
+    job: parish priest of Diano d'Alba
+    belongs:
+    - cult_of_lebioda
+    gender: man
+    character: plain, brave, short of money
+    in_disorder: suffers
+    state:
+      position: Diano d'Alba
+      plan: write to the Beauclair Contract Office for a witcher for the black dogs of the Sinio wood; the parish
+        can find 150
+      due: Day 150 (the letter is posted at the office)
+    drives:
+      wants: his people safe at night
+    knowledge:
+      facts: {}
+    capability: {}
+  falconer_bertea:
+    name: Ugo Bertea
+    job: falconer to the Count of Luserna, Pinerolo
+    belongs: []
+    gender: man
+    character: lean, patient, a climber; despises shepherds
+    in_disorder: thrives
+    state:
+      position: Pinerolo
+      plan: climb to the Fenestrelle nest with two men and take the eggs Day 200 at dawn while the pair hunts
+      due: Day 200
+    drives:
+      wants: the Nilfgaardian's 2,000 crowns
+      fears: the count learning of it
+    knowledge:
+      facts:
+        buyer: Jonker Aart Vermeulen of Pinerolo pays 2,000 for a live griffin egg
+    capability:
+      level: 4
+  jonker_vermeulen:
+    name: Aart Vermeulen
+    job: Nilfgaardian collector's agent, lodging at Pinerolo
+    belongs: []
+    gender: man
+    character: polite, exact, indifferent to who gets hurt
+    in_disorder: thrives
+    state:
+      position: Pinerolo, the Corona Grossa
+      plan: buy a griffin egg and ride for the south pass before the count hears
+      due: Day 200 (the egg in hand)
+    drives:
+      wants: the egg
+    knowledge:
+      facts: {}
+    capability: {}
+  ser_ottorino_valle:
+    name: Ser Ottorino Valle
+    job: grain merchant, Carmagnola
+    belongs: []
+    gender: man
+    character: smooth, pious in public, buys low
+    in_disorder: thrives
+    state:
+      position: Carmagnola
+      plan: after the spring flood, buy the drowned river meadows below Carignano cheap, telling owners the land
+        is cursed by the plague dead
+      due: Day 190
+    drives:
+      wants: the river meadows
+    knowledge:
+      facts: {}
+    capability: {}
+```
+
+```yaml
+locked_case_truths:
+  susa_road:
+    cause: (A) Two rock trolls, an old female and her grown son, came down off Rocciamelone after the early snow
+      (about Day 90) and took over the abandoned stone shepherds' huts above Novalesa; they take sheep and goats,
+      and Brother Grato feeds them for keeping wolves off the abbey's mules; they have killed no one. (B) Separately,
+      the Bertolo brothers of Venaus robbed and killed the cloth merchant Ercole Fassi and his servant on the Novalesa
+      road at dusk Day 95 and threw them into the ravine under the huts, so the trolls would be blamed.
+    prior_events:
+    - 'about Day 90: early snow on Rocciamelone; the trolls come down'
+    - 'Day 95 dusk: the Bertolos kill Fassi and his servant on the Novalesa road'
+    - 'Day 98: shepherds find the bodies in the ravine below the trolls'' huts; troll tracks all round'
+    state:
+      open: true
+    evidence: {}
+    trajectory: if no one looks past the trolls, they are hunted and killed and the robberies go on until the Bertolos
+      go over the pass in spring; Brother Grato loses his guards and the abbey's mules are taken by wolves
+    notes: rock trolls per Witcher lore (level 9 each, large, HP 40, stone hide soak 2, fists 2d6; they talk, badly,
+      and bargain for food and drink); the GM develops evidence and routes
+    discovered_information: {}
+  lingotto_cellar:
+    cause: Doctor Falque, short of field data for Lady Gisèle's review and without enough samples from the graduates,
+      keeps live necrophages in an old cellar under the Vellori laboratory annex in Lingotto, bought through the
+      ratcatcher Bertin Gros, to draw mutagen sources from living tissue. Neither Lady Gisèle nor Master Severac
+      knows. On the night of Day 128 the alghoul and two ghouls break the rotten drain grate and get into the old
+      Lingotto sewers.
+    prior_events:
+    - 'late summer: Falque''s first live specimens carried in by Gros'
+    - 'Day 128 night: the alghoul and two ghouls break out through the drain'
+    - 'Day 129: Falque sends Gros after them; Gros fails and lies that he found them dead'
+    state:
+      open: true
+    evidence: {}
+    trajectory: from Day 130 night attacks in Lingotto (a drunk, then a night-soil man, then a family's dog); the
+      watch blames leftovers of Dettlaff's night; the Lingotto ward posts a contract at the Contract Office Day
+      140 (level 8); whoever traces the drain to the annex holds a fact that could end the compact if it reached
+      Lady Gisèle or the court; Falque will plead, then deny, then quietly close the cellar
+    notes: 'factions lens: Falque serves the program in a way that could destroy it; the GM develops evidence and
+      routes'
+    discovered_information: {}
+  viu_wolf:
+    cause: '(A) Ugo Castagneri, the Viù mine-master''s son, skimped the timbering of the new shaft to pocket the
+      money; it fell Day 68 and killed the forge-hand Andrea Re. His widow Margherita cursed Ugo at the grave Day
+      75 with her grandmother''s words, and the curse took: at each full moon he becomes a werewolf. His father
+      knows and chains him in the old adit, but the chain does not always hold; the dead are blamed on wolves. (B)
+      Separately, the godling under Lanzo''s Ponte del Diavolo has played tricks on travellers for decades and harms
+      no one; after the killings Lanzo blames ''the devil under the bridge''.'
+    prior_events:
+    - 'Day 68: the new shaft falls; Andrea Re killed'
+    - 'Day 75: Margherita Re curses Ugo at the grave'
+    - 'Day 85 full moon: Ugo breaks the chain; sheep killed on the Viù pastures'
+    - 'Day 114 full moon: he will break it again (a charcoal-burner on the Viù track) unless something changes'
+    state:
+      open: true
+    evidence: {}
+    trajectory: each full moon the chain may fail; a death at Day 114 makes Viù's consul write to Ciriè and the
+      Contract Office about 'wolves larger than any' (posting about Day 120); Lanzo men try to burn the godling
+      Day 120; if Ugo is killed as a beast, the shaft and the curse stay hidden and the father turns on whoever
+      did it; Witcher-lore ways of lifting such a curse exist and are the GM's to develop
+    notes: 'M4: two true stories, one wrong link; the GM develops evidence and routes'
+    discovered_information: {}
+  sinio_dogs:
+    cause: '(A) Bastian Sobrero killed his truffle partner Lorenzo Cauda in the Sinio wood above Diano d''Alba Day
+      70 over the best truffle oaks and buried him under the great oak; Lorenzo''s two dogs lay down on the grave
+      and died there. Lorenzo''s rage holds the place: since about Day 80 a barghest pack (his dogs and what has
+      gathered to them) runs the wood at night, and his specter walks under the oak. (B) Separately, the Alba truffle
+      merchants know of the ''black dogs'' and post nothing: night fear keeps hunters out and prices high.'
+    prior_events:
+    - 'Day 70: Sobrero kills Cauda in the Sinio wood'
+    - 'about Day 80: the first black dogs at night; a hunter mauled'
+    - 'Day 150: Don Pietro''s letter reaches the Contract Office'
+    state:
+      open: true
+    evidence: {}
+    trajectory: the pack runs further each month; Sobrero gets bolder by day; if the body is found and given rites
+      the pack fades; if only the dogs are killed the specter stays; Rosina learns the truth only if someone finds
+      the grave
+    notes: barghests per Blood and Wine lore (level 6–8 pack, bound to a cursed or wronged dead); the GM develops
+      evidence and routes
+    discovered_information: {}
+  chisone_griffins:
+    cause: (A) A mated griffin pair returns about Day 175 to an old nest on a cliff above Fenestrelle in the upper
+      Chisone valley; eggs about Day 190. (B) Separately, Ugo Bertea, the Count of Luserna's falconer, has a Nilfgaardian
+      buyer's offer of 2,000 crowns for a griffin egg and will climb for the eggs at dawn Day 200.
+    prior_events:
+    - 'spring: the pair at the Fenestrelle cliff'
+    - 'Day 200: the egg theft (unless stopped)'
+    state:
+      open: true
+    evidence: {}
+    trajectory: 'if the eggs are taken the female hunts the valley in fury: flocks, herders, a Fenestrelle patrol;
+      the consuls of Pinerolo and the Fenestrelle garrison post a contract (level 13–14 each: two witchers or a
+      master); if the eggs are left, the pair takes only sheep till the young fly'
+    notes: griffins per Witcher lore; a Griffin school's own sign; above a graduate alone
+    discovered_information: {}
+  carignano_flood:
+    cause: (A) The spring flood of the Sansretour (Day 185) cuts away the bank below Carignano's walls where the
+      plague dead of a century ago were buried; drowners come up into the flooded meadows and a drowned dead rises
+      from the old burial ground. (B) Separately, Ser Ottorino Valle of Carmagnola uses the fear to buy the flooded
+      meadows cheap; there is no curse on the land beyond the monsters, which can be cleared.
+    prior_events:
+    - 'Day 185: the flood; the old burial bank cut away'
+    - 'Day 188: the first drowned farm-hand; drowners in the meadows at dusk'
+    state:
+      open: true
+    evidence: {}
+    trajectory: the meadow owners sell to Valle by Day 200 unless the meadows are cleared; the Carignano commune
+      posts a drowner contract Day 190; Sergeant Ghiglione would care about Valle's dealing if shown it
+    notes: drowners level 4, drowned dead level 8; the GM develops evidence and routes
+    discovered_information: {}
+  roero_forktail:
+    cause: A forktail (a young male) nests from late spring in the sand cliffs above Canale on the Roero edge, taking
+      goats and once a herd-boy's dog; Canale's commune posts it at the Contract Office about Day 270 (level 11,
+      above a graduate alone).
+    prior_events:
+    - 'late spring: the forktail takes the old raven ledge above Canale'
+    state:
+      open: true
+    evidence: {}
+    trajectory: Tibault Vasse, if his record is not the best of the cohort by midsummer, takes it alone about Day
+      280 and is badly hurt or killed unless someone goes with him; otherwise it takes a child by autumn
+    notes: forktail per Witcher lore; the GM develops evidence and routes
+    discovered_information: {}
+```
+
+```yaml
+locations:
+  novalesa:
+    name: Novalesa
+    zone: toussaint
+    conditions:
+      features:
+      - a village and old abbey at the foot of the Moncenisio road above Susa
+      - abandoned stone shepherds' huts on the slope above, a ravine below them
+  lingotto:
+    name: Lingotto
+    zone: beauclair
+    conditions:
+      features:
+      - Beauclair's southern suburb of workshops and warehouses
+      - the Vellori laboratory annex by the old drain
+      - the old Lingotto sewers
+  viu:
+    name: Viù
+    zone: toussaint
+    conditions:
+      features:
+      - iron mines and forges in the southern Lanzo valley
+      - the mine-master's house above the forges
+      - the old adit
+  langhe:
+    name: the Langhe and Alba
+    zone: langhe
+    conditions:
+      features:
+      - Alba on the Tanaro, its truffle market
+      - Diano d'Alba and the Sinio wood of old oaks
+      - vine hills south of the Roero
+    challenge_band:
+      min: 2
+      max: 9
+      basis: rich vine and truffle hills; old woods, old grudges
+    surface:
+      baseline: 1
+      current: 1
+      tension: 0
+    encounters:
+      hostile:
+      - wolves in winter
+      - black dogs in the Sinio wood at night
+      ordinary:
+      - truffle hunters with dogs
+      - wine carts
+      - the Alba market
+  val_chisone:
+    name: Pinerolo and the Val Chisone
+    zone: val_chisone
+    conditions:
+      features:
+      - Pinerolo at the valley mouth, the Count of Luserna's town
+      - Fenestrelle and its garrison up the valley
+      - high cliffs and pastures under the peaks
+    challenge_band:
+      min: 2
+      max: 14
+      basis: a mountain valley with griffins on the high cliffs
+    surface:
+      baseline: 1
+      current: 1
+      tension: 0
+    encounters:
+      hostile:
+      - wolves
+      - a griffin over the high pastures
+      ordinary:
+      - shepherds
+      - garrison patrols
+      - mule trains to the passes
+```
+
 ### Ending conditions
 
 ```yaml
 ending_conditions:
   core_conditions:
-    - "graduation review: held when the PC asks for it after 10 accepted missions, or at [DEADLINE] whatever the count; the chapter council (Severac, Ferrand, Ansel, Abelard) decides from the record (see GRADUATION below); then continue | extend (engine §14.3, §16.8)"
+    - "graduation review: held when the PC asks for it after 10 accepted missions, or at Day 365 whatever the count; the chapter council (Severac, Ferrand, Ansel, Abelard) decides from the record (see GRADUATION below); then continue | extend (engine §14.3, §16.8)"
   hidden_conditions:
     - "the chapter loses House Vellori's funding (vellori_review on_fill: ended) — the chapter still holds the review, but what it can give shrinks, and Severac may close the estate's research wing"
   closed: []
@@ -1052,7 +1541,7 @@ player:
   fighting_style: []
   knowledge:
     facts:
-      compact: "10 accepted missions within [DEADLINE], with proof Brother Ansel can check; only work of a graduate's weight counts, alone or shared with the other side's agreement; more and better count at the review"
+      compact: "10 accepted missions within Day 365, with proof Brother Ansel can check; only work of a graduate's weight counts, alone or shared with the other side's agreement; more and better count at the review"
       cohort: "Léonie leaves Day 3 for the Asti road; Tibault heads to Beauclair's Contract Office Day 5"
       roads: "the land and distances in the atlas: Beauclair a half-day's ride, Poirino half a day on foot, Chieri a day"
     channels: [Rosalba's cart, notice boards, the Contract Office, letters, the chapter, inns]
@@ -1081,7 +1570,7 @@ world_state:
     hidden: []
 ```
 
-The opening is the morning after graduation week at the estate below Cellarengo. Rosalba's cart arrives on Day 1 with flour, letters and news (the Poirino contract among them); Léonie leaves on Day 3, Tibault on Day 5; the Contract Office posts the Stupinigi and Chieri contracts on Day 1. Every actor above has a first due: play starts with the world already moving.
+The opening is the morning after graduation week at the estate below Cellarengo. Rosalba's cart arrives on Day 1 with flour, letters and news (the Poirino contract among them); Léonie leaves on Day 3, Tibault on Day 5; the Contract Office posts the Chieri contract on Day 1 and the Stupinigi one on Day 12. Every actor above has a first due: play starts with the world already moving.
 
 ---
 

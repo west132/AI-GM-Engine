@@ -87,7 +87,7 @@ setting_anchors:
     - Shanghai locals and migrants from every province; British, French, American and Japanese residents;
       White Russian émigrés; Sikh and Vietnamese policemen. All human.
     - The Drowned Kin — people slowly changed by the Old Man's touch in the river mud; grey skin, gills
-      behind the ears, wide eyes; strong, cold, at home in water; few, and kept hidden. Nobody in the city
+      behind the ears, wide eyes; strong, cold, at home in water; few, and kept hidden. One is a level 6 fighter (T2 claws, skin soaks as light armour, +2 to every roll in water). Nobody in the city
       knows they exist except the Brotherhood.
   powers_or_supernatural_rules:
     - No common magic. The Mythos acts through old objects, rites at the right time, and the touch of
@@ -279,7 +279,7 @@ quests:
     objective: >-
       Find Lin Zhiyuan, 23, ticket clerk at the Pudong ferry pier, missing since Thursday night. His
       mother pays 10 yuan now and 10 more when he is found.
-    quest_level: 2
+    quest_level: 5   # Abacus Cao's men, brawling L3+T2, hunting the same man
     status: available
     end: Lin found and his mother told (or not), or the PC gives up the case
     routes:
@@ -297,7 +297,7 @@ quests:
     objective: >-
       Wen Xiaoyun's elder sister Xiaodie, a laundry worker, did not come home from the night shift. The
       police wrote it down and did nothing. Xiaoyun has 3 yuan.
-    quest_level: 3
+    quest_level: 9   # the Brotherhood's offering, guarded by Jiang Ahsan, brawling L6+T3
     status: blocked
     trigger: Day 3, 19:00 — Xiaoyun comes to the PC's door (Auntie Zhou sent her)
     end: Xiaodie found alive, found dead, or not found by Day 5
@@ -314,7 +314,7 @@ quests:
     objective: >-
       Stop whatever is being done to people on the Pudong waterfront at the spring tides, or get out of
       its way.
-    quest_level: 6
+    quest_level: 9   # Jiang Ahsan and the Drowned Kin; the Old Man cannot be fought
     status: blocked
     trigger: >-
       after m1 has closed — the PC sees a rite or one of the Drowned Kin, or hears a credible eyewitness
@@ -337,7 +337,7 @@ quests:
     objective: >-
       Dr. Harlan Whitcombe of Miskatonic University wants to know where Fan Lusheng's "Zhou bronzes"
       really came from. 15 yuan a day plus costs.
-    quest_level: 3
+    quest_level: 4   # Fan's lies, Little Six and the mud at low water
     status: blocked
     trigger: Day 8, 10:00 — Whitcombe calls at the PC's office (Tang gave him the name)
     end: the source named to Whitcombe, or the job dropped
@@ -349,7 +349,7 @@ quests:
     type: SHORT
     source_ref: event
     objective: Abacus Cao wants 180 yuan from the Lin family, and anyone who gets in his way pays too.
-    quest_level: 3
+    quest_level: 5   # Abacus Cao, L3+T2, and his crew
     status: blocked
     trigger: the first time Cao or his men deal with the PC, or threaten the widow while the PC is there
     end: the debt paid, cancelled, bargained down, or Cao stopped
@@ -976,7 +976,7 @@ locations:
       - a boatman offers a cheap ride across
       - a drunk falls in by the pontoon
     conditions: {features: [ferry pontoon, ticket office, godowns, Sheng's chandlery, the Society boathouse and its water stairs]}
-    challenge_band: {min: 1, max: 4, basis: docks at night; gangs and boatmen}
+    challenge_band: {min: 1, max: 8, basis: docks at night; gangs and boatmen; the Drowned Kin under the waterfront}
   boathouse:
     name: Water Rescue Society boathouse, Pudong
     surface: {baseline: 0, current: 0, tension: 0}
@@ -998,7 +998,7 @@ locations:
       - Society volunteers bring in a drowned body
       - a sampan crew mends nets
     conditions: {features: [boat shed, cellar, water stairs, sampans, a body room]}
-    challenge_band: {min: 3, max: 6, basis: the Brotherhood's ground on a tide night; Jiang}
+    challenge_band: {min: 2, max: 9, basis: the Brotherhood's ground on a tide night; Jiang}
   fortune_hall:
     name: The Fortune Hall, French Concession
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1011,7 +1011,7 @@ locations:
       - a winner buys a round
       - a constable collects his envelope
     conditions: {features: [gaming floor, back offices, guards at the door]}
-    challenge_band: {min: 2, max: 4, basis: armed gang men on their own ground}
+    challenge_band: {min: 2, max: 5, basis: armed gang men on their own ground; Abacus Cao}
   hongkew:
     name: Hongkew — Venus Café and Haining Road
     surface: {baseline: 0, current: 0, tension: 0}

@@ -266,7 +266,7 @@ quests:
         fixer: Bakshi is your friend, Bakshi's in over his head, and the plate passed through your hands
       pressure: actors' plans; sterne_expedition; monsoon
       end: the jewel found and held, given, lost or left; the plate read one way, both ways, or never read
-    quest_level: 5
+    quest_level: 12   # the rival hunters racing for it; Lara Croft L9+T3 the strongest
     status: available
     routes: [the Chor Bazaar auction, Meera's knowledge, Lara's photographs, Drake and Sully's half of the
       plate, Sterne's half, Hawk's employer's papers, the Devgarh throne, the temple family, Professor Iyengar's
@@ -306,7 +306,7 @@ quests:
         palace has an airstrip, stunt_performer: there's a film crew at the palace too, fixer: Vikram owes you}
       pressure: Sterne's plan; Hawk's plan; Lara's plan; Vikram's plan
       end: the throne read (the copy or the original), stolen, broken, or kept; Vikram's secret out or kept
-    quest_level: 4
+    quest_level: 9   # Sterne's mercenaries under Ruud Kasteel, firearms L6+T3
     status: blocked
     trigger: someone reads the plate's first line about the throne (Sterne's scholar Day 4, Lara Day 4), or the PC reaches Devgarh
     routes: [as a hotel guest, as film crew, over the roofs, with Vikram's help, through the old servants' tunnel]
@@ -669,7 +669,7 @@ locations:
       hostile: [a pickpocket gang, Kasteel's men asking questions, a gangster's collectors, a dock crew who don't like strangers]
       ordinary: [a film shoot blocking the street, a monsoon downpour, a wedding procession, a cricket match in a lane]
     conditions: {features: [Chor Bazaar, Bakshi's shop, the cinema back room, the Taj hotel, the film studio, the docks, Juhu aerodrome]}
-    challenge_band: {min: 1, max: 4, basis: thieves, gangs, mercenaries}
+    challenge_band: {min: 1, max: 12, basis: thieves up to the rival hunters who are in the city}
   patna:
     name: Patna
     surface: {baseline: 0, current: 0, tension: 0}
@@ -685,7 +685,7 @@ locations:
       hostile: [Kasteel's men, a camel-cart bandit, a palace guard dog]
       ordinary: [the film crew, tourists, a village fair, a dust storm]
     conditions: {features: [Devgarh palace-hotel, the airstrip, the desert, the stepwell, the village]}
-    challenge_band: {min: 1, max: 4, basis: desert and mercenaries}
+    challenge_band: {min: 1, max: 9, basis: desert and Sterne's mercenaries}
   himalayan_foothills:
     name: The Himalayan foothills
     surface: {baseline: 0, current: 0, tension: 0}
@@ -695,12 +695,12 @@ locations:
       hostile: [a bear, a landslide, a leopard at dusk, Kasteel's men]
       ordinary: [shepherds, a pilgrim group, a mountain stream in flood]
     conditions: {features: [the guardians' temple, the cave of the bear-king, the wrong valley a day east, the hill road]}
-    challenge_band: {min: 2, max: 6, basis: mountains, traps, mercenaries}
+    challenge_band: {min: 2, max: 6, basis: "mountains, traps, mercenaries"}
   chor_bazaar:
     name: Chor Bazaar
     zone: bombay
     conditions: {features: [the thieves' market, lanes of junk and antiques, rooftops close enough to jump]}
-    challenge_band: {min: 1, max: 3, basis: thieves and crowds}
+    challenge_band: {min: 1, max: 11, basis: "thieves and crowds; the Hawk, Drake and Sully work here"}
   bakshis_shop:
     name: Bakshi's shop
     zone: bombay
@@ -715,7 +715,7 @@ locations:
     name: The Taj hotel
     zone: bombay
     conditions: {features: [Sterne's suite, a grand staircase, the sea front]}
-    challenge_band: {min: 1, max: 3, basis: wealth and its security}
+    challenge_band: {min: 1, max: 12, basis: wealth and its security; Sterne's party and Lara Croft are staying}
   film_studio:
     name: The film studio
     zone: bombay
@@ -740,22 +740,22 @@ locations:
     name: Devgarh palace-hotel
     zone: devgarh
     conditions: {features: [the throne hall with thirty-two plaster statues, roofs and domes, the servants' tunnel, the film crew's rigs, guest rooms]}
-    challenge_band: {min: 1, max: 4, basis: a hotel full of rivals}
+    challenge_band: {min: 1, max: 9, basis: a hotel full of rivals; Sterne's mercenaries}
   the_stepwell:
     name: The stepwell
     zone: devgarh
     conditions: {features: [thirteen storeys of steps down to green water, galleries, a sealed lower chamber with the second instruction; floods at monsoon fill]}
-    challenge_band: {min: 2, max: 5, basis: depth; old traps, flooding}
+    challenge_band: {min: 2, max: 5, basis: "depth; old traps, flooding"}
   guardians_temple:
     name: The guardians' temple
     zone: himalayan_foothills
     conditions: {features: [a small stone temple, the palm-leaf chronicle, Devdutt's house]}
-    challenge_band: {min: 0, max: 2, basis: an old man and his granddaughter}
+    challenge_band: {min: 0, max: 7, basis: "an old man and his granddaughter, Kamini, a trained guardian"}
   cave_of_the_bear_king:
     name: The cave of the bear-king
     zone: himalayan_foothills
     conditions: {features: [a cave mouth behind a waterfall; old traps (rolling stone, a false floor, a narrow ledge), the jewel's niche, an old bear's den nearby]}
-    challenge_band: {min: 3, max: 6, basis: traps; the mountain; whoever got there first}
+    challenge_band: {min: 3, max: 12, basis: traps; the mountain; whoever got there first}
   chandpur:
     name: Chandpur
     closed: under curfew and army cordon; no entry until Day 20; the road north through it is shut

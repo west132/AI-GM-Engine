@@ -208,7 +208,6 @@ quests:
     type: SHORT
     source_ref: bailiff_thorne
     objective: Locate Kaelen and establish the circumstances needed to pursue or abandon the posted bounty.
-    quest_level: 2
     status: available
     participants: []
     support_refs: [bounty_writ, fugitive_trail]

@@ -363,7 +363,7 @@ quests:
     type: LONG
     source_ref: pc
     objective: Work out which ticket rules to trust — and deal with whoever is taking tickets in the night.
-    quest_level: 3
+    quest_level: 5   # whoever takes tickets on Relief nights; Oskar Brandvold L5
     status: blocked
     trigger: the PC reads both R1 and R2, or a ticket goes missing, or Kroll walks carriage 3
     end: the PC has acted on a reading of the ticket rules and the Kroll matter has settled one way or another
@@ -423,7 +423,7 @@ quests:
     source_ref: station_arrival
     objective: The eight-hour stop at Stillwater Junction, where anything moving faster than walking pace grows heavy
       and slow; a stalled freight blocks the junction.
-    quest_level: 4
+    quest_level: 5   # the Dahl brothers at the stalled freight, brawling L3+T2
     status: blocked
     trigger: the train arrives at Stillwater Junction (Day 6 11:00)
     end: the junction is cleared (the train leaves on time) or not (see stillwater_case)
@@ -1163,7 +1163,7 @@ locations:
       timetable: depart Grenze Halt Day 1 23:52 · Kessel Halt Day 2 14:00–20:00 · Ferrow Weir Day 4 09:00 to Day 5 dawn ·
         Stillwater Junction Day 6 11:00–19:00 · Halvane Midline Day 8 10:00 (24-hour stand, crew change)
       economy: no money; shifts for meals; barter for everything else
-    challenge_band: {min: 1, max: 3, basis: home; trouble is people and misread rules and the fade}
+    challenge_band: {min: 1, max: 5, basis: "home; trouble is people, misread rules and the fade; Relief nights"}
   kessel_halt:
     name: Kessel Halt, hill town
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1237,7 +1237,7 @@ locations:
       situation: stillwater_case
       default_fates: Lukas dead (unless saved) · Tomasz alighted to scatter the ashes and stay · Hollis faded at departure
         (unless shared) · Rasmus Dahl boards
-    challenge_band: {min: 2, max: 4, basis: slow fights with scavengers; heavy machinery}
+    challenge_band: {min: 2, max: 5, basis: slow fights with the Dahl scavengers; heavy machinery}
   halvane_midline:
     name: Halvane Midline, junction town
     surface: {baseline: 1, current: 1, tension: 0}

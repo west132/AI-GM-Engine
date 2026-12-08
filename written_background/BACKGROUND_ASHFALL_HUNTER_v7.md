@@ -123,9 +123,9 @@ setting_anchors:
   - Human criminals, corrupt contractors, occult brokers, cultists, and frightened witnesses.
   - 'Lesser demons that scavenge, hunt, guard territory, bargain, or serve stronger entities. Cinderlings: dog-sized
     scavengers of slag and ember, drawn to cinder glass and warmth; alone they are a fight a trained hunter wins, in
-    numbers they are trouble.'
+    numbers they are trouble. A cinderling alone is a level 4 fight; a pack of four or more is a level 7 fight.'
   - 'Hollowed: a person who wears cinder glass for weeks thins until a lesser demon can ride them; early on they look
-    tired and lucky, late they are something else.'
+    tired and lucky, late they are something else. A ridden hollowed is a level 5 fight.'
   - Rare higher demons whose capability can exceed the surface city baseline when a valid route, purpose, and 
     opportunity exist.
   - Environmental hazards in tunnels, abandoned infrastructure, flooding, fire, collapse, darkness, and power loss 
@@ -274,7 +274,7 @@ quests:
     type: SHORT
     source_ref: nadia_voss
     objective: Find Eli Voss and get him somewhere safe.
-    quest_level: 3
+    quest_level: 4   # the cinderling at the embankment; Rusk's crew watching
     status: available
     participants: []
     support_refs: []
@@ -283,7 +283,7 @@ quests:
     type: SHORT
     source_ref: pike_adeyemi
     objective: Clear whatever is in the Suds & Spin basement; $400 via Pike.
-    quest_level: 3
+    quest_level: 4   # one cinderling at its nest
     status: available
     participants: []
     support_refs: []
@@ -1704,10 +1704,7 @@ locations:
     conditions:
       character: older brick walk-ups, corner stores, transit workers' neighbourhood; Eli's flat, Tomas's flat, 
         Gallo Pawn & Loan
-    challenge_band:
-      min: 1
-      max: 5
-      basis: working-class district; street crime; lesser demons follow the charms
+    challenge_band: {min: 1, max: 7, basis: working-class district; street crime; cinderlings and packs follow the charms; a ridden wearer}
   gallo_pawn:
     name: Gallo Pawn & Loan, Tanner Street, Lowfield
     zone: lowfield
@@ -1725,10 +1722,7 @@ locations:
       surface: shared dispatch, driver shift sheets, vehicle dashcams and a small queue outside the night diner
       problem: Imran is the longer-exposed of two identified current charm wearers; his symptoms need not point 
         automatically to Gallo. Public disturbance is possible, not guaranteed.
-    challenge_band:
-      min: 1
-      max: 5
-      basis: ordinary public streets with a developing, not yet recognized occult hazard
+    challenge_band: {min: 1, max: 5, basis: public streets; a hollowing wearer who may be ridden}
   kettering_laundromat:
     name: Suds & Spin laundromat, Kettering
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1753,10 +1747,7 @@ locations:
       boiler: the landlord has ignored a leaking boiler flue for months; the scorched pipes above the boiler and
         the hot smell are mostly the flue, not the demon. Scorch near the storage recess and the dead animals are
         the cinderling.
-    challenge_band:
-      min: 2
-      max: 4
-      basis: one lesser demon in a cramped basement
+    challenge_band: {min: 2, max: 5, basis: "one lesser demon nesting in a cramped basement, perhaps more drawn by the cache"}
   canal_embankment:
     name: Canal Street embankment relay huts
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1779,10 +1770,7 @@ locations:
       - kids daring each other up the embankment
     conditions:
       character: six padlocked brick relay huts on a disused rail embankment, weeds, a service road
-    challenge_band:
-      min: 1
-      max: 4
-      basis: derelict infrastructure; whatever the shard draws
+    challenge_band: {min: 1, max: 5, basis: derelict infrastructure; a cinderling growing bolder}
   ferris_yard:
     name: Ferris Yard and Halden Lane
     surface: {baseline: 0, current: 0, tension: 0}

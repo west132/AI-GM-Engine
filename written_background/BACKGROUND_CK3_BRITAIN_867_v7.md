@@ -508,7 +508,7 @@ quests:
         which way the English break}
       pressure: canon_course beat_1; york_assault timed plan
       end: the assault won, lost or never made; the kings alive or dead; who rules north of the Tyne
-    quest_level: 5
+    quest_level: 10   # the Great Army in York under Ivar, Halfdan and Ubba; Ivar L7+T3
     status: available
     routes: [answer Ælla's summons and fight at York, hold the walls with the Army, scout the walls and the
       breach, broker the kings' peace or break it, warn either side, make terms early, stay home]
@@ -525,7 +525,7 @@ quests:
         behind the rampart and an English host outside, welsh_lord: Mercia's eyes are turned east}
       pressure: canon_course beat_2
       end: the siege fought, failed or bought off; the Army gone north, or broken
-    quest_level: 5
+    quest_level: 9   # the Great Army behind its rampart; Halfdan L6+T3
     status: blocked
     trigger: beat_2 opens (the Army marches south from York), or the PC's own channel reaches the march
     routes: [the siege lines, Burgred's council, the West Saxon host, the Army's foragers, the rampart itself,
@@ -543,7 +543,7 @@ quests:
         silver, welsh_lord: news of a king martyred}
       pressure: canon_course beat_3; edmund timed plan
       end: Edmund alive or dead; East Anglia held, lost or shared
-    quest_level: 6
+    quest_level: 10   # the Great Army under Ivar and Ubba; Ivar L7+T3
     status: blocked
     trigger: beat_3 opens, or the PC's channel reaches the Army's march east
     routes: [ride to Edmund, guide the Army or mislead it, Thetford's winter camp, the East Anglian thegns,
@@ -564,7 +564,7 @@ quests:
         welsh_lord: if Wessex falls, who is next?
       pressure: canon_course beat_4; ashdown and aethelred_death timed plans
       end: peace bought or forced; the Army beaten, settled or gone to London; who is king of Wessex
-    quest_level: 6
+    quest_level: 9   # the Great Army at Reading under Halfdan, L6+T3
     status: blocked
     trigger: beat_4 opens, or the PC's channel reaches the march on Reading
     routes: [the West Saxon host and its battles, the camp at Reading, the ealdormen of the shires, the king's
@@ -583,7 +583,7 @@ quests:
       pressure: pc_rival_kin's plan
       end: the scheme stopped, exposed, forgiven, bought off or successful; the kinsman reconciled, exiled,
         dead or in the PC's place
-    quest_level: 3
+    quest_level: 5   # the rival kinsman, persuasion L3+T2
     status: blocked
     trigger: the PC meets any evidence of kin_scheme, or pc_rival_kin's plan reaches its next step in the PC's
       sight
@@ -1203,7 +1203,7 @@ locations:
     realm: {population: T3, civil: T2, holder: northumbria}
     conditions: {features: [York and its old Roman walls, the minsters of Deira, the Tyne, Bernicia's
       strongholds], activities: [the kings' muster, the Army's foraging, refugees, monks hiding treasures]}
-    challenge_band: {min: 2, max: 6, basis: the Army in York; the kings' war}
+    challenge_band: {min: 1, max: 10, basis: the kings' war and the Army raiding out of York}
     encounters:
       hostile: [Army riders foraging, outlaws among the refugees, a thegn's men who think you a spy]
       ordinary: [refugees with carts, a monk carrying relics north, a thegn riding to the muster]
@@ -1213,7 +1213,7 @@ locations:
     realm: {population: T3, civil: T2, holder: mercia}
     conditions: {features: [Tamworth, the Trent, Nottingham, Repton minster, the Fosse Way], activities:
       [Burgred's councils, trade on the Trent, tribute talk]}
-    challenge_band: {min: 1, max: 4, basis: a kingdom at peace and afraid}
+    challenge_band: {min: 1, max: 6, basis: a kingdom at peace and afraid; outlaws up to the king's own war-band}
     encounters:
       hostile: [a border feud flaring, robbers on the Fosse Way]
       ordinary: [Frisian traders on the river, a king's reeve collecting dues, a pilgrim]
@@ -1223,7 +1223,7 @@ locations:
     realm: {population: T2, civil: T2, holder: east_anglia}
     conditions: {features: [Thetford, the fens, the minsters, the coast], activities: [rebuilding after the
       Army's winter, horse-breeding, coastal watch]}
-    challenge_band: {min: 1, max: 4, basis: a small kingdom once raided}
+    challenge_band: {min: 1, max: 5, basis: a small kingdom once raided; Edmund's war-band}
     encounters:
       hostile: [a lone raiding ship on the coast, fen outlaws]
       ordinary: [horse-traders, monks, fishermen]
@@ -1233,7 +1233,7 @@ locations:
     realm: {population: T3, civil: T2, holder: wessex}
     conditions: {features: [Winchester, Reading, the Thames, Wiltshire downs, Kent's coast], activities: [the
       shire courts, the king's progress, hunting, coastal watch]}
-    challenge_band: {min: 1, max: 4, basis: a strong kingdom untouched so far}
+    challenge_band: {min: 1, max: 7, basis: a strong kingdom untouched so far; Æthelred's war-band}
     encounters:
       hostile: [a feud at a shire court, a raiding ship on the Kentish coast]
       ordinary: [the king's messengers, a minster's fair, a thegn's hunting party]
@@ -1243,7 +1243,7 @@ locations:
     realm: {population: T2, civil: T1, holder: gwynedd}
     conditions: {features: [Aberffraw on Môn, Arfon, the mountains, the Menai strait], activities: [Rhodri's
       court, cattle-raids, the Norse ships off Môn]}
-    challenge_band: {min: 1, max: 4, basis: a strong Welsh kingdom on a raided coast}
+    challenge_band: {min: 1, max: 9, basis: a strong Welsh kingdom on a raided coast; Rhodri's war-band}
     encounters:
       hostile: [a cattle-raid from Powys or the English side, a Norse landing party]
       ordinary: [a bard on the road, drovers, a monk of Bangor]
@@ -1253,7 +1253,7 @@ locations:
     realm: {population: T1, civil: T1, holder: dublin}
     conditions: {features: [the longphort on the Liffey, the slave market, the fleet], activities: [trade,
       slaving, the kings' councils]}
-    challenge_band: {min: 2, max: 5, basis: a Norse war-port}
+    challenge_band: {min: 2, max: 9, basis: a Norse war-port under Amlaíb}
     encounters:
       hostile: [a brawl among ship-crews, slavers who see a likely captive]
       ordinary: [traders from everywhere, a skald, a ship coming in]
@@ -1263,7 +1263,7 @@ locations:
     realm: {population: T2, civil: T1, holder: alba}
     conditions: {features: [Fortriu, Dunkeld, the eastern coast], activities: [musters against Dublin, cattle,
       the Church of Columba]}
-    challenge_band: {min: 2, max: 5, basis: raided by Dublin last year}
+    challenge_band: {min: 2, max: 7, basis: raided by Dublin last year; Constantine's war-band}
     encounters:
       hostile: [a Norse raiding party, a kin-feud]
       ordinary: [monks of Columba, drovers]
@@ -1272,7 +1272,7 @@ locations:
     surface: {baseline: 0, current: 0, tension: 0}
     realm: {population: T2, civil: T1, holder: strathclyde}
     conditions: {features: [Dumbarton Rock, the Clyde], activities: [Artgal's court, river trade]}
-    challenge_band: {min: 1, max: 4, basis: a small kingdom with a great fortress}
+    challenge_band: {min: 1, max: 6, basis: a small kingdom with a great fortress; Artgal's war-band}
     encounters:
       hostile: [a border raid]
       ordinary: [river traders, herdsmen]
@@ -1293,7 +1293,7 @@ locations:
     zone: northumbria
     conditions: {features: [the old Roman walls, broken in places; the minster; the river Ouse; the Army's
       camp and ships], holder: the Great Army}
-    challenge_band: {min: 4, max: 6, basis: the Army's main camp}
+    challenge_band: {min: 4, max: 10, basis: the Army's main camp and its leaders}
   nottingham:
     name: Nottingham (Snotengaham)
     zone: mercia
@@ -1304,22 +1304,22 @@ locations:
     name: Tamworth
     zone: mercia
     conditions: {features: [the Mercian kings' hall]}
-    challenge_band: {min: 0, max: 2, basis: the king's own seat}
+    challenge_band: {min: 0, max: 6, basis: the king's own seat and his hearth-troop}
   winchester:
     name: Winchester
     zone: wessex
     conditions: {features: [the West Saxon kings' city, the Old Minster]}
-    challenge_band: {min: 0, max: 2, basis: the king's own seat}
+    challenge_band: {min: 0, max: 7, basis: the king's own seat and his hearth-troop}
   aberffraw:
     name: Aberffraw
     zone: gwynedd
     conditions: {features: [Rhodri's llys on Môn]}
-    challenge_band: {min: 0, max: 2, basis: the king's own seat}
+    challenge_band: {min: 0, max: 9, basis: the king's own seat and his teulu}
   dumbarton_rock:
     name: Dumbarton Rock (Alt Clut)
     zone: strathclyde
     conditions: {features: [a fortress on a twin-peaked rock over the Clyde; one well]}
-    challenge_band: {min: 2, max: 5, basis: the Britons' stronghold}
+    challenge_band: {min: 2, max: 6, basis: the Britons' stronghold under Artgal}
   pc_home:
     name: '[ROLE home from the role table]'
     zone: '[ROLE zone from the role table]'

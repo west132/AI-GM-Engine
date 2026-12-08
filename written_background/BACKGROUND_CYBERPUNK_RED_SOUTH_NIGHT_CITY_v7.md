@@ -188,7 +188,7 @@ quests:
     type: SHORT
     source_ref: pc
     objective: Recover the stolen 1000eb case or secure an enforceable equivalent before the laundering transfer.
-    quest_level: 2
+    quest_level: 4   # the Harbor lockup under Deputy Holt, firearms L3+T1, with police backup in reach
     status: available
     participants: []
     support_refs: [briefcase_case, cargo_landlord, south_dock_harbor_cops]
@@ -1033,7 +1033,7 @@ locations:
     conditions:
       surface: chain-link barrier; one desk officer, one perimeter patrol, electronic doors and camera coverage
       use: seized goods including the briefcase are held here until Vance's laundering transfer
-    challenge_band: {min: 1, max: 3, basis: lightly staffed storage with local police backup within reach}
+    challenge_band: {min: 1, max: 4, basis: lightly staffed storage under Deputy Holt; local police backup within reach}
   combat_zone_crash_site:
     name: Trauma Team AV-4 crash site, south Combat Zone approach
     surface: {baseline: -3, current: -3, tension: 0}

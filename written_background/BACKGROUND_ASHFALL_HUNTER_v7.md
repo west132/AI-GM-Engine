@@ -123,9 +123,9 @@ setting_anchors:
   - Human criminals, corrupt contractors, occult brokers, cultists, and frightened witnesses.
   - 'Lesser demons that scavenge, hunt, guard territory, bargain, or serve stronger entities. Cinderlings: dog-sized
     scavengers of slag and ember, drawn to cinder glass and warmth; alone they are a fight a trained hunter wins, in
-    numbers they are trouble.'
+    numbers they are trouble. A cinderling alone is a level 6 fight; a pack of four or more is a level 10 fight.'
   - 'Hollowed: a person who wears cinder glass for weeks thins until a lesser demon can ride them; early on they look
-    tired and lucky, late they are something else.'
+    tired and lucky, late they are something else. A ridden hollowed is a level 8 fight.'
   - Rare higher demons whose capability can exceed the surface city baseline when a valid route, purpose, and 
     opportunity exist.
   - Environmental hazards in tunnels, abandoned infrastructure, flooding, fire, collapse, darkness, and power loss 
@@ -274,7 +274,7 @@ quests:
     type: SHORT
     source_ref: nadia_voss
     objective: Find Eli Voss and get him somewhere safe.
-    quest_level: 3
+    quest_level: 6   # the cinderling at the embankment; Rusk's crew watching
     status: available
     participants: []
     support_refs: []
@@ -283,7 +283,7 @@ quests:
     type: SHORT
     source_ref: pike_adeyemi
     objective: Clear whatever is in the Suds & Spin basement; $400 via Pike.
-    quest_level: 3
+    quest_level: 6   # one cinderling at its nest
     status: available
     participants: []
     support_refs: []
@@ -680,7 +680,7 @@ npcs:
       - the Surveyor's messengers
       - half the pawnshops in Ashfall
     capability:
-      overall_level: 5
+      overall_level: 8
       skills:
         influence: T2
         occult_lore: T3
@@ -741,7 +741,7 @@ npcs:
       - Orin
       - bleed-drain runner via Mercer/Southport
     capability:
-      overall_level: 9
+      overall_level: 16
       skills:
         combat: T3
         demonic_channeling: T3
@@ -774,7 +774,7 @@ npcs:
       channels:
       - its territory
     capability:
-      overall_level: 6
+      overall_level: 11
       skills:
         combat: T2
     discovered_information: {}
@@ -934,7 +934,7 @@ npcs:
       - other hunters
       - police scanner
     capability:
-      overall_level: 4
+      overall_level: 6
       skills:
         close_combat: T2
         occult_lore: T2
@@ -1217,7 +1217,7 @@ npcs:
       - physical marks and sound through the drain
       - Orin's marked contact points
     capability:
-      overall_level: 3
+      overall_level: 5
       skills:
         stealth: T1
         mobility: T2
@@ -1264,7 +1264,7 @@ npcs:
       - Cinder Court
       - its own deep routes
     capability:
-      overall_level: 8
+      overall_level: 14
       skills:
         bargaining: T3
         demonic_channeling: T2
@@ -1656,29 +1656,20 @@ locations:
       - the landlady wants a word about the rent
     conditions:
       character: mixed commercial blocks under the elevated line
-    challenge_band:
-      min: 1
-      max: 4
-      basis: ordinary city ward
+    challenge_band: {min: 1, max: 9, basis: ordinary city ward; now and then a lesser demon off the old lines}
   hale_workshop:
     name: Hale Workshop, Morrow Ward
     zone: morrow_ward
     conditions:
       access: Rin rents the street-level workshop and back room; a hand-painted sign says RECOVERY & ODD JOBS
       public_surface: ordinary mixed commercial block; landlady upstairs
-    challenge_band:
-      min: 1
-      max: 4
-      basis: ordinary urban workplace
+    challenge_band: {min: 1, max: 9, basis: ordinary urban workplace in that ward}
   the_last_stop:
     name: The Last Stop, under the elevated line, Morrow Ward
     zone: morrow_ward
     conditions:
       character: narrow bar, trains overhead every six minutes, a corkboard of odd jobs behind the counter
-    challenge_band:
-      min: 1
-      max: 3
-      basis: neighbourhood bar
+    challenge_band: {min: 1, max: 9, basis: neighbourhood bar where demon jobs are passed on}
   lowfield:
     name: Lowfield
     surface: {baseline: 0, current: -1, tension: 0}
@@ -1704,20 +1695,14 @@ locations:
     conditions:
       character: older brick walk-ups, corner stores, transit workers' neighbourhood; Eli's flat, Tomas's flat, 
         Gallo Pawn & Loan
-    challenge_band:
-      min: 1
-      max: 5
-      basis: working-class district; street crime; lesser demons follow the charms
+    challenge_band: {min: 1, max: 10, basis: working-class district; street crime; cinderling packs follow the charms; a ridden wearer}
   gallo_pawn:
     name: Gallo Pawn & Loan, Tanner Street, Lowfield
     zone: lowfield
     conditions:
       surface: legitimate pawnbroker, back-counter charm sales, ordinary till receipts and customer records
       channels: stock arrives through an Old Exchange courier; the under-counter stones are not publicly advertised
-    challenge_band:
-      min: 1
-      max: 4
-      basis: public shop, cautious owner and possible criminal intermediaries
+    challenge_band: {min: 1, max: 9, basis: public shop; Orin's couriers and what the stock draws}
   lowfield_cab_rank:
     name: Lowfield taxi rank and dispatch office
     zone: lowfield
@@ -1725,10 +1710,7 @@ locations:
       surface: shared dispatch, driver shift sheets, vehicle dashcams and a small queue outside the night diner
       problem: Imran is the longer-exposed of two identified current charm wearers; his symptoms need not point 
         automatically to Gallo. Public disturbance is possible, not guaranteed.
-    challenge_band:
-      min: 1
-      max: 5
-      basis: ordinary public streets with a developing, not yet recognized occult hazard
+    challenge_band: {min: 1, max: 9, basis: public streets; a hollowing wearer who may be ridden}
   kettering_laundromat:
     name: Suds & Spin laundromat, Kettering
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1753,10 +1735,7 @@ locations:
       boiler: the landlord has ignored a leaking boiler flue for months; the scorched pipes above the boiler and
         the hot smell are mostly the flue, not the demon. Scorch near the storage recess and the dead animals are
         the cinderling.
-    challenge_band:
-      min: 2
-      max: 4
-      basis: one lesser demon in a cramped basement
+    challenge_band: {min: 2, max: 9, basis: a cinderling nest by a glass cache in a cramped basement}
   canal_embankment:
     name: Canal Street embankment relay huts
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1779,10 +1758,7 @@ locations:
       - kids daring each other up the embankment
     conditions:
       character: six padlocked brick relay huts on a disused rail embankment, weeds, a service road
-    challenge_band:
-      min: 1
-      max: 4
-      basis: derelict infrastructure; whatever the shard draws
+    challenge_band: {min: 1, max: 9, basis: derelict infrastructure; what the shard draws}
   ferris_yard:
     name: Ferris Yard and Halden Lane
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1810,10 +1786,7 @@ locations:
         crew, not independent Transit archives or the Mercer pump.
       evidence: Halden gate camera and visitor sheets are Transit-controlled, not Rusk-controlled; 30-day footage 
         retention
-    challenge_band:
-      min: 2
-      max: 5
-      basis: industrial site, night security, a small criminal crew and possible municipal responders
+    challenge_band: {min: 2, max: 9, basis: "industrial site, night security, a criminal crew, residue on the crates"}
   city_risk_office:
     name: Municipal Risk Management Office, central Ashfall
     surface: {baseline: 2, current: 2, tension: 0}
@@ -1828,10 +1801,7 @@ locations:
         archive
       evidence: Mara has three independent outage summaries but no known secret culprit, authority to seize charm 
         stock or field team capable of fighting demons. Her office can fund a verified external hunter.
-    challenge_band:
-      min: 1
-      max: 4
-      basis: ordinary bureaucracy, records controls and small covert containment resources
+    challenge_band: {min: 1, max: 9, basis: ordinary bureaucracy; the Lantern archive}
   sealed_red_spur:
     name: Sealed Red Spur
     surface: {baseline: -2, current: -2, tension: 0}
@@ -1866,10 +1836,7 @@ locations:
       resonance: within 20 metres of the main seal, the sealer-line mark registers; a surge elsewhere only 
         registers if near unneutralized connected residue or old route masonry. The Surveyor does not thereby know 
         Rin's identity.
-    challenge_band:
-      min: 3
-      max: 8
-      basis: smuggling route, lesser demons drawn to the residue, the spur warden
+    challenge_band: {min: 3, max: 13, basis: "smuggling route, lesser demons drawn to the residue, the spur warden"}
   lower_works:
     name: The Lower Works
     surface: {baseline: -3, current: -3, tension: 0}
@@ -1889,10 +1856,7 @@ locations:
     conditions:
       access: not on public maps; only past the old seal
       status: older chambers below municipal construction
-    challenge_band:
-      min: 7
-      max: 14
-      basis: demonic territory
+    challenge_band: {min: 7, max: 19, basis: demonic territory; the Surveyor and the Tallow Magistrate}
   mercer_pump:
     name: Mercer municipal flood pump and old overflow sump
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1924,10 +1888,7 @@ locations:
         maintenance stencil point toward Southport outfall
       low_water: the pump cycles the sump down every second night, 03:30–05:00; next window 2026-10-08 04:00,
         then every 48 hours while the pump schedule is unchanged; a changed schedule moves every due tied to it
-    challenge_band:
-      min: 2
-      max: 6
-      basis: maintenance access, unstable water, lesser demons only where the residue supports them
+    challenge_band: {min: 2, max: 10, basis: "maintenance access, unstable water, cinderlings and the Court's runner"}
   southport_outfall:
     name: Southport canal outfall and storm culvert
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1955,10 +1916,7 @@ locations:
         culvert is not always safely passable
       trace: isolated black-red sediment, displaced grate fasteners and occasional animal reports; a runner needs 
         low water and unobstructed baffles
-    challenge_band:
-      min: 2
-      max: 5
-      basis: water, cramped access and creatures emerging by a real route
+    challenge_band: {min: 2, max: 9, basis: "water, cramped access and creatures emerging by a real route"}
 player:
   identity:
     name: Rin Hale

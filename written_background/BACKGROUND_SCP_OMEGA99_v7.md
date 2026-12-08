@@ -439,7 +439,7 @@ quests:
     source_ref: rosa_delgado
     objective: Help the Foundation's New Jersey team break the SCP-4968 deer network — scouts, a cell leader, then
       its coordinator — capturing rather than killing wherever the Ethics Committee rules require.
-    quest_level: 5
+    quest_level: 12   # the SCP-4968 deer network; Twelve-Point, L12
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
     end: the coordinator captured (or killed under allowed termination), or the network scatters
@@ -450,7 +450,7 @@ quests:
     type: LONG
     source_ref: leo_brandt
     objective: Find out why Leo is scared, and stop a broker turning him into a leak.
-    quest_level: 5
+    quest_level: 10   # Felix Darrow and MC&D's armed professionals
     status: blocked
     trigger: Leo's behaviour becomes noticeable (see npcs.leo_brandt due), or West notices it earlier
     end: Darrow exposed, caught, bought off or beaten; Leo safe, disciplined or gone
@@ -662,7 +662,7 @@ npcs:
     knowledge:
       facts: {leo: Leo's debt; schedule access and fear}
       channels: [phone, front company, two hired men]
-    capability: {overall_level: 4, skills: {negotiation: T2, deception: T2}, hired_muscle: "two ex-security men, T2 firearms each"}
+    capability: {overall_level: 6, skills: {negotiation: T2, deception: T2}, hired_muscle: "two ex-security men, T2 firearms each"}
     discovered_information: {}
   dr_brickston:
     name: Dr. Brickston
@@ -700,7 +700,7 @@ npcs:
     character: big buck, aggressive in front of his cell; the team's main suspect
     in_disorder: thrives
     state: {position: woods east of Route 9, plan: run his cell's attacks, due: Day 12}
-    capability: {overall_level: 4}
+    capability: {overall_level: 12}
     discovered_information: {}
 
 factions:
@@ -934,7 +934,7 @@ locations:
       opens_up: wings unlock as West is read into projects (dorm C, cafeteria, Omega-99 office, gym, archive
         front desk at Day 1; containment wings by assignment only)
       pa: the PA reads memos and alerts; voice is deadpan
-    challenge_band: {min: 1, max: 3, basis: home base; site alerts are short and handled by security first}
+    challenge_band: {min: 1, max: 7, basis: home base; site alerts are short and handled by security first}
   scp_4711:
     name: SCP-4711, a 7-Eleven in Malaysia
     surface: {baseline: 1, current: 1, tension: 0}
@@ -954,7 +954,7 @@ locations:
       - a tourist films the slushie failing
       - a clerk shrugs at the locked restroom
     conditions: {rules: favourite item vanishes; restroom locked; slushie and soda fail; register takes least-used payment}
-    challenge_band: {min: 1, max: 2, basis: Safe; risk is civilian exposure}
+    challenge_band: {min: 1, max: 7, basis: Safe; risk is civilian exposure}
   megs_diner:
     name: Meg's Good Eatin', highway diner (Outpost-618)
     surface: {baseline: 1, current: 1, tension: 0}
@@ -974,7 +974,7 @@ locations:
       - the regulars arrive on time
       - the coffee refills
     conditions: {hours: 'regulars present 09:00–18:00', rule: routine never disrupted}
-    challenge_band: {min: 2, max: 4, basis: Keter by containment difficulty; danger only if routine breaks}
+    challenge_band: {min: 2, max: 12, basis: Keter by containment difficulty; dangerous if the routine breaks}
   site88:
     name: Site-88
     surface: {baseline: 1, current: 1, tension: 0}
@@ -984,7 +984,7 @@ locations:
       ordinary:
       - Omega-16 runs a drill
     conditions: {duck_chamber: high-value chamber with a bathtub; Task Force Omega-16 on site}
-    challenge_band: {min: 2, max: 4, basis: slapstick breach; no permanent harm}
+    challenge_band: {min: 2, max: 7, basis: slapstick breach; no permanent harm}
   site119:
     name: Site-119, Butler County, Kansas
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1003,7 +1003,7 @@ locations:
       ordinary:
       - an MTF support patrol passes
     conditions: {use: squirrel specimen creation and observation; woods nearby hold carvings}
-    challenge_band: {min: 2, max: 4, basis: armed squirrels with nut weapons; MTF support}
+    challenge_band: {min: 2, max: 9, basis: armed squirrels with nut weapons; MTF support}
   oneida_lake:
     name: Oneida Lake shore and a raptor sanctuary, New York
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1023,7 +1023,7 @@ locations:
       - sanctuary volunteers at work
       - a storm on the lake
     conditions: {threat: SCP-3683 fragments; a sanctuary with hawks and owls}
-    challenge_band: {min: 3, max: 5, basis: large hostile birds that split and recombine}
+    challenge_band: {min: 3, max: 12, basis: large hostile birds that split and recombine}
   pine_barrens:
     name: New Jersey pine barrens near Cedar Run
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1044,7 +1044,7 @@ locations:
       - a ranger stops the car
       - a vehicle bogged in the sand
     conditions: {terrain: sand roads; pines; bogs; reinforced vehicles required}
-    challenge_band: {min: 3, max: 6, basis: coordinated deer attacks; vehicle risk}
+    challenge_band: {min: 3, max: 17, basis: the SCP-4968 deer network at full strength; coordinated attacks; vehicle risk}
   trenton_storage:
     name: Darrow's storage unit, Trenton, New Jersey
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1054,7 +1054,7 @@ locations:
       ordinary:
       - the storage manager asks for ID
     conditions: {guard: two hired men when Darrow is there}
-    challenge_band: {min: 3, max: 5, basis: two armed professionals; breakable}
+    challenge_band: {min: 3, max: 10, basis: MC&D's armed professionals}
 
 player:
   identity:

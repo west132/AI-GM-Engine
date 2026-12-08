@@ -569,7 +569,7 @@ locations:
       - the sawmill blade jams
       - gossip at the Sleeping Giant
     conditions: {type: logging village on the White River, notes: Sawmill; the Sleeping Giant Inn; Riverwood Trader; Alvor's smithy}
-    challenge_band: {min: 1, max: 5, basis: Small village; wolves and bandits nearby; no garrison}
+    challenge_band: {min: 1, max: 10, basis: "small village; wolves, bandits and a bandit camp nearby; no garrison"}
   bleak_falls_barrow:
     name: Bleak Falls Barrow
     surface: {baseline: -3, current: -3, tension: 0}
@@ -580,7 +580,7 @@ locations:
       - frostbite spiders
       ordinary: []
     conditions: {type: ancient Nordic barrow above Riverwood, notes: draugr; bandits at the entrance; a word wall in the sanctum teaching FUS (Unrelenting Force); the Dragonstone on the sanctum altar}
-    challenge_band: {min: 3, max: 9, basis: Established draugr tomb of moderate depth}
+    challenge_band: {min: 3, max: 12, basis: established draugr tomb of moderate depth; a draugr overlord at the bottom}
   whiterun:
     name: Whiterun
     surface: {baseline: 1, current: 1, tension: 0}

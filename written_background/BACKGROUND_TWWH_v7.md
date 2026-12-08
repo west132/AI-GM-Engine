@@ -145,6 +145,8 @@ setting_anchors:
   creatures_or_threats:
     - Wolves, boars, feral dogs, bandits, giant insects, minor spirits, mire-drakes, low-grade dungeon creatures;
       Cinderbell Pass holds rock-wyrms, the thing that drove the dispatch onto the bad ground.
+      By level, wolves, boars and feral dogs 2–3; bandits 2–4; giant insects and minor spirits 2–5; a mire-drake 11
+      (Copper work); a lone rock-wyrm 14 (Bronze work); the pass's rock-wyrms together 20 (beyond one Gold hero).
   norms:
     law_and_outlaws:
       - Residents care about safety, livelihood, family and whether a stranger causes expensive problems.
@@ -331,7 +333,7 @@ quests:
       stake_hooks: {fallen_hero: his licence; and the first time since Cinderbell he faces her}
       pressure: Sera's review (active_world_pressures.sera_review); Aurel's need to look gracious; Bram's carters watching
       end: the assessment done — passed, failed, walked out of, or turned into something else; Sera records a result
-    quest_level: 2
+    quest_level: 16   # the sparring bout with Aurel Penn, swordsmanship L13+T3
     status: blocked
     trigger: Day 5, 10:00
     routes: [take the test straight, refuse it, turn it on its head, pair with Jory, answer Sera's question or don't]
@@ -349,7 +351,7 @@ quests:
       stake_hooks: {fallen_hero: Isolde's land; Isolde's money; and a Copper partner to share it with}
       pressure: the eggs hatch Day 20 and the drake turns on the mill crew; Lord Varn wants it cheap and quiet
       end: the drake killed, driven off, the eggs moved, or the contract failed or abandoned
-    quest_level: 4
+    quest_level: 11   # a nesting mire-drake, Copper work
     status: blocked
     trigger: Day 14, posted at the Registry at 09:00
     routes: [hunt it at dawn with Jory, poison the pond's eel-run, drive it into the millrace and drop the sluice, find
@@ -414,7 +416,7 @@ quests:
       stake_hooks: {fallen_hero: Bram's carters robbed on the road his fall pushed them onto; Ewan's eyes on him}
       pressure: merrymen_season; ewan_vengeance
       end: the robbery dealt with (cargo back, crew caught, crew escaped, Rook paid off) and Ewan's first attempt survived
-    quest_level: 4
+    quest_level: 11   # Rollo Cask, swordsmanship L9+T2, and his crew
     status: blocked
     trigger: after m1 has closed — the merrymen_season track's first advance, or a robbery victim asks Rook for help
     routes: [track the ribbons, guard the next cart, bargain with Rollo, set a decoy cargo, turn Rollo's audience against him]
@@ -429,7 +431,7 @@ quests:
       stake_hooks: {fallen_hero: a Copper review path and a mentor's letter}
       pressure: Sera's review; Aurel's career; Marrow's letter
       end: the harder job finished, failed or turned down
-    quest_level: 5
+    quest_level: null   # set when it opens, from that job's own opposition (engine §14.1)
     status: blocked
     trigger: all of m4–m7 encountered, then a meaningful job done well before a witness who matters (Sera, Hesta, Isolde,
       Bram, a client)
@@ -445,7 +447,7 @@ quests:
       stake_hooks: {fallen_hero: the same failure twice; in public}
       pressure: the hurt party's own plans; Lamp pushes Restore hard
       end: the damage answered — repaired, paid, contested, owned or walked away from
-    quest_level: 4
+    quest_level: null   # set when it opens, from that job's own opposition (engine §14.1)
     status: blocked
     trigger: all of m4–m7 encountered, then a significant job fails, is abandoned or causes serious harm
     notes: Willa's "mark restoration" pitch lands now if not already made
@@ -460,7 +462,7 @@ quests:
       stake_hooks: {fallen_hero: people nobody else will help; including his own family}
       pressure: the problem's own course; Linnet's farm
       end: the problem helped, partly helped or left
-    quest_level: 5
+    quest_level: null   # set when it opens, from that job's own opposition (engine §14.1)
     status: blocked
     trigger: all of m4–m7 encountered, then Rook makes a materially costly choice to protect someone or tell the truth,
       witnessed or later verified
@@ -476,7 +478,7 @@ quests:
       stake_hooks: {fallen_hero: easy money and a reputation that fits it}
       pressure: the client's plan goes ahead with or without him
       end: the offer taken, refused or exposed
-    quest_level: 5
+    quest_level: null   # set when it opens, from that job's own opposition (engine §14.1)
     status: blocked
     trigger: all of m4–m7 encountered, then Rook exploits someone vulnerable, abuses the licence, lies in a consequential
       report, or abandons someone despite a real alternative
@@ -495,7 +497,7 @@ quests:
       end: the ward-core recovered, lost or destroyed; Low Cinder saved, evacuated or buried; the Mark's fate settled
         (restored, rebuilt, remade or fallen) or left at its last state; then a full weigh-up of what Rook did, and the
         GM prompts continue or extend (new chapter, engine §16.8)
-    quest_level: 7
+    quest_level: 20   # the pass's rock-wyrms and the failing ward
     status: blocked
     trigger: ALWAYS — when the first of m8–m11 closes, or Day 60 at 08:00, whichever comes first; never skipped
     routes: [go with Sera, go alone first, refuse and watch it happen, go with Ewan, go with the crew, go with Bram's carters]
@@ -511,7 +513,7 @@ quests:
       stake_hooks: {fallen_hero: she wants to sell him his own Mark back}
       pressure: Willa sells until customers compare receipts
       end: Willa exposed, gone, paid off or still selling
-    quest_level: 3
+    quest_level: 6   # Willa Brill, salesmanship L3+T3
     status: blocked
     trigger: any time — a victim asks Rook for help, or Willa pitches her restoration service to him (her due)
     routes: [compare customers' receipts, check seals against the Registry ledger, buy the "restoration" and watch it
@@ -528,7 +530,7 @@ quests:
       stake_hooks: {fallen_hero: a paid favour from a caravan that runs the south road}
       pressure: Sivren moves the goods out Day 4; Adel leaves Day 3 unless someone helps
       end: cookware returned, gone out of town, or Rook bought off
-    quest_level: 2
+    quest_level: 5   # Sivren Mott, deception L3+T2
     status: blocked
     trigger: Adel asks Rook, or Rook finds the copper shaving at the toll store
     routes: [ask the fences, watch the toll store, follow Sivren, check the caravan's inventory marks]
@@ -625,7 +627,7 @@ npcs:
         bond: {history: trained him from 17; made the Mark, means: his best work, habits: silence and hard tea and harder truths,
           wants: Rook to come and ask, unsaid: he blames himself for a Mark made too proud}
     knowledge: {facts: {crack: mendable with ember-iron, lock: suspects it, rite: knows its cost}, channels: [shrine, pilgrims]}
-    capability: {overall_level: 8, skills: {pact_smithing: T4}}
+    capability: {overall_level: 13, skills: {pact_smithing: T4}}
     discovered_information: {}
   hesta_vane:
     name: Hesta Vane
@@ -717,7 +719,7 @@ npcs:
         bond: {history: grew up on stories of Rook, means: a legend he half believes and half wants to beat, habits: jokes
           to test people; stops when told plainly; matches banter with banter, wants: to beat him and to learn from him,
           unsaid: he thinks the Registry was unfair}
-    capability: {overall_level: 5, skills: {swordsmanship: T2, tracking: T2}}
+    capability: {overall_level: 9, skills: {swordsmanship: T2, tracking: T2}}
     discovered_information: {}
   nella_firth:
     name: Nella Firth
@@ -887,7 +889,7 @@ npcs:
           now and never "Rook", wants: him to tell her why he waited, unsaid: she was late to the high path because she
           chose the safe way round; leaving the families out kept that question from being asked}
     knowledge: {facts: {ward: knows the ward has about two months, core: knows where it was lost}, channels: [Registry, regional office]}
-    capability: {overall_level: 9, skills: {spear_fighting: T3, command: T3}}
+    capability: {overall_level: 15, skills: {spear_fighting: T3, command: T3}}
     discovered_information: {}
   aurel_penn:
     name: Aurel Penn
@@ -906,7 +908,7 @@ npcs:
         tie: replacement
         attitude: polite, pitying
         believes_identity: a cautionary tale
-    capability: {overall_level: 7, skills: {swordsmanship: T3}}
+    capability: {overall_level: 13, skills: {swordsmanship: T3}}
     discovered_information: {}
   rollo_cask:
     name: Rollo "Sunshine" Cask
@@ -921,7 +923,7 @@ npcs:
       due: Day 8 (merrymen_season)
     drives: {wants: [profit, applause, freedom], fears: [a long fight, a crew member talking]}
     relationships: {pc: {tie: none yet, attitude: delighted curiosity}}
-    capability: {overall_level: 5, skills: {escape_routes: T3, swordsmanship: T2}, crew: "three regulars, T1–T2"}
+    capability: {overall_level: 9, skills: {escape_routes: T3, swordsmanship: T2}, crew: "three regulars, T1–T2"}
     discovered_information: {}
   willa_brill:
     name: Willa Brill
@@ -1212,12 +1214,12 @@ locations:
     name: Registry hall and south yard
     zone: market_lane
     conditions: {features: [contract board, front desk, records room (Sera's written testimony on file), dispatch yard, drill yard]}
-    challenge_band: {min: 0, max: 2, basis: civic building, witnesses}
+    challenge_band: {min: 0, max: 11, basis: "civic building, witnesses"}
   lantern_cup:
     name: Lantern Cup
     zone: market_lane
     conditions: {features: [common room, attic room (Rook's), shared room, kitchen, back courtyard]}
-    challenge_band: {min: 0, max: 2, basis: crowded with social costs}
+    challenge_band: {min: 0, max: 11, basis: crowded with social costs}
   market_lane:
     name: Market Lane
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1230,7 +1232,7 @@ locations:
       - a stall-keeper with gossip
       - someone who saw his Gold days wants a word
     conditions: {features: [stalls (Lysa, Ressa), Willa's front room, notice post, well]}
-    challenge_band: {min: 0, max: 2, basis: public, witnesses}
+    challenge_band: {min: 0, max: 11, basis: "public, witnesses"}
   south_road:
     name: South road
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1242,7 +1244,7 @@ locations:
       - a carter with a broken axle
       - a pedlar heading north
     conditions: {features: [slope, ditch, old milestone, the Carters' Fellowship yard at the town end]}
-    challenge_band: {min: 0, max: 3, basis: ordinary travel risk; busier since the pass closed}
+    challenge_band: {min: 0, max: 11, basis: ordinary travel risk; the Merrymen work it}
   cinderbell_road:
     name: Cinderbell road
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1254,7 +1256,7 @@ locations:
       - Low Cinder folk coming down with news of tremors
       - an empty waystation
     conditions: {features: [the closed road north, empty waystations, Low Cinder a day up, the pass beyond]}
-    challenge_band: {min: 1, max: 4, basis: little traffic since the pass closed; wildlife coming back}
+    challenge_band: {min: 1, max: 14, basis: little traffic since the pass closed; wildlife and a lone rock-wyrm coming back}
   old_toll_store:
     name: Old toll store
     surface: {baseline: -1, current: -1, tension: 0}
@@ -1264,7 +1266,7 @@ locations:
       ordinary:
       - the rotten floor gives
     conditions: {features: [rotten floor, storage nook, broken shutters]}
-    challenge_band: {min: 0, max: 3, basis: hazards and possible criminals}
+    challenge_band: {min: 0, max: 11, basis: hazards and possible criminals}
   gallow_wood:
     name: Gallow Wood
     surface: {baseline: -2, current: -2, tension: 0}
@@ -1275,7 +1277,7 @@ locations:
       ordinary:
       - fresh ribbons on the trees
     conditions: {features: [ribboned trees, three escape trails, a ravine bridge]}
-    challenge_band: {min: 3, max: 5, basis: four armed robbers on their own ground}
+    challenge_band: {min: 3, max: 11, basis: "the Merrymen on their own ground, up to Rollo Cask"}
   varnhollow:
     name: Varnhollow
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1286,7 +1288,7 @@ locations:
       - mill workers at the sluice
       - the new weir upstream backs the water up
     conditions: {features: [mill pond, millrace and sluice, reed beds, new weir upstream, the manor]}
-    challenge_band: {min: 4, max: 6, basis: a nesting mire-drake}
+    challenge_band: {min: 4, max: 11, basis: a nesting mire-drake}
   callan_farm:
     name: Callan farm
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1297,7 +1299,7 @@ locations:
       - the kids want a story
       - the roof leaks again
     conditions: {features: [leaking roof, smoky hearth (the sprite), two kids, an old dog]}
-    challenge_band: {min: 0, max: 2, basis: home}
+    challenge_band: {min: 0, max: 11, basis: home}
   ashgrave:
     name: Ashgrave
     surface: {baseline: 1, current: 1, tension: 0}
@@ -1307,7 +1309,7 @@ locations:
       - a pilgrim at the shrine
       - Marrow at the forge
     conditions: {features: [Marrow's forge, the Hearth fire-shrine where the Kindling Rite is done]}
-    challenge_band: {min: 1, max: 3, basis: shrine; the danger is the choice}
+    challenge_band: {min: 1, max: 11, basis: shrine; the danger is the choice}
   cinderbell_pass:
     name: Cinderbell Pass
     surface: {baseline: -2, current: -2, tension: 0}
@@ -1320,7 +1322,7 @@ locations:
       - Low Cinder villagers come up the low path
     conditions: {features: [split pass, high and low paths, rockfall over the ward-core and ember-iron, failing ward,
       Low Cinder village below]}
-    challenge_band: {min: 5, max: 7, basis: unstable pass with rock-wyrms and a failing ward}
+    challenge_band: {min: 5, max: 20, basis: unstable pass with rock-wyrms and a failing ward}
 
 player:
   identity:

@@ -1,37 +1,146 @@
 # AI-GM-Engine (v7) -- 支持中文
 
-A rule set and a small Python helper that turn a chat AI into a Game Master
-that keeps track of things.
-English-designed, multilingual gameplay, model-independent AI Game Master.
+**Turn any chat AI into a Game Master that keeps track of things.**
+A rule set plus a Python helper: real dice, written-down state, a world that
+moves on its own — in a plain chat window. No app, no account, no install.
+If a phone or a PC can reach a chat AI, it can run the game.
 
 一套规则加一个小型 Python 辅助程序，让聊天 AI 变成一个能牢牢记住游戏状态的 GM。
 英文设计，支持多语言游玩，不挑模型的 AI GM。
 
+**Play it / download:** https://west132.itch.io/ai-gm-engine ·
+**Support:** GitHub Sponsors (link in the repo sidebar)
+
 **[English ↓](#english) · [中文说明 ↓](#中文说明)**
+
+> **The AI never invents the numbers.** Every roll, every calculation and
+> every record merge goes through the Python helper. The AI narrates what
+> the dice and the written state say — it does not decide them.
+
+**Status:** v7 · 5 engine files · 13 written backgrounds · runs in a plain
+chat on any AI that can run code (real campaigns tested on DeepSeek,
+ChatGPT, Claude and Muse) · free under MIT.
 
 ---
 
 ## English
 
+## Not an answer machine
+
+In a fixed-story game, the GM hands out answers from a script: the story
+exists before you sit down, and your job is to walk through it. This engine
+is the opposite.
+
+There is no script. A background fixes what is true at the start — the
+people, the places, the pressures — and leaves how it ends open. The world
+then runs on three rules, and if any other rule conflicts with them, the
+other rule loses:
+
+- **The world doesn't revolve around the player.** Things can be found,
+  avoided, changed, missed, or lost for good. Nothing is guaranteed to
+  reach you, and no storyline is protected.
+- **Cause comes first.** Any hidden cause is decided before anything
+  depends on it. The GM never makes up a reason after you've already
+  found the clue.
+- **Narration can't change the state.** The text describes what's already
+  true. Saying something doesn't make it true.
+
+So the clerk is still the same clerk after hundreds of rounds, the knife
+is still in your pack, and the world keeps moving while you rest, travel,
+or ignore it.
+
+## What you can do
+
+- **Play in a plain chat.** Attach the files, say the starting words,
+  play. The same set runs on any chat AI that can run code — on a phone
+  or a PC, anything with a network connection to the AI.
+- **Play a finished world, or bring your own.** 13 written backgrounds
+  ship in the box; a template and a checking routine help you build more.
+- **Trust the dice.** Rolls and arithmetic are computed by the helper,
+  in the open. The GM cannot bend them to fit the story.
+- **Leave and come back.** The GM saves every 10 rounds — a readable
+  save plus a hidden capsule. A new chat with the save and its background
+  continues exactly where you stopped.
+- **Play long.** State is written down, not remembered by the model, so
+  campaigns run to hundreds of rounds without the world quietly changing.
+- **Play in your language.** English-designed; campaigns run in English
+  or Chinese (Simplified or Traditional) — see Language support below.
+- **Spend item points** when the story skipped the shopping: the rope
+  was in your pack all along.
+- **Fight real battles.** Armies are raised from a kingdom's population
+  and rule, in unit types and tiers, on up to three fronts — the right
+  troops on the right ground beat a bigger army.
+
+## What it does not do
+
+- **It does not invent numbers.** No roll, price, or outcome is made up
+  in prose; the helper computes, the AI reports.
+- **It does not decide for your character.** Your character's words and
+  choices are yours. The GM runs everyone else.
+- **It does not protect a storyline.** There is no plot armour — for
+  you, for NPCs, or for the quest you liked.
+- **It is not an app.** There is nothing to install and no server. It is
+  a way to use a chat AI you already have — which also means it needs
+  one that can run code.
+
+## Who it is for
+
+Players who want a solo campaign with real rules and a world that
+pushes back, and who already use a chat AI.
+
+**Good fit when**
+
+- You want dice and state you can check, not a story that agrees with you.
+- You want to play for tens or hundreds of rounds in one world.
+- You want your own setting run properly, not just described.
+- You play in Chinese and are tired of names and terms drifting between
+  sessions — the backgrounds fix them.
+
+**Not a fit when**
+
+- You want a finished app with buttons — this is files and a chat window.
+- Your model cannot run code; the dice need the helper.
+- You want a fixed story with a guaranteed ending. This engine won't
+  promise you one.
+
+## What a session looks like
+
+Round 0 of *Ashfall Hunter*, played exactly as the quick start below
+describes (opening shortened):
+
+> **6 October 2026, evening, 19:40 · Hale Workshop, Morrow Ward.**
+> Steady rain. You were closing the workshop for the night. Nadia Voss
+> is at the counter with a folder, her brother's badge, and a map. He
+> vanished during a night maintenance call on 4 October. She plays you
+> his voicemail, left 01:12 on 5 October: the lights went off after
+> sign-out, someone is sending crews down when nobody should be there —
+> and do not call his work. She has come to hire you to find him. You
+> have not accepted, refused, or named a price.
+
+Nothing in that scene is scripted past the background's opening state.
+What Rin charges, where she looks first, and whether Eli is alive are
+decided in play — by the player, the dice, and causes already fixed in
+the background where the player can't see them.
+
 ## Starting a game
 
-You need a model that can run code, because the dice and math go through the
-Python helper.
+You need a model that can run code, because the dice and math go through
+the Python helper.
 
 1. Open a new chat.
 2. Attach `NEW_ENGINE_v7.md`, `AI_RULES_v7.md`, `SAVE_TEMPLATE_v7.md`,
    `engine_math_v7.py` and **one** background from `written_background/`.
-   If you're using a Project, put the files in the project's knowledge instead
-   of the chat. The helper only needs to be there for the AI to run; it doesn't
-   need to read it. The background template is only for making your own world,
-   and the changelog only for old saves.
+   If you're using a Project, put the files in the project's knowledge
+   instead of the chat. The helper only needs to be there for the AI to
+   run; it doesn't need to read it. The background template is only for
+   making your own world, and the changelog only for old saves.
 3. Send:
 
    > Load the engine files, start <background name>.
 
-Only attach one background. The engine is about 96 KB and each background is
-40–100 KB, so this already takes a big bite out of the context window. Bigger
-context models handle it better.
+Only attach one background. The engine is about 96 KB and each background
+is 40–100 KB, so this already takes a big bite out of the context window.
+Bigger context models handle it better.
 
 ### Written backgrounds
 
@@ -49,15 +158,17 @@ context models handle it better.
 - Crusader Kings: Britain 867
 - The Witcher: Griffin Graduate (Toussaint)
 
-Most backgrounds include Chinese translations, but the main text is still in English.
-The Chinese fixes names and terms, so they don't come out translated differently each time.
+Most backgrounds include Chinese translations, but the main text is
+still in English. The Chinese fixes names and terms, so they don't come
+out translated differently each time.
 
 ### Making your own world
 
-Play one of the written backgrounds first so you know what a finished one looks
-like. Then attach `BACKGROUND_TEMPLATE_v7.md` with the engine files, tell the
-AI the basics (genre, tone, who you play, what the story is about), and ask it
-to check its own design at least twice before you start.
+Play one of the written backgrounds first so you know what a finished
+one looks like. Then attach `BACKGROUND_TEMPLATE_v7.md` with the engine
+files, tell the AI the basics (genre, tone, who you play, what the story
+is about), and ask it to check its own design at least twice before you
+start.
 
 ### Continuing a campaign
 
@@ -71,54 +182,73 @@ Send:
 
 > Continue from this save.
 
-The background is required. A save only holds what has changed since Round 0.
+The background is required. A save only holds what has changed since
+Round 0.
 
 If the save or background is from an older version, also attach
-`CHANGELOG_NEW_ENGINE.md`. The GM uses it to bring the old file up to date
-before play starts.
+`CHANGELOG_NEW_ENGINE.md`. The GM uses it to bring the old file up to
+date before play starts.
 
 ---
 
 ## During play
 
-- **Saving.** The GM saves every 10 rounds and whenever you ask. It just does
-  it, it won't ask first. If a save fails you can pick `retry` or
-  `continue unsaved`. Unsaved gives you one more round, then it tries again.
-- **Chapters.** If the background has chapter breaks, you'll get a choice:
-  **continue as is** or **extend** into a new chapter. If you extend, the GM
-  shows you what's being retired before it writes anything.
+- **Saving.** The GM saves every 10 rounds and whenever you ask. It
+  just does it, it won't ask first. If a save fails you can pick `retry`
+  or `continue unsaved`. Unsaved gives you one more round, then it tries
+  again.
+- **Chapters.** If the background has chapter breaks, you'll get a
+  choice: **continue as is** or **extend** into a new chapter. If you
+  extend, the GM shows you what's being retired before it writes
+  anything.
 - **Full or lite.** At Round 0 the GM asks whether you want full or lite
-  output. Lite is shorter prose, nothing else changes: same state, same rolls,
-  same saves. You can switch later.
-- **Item points.** If the GM skipped ahead and you didn't get the chance to
-  buy rope or tip the doorman, spend item points: the rope was in your pack all
-  along, or you tipped him last night. Your pool depends on who your character
-  is (an ordinary working adult has 60). It never refills by resting: you buy
-  points back with money where supplies are sold, or get topped up at a place
-  that supplies you (your home base, an ally's hold). Nothing above Tier 2.
-- **Battles.** When armies meet, it's not just numbers. Each unit has a type
-  (spears, heavy foot, horse, archers and so on), a tier T1–T4 (raw levy up to
-  elite guard) and how it was raised (called-up levy, full-time army, hired,
-  sworn). A battle runs in phases (scouting, missiles, the clash, the chase),
-  on up to three fronts, and the right troops on the right ground beat a bigger
-  army. How many troops a kingdom can raise comes from its population and how
-  it's ruled, so an army never grows just because the GM wants a harder fight.
-- **Out of character.** Start a message with `ps` to talk to the GM instead of
-  acting in the game.
+  output. Lite is shorter prose, nothing else changes: same state, same
+  rolls, same saves. You can switch later.
+- **Item points.** If the GM skipped ahead and you didn't get the chance
+  to buy rope or tip the doorman, spend item points: the rope was in
+  your pack all along, or you tipped him last night. Your pool depends
+  on who your character is (an ordinary working adult has 60). It never
+  refills by resting: you buy points back with money where supplies are
+  sold, or get topped up at a place that supplies you (your home base,
+  an ally's hold). Nothing above Tier 2.
+- **Battles.** When armies meet, it's not just numbers. Each unit has a
+  type (spears, heavy foot, horse, archers and so on), a tier T1–T4
+  (raw levy up to elite guard) and how it was raised (called-up levy,
+  full-time army, hired, sworn). A battle runs in phases (scouting,
+  missiles, the clash, the chase), on up to three fronts, and the right
+  troops on the right ground beat a bigger army. How many troops a
+  kingdom can raise comes from its population and how it's ruled, so an
+  army never grows just because the GM wants a harder fight.
+- **Out of character.** Start a message with `ps` to talk to the GM
+  instead of acting in the game.
 
----
+## FAQ
 
-## What this is
+**Who rolls the dice?**
+The Python helper, `engine_math_v7.py`, run by the AI. Every number in
+the game — rolls, damage, money, XP, merges, checks — comes from it.
 
-The world moves on its own, uncertain actions are settled with real dice, and
-the game state is written down in a form the AI can't quietly change. You can
-play hundreds of rounds and the clerk is still the same clerk, and the knife is
-still in your pack.
+**Which AI can run it?**
+Any chat model that can run code and hold the files in context. Real
+campaigns have been run on DeepSeek, ChatGPT, Claude and Muse (see
+Tested on). Bigger context windows run it better.
 
-This isn't a campaign or a character prompt. It's the layer underneath: you
-bring a world, the engine runs it.
+**What device do I need?**
+Any phone or PC with a network connection. If it can reach the chat AI,
+it can run the game — nothing is installed and nothing runs on the
+device itself.
 
-Free under MIT. Whatever you build with it is yours.
+**Is it free?**
+Yes — MIT. Fork it, change it, sell what you make with it. Your worlds
+belong to you. If you want to support the work, GitHub Sponsors is open.
+
+**Can I write my own background?**
+Yes. Play a written one first, then use `BACKGROUND_TEMPLATE_v7.md` and
+have the AI check its own design at least twice before Round 0.
+
+**Is this a campaign or a character prompt?**
+Neither. It's the layer underneath: you bring a world, the engine runs
+it.
 
 ---
 
@@ -144,8 +274,8 @@ If you want an AI to review the spec, say so up front:
 
 > Don't play. Review this as a spec.
 
-The rules file opens with "I SIMULATE THE WORLD…", and without that line some
-models just start playing. It's not an engine rule, just a tip.
+The rules file opens with "I SIMULATE THE WORLD…", and without that line
+some models just start playing. It's not an engine rule, just a tip.
 
 ---
 
@@ -156,27 +286,13 @@ models just start playing. It's not an engine rule, just a tip.
 | DeepSeek | Deep Thinking |
 | ChatGPT | 5.6, High |
 | Claude | Opus 5.5, Medium |
+| Muse | Wonder |
 
 These are the ones I've run real campaigns on. Other models should work.
 
-Use your strongest model for the first session, chapter rebases (§16.8), and
-fixing GM mistakes (§16.7). A smaller one is fine for normal play after that.
-
----
-
-## How it's designed
-
-Everything comes back to three ideas:
-
-- **The world doesn't revolve around the player.** Things can be found,
-  avoided, changed, missed, or lost for good. Nothing is guaranteed to reach
-  you, and no storyline is protected.
-- **Cause comes first.** Any hidden cause is decided before anything depends on
-  it. The GM never makes up a reason after you've already found the clue.
-- **Narration can't change the state.** The text describes what's already
-  true. Saying something doesn't make it true.
-
-If any rule goes against these three, the rule loses.
+Use your strongest model for the first session, chapter rebases (§16.8),
+and fixing GM mistakes (§16.7). A smaller one is fine for normal play
+after that.
 
 ---
 ## Language support
@@ -187,7 +303,9 @@ You can play in:
 - Simplified Chinese
 - English
 
-The engine rules and technical files are currently written in English. However, the AI can run the campaign, narrate events, handle dialogue, and communicate with the player in Chinese.
+The engine rules and technical files are currently written in English.
+However, the AI can run the campaign, narrate events, handle dialogue,
+and communicate with the player in Chinese.
 
 To play in Chinese, add this instruction when starting a game:
 
@@ -197,7 +315,8 @@ For Traditional Chinese, replace Simplified Chinese with Traditional Chinese.
 
 ## License
 
-MIT. Fork it, change it, sell what you make with it. Your worlds belong to you.
+MIT. Fork it, change it, sell what you make with it. Your worlds belong
+to you.
 
 ---
 

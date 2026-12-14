@@ -78,8 +78,7 @@ What sets the backgrounds apart is how they're built.
   principles a new world is built around, so it doesn't fall back on the
   same conspiracy every time.
 
-4 of the 7 written backgrounds record which principles they were built
-on. You can ask the AI to build new worlds the same way.
+You can ask the AI to build new worlds the same way.
 
 ## What you can do
 
@@ -380,7 +379,7 @@ AI-GM-Engine 是一个 AI 跑团引擎：一套规则加一个小型 Python 辅�
 - **战斗、感情和势力都不止一面。** 打赢一仗不等于赢下局面；两个人可能各自谈着不同的恋爱；势力里的人想要的，不一定是首领想要的。
 - **每个谜题的形状都不一样。** 新世界围绕哪些设计原则来建，由骰子决定，所以不会每次都落回同一种阴谋套路。
 
-7 个写好的背景里有 4 个记录了自己用的设计原则；你也可以让 AI 用同一套方法做新世界。
+你也可以让 AI 用同一套方法做新世界。
 
 ### 你可以做什么
 

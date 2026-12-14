@@ -53,6 +53,34 @@ So the clerk is still the same clerk after hundreds of rounds, the knife
 is still in your pack, and the world keeps moving while you rest, travel,
 or ignore it.
 
+## Worlds that are true underneath
+
+What sets the backgrounds apart is how they're built.
+`BACKGROUND_TEMPLATE_v7.md` is a design method, not a form to fill in:
+
+- **The truth is set first.** What really happened, what each NPC knows
+  and wrongly believes, where every clue came from and what it does *not*
+  prove, and what each person does if you never show up.
+- **Your theory can be wrong, and that's a real outcome.** No NPC turns up
+  to explain the answer, and the world never rearranges itself to fit your
+  guess. Act on a false belief and you get its real consequences.
+- **Misdirection uses only true clues.** There's no planted fake evidence
+  and no final reveal. Real facts from separate events can still add up to
+  a wrong explanation.
+- **NPCs have their own lives.** Most aren't hiding a crime. They hide
+  things for ordinary reasons: shame, love, money, fear. Some are
+  wrongdoers, some are victims, and some just take their chance.
+- **Fights, romance and factions have more than one side.** Winning the
+  fight isn't winning the situation, two people can be living different
+  love stories, and a faction's members don't all want what its leader
+  wants.
+- **No two mysteries have the same shape.** Dice pick which design
+  principles a new world is built around, so it doesn't fall back on the
+  same conspiracy every time.
+
+4 of the 7 written backgrounds record which principles they were built
+on. You can ask the AI to build new worlds the same way.
+
 ## What you can do
 
 - **Play in a plain chat.** Attach the files, say the starting words,
@@ -340,6 +368,19 @@ AI-GM-Engine 是一个 AI 跑团引擎：一套规则加一个小型 Python 辅�
 - **叙述不能改变状态。** 文字只描述已经成立的事。说出来不等于就成真。
 
 所以玩上几百回合，店员还是原来那个店员，刀也还在你包里；你休息、赶路或者不理它的时候，世界照样在动。
+
+### 世界底下有真相
+
+这些背景不一样的地方在于做法。`BACKGROUND_TEMPLATE_v7.md` 是一套设计方法，不是一张填空表：
+
+- **真相先定好。** 到底发生了什么，每个 NPC 知道什么、误以为什么，每条线索从哪来、又证明不了什么，你要是一直不出现，每个人会怎么做。
+- **你的推理可以是错的，这也算一种结局。** 不会有 NPC 跳出来讲答案，世界也不会为了迎合你的猜测重新安排。按错误的判断行动，就承担它真实的后果。
+- **误导只用真线索。** 没有栽赃的假证据，也没有最后的大揭秘。几件互不相干的事留下的真实线索，凑在一起也可能指向错误的解释。
+- **NPC 有自己的生活。** 大多数人没藏着什么罪行，藏东西的原因很普通：面子、感情、钱、害怕。有人是真凶，有人是受害者，有人只是趁机捞一把。
+- **战斗、感情和势力都不止一面。** 打赢一仗不等于赢下局面；两个人可能各自谈着不同的恋爱；势力里的人想要的，不一定是首领想要的。
+- **每个谜题的形状都不一样。** 新世界围绕哪些设计原则来建，由骰子决定，所以不会每次都落回同一种阴谋套路。
+
+7 个写好的背景里有 4 个记录了自己用的设计原则；你也可以让 AI 用同一套方法做新世界。
 
 ### 你可以做什么
 

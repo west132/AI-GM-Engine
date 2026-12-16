@@ -102,6 +102,15 @@ You can ask the AI to build new worlds the same way.
   and rule, in unit types and tiers, on up to three fronts — the right
   troops on the right ground beat a bigger army.
 
+## Play on the go
+
+No console or gaming PC in reach? If your phone has a network connection
+and a chat AI, you have the game: on a train, in a hotel room at night,
+in a waiting room. Start once, then reopen the same chat the next evening
+and carry on. The chat itself carries the campaign from night to night.
+It needs a live connection to the AI, so it won't work on a plane or
+anywhere offline.
+
 ## What it does not do
 
 - **It does not invent numbers.** No roll, price, or outcome is made up
@@ -391,6 +400,10 @@ AI-GM-Engine 是一个 AI 跑团引擎：一套规则加一个小型 Python 辅�
 - **用你的语言玩。** 英文设计，战役可以用英文或中文（简体、繁体）进行，见下面“用中文玩”。
 - **花物品点数补准备。** 剧情跳过了买东西的环节？绳子其实一直在你包里。
 - **打真正的仗。** 军队按一个国家的人口和统治程度征召，分兵种和等级，最多三条战线；对的兵种放在对的地形上，能打赢人更多的军队。
+
+### 出门在外也能玩
+
+手边没有游戏机或电脑？只要手机能联网、有聊天 AI，就能玩：高铁上、酒店的晚上、候车室里。开一次局，第二天晚上打开同一个对话接着玩，对话本身就带着整个战役。必须连得上 AI，所以飞机上或任何没网络的地方玩不了。
 
 ### 它不做什么
 

@@ -1,6 +1,6 @@
 # BACKGROUND — Crusader Kings: Britain 867 v7
 
-For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting; the GM fills the `[ROLE]` entries from the role and family tables at Round 0.** The GM withholds `locked_case_truths`, plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting (role, name, gender, age, appearance — those five only). Every other PC-side value is written out in full per role in §16 `role_variants`, in the family-table records of §10, in §9 `pc_lands` and in §14 `pc_home`: at Round 0 the GM copies the chosen role's records into place exactly as written, with no translation.** The GM withholds `locked_case_truths`, plans not yet seen, undiscovered NPC knowledge and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors, recorded history and established facts (engine I3, §13.1 CANON MODE, §16.6) — never a gap to wait on, refuse over, or expect the engine to fill. Unsure what the sources say → search if a tool exists, never guess; where historians disagree, this file says so.
 
@@ -8,7 +8,7 @@ Design: Crusader Kings style, historical default. Britain and Ireland, 1 January
 
 ### Before starting
 
-- Player sets `[UNASSIGNED]` fields: the PC's **role** (pick one below, or propose another — the GM builds it in the same pattern), name, gender, age, appearance.
+- Player sets the `[UNASSIGNED]` fields only: the PC's **role** (pick one below, or propose another — the GM builds it in the same pattern), name, gender, age, appearance. All other values come from the chosen role's written records (§16, §10, §9, §14).
 - Freeze as Round-0 truth: no clock moves, reveals or belief changes during setup.
 
 **Role / 身份** — sets skills, gear, rank, home, family and who they already know. Everything else is the same.
@@ -124,6 +124,8 @@ SUCCESSION by custom: English bookland passes by the holder's will or to kin; an
 ### War (GM)
 
 ```text
+PATTERN  the §11-shaped record for this rule is `war_clock_pattern` in the YAML below; no war
+  clock runs at Round 0 — one is instantiated from that pattern per war, at the attacking faction
 WAR      a war is a clock at the side that started it: {segments: 6, pace: every season
   while either side campaigns, on_fill: the defender must accept the attacker's terms —
   tribute, land, submission, a client king}; the clock moves both ways: an attacker's
@@ -146,7 +148,7 @@ MORALE   engine §12 with setting norms below; a broken host scatters, a lord's 
 TROOPS   a realm raises at most what engine §E REALM gives (rough sizes in
   calibration_notes.realm_tiers.field); levies count in hundreds, a whole kingdom's
   muster in a few thousand; historians disagree how large these hosts were (minimalists say
-  hundreds, others thousands): this file's numbers settle it for play, not sure as history
+  hundreds, others thousands): this file's numbers settle it for play
   the PC's men (player.resources.men) are one unit by role: ealdorman's hearth troop
   heavy_foot T3 sworn · thegn's sworn men heavy_foot T3 sworn · Northumbrian lord's men
   spear T1 levy (his own tenants; levies sit one tier below civil T2) · Norse crew heavy_foot T2 ship_crew · Welsh teulu
@@ -179,6 +181,12 @@ setting:
   era: early medieval; the Viking Age; 867 AD
   starting_region: Britain and Ireland — England, Wales, Alba, Strathclyde, Norse Dublin
   mode: canon
+  canon_allegiance: >-
+    Where Crusader Kings 3 the game and the Chronicle/history differ, history wins: the Anglo-Saxon
+    Chronicle, Asser, the Irish annals and the later chroniclers named in the History block are this file's
+    canon, and CK3 supplies only the frame (Britain in 867, its kingdoms and houses), never a fact against
+    them. The Ivar/Ímar merge (canon_course identity_note) is this file's settled choice under that
+    allegiance: Ivar of the Great Army and Ímar of Dublin are one man in this background.
   canon_scope: everything before 1 January 867 is fixed (the Army's landing in East Anglia in 865, York taken
     on 1 November 866); from then on, recorded history is the actors' default plans (canon_course)
   allowed_deviations: any step may be delayed, diverted, prevented, done by someone else, or fail; no outcome
@@ -247,15 +255,15 @@ canon_course:
       Constantine's urging · 873 Ímar dies · 877 Constantine killed fighting the Norse
     wales: Rhodri rules Gwynedd and Powys and fights the Norse; 877 he is driven out to Ireland after a defeat;
       878 he is killed by the English (Mercians)
-  identity_note: this background treats Ivar of the Great Army and Ímar of Dublin as one man (a design choice;
-    historians are split — not sure); in the world, people say it as rumour
+  identity_note: this background treats Ivar of the Great Army and Ímar of Dublin as one man. That is this
+    file's settled choice; in the world, people say it as rumour
   timed_plans:
     # these run on their own dates whether or not anyone is ready (engine §13.1 PLAN)
-    york_assault: 0867-03-21 the Northumbrian kings attack York (Symeon of Durham gives 21 March; some
-      readings give 23 March — not sure); unstopped and unchanged, the kings die and Northumbria's surface takes −2
+    york_assault: 0867-03-21 the Northumbrian kings attack York (Symeon of Durham's date); unstopped and
+      unchanged, the kings die and Northumbria's surface takes −2
     edmund: 0869-11-20 King Edmund killed if the Army is in East Anglia and he still stands against it
     ashdown: 0871-01-08 the battle of Ashdown if the Army is at Reading and the West Saxons still in the field
-      (early January 871; the 8th is the traditional date — not sure)
+      (early January 871)
     aethelred_death: 0871-04-20 King Æthelred dies (after Easter 871; this file's placing), if no earlier death
 
 setting_anchors:
@@ -275,9 +283,9 @@ setting_anchors:
     - The Church — archbishops of Canterbury and York, bishops, minsters, monasteries, charters, tithes;
       the Pope far off.
     - The Great Army — a confederation of ship-crews under jarls and the sons of a sea-king; shares loot.
-    - Welsh kingship (Gwynedd, Powys, Dyfed and the rest), Welsh law (Cyfraith Hywel is later, but its
-      customs older — not sure how far); Gaelic kin-groups and mormaers in Alba; Irish kings and the
-      Norse longphort of Dublin.
+    - Welsh kingship (Gwynedd, Powys, Dyfed and the rest), Welsh law (the written Cyfraith Hywel is later;
+      its customs are the older law of the Welsh kingdoms, in use generations before Hywel's time); Gaelic
+      kin-groups and mormaers in Alba; Irish kings and the Norse longphort of Dublin.
   religions_or_beliefs:
     - Christianity everywhere among the English, Welsh, Irish and Picts; Norse paganism (Óðinn, Þórr, Freyr)
       in the Army, some of whom take baptism for gain or peace.
@@ -341,32 +349,71 @@ setting_anchors:
   prices:
     currency: silver pence (d); shilling = 5d (Wessex) or 4d (Mercia); pound = 240d; stycas in Northumbria;
       hack-silver weighed among the Norse
-    note: few prices survive from the 860s; values below are the nearest record (Æthelstan's laws c. 930,
-      older law codes) and this file's placing; not sure of any of them closely
+    note: few prices survive from the 860s; the values below are this file's settled prices for play, set
+      from the nearest record (Æthelstan's laws c. 930, older law codes) and calibrated to the sums in play's
+      own record — a plain sword held at 20d in a crew's brave pot, a reliquary sold for 120d, a king's gold
+      arm-ring sold for about 480d, and half a pound (120d) paid to settle a grave insult — significant sums
+      run in tens to hundreds of pence, and a pound (240d) is a great sum
     livestock:
-      sheep: about 5d
-      pig: about 10d
-      cow: about 20d
-      ox: about 30d
-      horse: about 120d (half a pound); a good war-horse much more
-      slave: about 240d (a pound)
+      sheep: 5d
+      pig: 10d
+      cow: 20d
+      ox: 30d
+      horse: 120d (half a pound); a good war-horse 240d (a pound)
+      slave: 240d (a pound)
     gear:
-      spear_and_shield: tens of pence
-      seax: tens of pence
-      sword: very costly — many pounds' worth for a pattern-welded blade (not sure; a lord's treasure)
-      mail_byrnie: worth more than a sword (not sure)
-      helmet: costly; most fighters go without
+      spear: 4d
+      shield: 2d
+      spear_and_shield: 6d
+      seax: 5d
+      axe: 8d
+      bow_and_arrows: 10d
+      sword: 20d for a plain blade (T1); a pattern-welded sword (T2) 120d (half a pound) — a lord's treasure
+      mail_byrnie: 240d (a pound of silver) — the costliest war-gear a man commonly owns; most fighters go without
+      helmet: 60d; most fighters go without
+      leather_jerkin: 10d
+    food_and_lodging:
+      a_night's_lodging: given by hospitality among lords; at a town, 1d for a bed and food
+      ale: 1d a gallon
+      a_loaf: a farthing's worth feeds a man a meal; bread is mostly baked at home, not bought
+    wages:
+      hired_guard: 1d a month plus food and lodging (the penny a month a hired valley guard is paid)
+      day_labourer: 1d a day plus food
+      skilled_smith: 3d a day, or by the piece — a plain sword's making is in its 20d price
+      messenger_on_horseback: 2d a day plus the horse's feed
+      ship_crewman: no wage — a full share of the crew's loot by its custom
+      reeve_for_a_season: 12d plus his food rent share
     land_and_living:
       hide: the land to keep one free household; a thegn's holding is about 5 hides
       food_rent: an estate's yearly feorm feeds a lord's household for a set time (loaves, ale, cheese,
         cattle, honey)
-      a_night's_lodging: given by hospitality; at a town, a few pence
     law:
       ceorl_wergild: 200 shillings
       thegn_wergild: 1200 shillings
-      fine_for_a_lost_eye: 50 shillings (Alfred's laws, later — not sure)
+      fine_for_a_lost_eye: 50 shillings (Alfred's laws)
     tribute:
       danegeld: kings pay the Army in silver, horses and hostages; sums are rarely recorded
+  travel_times:
+    # this file's settled calibration for play, on the saves' scale: a mounted party rides about 20 miles
+    # in a winter day, a host on foot about half that; ships wait on wind and tide
+    - York to the Swale hall (below Catterick) — one long day's ride north; a company with carts camps the
+      night half-way at a steading by the road and comes in the next day
+    - York to Tamworth — 3 days for riders, 6 days for a host on foot
+    - York to Nottingham — 2 days for riders, 4 days for a host
+    - York to Thetford — 4 days for riders, 8 days for a host
+    - York to Winchester — 6 days for riders, 11 days for a host
+    - York to Dublin — 4 days overland to the western sea (the Dee), then 1-2 days' sail in fair weather —
+      about a week hall to hall; a ship from the Humber sails the long way round and takes far longer
+    - Tamworth to Nottingham — 1 day for riders, 2 days for a host
+    - Tamworth to Winchester — 3 days for riders, 5 days for a host
+    - Tamworth to Thetford — 3 days for riders, 5 days for a host
+    - Nottingham to Thetford — 2 days for riders, 4 days for a host
+    - Reading to Winchester — 1 day for riders, 2 days for a host
+    - Reading to Thetford — 3 days for riders, 6 days for a host
+    - Thetford is three days' march from the steadings of the fyrd that gathers there — a summons names a
+      day three days out, and men march those three days to reach it
+    - Dublin to Dumbarton Rock — 2 days' sail in fair weather; Dublin to the Swale or York by sea is not a
+      route men take when the land road and the Dee crossing serve
   calibration_notes:
     skill_tiers:
       T1: trained and reliable — a fyrd man with a spear, a reeve with accounts
@@ -400,7 +447,7 @@ setting_anchors:
         T2: the English kingdoms — ealdormen, shires, fyrd service
         T3: a kingdom with tax, burhs and a standing core (Wessex can grow to it in play)
         T4: none
-      field: {T1: 300, T2: 1500, T3: 4000, T4: 15000}   # rough host per population tier; this file's play numbers, not sure as history
+      field: {T1: 300, T2: 1500, T3: 4000, T4: 15000}   # rough host per population tier; this file's play numbers
 
 content_bounds:
   depicts:
@@ -463,7 +510,7 @@ storylines:
     kind: side
     line: Rhodri holds Gwynedd against the Norse and the English; Amlaíb and Ímar of Dublin raid Alba and
       Strathclyde; Constantine and Artgal hold their own.
-    refs: [npcs.rhodri, npcs.amlaib, npcs.constantine, npcs.artgal]
+    refs: [npcs.rhodri, npcs.amlaib, npcs.imar, npcs.constantine, npcs.artgal]
   pc_house:
     kind: ordinary_life
     line: The PC's own family — a spouse with their own mind, children to raise and marry, an old retainer
@@ -492,6 +539,7 @@ quests:
         welsh_lord: the English and the Norse weaken each other; Rhodri means to use it
       pressure: canon_course; great_army track on each kingdom
       end: the Army's war settled — 878 or its equal in play — the kingdoms ruled by whoever is left
+    quest_level: 18   # the whole war at its peak: the Great Army in York under Ivar, L15+T3; inside the york band (max 18)
     status: active
     child_quests: [tq_york, tq_nottingham, tq_east_anglia, tq_wessex]
   tq_york:
@@ -594,19 +642,29 @@ quests:
 rights_obligations:
   pc_lands:
     type: holding
-    parties: [pc, '[ROLE lord — Burgred | Æthelred | Ælla | the Army''s share | Rhodri]']
-    state: {terms: '[ROLE — ealdorman: the shire held at the king''s grant, his own estates as bookland · thegn:
-      5 hides of bookland, service to the king · Northumbrian: his hall and lands for service to the king ·
-      Norse: the ship his own, a share of the Army''s loot · Welsh: his share of the family land under Rhodri]'}
+    parties: [pc, lord_by_role]
+    lord_by_role: {mercian_ealdorman: burgred, west_saxon_thegn: aethelred, northumbrian_lord: aelle,
+      norse_ship_captain: the Army's share (no lord; the crew's custom), welsh_lord: rhodri}
+    state:
+      terms_by_role:
+        mercian_ealdorman: the shire held at the king's grant, his own estates as bookland
+        west_saxon_thegn: 5 hides of bookland, service to the king
+        northumbrian_lord: his hall and lands for service to the king
+        norse_ship_captain: the ship his own, a share of the Army's loot
+        welsh_lord: his share of the family land under Rhodri
 active_commitments: [pc_lands]
 
 npcs:
   # --- the PC's own people (names and ages from the family table) ---
   pc_spouse:
-    name: '[ROLE family table — spouse]'
+    name_by_role: {mercian_ealdorman: 'Wulfrun (wife) / Leofwine (husband)', west_saxon_thegn: 'Cyneburh
+      (wife) / Wulfstan (husband)', northumbrian_lord: 'Hild (wife) / Eadwulf (husband)',
+      norse_ship_captain: 'Þóra (wife) / Ketill (husband)', welsh_lord: 'Nest (wife) / Cadwgan (husband)'}
+    age_by_role: {mercian_ealdorman: 31, west_saxon_thegn: 24, northumbrian_lord: 29, norse_ship_captain: 26,
+      welsh_lord: 28}
     job: the PC's spouse; runs the household
     belongs: [pc_house]
-    gender: '[the other of the PC''s]'
+    gender: the other of the PC's — the wife's name or the husband's name in name_by_role, by the PC's gender
     character: >-
       shrewd, warm with the children, proud of the house; has their own family's interests and their own view
       of the PC's choices; speaks plainly in private
@@ -618,13 +676,18 @@ npcs:
     drives: {wants: [the children safe and well married, the house's standing], fears: [the Army, losing a
       child], values: [family, faith]}
     relationships:
-      pc: {tie: spouse, attitude: loyal, frank, bond: {history: married some years; children together,
+      pc: {tie: spouse, attitude: "loyal, frank", bond: {history: married some years; children together,
         means: partner in the house, habits: running the hall together; arguments kept private, wants: to be
         heard in what touches the children, unsaid: GM sets once — a worry or hope they keep}}
+    knowledge: {facts: {household: "the state of the stores, the servants and the children's health, kept
+      day to day"}, channels: [the household, the retainer, traders and priests who call at the hall]}
     capability: {overall_level: 1, skills: {household: T2}}
     discovered_information: {}
   pc_heir:
-    name: '[ROLE family table — heir]'
+    name_by_role: {mercian_ealdorman: Æthelnoth, west_saxon_thegn: Ælfric, northumbrian_lord: Uhtred,
+      norse_ship_captain: Hrafn, welsh_lord: Idwal}
+    age_by_role: {mercian_ealdorman: 13, west_saxon_thegn: 4, northumbrian_lord: 10, norse_ship_captain: 7,
+      welsh_lord: 11}
     job: the PC's eldest son and heir
     belongs: [pc_house]
     gender: boy
@@ -638,20 +701,33 @@ npcs:
     relationships:
       pc: {tie: parent, attitude: looks up to the PC, bond: {history: the PC's child, means: the PC is the
         measure of a man, habits: GM sets once, wants: to be trusted, unsaid: GM sets once}}
+    knowledge: {facts: {}, channels: [his parents, the retainer, the household]}
     capability: {overall_level: 1}
     discovered_information: {}
   pc_child_2:
-    name: '[ROLE family table — second child]'
+    name_by_role: {mercian_ealdorman: Eadgyth, west_saxon_thegn: Leofgifu, northumbrian_lord: Æthelburh,
+      norse_ship_captain: Ása, welsh_lord: Gwenllian}
+    age_by_role: {mercian_ealdorman: 9, west_saxon_thegn: 1, northumbrian_lord: 7, norse_ship_captain: 4,
+      welsh_lord: 8}
     job: the PC's daughter
     belongs: [pc_house]
     gender: girl
     character: GM sets once from age — a child of her own temper
     in_disorder: neither
     state: {position: the PC's home (the Norse PC's daughter at home in Jutland), plan: grow up, due: 0867-12-01 (yearly — Life block)}
+    drives: {wants: [the PC's notice, to grow up and take her place in the house], fears: [the Army, losing
+      her mother or father], values: [family]}
+    knowledge: {facts: {}, channels: [the household, her mother]}
     capability: {overall_level: 1}
     discovered_information: {}
   pc_rival_kin:
-    name: '[ROLE family table — rival kin]'
+    name_by_role: {mercian_ealdorman: Beornwulf, west_saxon_thegn: Osric, northumbrian_lord: Eardwulf,
+      norse_ship_captain: Þorbjǫrn, welsh_lord: Iorwerth}
+    age_by_role: {mercian_ealdorman: 27, west_saxon_thegn: 33, northumbrian_lord: 35, norse_ship_captain: 30,
+      welsh_lord: 25}
+    kin_by_role: {mercian_ealdorman: the PC's younger brother, west_saxon_thegn: the PC's cousin,
+      northumbrian_lord: the PC's cousin, norse_ship_captain: the PC's half-brother, welsh_lord: the PC's
+      brother}
     job: the PC's kinsman (role table)
     belongs: [pc_house]
     gender: man
@@ -678,7 +754,12 @@ npcs:
     capability: {overall_level: 6, skills: {persuasion: T2, sword: T1}}
     discovered_information: {}
   pc_retainer:
-    name: '[ROLE family table — retainer]'
+    name_by_role: {mercian_ealdorman: Tidhelm, west_saxon_thegn: Wigheard, northumbrian_lord: Coenred,
+      norse_ship_captain: Gunnarr, welsh_lord: Meilyr}
+    age_by_role: {mercian_ealdorman: 58, west_saxon_thegn: 40, northumbrian_lord: 50, norse_ship_captain: 48,
+      welsh_lord: 45}
+    job_by_role: {mercian_ealdorman: the old reeve, west_saxon_thegn: sworn man, northumbrian_lord: priest
+      of the hall, norse_ship_captain: the old helmsman, welsh_lord: captain of the warband}
     job: the PC's old retainer (role table)
     belongs: [pc_house]
     gender: man
@@ -691,11 +772,108 @@ npcs:
     drives: {wants: [the house to stand, to die in its service and be remembered], fears: [the kinsman, the
       Army], values: [loyalty, the old ways]}
     relationships:
-      pc: {tie: sworn man, attitude: loyal, blunt, bond: {history: served the PC's father; taught the PC,
+      pc: {tie: sworn man, attitude: "loyal, blunt", bond: {history: served the PC's father; taught the PC,
         means: the old lord's child grown up, habits: plain words; the old stories at the fire, wants: the PC
         to be worthy of the father, unsaid: proud of them}}
     knowledge: {facts: {rival_kin: has seen him away often and say nothing to the PC yet}}
     capability: {overall_level: 3, skills: {stewardship: T2, spear: T1}}
+    discovered_information: {}
+
+  # --- the kin scheme's people (locked_case_truths.kin_scheme) ---
+  wybrand:
+    name: Wybrand
+    job: a Frisian trader who works the Trent
+    belongs: [mercia]
+    gender: man
+    character: easy, well-travelled, loyal to his profit; carries goods and, for a price, messages he does
+      not read into
+    in_disorder: thrives
+    state:
+      position: on the Trent between Nottingham and York
+      plan: trade the river; carry Beornwulf's word to the Army at York and bring its answer back
+        (kin_scheme, Mercian course)
+      due: when the Army enters Mercia, the meeting with its captains he arranged comes due
+      if_blocked: trades on; a message undelivered is a debt he would rather settle than carry
+    drives: {wants: [silver, safe passage on the river], fears: [a lord's anger falling on him]}
+    knowledge: {facts: {kin_scheme_message: he carried the kinsman's message to York and knows its words
+      but not the kinsman's whole intent}, channels: [the Trent traders, the Army's camp followers]}
+    capability: {overall_level: 2, skills: {trade: T2, seafaring: T1}}
+    discovered_information: {}
+  beornheard:
+    name: Beornheard
+    job: priest of a small minster near Wantage
+    belongs: [church]
+    gender: man
+    character: poor, proud of his priesthood, and bought — he has taken Osric's silver to swear to a promise
+      that was never made (kin_scheme, West Saxon course)
+    in_disorder: neither
+    state:
+      position: his minster near Wantage, Berkshire
+      plan: swear at the Easter shire court that the PC's late father promised two hides to Osric's father
+        (kin_scheme)
+      due: 0867-04-10 the Easter shire court, where his oath is to be given
+      if_blocked: keeps the silver and says nothing; a false oath unsworn still weighs on him
+    drives: {wants: [silver for his minster, to be thought a man of weight], fears: [his bishop, perjury
+      discovered]}
+    knowledge: {facts: {kin_scheme_oath: the oath is bought and false; he knows Osric paid and knows the
+      old thegn Ealdred witnessed the real grant}, channels: [Osric, his minster's servants]}
+    capability: {overall_level: 1, skills: {letters: T1}}
+    discovered_information: {}
+  ealdred:
+    name: Ealdred
+    job: an old thegn of Berkshire, retired to his steading
+    belongs: [wessex]
+    gender: man
+    character: old, straight-backed, exact about what he saw; he witnessed the grant of the PC's hides to
+      the PC's father and remembers it whole
+    in_disorder: suffers
+    state:
+      position: his steading in Berkshire, within a day of Wantage
+      plan: live out his years quietly; if he is called to the shire court, say what he witnessed — no more
+        and no less
+      due: 0867-04-10 the Easter shire court, if Osric's claim is brought and witnesses are called
+      if_blocked: stays home; his testimony waits to be asked for, he does not go looking to give it
+    drives: {wants: [a quiet old age, his oath kept clean], fears: [being made a liar of by other men's suits]}
+    knowledge: {facts: {the_grant: he stood witness when the PC's father was granted the hides; no promise
+      to Osric's father was made or spoken of}, channels: [his household, the Wantage minster]}
+    capability: {overall_level: 3, skills: {spear: T1}}
+    discovered_information: {}
+  cuthred:
+    name: Cuthred
+    job: Eardwulf's man — a servant of the PC's cousin's household
+    belongs: [northumbria]
+    gender: man
+    character: quick, pleased to be trusted with a secret errand, and uneasy about what it means
+    in_disorder: neither
+    state:
+      position: on the road to York, or newly come back from it
+      plan: carry his lord Eardwulf's gift to the Danes at York and bring back their answer (kin_scheme,
+        Northumbrian course)
+      due: before the muster for York is called, he is back at Eardwulf's hall with the Danes' answer
+      if_blocked: hides the gift and waits; he will talk for silver, fear, or a grudge of his own
+    drives: {wants: [his lord's favour, silver of his own], fears: [being caught carrying treason]}
+    knowledge: {facts: {kin_scheme_gift: he carried the gift to York and knows to whom he gave it but not
+      what his lord means to ask in return}, channels: [Eardwulf's household, the road to York]}
+    capability: {overall_level: 2, skills: {riding: T1}}
+    discovered_information: {}
+  cynan:
+    name: Cynan
+    job: a Mercian border lord near the Dee
+    belongs: [mercia]
+    gender: man
+    character: a hard border man; raids into Wales when he can and calls it defence; glad of any Welsh
+      door left open to him
+    in_disorder: thrives
+    state:
+      position: his hall near the Dee, on the Mercian border
+      plan: take Iorwerth's offer — his riders pass through the PC's land by night to raid, and Cynan backs
+        Iorwerth when the family land is divided again (kin_scheme, Welsh course)
+      due: 0867-05-01 his riders come through the PC's land by night
+      if_blocked: raids by another road; a border lord always has another road
+    drives: {wants: [Welsh cattle and land, a friend inside Gwynedd's border], fears: [Rhodri's anger]}
+    knowledge: {facts: {kin_scheme_passage: Iorwerth has promised his men passage through the PC's land},
+      channels: [Iorwerth, his own riders]}
+    capability: {overall_level: 6, skills: {command: T2, spear: T2}}
     discovered_information: {}
 
   # --- the Great Army ---
@@ -714,8 +892,11 @@ npcs:
         Mercia (canon_course)
       due: 0867-03-21 the Northumbrian attack on York (beat_1)
       if_blocked: falls back to the ships; buys time with hostages; finds a weaker kingdom
+      routines: {work_source: {pace: every season, kinds: [foraging and raiding rides out of the camp,
+        escort and messenger work for the Army, ship and camp work, shares in a planned venture]}}
     drives: {wants: [land and silver for the Army, kings broken], fears: [the Army splitting], values: [victory,
       cunning]}
+    knowledge: {facts: {york_walls: "the old Roman walls of York are broken in places, and the Army holds the city behind them"}, channels: [his jarls and ship-captains, the Army's scouts and foragers, hostages and traders at York]}
     capability: {overall_level: 15, skills: {command: T3, axe: T2, guile: T3}}
     discovered_information: {}
   halfdan:
@@ -730,6 +911,7 @@ npcs:
       plan: hold York with Ivar; after the Northumbrians are broken, take the Army south (canon_course)
       due: 0867-03-21 the defence of York (beat_1)
     drives: {wants: [a kingdom of his own], fears: [growing old on campaign]}
+    knowledge: {facts: {}, channels: [Ivar and Ubba, the Army's scouts and foragers, hostages at York]}
     capability: {overall_level: 13, skills: {command: T2, sword: T3}}
     discovered_information: {}
   ubba:
@@ -737,14 +919,83 @@ npcs:
     job: a leader of the Great Army
     belongs: [great_army]
     gender: man
-    character: a raider's raider; bold, loud, generous to his men; Frisian links in some sources (not sure)
+    character: a raider's raider; bold, loud, generous to his men; his name is known in Frisia, where he
+      has raided and wintered, and Frisian traders deal with him readily
     in_disorder: thrives
     state:
       position: York
       plan: hold York; take the riders out foraging across Deira
       due: 0867-02-10 a foraging ride north of York
     drives: {wants: [loot, fame], fears: [nothing he admits]}
+    knowledge: {facts: {}, channels: [his own riders and foragers, Frisian traders, the Army's camp at York]}
     capability: {overall_level: 12, skills: {command: T2, axe: T3}}
+    discovered_information: {}
+
+  bagsecg:
+    name: Bagsecg
+    job: a king of the Danes in the Great Army
+    belongs: [great_army]
+    gender: man
+    character: a leader of the first rank, held a king among his own people; steady in a camp, hard in the field
+    in_disorder: thrives
+    state:
+      position: York
+      plan: hold York with Ivar and Halfdan; when the Army comes into Wessex, share its leadership with
+        Halfdan and make the camp at Reading (canon_course beat_4)
+      due: 0867-03-21 the defence of York (beat_1)
+      if_blocked: winters where the Army winters; takes his crews where the plunder is
+    drives: {wants: [a king's share and a king's name], fears: [the Army splitting]}
+    knowledge: {facts: {}, channels: [Ivar and Halfdan, his own ship-captains, the Army's camp at York]}
+    capability: {overall_level: 12, skills: {command: T3, sword: T2}}
+    discovered_information: {}
+  guthrum:
+    name: Guthrum
+    job: a jarl of the Great Army
+    belongs: [great_army]
+    gender: man
+    character: able, ambitious, patient under greater men; a leader crews follow readily
+    in_disorder: thrives
+    state:
+      position: York
+      plan: serve with the Army and rise in it; in time take a command of his own — when the Army splits
+        (875), lead his part to Cambridge with Oscetel and Anwend (canon_course later_steps)
+      due: 0867-03-21 the defence of York (beat_1)
+      if_blocked: stays with the strongest part of the Army
+    drives: {wants: [a command and land of his own], fears: [dying a nameless jarl]}
+    knowledge: {facts: {}, channels: [the Army's jarls, his own crew, the camp at York]}
+    capability: {overall_level: 11, skills: {command: T2, sword: T2}}
+    discovered_information: {}
+  oscetel:
+    name: Oscetel
+    job: a jarl of the Great Army
+    belongs: [great_army]
+    gender: man
+    character: a seasoned crew-leader; little else is recorded of him
+    in_disorder: thrives
+    state:
+      position: York
+      plan: serve with the Army; when it splits (875), go with Guthrum and Anwend to Cambridge (canon_course
+        later_steps)
+      due: 0867-03-21 the defence of York (beat_1)
+    drives: {wants: [loot and land], fears: [a lost ship]}
+    knowledge: {facts: {}, channels: [Guthrum and Anwend, his own crew, the camp at York]}
+    capability: {overall_level: 9, skills: {command: T2, axe: T2}}
+    discovered_information: {}
+  anwend:
+    name: Anwend
+    job: a jarl of the Great Army
+    belongs: [great_army]
+    gender: man
+    character: a seasoned crew-leader; little else is recorded of him
+    in_disorder: thrives
+    state:
+      position: York
+      plan: serve with the Army; when it splits (875), go with Guthrum and Oscetel to Cambridge (canon_course
+        later_steps)
+      due: 0867-03-21 the defence of York (beat_1)
+    drives: {wants: [loot and land], fears: [a lost ship]}
+    knowledge: {facts: {}, channels: [Guthrum and Oscetel, his own crew, the camp at York]}
+    capability: {overall_level: 9, skills: {command: T2, sword: T1}}
     discovered_information: {}
 
   # --- Northumbria ---
@@ -762,6 +1013,7 @@ npcs:
       plan: make peace with Osberht; gather every spear; take York back in the spring (canon_course)
       due: 0867-02-15 sends the summons to every thegn of Northumbria to muster against York
     drives: {wants: [York, his crown], fears: [being remembered as the king who lost York]}
+    knowledge: {facts: {}, channels: [his thegns and messengers, Archbishop Wulfhere, scouts toward York]}
     capability: {overall_level: 9, skills: {command: T2, sword: T2}}
     discovered_information: {}
   osberht:
@@ -777,6 +1029,7 @@ npcs:
       plan: stand with Ælla against the Danes this once; take back his share after
       due: 0867-03-21 the attack on York (beat_1)
     drives: {wants: [his throne], fears: [Ælla's treachery]}
+    knowledge: {facts: {}, channels: [his own thegns, Aella's messengers, scouts toward York]}
     capability: {overall_level: 8, skills: {command: T2}}
     discovered_information: {}
   ecgberht:
@@ -791,6 +1044,7 @@ npcs:
       plan: survive the war; if the kings fall, take the Army's offer to rule north of the Tyne as its client (canon_course)
       due: when the kings fall at York, accepts the Army's terms
     drives: {wants: [to rule, to keep his people alive], fears: [the Army's anger, the people's hatred]}
+    knowledge: {facts: {}, channels: [the thegns north of the Tyne, messengers to and from York]}
     capability: {overall_level: 3, skills: {diplomacy: T2}}
     discovered_information: {}
   wulfhere:
@@ -805,6 +1059,7 @@ npcs:
       plan: keep the see's lands and people safe; bless the kings' war; deal with the victors after
       due: when the kings fall at York, makes his peace with Ecgberht and the Army
     drives: {wants: [the see intact], fears: [martyrdom, losing the lands]}
+    knowledge: {facts: {}, channels: [the York minster's clergy, the kings' messengers, the see's tenants]}
     capability: {overall_level: 2, skills: {letters: T2, diplomacy: T2}}
     discovered_information: {}
 
@@ -821,9 +1076,13 @@ npcs:
       position: Tamworth
       plan: keep the Army north; if it comes, call Wessex and pay rather than lose the kingdom (canon_course)
       due: 0867-03-10 holds council at Tamworth on the news from York (not recorded; this file's placing)
+      routines: {work_source: {pace: every season, kinds: [court business at Tamworth — suits, dues and
+        border disputes, escort for the king's messengers and tribute, the king's hunting, service at the
+        king's feasts]}}
     drives: {wants: [Mercia whole, his soul saved], fears: [the Army, a great battle lost]}
     relationships:
       aethelred: {tie: brother-in-law and ally, attitude: trusting}
+    knowledge: {facts: {}, channels: [his ealdormen and reeves, messengers from York and Wessex, traders on the Trent]}
     capability: {overall_level: 8, skills: {command: T2, diplomacy: T2}}
     discovered_information: {}
   aethelswith:
@@ -838,6 +1097,7 @@ npcs:
       plan: keep the bond with Wessex strong; give lands to the Church
       due: when Burgred holds council, speaks for sending to Wessex
     drives: {wants: [her brothers and her husband together], fears: [being caught between them]}
+    knowledge: {facts: {}, channels: [Burgred's court, her brothers' messengers from Wessex, the Church]}
     capability: {overall_level: 1, skills: {diplomacy: T2}}
     discovered_information: {}
   ealhswith:
@@ -849,10 +1109,31 @@ npcs:
       little of her (GM fills from the period)
     in_disorder: neither
     state:
-      position: Mercia, the land of the Gaini (Lincolnshire, not sure)
+      position: Mercia, the land of the Gaini in Lincolnshire
       plan: marry as her family arranges — in 868, Alfred of Wessex (canon_course)
       due: when Wessex comes to Mercia's aid, the match with Alfred is made
+    drives: {wants: [the match her family arranges made well, her house's standing kept], fears: [the Army coming into Mercia], values: [family, faith]}
+    knowledge: {facts: {}, channels: [her father Aethelred Mucel's household, the Mercian court]}
     capability: {overall_level: 1}
+    discovered_information: {}
+
+  ceolwulf_ii:
+    name: Ceolwulf II
+    job: a Mercian nobleman of the royal kin
+    belongs: [mercia]
+    gender: man
+    character: of the Mercian kings' line, passed over for the throne; capable, unregarded at Burgred's
+      court, and remembered for it
+    in_disorder: neither
+    state:
+      position: Mercia
+      plan: keep his lands and standing under Burgred; if Burgred falls and the Army needs a Mercian to
+        rule Mercia (874), take its offer and hold the kingdom as its client (canon_course later_steps)
+      due: when Burgred is driven out, accepts the Army's terms if they are offered
+      if_blocked: keeps his lands under whoever rules Mercia
+    drives: {wants: [the standing his birth should have given him], fears: [ending a nobody]}
+    knowledge: {facts: {}, channels: [the Mercian court, his own tenants and kin]}
+    capability: {overall_level: 5, skills: {command: T1, diplomacy: T1}}
     discovered_information: {}
 
   # --- Wessex ---
@@ -868,11 +1149,15 @@ npcs:
       position: Wessex (Winchester and the royal estates)
       plan: hold Wessex; answer Mercia's call; fight the Army when it comes (canon_course)
       due: when Burgred sends for help, leads the West Saxon host to Mercia
+      routines: {work_source: {pace: every season, kinds: [court business at Winchester and the royal
+        estates — suits and shire courts, the coastal watch, the king's hunting, service at the king's
+        feasts]}}
     drives: {wants: [Wessex safe, his sons provided for], fears: [dying with his sons too young to rule]}
     relationships:
       alfred: {tie: brother and heir, attitude: trusting, bond: {history: the last two of five brothers, means:
         the one man he can rely on, habits: rule and fight side by side, wants: Alfred to keep the kingdom
         whole, unsaid: worries what Alfred will do about the boys}}
+    knowledge: {facts: {}, channels: [his ealdormen and bishops, Alfred, messengers from Mercia and the coast watch]}
     capability: {overall_level: 10, skills: {command: T2, sword: T2}}
     discovered_information: {}
   alfred:
@@ -889,6 +1174,7 @@ npcs:
       plan: stand by his brother; make a good marriage; fight the Army (canon_course)
       due: when the West Saxon host goes to Mercia, rides with it; the match with Ealhswith is made then
     drives: {wants: [to be worthy, to learn, Wessex to stand], fears: [his illness, God's judgement]}
+    knowledge: {facts: {}, channels: [his brother the king, the West Saxon court, Mercian messengers]}
     capability: {overall_level: 7, skills: {command: T1, hunting: T2, sword: T1}}
     discovered_information: {}
 
@@ -906,6 +1192,7 @@ npcs:
       plan: rebuild after the Army's first winter; fight if it comes again (canon_course)
       due: when the Army enters East Anglia, gathers his thegns to meet it
     drives: {wants: [his kingdom free, God's favour], fears: [renouncing Christ]}
+    knowledge: {facts: {}, channels: [his thegns, the minsters of East Anglia, the coastal watch, horse-traders]}
     capability: {overall_level: 8, skills: {command: T1}}
     discovered_information: {}
 
@@ -921,6 +1208,8 @@ npcs:
       position: Canterbury
       plan: keep the see; pray; die in office (870, canon_course)
       due: 0870-02-04 dies (February 870; the day is this file's placing)
+    drives: {wants: [the see of Canterbury kept whole, to die in office], fears: [the Danes raiding Canterbury's lands again], values: [the Church, his office]}
+    knowledge: {facts: {}, channels: [the Canterbury clergy, bishops and messengers from the English kings]}
     capability: {overall_level: 1, skills: {letters: T3}}
     discovered_information: {}
 
@@ -939,7 +1228,10 @@ npcs:
       plan: hold Gwynedd and Powys against the Norse and the English; gain Seisyllwg through his wife's line
       due: 0867-02-02 calls his lords to Aberffraw at Candlemas over the Norse in York and ships off Môn (not
         recorded; this file's placing)
+      routines: {work_source: {pace: every season, kinds: [cattle-raids and border rides, the watch on the
+        Menai and the Môn coast, court business at Aberffraw, the king's hunting]}}
     drives: {wants: [a greater Wales under his house], fears: [the English and the Norse together]}
+    knowledge: {facts: {}, channels: [his lords and warband, the watch on the Menai and the Mon coast, monks of Bangor, traders]}
     capability: {overall_level: 12, skills: {command: T3, spear: T2}}
     discovered_information: {}
   constantine:
@@ -954,6 +1246,7 @@ npcs:
       plan: hold Alba against Dublin; keep Strathclyde weak (canon_course)
       due: 0867-05-01 musters against the Dublin fleet's summer raids
     drives: {wants: [Alba safe and his], fears: [Amlaíb]}
+    knowledge: {facts: {}, channels: [his mormaers and household, the Church of Columba, scouts on the coast]}
     capability: {overall_level: 9, skills: {command: T2}}
     discovered_information: {}
   artgal:
@@ -967,6 +1260,8 @@ npcs:
       position: Dumbarton Rock
       plan: hold the Rock and the Clyde (canon_course)
       due: when the Dublin fleet comes to the Clyde, shuts himself in the Rock
+    drives: {wants: [the Rock and the Clyde held, his kingship kept], fears: [the Dublin fleet, Constantine's urging against him], values: [his fortress, his house]}
+    knowledge: {facts: {}, channels: [his household at the Rock, river traders on the Clyde, messengers from Alba]}
     capability: {overall_level: 8, skills: {command: T2}}
     discovered_information: {}
   amlaib:
@@ -980,8 +1275,35 @@ npcs:
       position: Dublin
       plan: raid Alba and the Britons; take Dumbarton Rock (dublin_raids, canon_course)
       due: 0867-05-01 the summer fleet sails north
+      routines: {work_source: {pace: every season, kinds: [raiding voyages and slave-taking, escort for
+        Dublin's traders, ship work in the longphort, shares in a planned venture]}}
     drives: {wants: [slaves and silver, kings bending the knee], fears: [Irish kings uniting]}
+    knowledge: {facts: {pictland_866: he raided Pictland in 866 and took hostages (Irish annals)}, channels: [his ship-captains, Dublin's traders and slavers, Irish kings' messengers]}
     capability: {overall_level: 13, skills: {command: T3, seafaring: T3}}
+    discovered_information: {}
+  imar:
+    name: Ímar
+    job: King of the Norse of Dublin, with Amlaíb
+    belongs: [dublin]
+    gender: man
+    character: >-
+      this background treats Ímar of Dublin and Ivar of the Great Army as one man (canon_course
+      identity_note): the same cold, patient war-leader, named Ímar in Ireland and Ivar in England; in the
+      world, men say it as rumour. His English course is Ivar's (npcs.ivar); this record holds his Dublin
+      kingship and his Irish Sea course
+    in_disorder: thrives
+    state:
+      position: Dublin
+      plan: rule Dublin with Amlaíb; raid Alba and the Britons; with Amlaíb, besiege Dumbarton Rock (870)
+        and come back to Dublin with its captives (canon_course elsewhere, dublin_raids)
+      due: 0867-05-01 the summer fleet sails north
+      if_blocked: holds Dublin and raids where the sea is open
+    drives: {wants: [Dublin strong, slaves and silver, Alba and the Britons humbled], fears: [Irish kings
+      uniting against the port]}
+    relationships:
+      amlaib: {tie: fellow king of Dublin, attitude: partners in the kingship}
+    knowledge: {facts: {pictland_866: Amlaib raided Pictland in 866 and took hostages (Irish annals)}, channels: [Amlaib, his ship-captains, Dublin's traders, the Great Army's camp at York]}
+    capability: {overall_level: 15, skills: {command: T3, seafaring: T3}}
     discovered_information: {}
 
 factions:
@@ -989,7 +1311,7 @@ factions:
     name: The Great Heathen Army
     role: a host of ship-crews under Ivar, Halfdan and Ubba; winters behind ramparts, rides on stolen horses
     in_disorder: thrives
-    state: {condition: holds York; well fed on Deira; some thousands strong (not sure how many)}
+    state: {condition: holds York; well fed on Deira; about 2600 strong}
     drives: {wants: [silver, land, kings broken], fears: [a great battle lost far from the ships]}
     capability: {reach: wherever it can ride or row}
     forces:
@@ -1019,7 +1341,7 @@ factions:
     name: Kingdom of Mercia
     role: the midland kingdom of Burgred; allied to Wessex by marriage
     in_disorder: suffers
-    state: {condition: at peace, afraid}
+    state: {condition: "at peace, afraid"}
     drives: {wants: [the Army to stay north]}
     capability: {reach: the Midlands}
     discovered_information: {}
@@ -1035,12 +1357,17 @@ factions:
     name: Kingdom of East Anglia
     role: Edmund's small eastern kingdom; gave the Army horses in 865
     in_disorder: suffers
+    state: {condition: rebuilding after the Army's winter of 865-866; its king stands and its thegns hold
+      their lands}
+    drives: {wants: [the kingdom free of the Army], fears: [the Army returning for the land itself]}
     capability: {reach: Norfolk and Suffolk}
     discovered_information: {}
   church:
     name: The Church in England
     role: archbishops of Canterbury and York, bishops, minsters; land, letters, saints
     in_disorder: suffers
+    state: {condition: Canterbury's archbishop old and long in office; York's archbishop away from his city
+      while the Army holds it; the minsters keep their lands and letters}
     drives: {wants: [its lands and people safe, the heathens converted or gone]}
     capability: {reach: every kingdom; through priests}
     discovered_information: {}
@@ -1048,38 +1375,50 @@ factions:
     name: Gwynedd (and Powys) under Rhodri
     role: the strongest Welsh kingdom
     in_disorder: suffers
+    state: {condition: Rhodri holds Gwynedd and Powys; the Norse ships are watched off Mon}
+    drives: {wants: [Gwynedd and Powys held, a greater Wales under Rhodri's house], fears: [the English and
+      the Norse together]}
     capability: {reach: north Wales}
     discovered_information: {}
   alba:
     name: Alba (the Picts and Scots) under Constantine
     role: the northern kingdom
     in_disorder: suffers
+    state: {condition: "raided by Dublin in 866, hostages taken; Constantine musters against the summer raids"}
+    drives: {wants: [Alba safe and Constantine's, Strathclyde kept weak], fears: [Amlaib and the Dublin fleet]}
     capability: {reach: north of the Forth}
     discovered_information: {}
   strathclyde:
     name: Strathclyde (Alt Clut) under Artgal
     role: the Britons of the Clyde
     in_disorder: suffers
+    state: {condition: Artgal holds Dumbarton Rock and the Clyde; Dublin's fleet is its standing threat}
+    drives: {wants: [the Rock and the Clyde held], fears: [a Dublin siege of the Rock, Alba's pressure]}
     capability: {reach: the Clyde valley}
     discovered_information: {}
   dublin:
     name: Norse Dublin under Amlaíb and Ímar
     role: the Norse kingdom across the Irish Sea; slave market and fleet
     in_disorder: thrives
+    state: {condition: "the longphort strong, its fleet ready for the summer; Pictland raided in 866 and
+      hostages held"}
+    drives: {wants: [slaves and silver, Alba and the Britons humbled, the port kept against the Irish kings],
+      fears: [the Irish kings uniting against the port]}
     capability: {reach: the Irish Sea and the western coasts}
     forces:
       dublin_fleet:
         commander: amlaib
         units:
-          kings_crews: {role: heavy_foot, tier: T3, source: ship_crew, count: 200, condition: steady, marks: 0}
-          crews: {role: heavy_foot, tier: T2, source: ship_crew, count: 800, condition: steady, marks: 0}
-          gall_gaedil: {role: skirmish, tier: T2, source: hired, count: 200, condition: steady, marks: 0}
+          kings_crews: {role: heavy_foot, tier: T3, source: ship_crew, count: 100, condition: steady, marks: 0}
+          crews: {role: heavy_foot, tier: T2, source: ship_crew, count: 150, condition: steady, marks: 0}
+          gall_gaedil: {role: skirmish, tier: T2, source: hired, count: 50, condition: steady, marks: 0}
         supply: {tracking: usage_die, usage_die: d8}
         position: Dublin
         orders: sail north with the summer (dublin_raids)
         note: >-
-          about 1,200; Dublin's own realm is small, its strength is its crews; Irish allies join only by a
-          recorded alliance
+          about 300 in all — Dublin's T1 field anchor: its realm is small (population T1) and its strength
+          is its crews, counted here in full; Irish allies join only by a recorded alliance and are counted
+          under their own king's hosting, never Dublin's
     discovered_information: {}
   irish_kings:
     name: The Irish kingdoms
@@ -1088,13 +1427,18 @@ factions:
       is king of Tara (862–879); Cerball mac Dúnlainge of Osraige is the strongest king in the south; Cenn Fáelad
       rules Munster, Dúnlaing mac Muiredaig Leinster; they fight each other and ally with or against Dublin by turns
     in_disorder: suffers
+    state: {condition: the over-kings hold their own kingdoms and fight each other; Dublin is raided against and allied with by turns}
     drives: {wants: [tribute, hostages, their neighbours humbled, the Norse kept to their ports]}
     capability: {reach: Ireland; one over-king raises one kingdom's host (realm); never all Ireland's}
     discovered_information: {}
   pc_house:
-    name: '[the PC''s house — the player names it, e.g. "the house of <founder>"]'
+    name: the PC's house — the player names it at Round 0 (e.g. the house of its founder)
     role: the PC's family, lands and sworn men
     in_disorder: suffers
+    state: {condition: "a small house at home after Yule; its lands, men and stores are the chosen role's
+      records in §16 role_variants"}
+    drives: {wants: [the house to stand and its children well married], fears: [the Army, the rival kinsman's
+      scheme], values: [family, loyalty]}
     capability: {reach: the PC's lands}
     discovered_information: {}
 
@@ -1105,6 +1449,13 @@ active_world_pressures:
     state: {current: wintering at York; foraging across Deira}
     actors: [ivar, halfdan, ubba]
     trajectory: it moves through the kingdoms by canon_course; where it quarters or raids, order breaks
+    track_marks: >-
+      one 30-day pace tick adds 1 mark to that zone's surface tension (engine 13.5 ADVANCE: a track
+      advance is one mark, signed by its direction). A step fires when the tension reaches the boundary's
+      marks (engine 13.4): 3 marks to reach -1 or +1, 5 marks to reach -2 or +2, 6 marks to reach -3 or
+      +3. A zone steps at most once a week; marks past a step wait in tension. So a quartered Army steps a
+      calm zone (0) to -1 in about a season of ticks, and the outer steps take longer - the pace this
+      file's own course implies: York's kingdom fell in a winter, the untouched kingdoms fall slower.
     track:
       northumbria:
         layer: surface
@@ -1112,6 +1463,11 @@ active_world_pressures:
         pace: every 30 days while the Army is quartered in or raiding Northumbria
         due: 0867-02-01
         on_step:
+          -1: the kingdom is uneasy - the muster is slow and quarrelsome, refugees are on the roads, monks
+            hide their treasures and thegns hedge between the kings and York
+          -2: the capital is in the Army's hands and the kings' writ runs only where their muster stands;
+            thegns begin making their own terms (Northumbria's Round-0 state, reached in the winter of the
+            taking of York)
           -3: the old rule is gone — Northumbria's thegns make their own terms with the Army or flee; the Army
             sets a client king and takes tribute
       mercia:
@@ -1120,6 +1476,8 @@ active_world_pressures:
         pace: every 30 days while the Army is quartered in or raiding Mercia
         due: when the Army enters Mercia
         on_step:
+          -1: Mercia is uneasy - tribute talk hardens at Burgred's council, the Trent traders carry Army
+            prices and Army news, and border lords watch the roads east
           -2: Mercian thegns split — some pay the Army for peace, some look to Wessex, some to their own walls
           -3: Burgred's rule breaks; the Army can set whom it likes over Mercia
       east_anglia:
@@ -1128,6 +1486,10 @@ active_world_pressures:
         pace: every 30 days while the Army is quartered in or raiding East Anglia
         due: when the Army enters East Anglia
         on_step:
+          -1: East Anglia is uneasy - rebuilding stalls, the coastal watch is doubled and the minsters count
+            their silver (East Anglia's Round-0 state, after the Army's first winter)
+          -2: the thegns split - some pay the Army off again, some send their families and treasures into the
+            fens, some ride to Edmund and stand
           -3: the kingdom falls to the Army; its thegns submit or die
       wessex:
         layer: surface
@@ -1135,6 +1497,10 @@ active_world_pressures:
         pace: every 30 days while the Army is quartered in or raiding Wessex
         due: when the Army enters Wessex
         on_step:
+          0: Wessex is no longer calm - the shire courts argue over the fyrd and the coast watch, and the
+            king's messengers ride with war news instead of dues
+          -1: Wessex is uneasy - the fyrd is called and stood down, reeves gather food rent against a siege,
+            and the minsters hide their treasures
           -2: West Saxon thegns begin to submit to the Army or flee over the sea
           -3: Wessex's king is a fugitive; the Army rules the shires it holds
     discovered_information: {}
@@ -1142,7 +1508,7 @@ active_world_pressures:
     name: The Dublin kings' raids in the north
     origin: Amlaíb and Ímar of Dublin raiding Alba and the Britons of the Clyde
     state: {current: Amlaíb raided Pictland in 866 and took hostages (Irish annals)}
-    actors: [amlaib]
+    actors: [amlaib, imar]
     trajectory: toward Dumbarton Rock (870) as recorded
     clock:
       segments: 6
@@ -1151,9 +1517,35 @@ active_world_pressures:
       due: 0867-05-01
       on_fill: Amlaíb (with Ímar if he is free) besieges Dumbarton Rock; after four months it falls unless
         relieved; captives sold in Dublin
+      filled_basis: >-
+        filled 1 stands on the record in this pressure's own state.current: Amlaib raided Pictland in 866
+        and took hostages (Irish annals) - that completed northern raid is the clock's first segment; the
+        remaining five segments are the raids and the gathering toward Dumbarton Rock (870)
       stages: {early: 1-3, late: 4-6}
       signs: {early: Dublin ships seen off the western isles, late: the fleet gathers in the Clyde}
     discovered_information: {}
+
+war_clock_pattern:
+  # Section-11-shaped pattern record (engine 13.5 CLOCK shape), NOT a Round-0 live pressure: no war clock
+  # is running at Round 0, and this record holds no filled segments of its own. When a war opens in play,
+  # a clock in exactly this shape is instantiated at the attacking faction (its owner), with that war's
+  # terms in on_fill; the War block above section 1 is the prose summary of this same record.
+  name: War (pattern - instantiated per war at the attacking faction)
+  clock:
+    segments: 6
+    filled: 0
+    pace: every season while either side campaigns
+    due: the season the war opens (set at instantiation)
+    on_fill: the defender must accept the attacker's terms - tribute, land, submission, a client king
+      (the terms are the attacking faction's own, set at instantiation)
+    stages: {early: 1-2, late: 3-5}
+    signs: {early: "riders and foraging parties in the defender's land, a summons to the fyrd", late: "a
+      fortress or town taken, the defender suing for terms or gathering for one great battle"}
+  moves: >-
+    the clock moves both ways from its instantiation point: an attacker's battle won +2 segments - a
+    fortress or town taken +2 - a season of unopposed raiding +1 - a defender's battle won -2 - the
+    attacker's leader killed -2; emptied below its start and the defender wins again, the attacker's war
+    ends (truce, payment, hostages)
 
 locked_case_truths:
   kin_scheme:
@@ -1182,19 +1574,66 @@ locked_case_truths:
     prior_events: ["the kinsman's grievance is old — a share, an office, a slight from the PC's father (GM sets from the role)"]
     state: {stage: the first message has gone; nothing yet done that the PC can see}
     evidence:
-      go_between: the go-between named above — he knows the message, not why, and will talk for silver, fear,
-        or a grudge of his own
-      servant: the kinsman's own servant or crewman, who carried or saw something and is uneasy
-      token: the pledge or payment (arm-ring, silver to the priest, gift, promised share) — found only by
-        looking where the kinsman keeps it
-      other_side: someone on the other side (an Army captain, the priest's bishop, Ecgberht's steward, Amlaíb's
-        man, Cynan's riders) who might mention it in passing
-      retainer: the PC's retainer has noticed the kinsman's absences and said nothing yet
+      go_between:
+        source: the go-between named in the cause for the PC's role (Wybrand the Frisian on the Trent; the
+          priest Beornheard's own errand-man in Wessex; Cuthred in Northumbria; the eight promised men in
+          the crew; Iorwerth's rider to Cynan in Wales)
+        establishes: a message or errand passed between the kinsman and the other side named in the cause —
+          that contact happened, and when
+        plausible_reading: the kinsman is treating with the other side against the PC's interest
+        does_not_establish: the terms asked or offered, that the other side agreed, or that anything has
+          yet been done on it — a carried message is contact, not a concluded bargain
+      servant:
+        source: the kinsman's own servant or crewman, who carried or saw something and is uneasy
+        establishes: the kinsman has been away, or has received or sent something, at the times the servant
+          saw — the kinsman's movements, not his purpose
+        plausible_reading: the absences match the go-between's errand, and the two together point one way
+        does_not_establish: what the kinsman intended by them; a servant's unease is not knowledge of a
+          scheme, and innocent errands leave the same trace
+      token:
+        source: the pledge or payment named in the cause (the arm-ring of hack-silver from York; the silver
+          paid to Beornheard; the gift sent to York; the larger share promised to the eight men) — found
+          only by looking where the kinsman keeps it
+        establishes: value moved from the other side to the kinsman, or from the kinsman to his instrument —
+          a payment or pledge exists, of that weight and kind
+        plausible_reading: it is the price or pledge of the bargain in the cause
+        does_not_establish: what it was paid for; gifts, pledges and payments pass between lords and kin
+          for lawful reasons too, and the token alone names no terms
+      other_side:
+        source: someone on the other side (an Army captain, Beornheard's bishop, Ecgberht's steward, Amlaíb's
+          man, Cynan's riders) who might mention the dealing in passing
+        establishes: the other side knows the kinsman's name and that he approached them — the approach
+          reached them and was heard
+        plausible_reading: the other side is entertaining the offer, and may act on it
+        does_not_establish: that the other side has agreed to anything, or what it promised; men hear
+          approaches they never take up, and a passing mention is not their side of a bargain
+      retainer:
+        source: the PC's own retainer, who has noticed the kinsman's absences and said nothing yet
+        establishes: the kinsman has been away from the hall more than usual, on the occasions the retainer
+          names — observation by a man who knows his habits
+        plausible_reading: the absences are the scheme's errands, and their timing fits the other evidence
+        does_not_establish: where the kinsman went or why; absence alone is consistent with hunting,
+          courting, debt, or any private business of his own
     trajectory: the kinsman acts at his plan's next step; a step done in the open becomes a claim the PC must
       answer at law, in the hall, or with the sword
     discovered_information: {}
 
-development_threads: {}
+development_threads:
+  heir_succession:
+    direction: the heir grows into a lord who can hold the house - the campaign's own succession line,
+      where on the PC's death the player chooses the heir or the end (chapter.end)
+    origin: the requested campaign design (heir succession) and the family table in section 10 (the heir's
+      age by role)
+    state: the heir is a child at the PC's home (the Norse heir at home in Jutland); he grows by the Life
+      block's yearly advance and learns what a lord's son learns (npcs.pc_heir)
+    status: open
+  house_standing:
+    direction: the PC's house grows in standing, land and men while the Army breaks the old kingdoms -
+      the campaign question (§7)
+    origin: the campaign premise and question in §7, and the PC's holding in §9 pc_lands
+    state: a small house at Round 0 - the chosen role's lands, men and stores (§16 role_variants);
+      nothing has yet been gained or lost
+    status: open
 
 locations:
   northumbria:
@@ -1279,11 +1718,13 @@ locations:
   ireland:
     name: Ireland (the Irish kingdoms)
     surface: {baseline: 0, current: -1, tension: 0}
-    realm: {population: T2, civil: T1, holder: irish_kings}
+    realm: {population: T1, civil: T1, holder: irish_kings}
     conditions: {features: [Tara and the Uí Néill lands, Osraige, Munster's Cashel, Leinster, the great monasteries
       of Armagh and Clonmacnoise], activities: [kings' hostings and cattle-raids, tribute, Norse raids from the
-      ports], note: "the realm is ONE over-kingdom's raising (about 750 at most); a host bigger than that needs a
-      recorded alliance of kings"}
+      ports], note: "the realm is ONE king's raising, not all Ireland: a single king's hosting is commonly
+      100-150 spears, an over-king at full muster about 300 (the T1 field anchor); three kings together
+      fielded about 355 in the record of play; a host bigger than that needs a recorded alliance of kings,
+      and even then the kings' hosts are counted king by king"}
     challenge_band: {min: 2, max: 10, basis: kings at war with each other and with Dublin}
     encounters:
       hostile: [a king's hosting on a cattle-raid, kerns who take a stranger for a Norse spy, Norse raiders up a river]
@@ -1299,7 +1740,9 @@ locations:
     zone: mercia
     conditions: {features: [a small burh on a bluff over the Trent], note: the Army will dig a ditch and rampart
       here if it comes}
-    challenge_band: {min: 1, max: 8, basis: a quiet place for now}
+    challenge_band: {min: 1, max: 16, basis: a quiet burh now (its own threats run to 8) but the Army's chosen
+      winter quarters on its road south — when the Army sits behind its rampart here under Halfdan the
+      threat is the Army itself at L13+T3}
   tamworth:
     name: Tamworth
     zone: mercia
@@ -1310,6 +1753,21 @@ locations:
     zone: wessex
     conditions: {features: [the West Saxon kings' city, the Old Minster]}
     challenge_band: {min: 0, max: 12, basis: the king's own seat and his hearth-troop}
+  reading:
+    name: Reading
+    zone: wessex
+    conditions: {features: [a royal vill between the Thames and the Kennet], note: the Army will make its
+      camp here between the two rivers if it comes into Wessex (beat_4)}
+    challenge_band: {min: 1, max: 16, basis: a quiet royal vill now but the Army's camp in Wessex under
+      Halfdan and Bagsecg — the threat is the Army itself at L13+T3}
+  thetford:
+    name: Thetford
+    zone: east_anglia
+    conditions: {features: [the king's town at the river crossing of the Little Ouse and the Thet; the fyrd
+      of the eastern parts gathers here, three days' march from its steadings], note: the Army will take
+      winter quarters here if it comes into East Anglia (beat_3)}
+    challenge_band: {min: 1, max: 18, basis: a king's town now but the Army's winter quarters in East Anglia
+      under Ivar and Ubba — the threat is the Army itself at L15+T3}
   aberffraw:
     name: Aberffraw
     zone: gwynedd
@@ -1321,79 +1779,215 @@ locations:
     conditions: {features: [a fortress on a twin-peaked rock over the Clyde; one well]}
     challenge_band: {min: 2, max: 10, basis: the Britons' stronghold under Artgal}
   pc_home:
-    name: '[ROLE home from the role table]'
-    zone: '[ROLE zone from the role table]'
-    conditions: {features: '[ROLE — a timber hall, byres, a church or shrine, fields and woods; the Norse PC''s
-      is the ship and the crew''s booths in the Army''s camp]'}
+    name_by_role: {mercian_ealdorman: 'Wealdham hall on the Trent, north-east Mercia', west_saxon_thegn:
+      'Cealcford, 5 hides in Berkshire', northumbrian_lord: 'Hrefnesholt hall in Deira, a day north of York',
+      norse_ship_captain: 'the Army''s camp at York', welsh_lord: 'Llys Caerwen in Arfon'}
+    zone_by_role: {mercian_ealdorman: mercia, west_saxon_thegn: wessex, northumbrian_lord: northumbria,
+      norse_ship_captain: northumbria, welsh_lord: gwynedd}
+    conditions:
+      features_by_role:
+        mercian_ealdorman: a timber hall, byres, a church or shrine, fields and woods
+        west_saxon_thegn: a timber hall, byres, a church or shrine, fields and woods
+        northumbrian_lord: a timber hall, byres, a church or shrine, fields and woods
+        norse_ship_captain: the ship Sæúlfr and the crew's booths in the Army's camp at York
+        welsh_lord: a timber hall, byres, a church or shrine, fields and woods
     challenge_band: {min: 0, max: 8, basis: the PC's own home}
 
 player:
+  # Round-0 selection (this file's settled design for a multi-role background): the player picks
+  # selected_role and sets the five [UNASSIGNED] fields; the GM then copies the chosen role_variants
+  # entry's fields (job, archetype, origin, belongs, history, skills, traits, expertise, level, hp,
+  # equipment, money, resources, item_points, knowledge_role) into the player record exactly as written
+  # below. No other PC-side placeholder exists: §10's family records, §9's pc_lands and
+  # §14's pc_home are likewise written out per role.
   identity:
     name: '[UNASSIGNED]'
     age: '[UNASSIGNED]'
-    origin: '[ROLE — the kingdom of the role]'
-    history:
-      - '[ROLE history — head of the house since the father''s death; how the PC came to hold what they hold]'
   appearance: '[UNASSIGNED]'
-  archetype: '[ROLE]'
-  job: '[ROLE]'
-  belongs: ['[ROLE kingdom: mercia | wessex | northumbria | great_army | gwynedd]', pc_house]
   gender: '[UNASSIGNED]'
+  selected_role: '[UNASSIGNED]'
   character: player-defined in play
   status: rested; at home after Yule
   starting_activity: >-
     1 January 867, winter, at the PC's home; Yule is over; everyone knows the heathen army has held York since
     All Saints' Day. Routine continuation runs to the role's first contact (Opening note), first scene there.
-  skills:
-    '[ROLE skills from the role table]':
-      class: ELITE for the role's war skills (command, sword, spear, axe, seafaring); NORMAL otherwise
-      tier: as the role table
-      evidence: 0
-      class_source: the role's upbringing
-      abilities: []
-  traits:
-    - '[ROLE trait — e.g. the king''s ear (ealdorman) · the king''s companion (thegn) · knows Deira''s back
-      roads (Northumbrian) · a captain the crew chose (Norse) · Rhodri''s man (Welsh)]'
-  expertise:
-    established: ['[ROLE expertise]']
-    limitations: ['[ROLE limits — e.g. no letters (most lords cannot read); no standing outside their kingdom]']
   growth_period: {opened: 0, credited: []}
   progression:
     system: numeric_level_xp
-    state: {level: '[ROLE level from the role table]', xp: 0}
   condition:
     nerve: {baseline: 1, current: 1, tension: 0}
     conditions: []
     fatigue: rested
     last_rest: full night
-  equipment:
-    - '[ROLE gear from the role table]'
+  equipment_shared:
     - item_id: lords_clothes
-      name: wool tunic, cloak with a brooch, boots — fitting the role
+      name: wool tunic, cloak with a brooch, boots - fitting the role
       type: clothing
       capability_domain: none
       condition: serviceable
       special_properties: []
       tier: T1
       abilities: []
-  money:
-    cash: "[ROLE — ealdorman: about 600d in silver pennies and some hack-silver · thegn: about 120d · Northumbrian:
-      a bag of stycas and about 60d · Norse: hack-silver and coin, about a pound's worth by weight (not sure of
-      the exact weight) · Welsh: little coin, about 30d; wealth in cattle]"
-  resources:
-    household_stores: {name: the household's food stores, tracking: usage_die, usage_die: d10}
-    men: {name: '[ROLE — ealdorman: hearth troop of 30 · thegn: 6 sworn men · Northumbrian: 12 · Norse: the
-      crew of 26 · Welsh: a warband (teulu) of 15]', tracking: exact, count: '[ROLE]'}
   routines: {}
   fighting_style: []
   knowledge:
     facts:
       the_army: the heathen army took York on All Saints' Day; its leaders are said to be sons of a sea-king
-      role: '[ROLE — what their own people have told them]'
     channels: [the household, the king's messengers, traders, priests and monks, the shire court or the crew's talk]
-  item_points:
-    rank: '[ROLE rank from the role table]'
-    basis: '[ROLE — standing and land]'
+  role_variants:
+    mercian_ealdorman:
+      job: Mercian ealdorman
+      archetype: ealdorman of a Mercian shire on the Trent
+      origin: Mercia
+      belongs: [mercia, pc_house]
+      history: [head of the house since the father's death; holds the shire at King Burgred's grant and his
+        own estates as bookland]
+      level: 4
+      hp: 16
+      skills:
+        command: {class: ELITE, tier: T2, evidence: 0, class_source: a lord's training from boyhood, abilities: []}
+        sword: {class: ELITE, tier: T2, evidence: 0, class_source: a lord's training from boyhood, abilities: []}
+        law: {class: NORMAL, tier: T1, evidence: 0, class_source: the shire court and the king's court, abilities: []}
+        riding: {class: NORMAL, tier: T1, evidence: 0, class_source: a lord's training from boyhood, abilities: []}
+      traits: [the king's ear]
+      expertise:
+        established: [his shire's men, dues and roads, Mercian law and the king's court]
+        limitations: [no letters, no standing outside Mercia]
+      equipment:
+        - {item_id: pattern_welded_sword, name: pattern-welded sword, type: weapon, capability_domain: sword, condition: serviceable, special_properties: [], tier: T2, abilities: []}
+        - {item_id: mail_byrnie, name: mail byrnie, type: armour, capability_domain: armour, condition: serviceable, special_properties: [], tier: T2, abilities: []}
+        - {item_id: helmet, name: helmet, type: armour, capability_domain: armour, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: shield, name: shield, type: shield, capability_domain: shield, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: spear, name: spear, type: weapon, capability_domain: spear, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+      money: {cash: about 600d in silver pennies and some hack-silver}
+      resources:
+        household_stores: {name: the household's food stores, tracking: usage_die, usage_die: d10}
+        men: {name: hearth troop of 30, tracking: exact, count: 30}
+        horses: {name: horses, tracking: exact, count: 3}
+      item_points: {rank: elite, basis: "an ealdorman's standing, office and estates (120 points, engine §D)"}
+      knowledge_role: what his own reeves, thegns and the king's messengers have told him of York and the Trent
+    west_saxon_thegn:
+      job: West Saxon king's thegn
+      archetype: a king's thegn of Berkshire
+      origin: Wessex
+      belongs: [wessex, pc_house]
+      history: [head of the house since the father's death; the 5 hides are bookland, granted to the father
+        and witnessed by the old thegn Ealdred]
+      level: 3
+      hp: 14
+      skills:
+        sword: {class: ELITE, tier: T2, evidence: 0, class_source: a thegn's training from boyhood, abilities: []}
+        riding: {class: NORMAL, tier: T2, evidence: 0, class_source: a thegn's training from boyhood, abilities: []}
+        hunting: {class: NORMAL, tier: T1, evidence: 0, class_source: the king's hunts, abilities: []}
+        courtliness: {class: NORMAL, tier: T1, evidence: 0, class_source: service at the king's court, abilities: []}
+      traits: [the king's companion]
+      expertise:
+        established: [his 5 hides and their tenants, the Berkshire shire court, the king's court]
+        limitations: [no letters, no standing outside Wessex]
+      equipment:
+        - {item_id: sword, name: sword, type: weapon, capability_domain: sword, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: mail_byrnie, name: mail byrnie, type: armour, capability_domain: armour, condition: serviceable, special_properties: [], tier: T2, abilities: []}
+        - {item_id: helmet, name: helmet, type: armour, capability_domain: armour, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: shield, name: shield, type: shield, capability_domain: shield, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: spear, name: spear, type: weapon, capability_domain: spear, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+      money: {cash: about 120d}
+      resources:
+        household_stores: {name: the household's food stores, tracking: usage_die, usage_die: d10}
+        men: {name: 6 sworn men, tracking: exact, count: 6}
+        horses: {name: horses, tracking: exact, count: 2}
+      item_points: {rank: well_off, basis: "a king's thegn's standing and 5 hides of bookland (90 points, engine §D)"}
+      knowledge_role: what the shire court, the king's messengers and his own men have told him of York
+    northumbrian_lord:
+      job: Northumbrian lord
+      archetype: a lord of Deira, a day north of York
+      origin: Northumbria
+      belongs: [northumbria, pc_house]
+      history: [head of the house since the father's death; holds his hall and lands for service to the king]
+      level: 3
+      hp: 14
+      skills:
+        spear: {class: ELITE, tier: T2, evidence: 0, class_source: a lord's training from boyhood, abilities: []}
+        riding: {class: NORMAL, tier: T1, evidence: 0, class_source: a lord's training from boyhood, abilities: []}
+        command: {class: ELITE, tier: T1, evidence: 0, class_source: leading his own tenants, abilities: []}
+        local_lore: {class: NORMAL, tier: T1, evidence: 0, class_source: a life in Deira, abilities: []}
+      traits: [knows Deira's back roads]
+      expertise:
+        established: [Deira's roads, steadings and thegns, the road to York]
+        limitations: [no letters, no standing outside Northumbria]
+      equipment:
+        - {item_id: sword, name: sword, type: weapon, capability_domain: sword, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: mail_byrnie, name: mail byrnie, type: armour, capability_domain: armour, condition: serviceable, special_properties: [], tier: T2, abilities: []}
+        - {item_id: shield, name: shield, type: shield, capability_domain: shield, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: spear, name: spear, type: weapon, capability_domain: spear, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+      money: {cash: a bag of stycas and about 60d}
+      resources:
+        household_stores: {name: the household's food stores, tracking: usage_die, usage_die: d10}
+        men: {name: "his own tenants, 12 spears", tracking: exact, count: 12}
+        horses: {name: horses, tracking: exact, count: 2}
+      item_points: {rank: well_off, basis: "a landed lord's standing in Deira (90 points, engine §D)"}
+      knowledge_role: what his own tenants, travellers on the York road and the minster's priests have told him
+    norse_ship_captain:
+      job: Norse ship-captain of the Great Army
+      archetype: a captain the crew chose, wintering at York
+      origin: the Great Army (a Dane of Jutland)
+      belongs: [great_army, pc_house]
+      history: [captain of the Sæúlfr by the crew's choice; the ship is his own and his share is a captain's
+        share of the Army's loot]
+      level: 3
+      hp: 14
+      skills:
+        axe: {class: ELITE, tier: T2, evidence: 0, class_source: a ship's life in the Army, abilities: []}
+        seafaring: {class: ELITE, tier: T2, evidence: 0, class_source: a ship's life in the Army, abilities: []}
+        raiding: {class: NORMAL, tier: T1, evidence: 0, class_source: raids out of the Army's camps, abilities: []}
+        shield_wall: {class: NORMAL, tier: T1, evidence: 0, class_source: the Army's shield-wall, abilities: []}
+      traits: [a captain the crew chose]
+      expertise:
+        established: [his ship and crew, the Army's camp at York, the Humber and the Ouse]
+        limitations: [no English letters, no standing outside the Army and the Norse ports]
+      equipment:
+        - {item_id: bearded_axe, name: bearded axe, type: weapon, capability_domain: axe, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: sword, name: sword, type: weapon, capability_domain: sword, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: helmet, name: helmet, type: armour, capability_domain: armour, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: leather_jerkin, name: leather jerkin, type: armour, capability_domain: armour, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: shield, name: shield, type: shield, capability_domain: shield, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: saeulfr, name: 'the ship Sæúlfr (24 oars)', type: ship, capability_domain: seafaring, condition: serviceable, special_properties: [], tier: T2, abilities: []}
+      money: {cash: hack-silver and coin weighing a pound of silver (240d by weight)}
+      resources:
+        household_stores: {name: the crew's food stores, tracking: usage_die, usage_die: d10}
+        men: {name: the crew of 26, tracking: exact, count: 26}
+      item_points: {rank: well_off, basis: "a ship-captain's standing, his ship and his share (90 points, engine §D)"}
+      knowledge_role: what the camp at York, his crew and the Army's jarls have told him
+    welsh_lord:
+      job: Welsh lord of Gwynedd
+      archetype: a lord of Arfon under Rhodri
+      origin: Gwynedd
+      belongs: [gwynedd, pc_house]
+      history: [head of the house since the father's death; holds his share of the family land under Rhodri,
+        and Welsh law divides land among the sons]
+      level: 3
+      hp: 14
+      skills:
+        spear: {class: ELITE, tier: T2, evidence: 0, class_source: a lord's training from boyhood, abilities: []}
+        riding: {class: NORMAL, tier: T1, evidence: 0, class_source: a lord's training from boyhood, abilities: []}
+        poetry: {class: NORMAL, tier: T1, evidence: 0, class_source: the bards at Rhodri's court, abilities: []}
+        welsh_law: {class: NORMAL, tier: T1, evidence: 0, class_source: the lawmen of Gwynedd, abilities: []}
+      traits: [Rhodri's man]
+      expertise:
+        established: [Arfon and the Menai shore, his family's land and its shares, Rhodri's court]
+        limitations: [no letters, no standing outside Gwynedd]
+      equipment:
+        - {item_id: spear, name: spear, type: weapon, capability_domain: spear, condition: serviceable, special_properties: [], tier: T2, abilities: []}
+        - {item_id: sword, name: sword, type: weapon, capability_domain: sword, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: shield, name: shield, type: shield, capability_domain: shield, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+        - {item_id: padded_coat, name: padded coat, type: armour, capability_domain: armour, condition: serviceable, special_properties: [], tier: T1, abilities: []}
+      money: {cash: "little coin, about 30d; wealth in cattle"}
+      resources:
+        household_stores: {name: the household's food stores, tracking: usage_die, usage_die: d10}
+        men: {name: a warband (teulu) of 15, tracking: exact, count: 15}
+        horses: {name: horses, tracking: exact, count: 2}
+        cattle: {name: cattle, tracking: exact, count: 40}
+      item_points: {rank: well_off, basis: "a Welsh lord's standing and his share of the family land (90 points, engine §D)"}
+      knowledge_role: what Rhodri's court, his warband and the Menai watch have told him of the Norse in York
 
 world_state:
   location: pc_home

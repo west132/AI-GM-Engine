@@ -1,6 +1,6 @@
 # BACKGROUND — Monster Hunter: The Kagari Basin v7
 
-For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: set the `[UNASSIGNED]` entries before starting** (the PC's name, appearance, and chosen main weapon). The GM withholds `locked_case_truths`, actor plans not yet seen, undiscovered NPC knowledge, and hidden faction information during play.
+For `NEW ENGINE v7`. **Round-0 truth**; once play begins this file is history and the Ledger changes instead. **Player: pick a role and set the `[UNASSIGNED]` entries before starting** (role, name, gender, appearance, main weapon). At Round 0 the GM puts the role in place from §16 `role_variants`, exactly as written. The GM withholds `locked_case_truths`, actor plans not yet seen, undiscovered NPC knowledge, and hidden faction information during play.
 
 **Undefined parts:** anything this background leaves undefined is the AI GM's to develop in play, consistent with its setting anchors and the Monster Hunter world (Rise, World and Wilds as the anchor works for monsters, hunter craft and ecology) — never a gap to wait on, refuse over, or expect the engine to fill. Unsure what Monster Hunter lore says on a monster, a weapon, or a custom → search if a tool exists, never guess.
 
@@ -8,8 +8,16 @@ Design: ONE new land — the Kagari Basin, a wide river basin where bamboo hills
 
 ### Before starting
 
-- Player sets `[UNASSIGNED]` fields: the PC's name, appearance, and main weapon (any of the 14 weapon types; the main-weapon skill and the starting weapon take that type).
+- Player sets `[UNASSIGNED]` fields: the PC's **role** (below), name, gender, appearance, and main weapon (any of the 14 weapon types; the main-weapon skill and the starting weapon take that type).
+- The name decides the role: a PC named Sada is the Kagari-born hunter; any other name is the player's own character, and the Sada hunter is then an NPC.
 - Freeze as Round-0 truth: no clock moves, reveals or belief changes during setup.
+
+**Role** — sets origin, Palico and who the PC already knows. Skills, gear, pay and contract are the same.
+
+| Role | Who | Palico | Knows |
+|---|---|---|---|
+| Sada | born in Kagari: a smithy apprentice who became a Lodge hunter | Mochi | their sister Yuna, their uncle and teacher Old Tamon, the smith, the village |
+| Own character | a hunter trained elsewhere, newly come to Kagari | Kinako (the player may rename her) | nobody yet; Haru Sada, the Kagari-born hunter, is a colleague at the counter |
 
 ### For players (no spoilers)
 
@@ -19,7 +27,9 @@ Around the village the land opens out: the Greenwall Forest, older than any map;
 
 This season the basin is wrong in a way nobody can name. Monsters that belong to different country are being seen in the same valleys. Supply carts have been hit on the village road. The Lodge, the Survey and the village council each have a theory, and every theory is certain.
 
-You are a trained hunter, newly come to Kagari under a Lodge contract, with a Palico partner, a serviceable weapon, and wages due at the month's end. The counter has work. The basin has whatever it has.
+You are a trained hunter under a Lodge contract, with a Palico partner, a serviceable weapon, and wages due at the month's end. The counter has work. The basin has whatever it has.
+
+**If you are a Sada,** this is home: you grew up here, your sister works the dango kitchen, and a third of your wage is promised to the family roof. **If you are anyone else,** you came up the supply road a few days ago and know the basin only from what carters told you.
 
 ### How this background runs (GM)
 
@@ -57,6 +67,8 @@ background_id: monster_hunter_convergence_v7
 provenance: generated
 requested:
   - "A new Monster Hunter background mixing the Rise, World and Wilds settings together."
+  - "If the player takes the name Sada, the PC was born here; if not, they were not."
+  - "If the player chooses their own character, the Sada role becomes an NPC."
 design_logic:
   mystery: {rolled_n: 8, picked: [M1, M2, M3, M5, M6, M7, M8, M9], weighted: [M7]}
   spine_topic: "three independent monster-migration cycles colliding at once and being misread as one event"
@@ -194,7 +206,7 @@ narrative_theme:
 ## B. The situation
 
 ```yaml
-premise: "A trained hunter newly come to Kagari village, in a wide basin where bamboo hills, ancient forest, storm plains, tar basins, cold lake-isles and a firepeak meet, takes ordinary work off the Hunters' Lodge counter while three separate ecological cycles collide in the surrounding country and are misread as one event."
+premise: "A trained hunter under contract to the Lodge of Kagari village, in a wide basin where bamboo hills, ancient forest, storm plains, tar basins, cold lake-isles and a firepeak meet, takes ordinary work off the Hunters' Lodge counter while three separate ecological cycles collide in the surrounding country and are misread as one event."
 season_ref: "the campaign runs about 2–3 years in five stages — see season_timeline in §11; work, reasons and people pull in stage order, and far-country work is mostly blocked or unposted before its stage"
 question: "What does the hunter make of the basin's wrong season — and what do they become to the village, the Lodge, the Survey and the Reedfolk who share it — while the wilds go on being the wilds whether anyone understands them or not?"
 storylines:
@@ -216,7 +228,7 @@ storylines:
     refs: [quests.side_poacher_evidence, active_world_pressures.ashen_net_poaching, npcs.tomas_rhee, factions.ashen_net, locked_case_truths.convergence]
   village_life:
     kind: ordinary_life
-    line: "Kagari runs on meals, letters, repairs, deliveries and small debts; the hunter's life there — partner, mentor, family down the lane, the people at the counter — is a life, not a staging area."
+    line: "Kagari runs on meals, letters, repairs, deliveries and small debts; the hunter's life there — partner, meals, neighbours, the people at the counter, and for a Sada their own family — is a life, not a staging area."
     refs: [quests.side_village_delivery, quests.side_track_and_report, npcs.mochi, npcs.old_tamon, npcs.yuna, npcs.mame, rights_obligations.lodge_contract]
 ```
 
@@ -332,7 +344,7 @@ quests:
     hook: "No posting, no counter talk, nothing at Round 0. Late in the campaign, if the crossing-watch is pitched at all, the Warden speaks to hunters by name."
     quest_level: 14
     status: blocked
-    trigger: "the convergence clock reaches its late stage (9 or more segments filled, expected late in Year 3): the masters pitch the crossing-watch at Dragonfall Coast and the Warden names who goes — the far elder ground opens only here, in the campaign's last stage (see season_timeline, §11)"
+    trigger: "the convergence clock reaches its late stage (10 or more segments filled, expected late in Year 3): the masters pitch the crossing-watch at Dragonfall Coast and the Warden names who goes — the far elder ground opens only here, in the campaign's last stage (see season_timeline, §11)"
 ```
 
 ```yaml
@@ -340,7 +352,7 @@ rights_obligations:
   lodge_contract:
     type: contract
     parties: [pc, hunters_lodge]
-    state: {terms: "the PC is a contract hunter of the Kagari Lodge for a season: lodging, canteen food and Palico keep included; contract wage 9,000 z a month, paid at each month's end; the PC owes the counter first call on their working days (posted quests before private work), honest reports, and lawful hunting only; either side may end the contract at a month's end with the wage settled", status: active, due: "each month's end, wage day"}
+    state: {terms: "the PC is a contract hunter of the Kagari Lodge for a season: lodging, canteen food and Palico keep included; contract wage 9,000 z a month, paid at each month's end; the PC owes the counter first call on their working days (posted quests before private work), honest reports, and lawful hunting only; either side may end the contract at a month's end with the wage settled", status: active, due: "Day 30, then each month's end, wage day"}
   hunters_licence:
     type: licence
     parties: [pc, hunters_lodge]
@@ -356,7 +368,7 @@ rights_obligations:
   family_remittance:
     type: duty
     parties: [pc, yuna]
-    state: {terms: "by the PC's own standing promise, a third of each month's contract wage goes home for the family house roof in Kagari, carried by hand or by the mill cart; the promise is theirs, nobody at the Lodge enforces it", status: open, due: "each wage day"}
+    state: {terms: "by the PC's own standing promise, a third of each month's contract wage goes home for the family house roof in Kagari, carried by hand or by the mill cart; the promise is theirs, nobody at the Lodge enforces it", status: open, due: "Day 30, then each wage day"}
 active_commitments: [lodge_contract, hunters_licence, sorane_loan, wage_due, family_remittance]
 ```
 
@@ -371,7 +383,7 @@ npcs:
     gender: man
     character: "cheerful, brave past his size, food-driven, keeps a private ranking of every kitchen he has eaten in; speaks in the Felyne way and means every word of it"
     in_disorder: neither
-    state: {position: kagari_village, plan: "hunt at the PC's side; learn the basin's gathering routes; save toward a new ladle for the canteen debt he imagines he owes", due: "ongoing"}
+    state: {position: kagari_village, plan: "hunt at the PC's side; learn the basin's gathering routes; save toward a new ladle for the canteen debt he imagines he owes", due: "routine: daily, at the PC's side"}
     drives: {wants: "to be a partner a hunter brags about, and to eat at every famous kitchen in the basin", fears: "being left in the village on a hunt day", loyalties: [the PC]}
     relationships:
       pc:
@@ -393,11 +405,11 @@ npcs:
     drives: {wants: "the basin's young hunters to learn its country before the country teaches them", fears: "another Beast-Tide read as badly as the first one he lived through", loyalties: [Kagari, his students]}
     relationships:
       pc:
-        tie: "the PC's mentor: he taught the PC's main weapon and signed their first licence"
+        tie: "the PC's uncle and mentor: he taught the PC's main weapon and signed their first licence"
         attitude: "proud, sparing with praise"
         credit: ["the PC writes honest hunt reports, which Tamon rates above style"]
         grievance: []
-        bond: {history: "took the PC from a smithy's apprentice who kept sneaking to the Lodge yard to a licensed hunter; was there the day the PC's first solo hunt nearly went wrong and said nothing about it afterward, which the PC understood", means: "proof that Kagari teaching travels well", habits: "inspects the PC's weapon edge with two fingers and a grunt; leaves dried plums, never advice, on the PC's kit", wants: "that the PC asks him about the old Tide signs before deciding what the new ones mean", unsaid: "his knees are worse than he admits and this is likely his last season walking to the shrine; he has not decided whether to tell the PC"}
+        bond: {history: "took the PC from a smithy's apprentice who kept sneaking to the Lodge yard to a licensed hunter; was there the day the PC's first solo hunt nearly went wrong and said nothing about it afterward, which the PC understood", means: "proof that Kagari's own teaching still makes hunters", habits: "inspects the PC's weapon edge with two fingers and a grunt; leaves dried plums, never advice, on the PC's kit", wants: "that the PC asks him about the old Tide signs before deciding what the new ones mean", unsaid: "his knees are worse than he admits and this is likely his last season walking to the shrine; he has not decided whether to tell the PC"}
       yuna: {tie: "his niece; the PC's younger sister", attitude: "fond", credit: [], grievance: []}
     knowledge: {facts: {tide_signs: "the old signs of a Beast-Tide season from two Tides he lived through; he believes the current signs are real but smaller than feared — a belief, not a certainty", council_assessment: "he is assessing the Lodge's young hunters for the council and has told nobody in the village"}, channels: [village talk, hunter talk, his own field walks]}
     capability: {level: 11, skills: {weapon_mastery: T3, monster_lore: T3, tracking: T3}}
@@ -414,7 +426,7 @@ npcs:
       pc:
         tie: "younger sister"
         attitude: "close, teasing, worried underneath"
-        credit: ["the PC's remittance has never once been late"]
+        credit: ["the PC's share of their hunt pay for the house has never once been late"]
         grievance: ["the PC took the basin contract's long hours without asking the family first"]
         bond: {history: "grew up in the same Kagari house; she packed the PC's first hunt bag and put dango in it instead of rations, and the joke has never been allowed to die", means: "the family's hunter — pride and worry in one person", habits: "sends word through whoever is walking past the Lodge; saves the PC the end skewer at festival time", wants: "the PC home for the festival with stories, not scars", unsaid: "the roof money is also quietly covering their mother's medicine; she has decided the PC does not need to know yet"}
       old_tamon: {tie: "her uncle", attitude: "respectful, fond", credit: [], grievance: []}
@@ -427,7 +439,7 @@ npcs:
     gender: woman
     character: "bright, organised, immovable on contract terms; remembers every hunter's record and every cook's name; laughs at the counter and not behind it"
     in_disorder: suffers
-    state: {position: kagari_village, plan: "keep the counter working: every posting from village, Lodge and Survey on one board, in one hand, fairly", due: "ongoing", routines: {work_source: {pace: "new postings most mornings by the second bell, following the campaign's stages across its years (see season_timeline, §11): the board always carries small caution work — track-and-report (find the sign, read it, do NOT engage), pest control, gathering escorts, deliveries, lost gear — and each country's big work is posted only in its stage, never all at once; urgent postings (attacks in progress, a due-back day passed quiet) the moment a rider or scoutfly reaches her", kinds: [track-and-report caution jobs, pest control, gathering and delivery escorts, large-monster hunts (in their stages), survey escorts, rescues, investigations, Beast-Tide wall calls]}}}
+    state: {position: kagari_village, plan: "keep the counter working: every posting from village, Lodge and Survey on one board, in one hand, fairly", due: "routine: the board, every morning", routines: {work_source: {pace: "new postings most mornings by the second bell, following the campaign's stages across its years (see season_timeline, §11): the board always carries small caution work — track-and-report (find the sign, read it, do NOT engage), pest control, gathering escorts, deliveries, lost gear — and each country's big work is posted only in its stage, never all at once; urgent postings (attacks in progress, a due-back day passed quiet) the moment a rider or scoutfly reaches her", kinds: [track-and-report caution jobs, pest control, gathering and delivery escorts, large-monster hunts (in their stages), survey escorts, rescues, investigations, Beast-Tide wall calls]}}}
     drives: {wants: "the counter to be the one place in the basin nobody can call bought", fears: "a patron quietly opening a private board and the Lodge's fairness dying politely", loyalties: [the counter, the hunters who use it]}
     relationships:
       pc: {tie: "their quest-counter handler", attitude: "welcoming, professional", credit: [], grievance: []}
@@ -445,7 +457,7 @@ npcs:
     state: {position: kagari_village, plan: "keep the basin's gear repaired with one forge; train his apprentice to run the bellows alone; quietly build a stock of fire-resistant fittings, because he does not like the Smoke Basin reports", due: "Day 25, apprentice's first solo bellows week; his fire-fittings stock is built up over the following weeks and held at the forge, and the Lodge's first Smoke Basins caution survey (observe and report, no hunt — quests.side_smoke_survey) is posted off the back of it when the wide-basin stage opens in Year 2"}
     drives: {wants: "gear that comes back with its hunter; a forge the whole basin trusts", fears: "a hunter dying of a repair he rushed", loyalties: [the forge, working hunters]}
     relationships:
-      pc: {tie: "their village smith", attitude: "gruffly welcoming", credit: [], grievance: []}
+      pc: {tie: "his former apprentice, before the Lodge yard took them", attitude: "gruffly fond", credit: [], grievance: []}
       maren_ilves: {tie: "his Lodge Warden", attitude: "respectful", credit: ["she defends his parts budget to the council"], grievance: ["she requisitioned his apprentice for wall work twice"]}
     knowledge: {facts: {parts_trade: "he can tell a lawfully carved part from a poached one by the cuts, most of the time; three times this season strangers tried to sell him parts with the wrong cuts, and he refused and noted their faces", basin_signs: "hunters coming back from the Smoke Basins are scorching gear in a pattern he associates with an agitated fire species, not carelessness"}, channels: [the forge, hunters, parts traders]}
     capability: {skills: {smithing: T3, monster_parts_lore: T3}}
@@ -456,7 +468,7 @@ npcs:
     gender: woman
     character: "level, tired, fair in the open and stubborn in letters; answers to the council on village matters and the Guild on hunting matters and is squeezed by both"
     in_disorder: suffers
-    state: {position: kagari_village, plan: "hold the Lodge and the village together through the season: answer the council, the Survey and the Guild's distant letters without giving any of them the basin; get the poaching reports turned into something she can act on", due: "the annual council review at the end of Year 1"}
+    state: {position: kagari_village, plan: "hold the Lodge and the village together through the season: answer the council, the Survey and the Guild's distant letters without giving any of them the basin; get the poaching reports turned into something she can act on", due: "Day 360, the annual council review (end of Year 1)"}
     drives: {wants: "the Lodge to still be trusted next year — by the village, the hunters and the Reedfolk alike", fears: "the basin's trust dying of the standing quarrel before any monster gets the chance", loyalties: [the Lodge, the village, the working hunters]}
     relationships:
       pc: {tie: "their Lodge Warden", attitude: "measuring, fair", credit: [], grievance: []}
@@ -472,7 +484,7 @@ npcs:
     gender: woman
     character: "commanding in her kitchen, generous outside it; believes a hunt is won at breakfast; keeps the village's real news, which is who is eating and who is not"
     in_disorder: neither
-    state: {position: kagari_village, plan: "feed the Lodge and half the village from one kitchen; win the informal contest with the dango kitchen that nobody else knows is happening", due: "ongoing", routines: {work_source: {pace: "she hears of small work — deliveries, lost gear, a cook or carrier needed — most days in every stage of the season, and passes it to whoever is eating; the kitchen's own work grows as the stages turn (survey parties to feed, wall crews at the late Tide); kinds: [village errands, deliveries, small lost-and-found]"}}}
+    state: {position: kagari_village, plan: "feed the Lodge and half the village from one kitchen; win the informal contest with the dango kitchen that nobody else knows is happening", due: "routine: the kitchen, every day", routines: {work_source: {pace: "she hears of small work — deliveries, lost gear, a cook or carrier needed — most days in every stage of the season, and passes it to whoever is eating; the kitchen's own work grows as the stages turn (survey parties to feed, wall crews at the late Tide); kinds: [village errands, deliveries, small lost-and-found]"}}}
     drives: {wants: "no hunter of hers hunting hungry; her kitchen's name spoken well at the festival", fears: "supply carts stopping — a village eats its morale first", loyalties: [her kitchen, the village]}
     relationships:
       mochi: {tie: "his kitchen hero and occasional taskmaster", attitude: "fond, exacting", credit: ["he peels without being asked"], grievance: ["he seasons before tasting"]}
@@ -486,7 +498,7 @@ npcs:
     gender: woman
     character: "precise, curious, stubborn about evidence; writes too much and knows it; happier in the field than at any table"
     in_disorder: neither
-    state: {position: kagari_village, plan: "complete the season's movement survey: track which species are where, against the Survey's twenty years of basin records; present findings at the annual council review at the end of Year 1", due: "the annual council review at the end of Year 1", if_blocked: "if the council will not fund the survey's second half, she finishes it on her own time and the records go back to the Survey incomplete"}
+    state: {position: kagari_village, plan: "complete the season's movement survey: track which species are where, against the Survey's twenty years of basin records; present findings at the annual council review at the end of Year 1", due: "Day 360, the annual council review (end of Year 1)", if_blocked: "if the council will not fund the survey's second half, she finishes it on her own time and the records go back to the Survey incomplete"}
     drives: {wants: "a true map of what the basin's monsters are doing — the whole pattern, not a patron's piece of it", fears: "her survey being used as ammunition in the standing quarrel and the work itself forgotten", loyalties: [the work, the Survey's records]}
     relationships:
       maren_ilves: {tie: "her host Warden", attitude: "grateful, occasionally exasperated", credit: ["Maren reads her reports to the end, which nobody else does"], grievance: []}
@@ -531,7 +543,7 @@ npcs:
     gender: woman
     character: "easy, weather-wise, funny about everything except storms; treats Sorane as colleagues; keeps the Lodge's promises to the Flats peoples personally"
     in_disorder: neither
-    state: {position: kagari_village, plan: "keep the Lodge's Sorane string sound and its riders honest; prepare the Flats crossing schedule before the storm season peaks", due: "Year 2, the Flats crossing schedule goes to the Reedfolk camps"}
+    state: {position: kagari_village, plan: "keep the Lodge's Sorane string sound and its riders honest; prepare the Flats crossing schedule before the storm season peaks", due: "Day 370, the Flats crossing schedule goes to the Reedfolk camps (Year 2)"}
     drives: {wants: "the village and the Lodge to be good guests in the Flats — invited back, not merely tolerated", fears: "a village hunter getting a Sorane or a herder killed by weather arrogance", loyalties: [the Reedfolk, the Sorane]}
     relationships:
       pc: {tie: "the keeper who issued their Sorane tack", attitude: "friendly, assessing", credit: [], grievance: []}
@@ -545,7 +557,7 @@ npcs:
     gender: woman
     character: "still, precise, courteous in a way that ends conversations she does not want; knows more about the Flats' deep places and old weather than anyone living and shares it on her people's terms only"
     in_disorder: neither
-    state: {position: storm_flats, plan: "watch what the dragonvein does this season from the Reedfolk camps; come to Kagari only when she chooses; keep the village and the Survey out of the places that must stay shut; decide, with the other Reedfolk elders, what the settled people may be told and when", due: "the Reedfolk elders' next council, as the hard-country stage opens in Year 3"}
+    state: {position: storm_flats, plan: "watch what the dragonvein does this season from the Reedfolk camps; come to Kagari only when she chooses; keep the village and the Survey out of the places that must stay shut; decide, with the other Reedfolk elders, what the settled people may be told and when", due: "Day 730, the Reedfolk elders' next council (the hard-country stage opens, Year 3)"}
     drives: {wants: "the shut places kept shut and the land's balances left to mend; the settled people gone from the deep Flats eventually, unharmed and wiser if possible", fears: "energy-hungry things — monsters or people — learning the vein's pattern from the Survey's charts", loyalties: [the Reedfolk, the shut places]}
     relationships:
       rin_sorrel: {tie: "her grand-niece, the Lodge's Sorane-keeper", attitude: "measured approval", credit: ["Rin asks permission and keeps promises"], grievance: []}
@@ -560,7 +572,7 @@ npcs:
     gender: man
     character: "smooth, funny, generous with drinks and credit; genuinely likes hunters and genuinely sells what poachers kill; keeps his books in his head and his conscience compartmentalised"
     in_disorder: thrives
-    state: {position: "the roads and markets beyond the basin", plan: "broker the season's displaced-species parts while the basin watches the monsters: buy from three poacher crews, sell through two legitimate traders in the river port, keep his name off every crate", due: "the big load moves in Year 2, when the road and river traffic is busiest", if_blocked: "if a crew is taken or a load seized, he cuts that crew loose, pays the survivors' silence from his reserve, and moves the rest by river instead of road"}
+    state: {position: "the roads and markets beyond the basin", plan: "broker the season's displaced-species parts while the basin watches the monsters: buy from three poacher crews, sell through two legitimate traders in the river port, keep his name off every crate", due: "Day 450, the big load moves, when the road and river traffic is busiest (Year 2)", if_blocked: "if a crew is taken or a load seized, he cuts that crew loose, pays the survivors' silence from his reserve, and moves the rest by river instead of road"}
     drives: {wants: "one good season to clear his debts to the river-port merchants and buy the shop he has wanted since he was a carter", fears: "the Net's organiser — whom he has never met and knows only as instructions and prices — deciding he is a loose end", loyalties: [himself, his crews' pay]}
     relationships:
       maren_ilves: {tie: "the Kagari Warden, met at market", attitude: "respectful, careful", credit: [], grievance: []}
@@ -574,7 +586,7 @@ npcs:
     gender: man
     character: "big, warm, brave, generous with help and drink; a superb tracker and a stubborn theorist; once he has a story about a thing he fits the country to it"
     in_disorder: neither
-    state: {position: kagari_village, plan: "prove his theory: that one unknown beast — he calls it the Pale Wyrm — is driving every displaced monster ahead of it; he is building a case of tracks and sightings and means to ask the Lodge for a special hunt when his case is thick enough", due: "in Year 2, he means to lay his case before Warden Ilves and the counter", if_blocked: "if the counter refuses his special hunt, he goes looking alone on his own days, on the Hailmere side where his biggest tracks were"}
+    state: {position: kagari_village, plan: "prove his theory: that one unknown beast — he calls it the Pale Wyrm — is driving every displaced monster ahead of it; he is building a case of tracks and sightings and means to ask the Lodge for a special hunt when his case is thick enough", due: "Day 420, he lays his case before Warden Ilves and the counter (Year 2)", if_blocked: "if the counter refuses his special hunt, he goes looking alone on his own days, on the Hailmere side where his biggest tracks were"}
     drives: {wants: "to be the hunter who named the basin's wrong season — a discovery with his name on it", fears: "being ordinary: a career of other people's monsters", loyalties: [his name, his hunting partners of the day]}
     relationships:
       pc: {tie: "a fellow contract hunter, one season senior", attitude: "friendly, patronising in the warm way of seniors", credit: [], grievance: []}
@@ -588,7 +600,7 @@ factions:
     name: The Hunters' Lodge of Kagari
     role: "the basin's hunters' association under Guild charter: licenses, the quest counter, rewards, the Sorane string, poaching enforcement"
     in_disorder: suffers
-    state: {position: kagari_village, plan: "run the season's hunting fairly under three patrons' eyes; keep the counter, the string and the wall crews funded", due: "the annual council review at the end of Year 1"}
+    state: {position: kagari_village, plan: "run the season's hunting fairly under three patrons' eyes; keep the counter, the string and the wall crews funded", due: "Day 360, the annual council review (end of Year 1)"}
     drives: {wants: "to be trusted by village, hunters and Reedfolk alike", fears: "becoming one patron's instrument", values: [fair dealing, the licence's worth]}
     relationships:
       village_council: {tie: "the Lodge holds its charter in the village's country and answers to the council on village matters", attitude: "respectful, strained", credit: [], grievance: ["the council thinks the Lodge answers the Survey's letters faster than the village's"]}
@@ -600,7 +612,7 @@ factions:
     name: The Village Council of Kagari
     role: "the village's government: elder, smithy, mill, ferry and farm households; the palisades, the road, the shrine"
     in_disorder: suffers
-    state: {position: kagari_village, plan: "keep the village fed, the palisades sound and the road open through a wrong season; hold the Lodge and the Survey to their agreements", due: "the annual review at the end of Year 1, which it has called"}
+    state: {position: kagari_village, plan: "keep the village fed, the palisades sound and the road open through a wrong season; hold the Lodge and the Survey to their agreements", due: "Day 360, the annual review it has called (end of Year 1)"}
     drives: {wants: "the village safe and self-governing; the basin's troubles answered without the village becoming anyone's camp", fears: "a Tide season met with the patrons still arguing", values: [the village first, promises kept]}
     relationships:
       hunters_lodge: {tie: "its chartered hunters", attitude: "proud, proprietorial", credit: ["the Lodge's hunters held the east palisade in the last Tide"], grievance: ["the Lodge spends village road-tolls on Survey escorts"]}
@@ -612,7 +624,7 @@ factions:
     name: The Basin Survey
     role: "a small chartered expedition of scholars and hunter-surveyors charting the basin's ecology: species, dragonvein, weather"
     in_disorder: neither
-    state: {position: kagari_village, plan: "finish the season's movement survey and the basin charts; secure funding for a second year", due: "the annual council review at the end of Year 1, findings due"}
+    state: {position: kagari_village, plan: "finish the season's movement survey and the basin charts; secure funding for a second year", due: "Day 360, findings due at the annual council review (end of Year 1)"}
     drives: {wants: "the basin understood and recorded — a true map of its monsters, veins and weather", fears: "being sent home with the work half-done and the basin unread", values: [evidence, the long record]}
     relationships:
       hunters_lodge: {tie: "its host and escort", attitude: "grateful, occasionally oblivious", credit: [], grievance: ["escorts are rationed as if knowledge were a luxury"]}
@@ -624,7 +636,7 @@ factions:
     name: The Reedfolk of the Storm Flats
     role: "the basin's nomad people: Sorane-herders, weather-readers, keepers of the Flats' shut places"
     in_disorder: neither
-    state: {position: storm_flats, plan: "move the herds on a bad-year schedule; keep the settled people out of the shut places; decide what the village may be told about the vein", due: "the elders' council as the hard-country stage opens in Year 3"}
+    state: {position: storm_flats, plan: "move the herds on a bad-year schedule; keep the settled people out of the shut places; decide what the village may be told about the vein", due: "Day 730, the elders' council (the hard-country stage opens, Year 3)"}
     drives: {wants: "the Flats left in balance; their herds, routes and shut places respected", fears: "the vein's pattern charted by people who will sell it", values: [the land's terms, promises kept]}
     relationships:
       hunters_lodge: {tie: "the village's hunters, who ride Reedfolk-bred Sorane", attitude: "measured; Rin Sorrel is their chosen face to the Lodge", credit: ["the Lodge pays its herder debts in full and on time"], grievance: []}
@@ -636,7 +648,7 @@ factions:
     name: The Ashen Net
     role: "a loose poaching ring: independent crews, brokers like Tomas Rhee, port buyers, and an organiser none of the basin's members has met"
     in_disorder: thrives
-    state: {position: "the roads, landings and market towns beyond the basin", plan: "work the wrong season hard: displaced rare species are out of their country, the wardens are watching monsters, and prices at the port are up; move the big load in Year 2, when the traffic covers it", due: "Year 2, the big load"}
+    state: {position: "the roads, landings and market towns beyond the basin", plan: "work the wrong season hard: displaced rare species are out of their country, the wardens are watching monsters, and prices at the port are up; move the big load in Year 2, when the traffic covers it", due: "Day 450, the big load (Year 2)"}
     drives: {wants: "profit from the chaos before it settles", fears: "a broker or crew lead taken alive and talking", values: [money, loose ends cut]}
     relationships:
       hunters_lodge: {tie: "the law it avoids", attitude: "contemptuous, careful", credit: [], grievance: []}
@@ -654,7 +666,7 @@ active_world_pressures:
     state: {filled_note: "the master tally of the season; each cycle also runs on its own pressure below"}
     actors: [selin_marrow, bruno_keller, elder_tsuru, mother_sef, maren_ilves]
     trajectory: "displaced species keep arriving from three directions on three schedules; incidents rise through the season until the cycles peak and move on; the basin's argument about a single cause grows louder than the evidence for any of it"
-    clock: {segments: 12, filled: 0, pace: "about one segment every 2 months while all three cycles run", due: "the first segment about 2 months in", on_fill: "when the clock fills, about Year 2–3, the season of collision ends: the crossings move on, the Tide turns back, the vein settles — the basin returns to its ordinary dangers with whatever the season cost and whoever it made", stages: {early: 4, late: 9}, signs: {early: "species out of their country on every road; the counter's board filling with work that does not match the season", late: "apex predators in settled country, elders' weather over the basin, the village sleeping in shifts"}}
+    clock: {segments: 12, filled: 0, pace: "every 90 days while all three cycles run", due: "Day 90", on_fill: "when the clock fills, at the end of Year 3, the season of collision ends: the crossings move on, the Tide turns back, the vein settles — the basin returns to its ordinary dangers with whatever the season cost and whoever it made", stages: {early: 4, late: 10}, signs: {early: "species out of their country on every road; the counter's board filling with work that does not match the season", late: "apex predators in settled country, elders' weather over the basin, the village sleeping in shifts"}}
     discovered_information: {}
   beast_tide_cycle:
     name: "The Beast-Tide — the serpent elders' breeding migration"
@@ -666,9 +678,9 @@ active_world_pressures:
       drowned_shrine:
         layer: surface
         direction: destabilising
-        pace: "about one step per season while the migration approaches"
-        due: "the first step late in Year 1 or in Year 2"
-        on_step: {1: "driven monsters crowd the shrine hills; the shrine observers come down and do not go back up", 2: "the first wave tests the palisade line below the shrine; wall crews muster in earnest", 3: "a full Beast-Tide wave: the palisades hold or break, and the basin's season is decided in a night"}
+        pace: "every 35 days while the migration approaches"
+        due: "Day 480"
+        on_step: {-1: "driven monsters crowd the shrine hills; the shrine observers come down and do not go back up", -2: "the first wave tests the palisade line below the shrine; wall crews muster in earnest", -3: "a full Beast-Tide wave: the palisades hold or break, and the basin's season is decided in a night"}
     discovered_information: {}
   standing_dispute:
     name: "The standing quarrel — Lodge, Survey and council"
@@ -676,7 +688,7 @@ active_world_pressures:
     state: {}
     actors: [maren_ilves, elder_tsuru, selin_marrow, hanae_okura]
     trajectory: "letters sharpen; escort and closure requests multiply; at the annual council review at the end of Year 1 someone will try to settle the basin's standing on paper, whatever the monsters are doing"
-    clock: {segments: 6, filled: 0, pace: "about one segment every 2 months while the campaign's work stays heavy", due: "about 2 months in", on_fill: "at the annual council review at the end of Year 1 the quarrel breaks into the open at the review or a refusal: one patron acts alone — grounds closed without the Lodge, a Survey expedition unescorted, or the council recalling the Lodge's road tolls — and the basin's work gets harder for everyone", stages: {early: 2, late: 4}, signs: {early: "postings argued over at the counter; escorts refused on paper grounds", late: "patrons' men taking separate roads to the same trouble; hunters asked in kitchens whose side they are on"}}
+    clock: {segments: 6, filled: 0, pace: "every 60 days while the campaign's work stays heavy", due: "Day 60", on_fill: "at the annual council review at the end of Year 1 the quarrel breaks into the open at the review or a refusal: one patron acts alone — grounds closed without the Lodge, a Survey expedition unescorted, or the council recalling the Lodge's road tolls — and the basin's work gets harder for everyone", stages: {early: 2, late: 4}, signs: {early: "postings argued over at the counter; escorts refused on paper grounds", late: "patrons' men taking separate roads to the same trouble; hunters asked in kitchens whose side they are on"}}
     discovered_information: {}
   ashen_net_poaching:
     name: "The Ashen Net's season"
@@ -684,7 +696,7 @@ active_world_pressures:
     state: {}
     actors: [tomas_rhee, ashen_net, maren_ilves, kaito_ironhand]
     trajectory: "crews take what the chaos moves past them; loads gather at the landings across the season; the big load moves in Year 2 unless the trade is broken first"
-    clock: {segments: 8, filled: 0, pace: "about one segment every 1–2 months while displaced species are moving and the wardens are busy", due: "about a month in", on_fill: "in Year 2 the big load leaves the basin by river: the Net is paid, the port buyers are stocked, and the ring goes quiet and richer until the next bad season", stages: {early: 3, late: 6}, signs: {early: "carcasses missing parts on side roads; strangers at market asking smiths careless questions", late: "a whole species gone quiet in one valley; false-papered carts on the village road at cart-change hours"}}
+    clock: {segments: 8, filled: 0, pace: "every 60 days while displaced species are moving and the wardens are busy", due: "Day 30", on_fill: "in Year 2 the big load leaves the basin by river: the Net is paid, the port buyers are stocked, and the ring goes quiet and richer until the next bad season", stages: {early: 3, late: 6}, signs: {early: "carcasses missing parts on side roads; strangers at market asking smiths careless questions", late: "a whole species gone quiet in one valley; false-papered carts on the village road at cart-change hours"}}
     discovered_information: {}
   inclemency_cycle:
     name: "The dragonvein pulse — Storm Flats weather and displacement"
@@ -696,20 +708,21 @@ active_world_pressures:
       storm_flats:
         layer: surface
         direction: destabilising
-        pace: "about one step per season while the vein pulses"
-        due: "the first step in Year 1"
-        on_step: {1: "storms arrive a watch early and sandtides cut the marked crossings; herders move on the bad-year schedule", 2: "inclemency weather — lightning grounds and whiteout sand — closes the Flats to all but Reedfolk-guided parties", 3: "the pulse peaks: a great storm remakes the Flats' water and routes, and displaced species pour off the open ground in every direction"}
+        pace: "every 35 days while the vein pulses"
+        due: "Day 270"
+        on_step: {-1: "storms arrive a watch early and sandtides cut the marked crossings; herders move on the bad-year schedule", -2: "inclemency weather — lightning grounds and whiteout sand — closes the Flats to all but Reedfolk-guided parties", -3: "the pulse peaks: a great storm remakes the Flats' water and routes, and displaced species pour off the open ground in every direction"}
       smoke_basins:
         layer: surface
         direction: destabilising
-        pace: "about one step per season while the vein pulses"
-        due: "the first step in Year 2"
-        on_step: {1: "the tar seeps bubble harder and fire species grow bold around the basins", 2: "an agitated fire species claims the basin road through the seeps and holds it against ordinary traffic"}
+        pace: "every 35 days while the vein pulses"
+        due: "Day 361"
+        on_step: {-2: "the tar seeps bubble harder and fire species grow bold around the basins", -3: "an agitated fire species claims the basin road through the seeps and holds it against ordinary traffic"}
     discovered_information: {}
 ```
 
 ```yaml
 season_timeline:
+  calendar: "a year is 360 days, twelve 30-day months: Year 1 = Day 0–360 · Year 2 = Day 361–720 · Year 3 = Day 721–1080"
   span: "the campaign runs about 2–3 YEARS in five stages — Year 1 on the home ground and the river/lake country, Year 2 across the wide basin, Year 3 in the hard country, with the far elder ground opening only late in Year 3. There is no closed season (see law_and_social_structure): the Lodge's contracts renew season by season, the basin's ordinary dangers and ordinary work continue year-round, and a hunting life of years is the ordinary shape of the life. Later years are generated from the world's own state at each year's end, in the same stage order: small work and introductions first, big work earned"
   rule: "the stages are the WORLD's schedule — actor dues, work flow, and what the counter posts — never a sequence of scenes the PC must walk through. The PC may travel anywhere the roads allow, but work, reasons and people pull in stage order: far-country work is mostly blocked or unposted before its stage, each land is introduced by small work before its big work, and the counter always carries a few small caution jobs (track-and-report, pest control, deliveries, lost gear) in every stage. Nothing in a stage is an emergency unless its own record says so."
   stages:
@@ -736,7 +749,7 @@ season_timeline:
     stage_5_late_campaign:
       days: "late Year 3"
       country: "Dragonfall Coast; the whole basin under late signs"
-      opens: "the Dragonfall Coast elder investigation (quests.side_dragonfall_look) opens ONLY here, when the convergence clock reaches its late stage (9+ segments)"
+      opens: "the Dragonfall Coast elder investigation (quests.side_dragonfall_look) opens ONLY here, when the convergence clock reaches its late stage (10+ segments)"
       reasons: "the campaign itself: cycles peaking and passing, a village that has had years to become worth defending"
 ```
 
@@ -804,7 +817,7 @@ development_threads:
     status: open
   basin_go_between:
     direction: "earning the basin's trust as a go-between — village, Lodge, Survey and Reedfolk each deciding the PC is someone who carries words straight"
-    origin: "the standing quarrel (§11) and the PC's position: a new hunter with a village family, a Lodge contract, and no patron's history"
+    origin: "the standing quarrel (§11) and the PC's position: a hunter with a Lodge contract and no patron's history; a Sada has a village family behind them, a newcomer has nobody's"
     state: "not begun; every camp's first dealings with the PC feed it, in both directions"
     status: open
 ```
@@ -815,7 +828,7 @@ development_threads:
 locations:
   kagari_village:
     name: "Kagari village"
-    intro: {first_reason: "home: the hunter starts here, and the Lodge counter, the canteen and the smithy are the season's daily round", stage: "Year 1, opening stage — and every stage after; the hub all stages return to", return_reasons: ["the counter's board and its small caution jobs in every stage", "Mame's canteen, the dango kitchen, family down the lane", "the smithy, the Sorane stables, hunt reports owed after every posting"]}
+    intro: {first_reason: "home: the hunter starts here, and the Lodge counter, the canteen and the smithy are the season's daily round", stage: "Year 1, opening stage — and every stage after; the hub all stages return to", return_reasons: ["the counter's board and its small caution jobs in every stage", "Mame's canteen, the dango kitchen, the lane and its people (a Sada's own family)", "the smithy, the Sorane stables, hunt reports owed after every posting"]}
     conditions: {terrain: "a walled village of tiled roofs at a river bend: the Lodge and its counter, the smithy, the canteen, the dango kitchen, the shrine steps, the Sorane stables, palisades on the hill side", threats: "none in ordinary times; the palisade side is the basin's Beast-Tide wall"}
     challenge_band: {min: 1, max: 3, basis: "a settled, guarded village: trouble here is errands, theft, Melynx and feelings, not monsters — anything worse has to come through the palisades first"}
     surface: {baseline: 2, current: 2, tension: 0}
@@ -879,7 +892,7 @@ locations:
       ordinary: ["senior hunting parties with Reedfolk guides", "Survey high camps, rarely occupied", "offering parties to the mountain shrine, in fair weather only"]
   dragonfall_coast:
     name: "Dragonfall Coast — the far shore"
-    intro: {first_reason: "the masters' crossing-watch (quests.side_dragonfall_look) — and only that: there is no earlier reason, errand or posting that takes a hunter here", stage: "late Year 3 ONLY, when the convergence clock reaches its late stage (9+ segments)", return_reasons: ["the crossing's landfall, witnessed once and reported", "nothing else — the coast is a destination the campaign earns, not a ground the campaign uses"]}
+    intro: {first_reason: "the masters' crossing-watch (quests.side_dragonfall_look) — and only that: there is no earlier reason, errand or posting that takes a hunter here", stage: "late Year 3 ONLY, when the convergence clock reaches its late stage (10+ segments)", return_reasons: ["the crossing's landfall, witnessed once and reported", "nothing else — the coast is a destination the campaign earns, not a ground the campaign uses"]}
     conditions: {terrain: "the basin's far western shore, a week's hard travel: black beaches where the Long Crossing makes landfall, elder-dragon sign in the cliffs and the surf", threats: "elder dragons and what travels with them; no camp, no counter, no rescue"}
     challenge_band: {min: 13, max: 18, basis: "elder country: the crossing's own ground. A working hunter goes here to look, with masters, or not at all — the band is the land's, not a challenge issued to the PC"}
     surface: {baseline: -2, current: -2, tension: 0}
@@ -903,8 +916,10 @@ ending_conditions:
 
 ```yaml
 player:
+  # written as the Sada role; for the player's own character apply role_variants.own_character below
+  selected_role: "[UNASSIGNED: sada | own_character]"
   identity:
-    name: "[UNASSIGNED]"
+    name: "[UNASSIGNED; the Sada role keeps the family name Sada]"
     age: 24
     origin: "Kagari village, in the basin: a smithy apprentice who kept sneaking to the Lodge yard, licensed from Kagari and never posted anywhere else for long"
     history:
@@ -970,6 +985,115 @@ player:
     channels: [the Lodge counter, canteen and kitchen talk, letters and riders, Survey bulletins at the counter, Reedfolk riders when they come in]
 ```
 
+### Role variants
+
+The file is written as the `sada` role. For `own_character` each path under `replace` takes the place of the same path in this file, whole; `null` removes it. Done once at Round 0, before the first ROUND; the player still sets name, gender, appearance and main weapon.
+
+```yaml
+role_variants:
+  sada:
+    when: "the PC's family name is Sada"
+    replace: {}
+  own_character:
+    when: "any other name"
+    replace:
+      player.identity.origin: "a settled country beyond the river port (the player may name it); trained and licensed there, newly come to Kagari"
+      player.identity.history:
+        - "learned the trade in a Lodge yard far down the river, under a yard master who taught their main weapon and signed their first licence"
+        - "two years of working hunts in settled country with Kinako: pest packs, road escorts, standard large monsters; one solo hunt that nearly went wrong, and the honest report they wrote about it is in the letter Hanae holds on them"
+        - "this season: answered the Kagari Lodge's call for contract hunters, came up the supply road and signed on Day -3"
+      player.belongs: [hunters_lodge]
+      player.character: "steady, observant: reads weather and ground before trusting either; writes honest reports; more comfortable in the field than in patrons' arguments"
+      player.status: "contract hunter of the Kagari Lodge, newly arrived, in the campaign's opening year; no standing duty, takes work off the counter's board"
+      player.starting_activity: "the morning of Day 0 at the Lodge: breakfast at Mame's canteen, Kinako checking the packs, the counter's board going up — the Great Izuchi road posting at the top of it"
+      player.skills.chosen_weapon.class_source: "their home Lodge's yard master"
+      player.skills.tracking.class_source: "their home Lodge and two working seasons"
+      player.skills.fieldcraft.class_source: "Lodge-trained; two years on the road"
+      player.skills.carving_and_gathering.class_source: "two working seasons"
+      player.skills.monster_knowledge.class_source: "Lodge schooling and the common species of settled country"
+      player.skills.monster_knowledge.abilities: ["the common species, their habits and weaknesses; what is particular to the basin must be learned"]
+      player.traits: ["silkbug-trained: carries a silkbug pair and uses silkbind arts with the main weapon", "road-hardened: used to arriving a stranger and working anyway"]
+      player.expertise.established: [hunting common species, tracking and field investigation, carving and parts, field camps and Sorane handling]
+      player.expertise.limitations: ["no elder-class experience, no standing in patrons' politics, no knowledge yet of the basin's grounds, weather, people or customs, no law beyond a hunter's working grasp"]
+      player.knowledge.facts.basin_roads: "as Hanae set them out at signing: the village road east past the shrine hills (half a day to the Drowned Shrine), the Greenwall road west (a day to the forest edge), the Flats crossing south (two days, Sorane, weather permitting), the lake ferry north-west (half a day to the Hailmere landing)"
+      player.knowledge.facts.tide_stories: "carters' talk only: some years, a generation apart, the monsters come down out of the hills and the village holds its walls"
+      player.routines.mornings: "the counter's board checked before breakfast orders are final"
+      rights_obligations.family_remittance:
+        type: duty
+        parties: [haru_sada, yuna]
+        state: {terms: "by Haru's own standing promise, a third of each month's contract wage goes home for the Sada house roof, carried by hand; nobody at the Lodge enforces it", status: open, due: "Day 30, then each wage day"}
+      active_commitments: [lodge_contract, hunters_licence, sorane_loan, wage_due]
+      npcs.kinako:
+        name: Kinako
+        job: Palico partner — support Palico, trained in healing and gathering
+        belongs: []
+        gender: woman
+        character: "dry, careful, counts everything twice; blunt about bad camps and worse plans; proud of never having lost a pack"
+        in_disorder: neither
+        state: {position: kagari_village, plan: "hunt at the PC's side; walk the basin's near gathering routes until she trusts them; find out which kitchen gives fair portions", due: "routine: daily, at the PC's side"}
+        drives: {wants: "a posting that lasts long enough to unpack", fears: "a hunt gone wrong because she missed something small", loyalties: [the PC]}
+        relationships:
+          pc:
+            tie: "registered Palico partner, two years together, since the PC's first solo work"
+            attitude: "loyal, unimpressed on principle"
+            credit: ["the PC went back into a bad burrow for her pack when they could have written it off"]
+            grievance: ["the PC signed for the basin before asking her"]
+            bond: {history: "paired at their home Lodge when nobody else would take a Palico who argued; two years of shared carts and camps", means: "the one hunter who listens to her count", habits: "reads out the pack list every morning whether asked or not; sleeps nearest the tent door", wants: "to be asked before the next move, not told", unsaid: "she likes the look of this village and will not say so in case they leave it"}
+        knowledge: {facts: {}, channels: [palico_network, canteen_talk]}
+        capability: {skills: {palico_support: T2, gathering: T2, cooking: T1}}
+      npcs.haru_sada:
+        name: Haru Sada
+        job: contract hunter of the Kagari Lodge, hammer; holds the village-road duty this season
+        belongs: [hunters_lodge, village_council]
+        gender: man
+        character: "24, steady, observant, basin-bred; a smithy apprentice who kept sneaking to the Lodge yard; writes honest reports; more comfortable in the field than in patrons' arguments"
+        in_disorder: neither
+        state: {position: kagari_village, plan: "keep the carts moving: meet the supply cart on the village road and walk it in; the pack itself is posted at the counter, because one hunter cannot guard the carts and clear the hills at once", due: "Day 2, on the road with the supply cart", if_blocked: "if the pack is on the road before him, he holds the cart at the shrine turning and sends Mochi back to the counter for hunters"}
+        drives: {wants: "to be the hunter his own village calls first; the house roof fixed before the autumn rains", fears: "a cart lost on his road, and having to say so at home", loyalties: [his family, Kagari, the Lodge]}
+        relationships:
+          pc: {tie: "a contract hunter new to the same counter", attitude: neutral, credit: [], grievance: []}
+          mochi: {tie: "his Palico partner, two years together", attitude: "fond, trusting", credit: ["Mochi has never once forgotten the whetstones"], grievance: []}
+          yuna:
+            tie: "his younger sister"
+            attitude: "close, teased, a little guilty"
+            credit: ["she packed his first hunt bag and has kept the house since"]
+            grievance: []
+            bond: {history: "grew up in the same Kagari house", means: "home, and the person whose opinion of a hunt he waits for", habits: "eats the end skewer she saves him and never mentions that he noticed", wants: "to bring the roof money in himself, on time, every time", unsaid: "he signed the long contract without asking the family and knows it was badly done"}
+          old_tamon: {tie: "his uncle and teacher", attitude: "respectful, still trying to be praised", credit: ["taught him his weapon and signed his first licence"], grievance: []}
+          kaito_ironhand: {tie: "his old forge master", attitude: "easy, slightly sheepish", credit: [], grievance: []}
+        knowledge: {facts: {cart_road: "the village road and the shrine turning in every weather; where both carts were hit"}, channels: [the Lodge counter, village talk, Mochi]}
+        capability: {level: 5, skills: {hammer: T2, tracking: T2, fieldcraft: T2, carving_and_gathering: T2}}
+      npcs.mochi.state.plan: "hunt at Haru's side; learn the basin's gathering routes; save toward a new ladle for the canteen debt he imagines he owes"
+      npcs.mochi.state.due: "routine: daily, at Haru's side"
+      npcs.mochi.drives.loyalties: [Haru Sada]
+      npcs.mochi.relationships.pc: null
+      npcs.mochi.relationships.haru_sada:
+        tie: "registered Palico partner, two years together, since Haru's first solo work"
+        attitude: "devoted, cheeky"
+        credit: ["Haru carried him out of a flooded burrow on their first posting and never mentioned the mud since"]
+        grievance: ["Haru once traded away the good dried fish without asking"]
+        bond: {history: "paired when Haru was a new hunter and Mochi a kitchen kitten who kept sneaking into the Lodge yard; two years of shared carts, camps and one flooded burrow", means: "his hunter — the centre of his working life and most of his pride", habits: "cooks breakfast when the canteen allows it; calls Haru 'boss' in company and by name when worried; keeps Haru's whetstones in his own pack", wants: "that Haru trusts him with the dangerous jobs too, not only the gathering", unsaid: "he is afraid the basin's senior hunters will make him look like a village Palico, and he means to out-work the fear"}
+      npcs.old_tamon.relationships.pc: null
+      npcs.old_tamon.relationships.haru_sada:
+        tie: "his nephew and student: he taught Haru's weapon and signed his first licence"
+        attitude: "proud, sparing with praise"
+        credit: ["Haru writes honest hunt reports, which Tamon rates above style"]
+        grievance: []
+        bond: {history: "took Haru from a smithy's apprentice who kept sneaking to the Lodge yard to a licensed hunter; was there the day his first solo hunt nearly went wrong and said nothing about it afterward, which Haru understood", means: "proof that Kagari's own teaching still makes hunters", habits: "inspects Haru's weapon edge with two fingers and a grunt; leaves dried plums, never advice, on his kit", wants: "that Haru asks him about the old Tide signs before deciding what the new ones mean", unsaid: "his knees are worse than he admits and this is likely his last season walking to the shrine; he has not decided whether to tell Haru"}
+      npcs.old_tamon.relationships.yuna: {tie: "his niece; Haru's younger sister", attitude: "fond", credit: [], grievance: []}
+      npcs.yuna.job: "dango kitchen hand in Kagari; Haru Sada's younger sister"
+      npcs.yuna.character: "quick, funny, practical; saving for the house roof and pretending not to count Haru's share"
+      npcs.yuna.relationships.pc: null
+      npcs.yuna.relationships.haru_sada:
+        tie: "her older brother"
+        attitude: "close, teasing, worried underneath"
+        credit: ["Haru's share of his hunt pay for the house has never once been late"]
+        grievance: ["Haru took the basin contract's long hours without asking the family first"]
+        bond: {history: "grew up in the same Kagari house; she packed Haru's first hunt bag and put dango in it instead of rations, and the joke has never been allowed to die", means: "the family's hunter — pride and worry in one person", habits: "sends word through whoever is walking past the Lodge; saves Haru the end skewer at festival time", wants: "Haru home for the festival with stories, not scars", unsaid: "the roof money is also quietly covering their mother's medicine; she has decided Haru does not need to know yet"}
+      npcs.kaito_ironhand.relationships.pc: {tie: "their village smith", attitude: "gruffly welcoming", credit: [], grievance: []}
+      npcs.kaito_ironhand.relationships.haru_sada: {tie: "his former apprentice, before the Lodge yard took him", attitude: "gruffly fond", credit: [], grievance: []}
+```
+
 ## G. Opening
 
 ```yaml
@@ -995,13 +1119,13 @@ world_state:
     - "Day -6 and Day -2: a Great Izuchi pack, pushed off its hills by Tide-driven monsters, hit supply carts on the village road twice"
   pending:
     supply_cart: {what: "the summer supply cart is due in from the river port with the Lodge's stores and the post", cause: "the ordinary cart schedule, twice delayed by the road attacks", due: "Day 2"}
-    council_review: {what: "the council's annual review of the Lodge, with the Survey's findings due", cause: "the standing quarrel and the season's work", due: "the end of Year 1"}
+    council_review: {what: "the council's annual review of the Lodge, with the Survey's findings due", cause: "the standing quarrel and the season's work", due: "Day 360, the end of Year 1"}
   unowned_facts:
     visible: ["three kinds of large-monster sign on the village road in one week, and no two hunters agreeing on what made them", "the Reedfolk herds are already on the bad-year routes, a month early", "the counter's board is fuller than any summer in the Lodge's memory"]
     hidden: ["the three causes are independent (locked_case_truths.convergence)", "the Ashen Net's crews, broker and Year 2 load", "the serpent elders have left their pools", "the dragonvein is in a pulse year"]
 ```
 
-The opening is the morning of Day 0 at the Lodge in Kagari: Mame's canteen, Mochi and the packs, Hanae putting the board up with the road job at its top and the week's small caution jobs under it, Old Tamon in the yard, and storm heads building over the Flats by afternoon. No posting on the board is an emergency: Ines Halden is out on her long route and not due back until about Day 10, the season's countries will open in their stages (see season_timeline, §11), and the world is already moving at a campaign's pace — years, not a rush.
+The opening is the morning of Day 0 at the Lodge in Kagari: Mame's canteen, the PC's Palico and the packs, Hanae putting the board up with the road job at its top and the week's small caution jobs under it, Old Tamon in the yard, and storm heads building over the Flats by afternoon. No posting on the board is an emergency: Ines Halden is out on her long route and not due back until about Day 10, the season's countries will open in their stages (see season_timeline, §11), and the world is already moving at a campaign's pace — years, not a rush.
 
 ---
 

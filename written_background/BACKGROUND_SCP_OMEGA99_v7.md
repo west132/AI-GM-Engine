@@ -8,7 +8,7 @@ Design: SCP Foundation, present day, played light. Ridiculous anomalies that mak
 
 ### Before starting
 
-- Player sets `[UNASSIGNED]` fields: West's given name, age (24–30), gender, appearance, and sidearm name. "West" is the surname everyone uses.
+- Player sets `[UNASSIGNED]` fields: West's given name, age (26–29), gender, appearance, and sidearm name. "West" is the surname everyone uses.
 - West starts as a trained field agent, Level 2 clearance, T1 skills only. No anomalous gear, no MTF rank, no special allies beyond those below.
 - Freeze as Round-0 truth: no clock moves, reveals or belief changes during setup.
 
@@ -83,7 +83,9 @@ NO LECTURE  never dump the whole primer in play; one thing at a time, when it ma
 ASKED  if the player asks "what is X?", answer plainly at once, then carry on
 ```
 
-### SCP logic the GM must keep (canon-checked)
+### SCP logic the GM must keep (Foundation structure — per the wiki's guides)
+
+This block certifies Foundation structure and procedure only. What any single SCP entry says stands in that entry's own records below; this file's own inventions are marked as its own where they appear (see the design and provenance notes).
 
 ```text
 CLEARANCE ≠ RANK  levels 0–5 control what you may know, need-to-know only;
@@ -124,10 +126,17 @@ West's probation review falls on Day 90 (`probation_review` quest). The review s
 - `stag_network`: retires when the network's coordinator is captured or dead, or the herd network disperses; scattered cells stay as local trouble, not a new pressure.
 - `pigeon_breakout`: local; retires when every escaped instance is killed, netted or recombined-then-killed, or crosses into a mating that MTF Gamma-119 takes over.
 - `rosa_transfer`: ordinary life; retires when the request is approved, withdrawn or refused.
-- Only `orientation_week` is a quest at Round 0; Site-19 life between jobs is ordinary play, not a quest. Other quests open when Rosa assigns them (work source pace) or a site alert drags West in.
+- Only `orientation_week` is an active *job* at Round 0; `probation` is also `status: active`, but it is the chain that holds the jobs — a status record, not a job. Site-19 life between jobs is ordinary play, not a quest. Other quests open when Rosa assigns them (work source pace) or a site alert drags West in.
+
+### Design and provenance notes (v7 redo)
+
+- **ID rename.** This file's `background_id` is `scp_class_of_99_v7`. The v5.2 background it reworks carried `scp_class_of_99_v5_2`, and the Class of '99 saves legitimately reference that v5_2 id — they were played on the v5.2 background. The saves are not edited; the rename is recorded here so the chain stays readable.
+- **Rework, not a roll.** This background is a rework chain (v5.2 → v7). A rework rolls nothing: the mystery set in `design_logic` is inherited from the v5.2 design and weighted by need (M4 evidence collision and M7 unresolved outcomes carry the design). No roll count is claimed for it.
+- **Adopted from the v5.2 run — disclosed.** Three things only, all calibration or structure, no run events or outcomes: (1) the player's derived HP maximum, 8 + 2×level, which reproduces the saves' hp 12 at Level 2, 14 at Level 3 and 16 at Level 4; (2) `buck_stops_here`'s whole-quest level is derived from the deer network as opposition — the run paid its stages at segment levels 3 / 4 / 5, which are stage payments, not the whole-quest derivation; (3) Round-0 relationship and knowledge seeds for Priya Raman and Dmitri Volkov, recorded because they are the PC's own unit — no played event is imported with them.
+- **Canon verification (this redo).** Checked against the SCP wiki articles: MTF Gamma-119 "Air Superiority" (SCP-3683), MTF Tau-63 "Vermin Supreme" (SCP-3761), MTF Pi-1 "City Slickers" (SCP-4557), the Church of Patteeism as SCP-3761-1's colloquial name (SCP-3761), Area-555 as the research post in the building housing SCP-4557-1 (SCP-4557), and SCP-4968's broadly authorized termination scenarios plus the housing of captured SCP-4968-C at Biological Research Site-104 (SCP-4968) are all the articles' own. Task Force Omega-16 is this file's own unit and is marked as such wherever it appears; SCP-4557 cannot be reliably contained, so its quest ends with relocation to SCP-4557-1 on the article's terms. Dr. Brickston's monthly interview contract and SCP-3870-1's brother contract are this file's own plot: they live in the NPC and case records (`npcs.dr_brickston`, `locked_case_truths.rider_case`), not in `canon_course`.
 
 ```yaml
-background_id: scp_class_of_99_v5_2
+background_id: scp_class_of_99_v7
 provenance: mixed
 requested:
   - SCP Foundation background ("we search, we collect, we protect and we run"), a huge organisation under the WHO, same structure as SCP.
@@ -140,7 +149,7 @@ requested:
   - Not so dark, not rushing into work; relaxed day-to-day with adventure and comedy; ridiculous cases that make you sweat and think.
   - SCP logic correct; the game Control as a good comparison.
   - No hard ending — Day 90 is a chapter break; then prompt to extend using background + that save.
-design_logic: {mystery: {rolled_n: 4, picked: [M1, M4, M7, M8]}, lenses: [combat, factions]}
+design_logic: {mystery: {picked: [M1, M4, M7, M8], weighted: [M4, M7]}, spine_topic: "a probationary rookie's first 90 days — what kind of agent West becomes", lenses: [combat, factions]}
 chapter: {campaign: scp_class_of_99, n: 1, previous: none, end: Day 90 probation review}
 
 setting:
@@ -155,13 +164,21 @@ setting:
     play. No quest outcome is protected. Canon anomalies keep their stated rules; play may change their state.
 
 canon_course:
-  scp_3870_1:
-    - keeps its monthly interview contract with Dr. Brickston
-    - completes SCP-3870's special contract (returning his younger brother) around Day 58, unless play breaks it
-  scp_1295:
-    - the four regulars keep their daily routine at Meg's; Outpost-618 keeps them from ever learning they are contained
-  scp_3761:
-    - Neo and Proto squirrel factions keep preparing for 07/23/2063; MTF Tau-63 keeps collecting carvings
+  beat_1_probation_opens:
+    opens: Day 1 — West arrives at Site-19 to start probation
+    quest: probation
+    rosa_delgado: settles West in through orientation_week, then assigns one job every 4–6 days from her work source
+    commander_lindqvist: keeps Omega-99 useful on a small budget so the unit is not folded into a bigger MTF
+  beat_2_megs_routine:
+    opens: ongoing — the regulars' daily routine at Meg's Good Eatin'
+    quest: megs_diner
+    scp_1295_regulars: eat at Meg's every day, 09:00–18:00, and are never disturbed
+    outpost_618: staffs the diner and keeps the regulars from ever learning they are contained
+  beat_3_squirrel_war_prep:
+    opens: ongoing — SCP-3761-A factions prepare for the war dated 07/23/2063
+    quest: vermin_supreme
+    scp_3761_a: the Neo and Proto factions prepare for 07/23/2063 on their own schedules
+    mtf_tau_63: collects squirrel carvings and keeps them from reaching the public
   later_steps: as in each entry; nothing after Round 0 is protected
 
 setting_anchors:
@@ -179,8 +196,9 @@ setting_anchors:
     - The Foundation (O5 Council → Site Directors → departments); Ethics Committee; RAISA (records); MTFs.
     - MTF Omega-99 "Class of '99" (original, low-priority odd-jobs unit; see npcs).
     - Canon units named in entries — MTF Iota-9 "Collected Curios", MTF Gamma-119 "Air Superiority",
-      MTF Tau-63 "Vermin Supreme", MTF Pi-1 "City Slickers", MTF Alpha-10, Task Force Omega-16
-      "That's all, Folks!", Outpost-618.
+      MTF Tau-63 "Vermin Supreme", MTF Pi-1 "City Slickers", MTF Alpha-10, Outpost-618.
+    - This file's own unit — Task Force Omega-16 "That's all, Folks!", Site-88's on-site duck-response team;
+      it is not named in SCP-3947's entry.
     - Groups of Interest — Marshall, Carter & Dark Ltd. (luxury anomalous dealers), Are We Cool Yet? (anomalous
       art collective), the Church of Patteeism (SCP-3761-1, allied with the Foundation).
   religions_or_beliefs: []
@@ -315,6 +333,14 @@ quests:
     type: CHAIN
     source_ref: site19_director_office
     objective: Get through 90 days of probation as a working field agent; Day 90 is a review and a chapter break.
+    spine:
+      question: What kind of agent does West become in 90 days — and does the board keep them?
+      stake_hooks:
+        probationary_agent: every job, favour and mistake lands in the probation file the Day 90 board reads
+        omega_99_member: Omega-99's survival rides on its rookie not embarrassing the unit
+      pressure: Day 90 approaches on the calendar while Rosa's transfer decision (Day 75) may take West's handler away mid-probation
+      end: the Day 90 review is held and stated; the chapter breaks there, win or lose
+    hook: Ninety days to prove you belong at Site-19. Every job and every form goes into a file — and on Day 90, a board reads all of it.
     status: active
     participants: [pc]
     child_quests: [orientation_week, probation_review]
@@ -324,20 +350,34 @@ quests:
     source_ref: rosa_delgado
     objective: Settle in at Site-19 — dorm, roommate, cafeteria, a tour of the wings West is cleared for, a first
       morale-use form, a sparring session with Dima, and surviving the 1999 hazing.
+    spine:
+      question: Can West settle into Site-19 life and make a first impression worth keeping?
+      stake_hooks:
+        probationary_agent: first impressions go in the probation file and colour every later job
+        roommate: Leo is West's first friend at the site, and the dorm is home for the next 90 days
+      pressure: Days 1–5 run on the site's own schedule; Rosa's first real assignment lands at the end of Day 5 whether West feels ready or not
+      end: ends at the end of Day 5 with Rosa's first real assignment; no fail state, only first impressions
+    hook: Five days to learn the dorm, the cafeteria, the gym and the joke everyone keeps making about 1999 — then the real work starts.
     quest_level: 1
     status: active
     participants: [pc, rosa_delgado, leo_brandt]
-    notes: ends at the end of Day 5 with Rosa's first real assignment; no fail state, only first impressions.
   loewes_file:
     role: SIDE
     type: SHORT
     source_ref: rosa_delgado
     objective: West asks for "the 1999 file" and is handed SCP-1999 instead; assist MTF Iota-9 checking museum
       objects for "Loewes" marks in Manhattan, then deal with fresh "LOEWES" spray-paint near a Foundation op.
+    spine:
+      question: Are the fresh Loewes marks a leak of SCP-1999 — or something else wearing its name?
+      stake_hooks:
+        probationary_agent: RAISA is treating the tags as a leak; a wrong call either way lands in West's file
+        omega_99_member: Iota-9 is watching how the odd-jobs unit handles their anomaly
+      pressure: the painter tags one more site within a week and then gets bored; the trail cools on its own whether West moves or not
+      end: the copycat painter is caught, identified or lost; the marked objects are logged
+    hook: A dead woman's handwriting is turning up on museum pieces again — and someone is spray-painting her name near Foundation operations. RAISA wants to know which problem it is.
     quest_level: 2
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
-    end: the copycat painter is caught, identified or lost; the marked objects are logged
     routes: [museum sweep with Iota-9, stake out the next likely tag site, trace the artist through the
       gallery scene, chase on foot]
     support_refs: [loewes_case]
@@ -347,32 +387,53 @@ quests:
     source_ref: rosa_delgado
     objective: Cover a 48-hour staffing gap at SCP-4711 (a 7-Eleven in Malaysia) to 7-Eleven standards;
       keep civilians unharmed and unaware.
+    spine:
+      question: Can West run a Malaysian 7-Eleven for 48 hours without one civilian noticing anything wrong?
+      stake_hooks:
+        probationary_agent: a quiet shift is a clean line in the probation file; a scene is a permanent one
+        omega_99_member: Omega-99 covers the staffing gaps nobody else will fly out for
+      pressure: SCP-4711's rules fire on the store's own schedule for the whole 48 hours — stock vanishes, the restroom stays locked, the register wants the payment nobody uses
+      end: shift handed over with no exposure, or an incident report explaining why not
+    hook: Two days staffing a convenience store in Malaysia where your favourite snack is never on the shelf and the toilet is always locked. Keep it boring.
     quest_level: 1
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
-    end: shift handed over with no exposure, or an incident report explaining why not
   forklift_certified:
     role: SIDE
     type: SHORT
     source_ref: rosa_delgado
     objective: Go undercover as a forklift-certified warehouse worker in Chicago, get taken by SCP-4048 during
       sleep, sit its forklift interview, and come back with intel.
+    spine:
+      question: What does SCP-4048 want with forklift drivers — and can West come through its interview with something useful?
+      stake_hooks:
+        probationary_agent: West is both the bait and the only witness; the debrief shapes the Foundation's reading
+        omega_99_member: no real MTF gets sent on this one; the odd-jobs unit draws the weird jobs
+      pressure: the craft takes certified workers in REM sleep on its own schedule; two failed nights and Rosa pulls the op
+      end: one abduction survived and debriefed, or the op is pulled after two failed nights
+    hook: Go undercover in a Chicago warehouse, get taken in your sleep by an invisible ship, and answer its questions about forklifts. Come back with intel.
     quest_level: 3
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
-    end: one abduction survived and debriefed, or the op is pulled after two failed nights
     routes: [play the role straight, play dumb, try to talk to them about the crown, refuse the questions]
     support_refs: [forklift_case]
   thats_all_folks:
     role: SIDE
     type: SHORT
     source_ref: site_alert
-    objective: On loan to Site-88, help Task Force Omega-16 recontain the five SCP-3947 rubber ducks during a
-      breach, and get back whatever they stole.
+    objective: On loan to Site-88, help Task Force Omega-16 (this file's own Site-88 unit) recontain the five
+      SCP-3947 rubber ducks during a breach, and get back whatever they stole.
+    spine:
+      question: Can five cartoon ducks be put back in their bathtub — and the stolen watch found — before the breach becomes a story?
+      stake_hooks:
+        probationary_agent: West is on loan; Site-88's report on West goes in the probation file too
+        omega_99_member: borrowed muscle is Omega-99's whole trade; this is the unit showing its worth
+      pressure: the ducks work to the Boss's own timetable, and the watch stays in the stash until someone finds it
+      end: all five back in the bathtub, and the stolen item found or written off
+    hook: Five rubber ducks with anvils, frying pans and a hideout have escaped at Site-88 and robbed the confiscated-items locker. Get them back in the bath.
     quest_level: 3
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
-    end: all five back in the bathtub, and the stolen item found or written off
     routes: [brawl, bait them with someone who hates slapstick, negotiate with the Boss, find the stash first]
     support_refs: [duck_heist]
   trench_coat_raccoon:
@@ -381,10 +442,17 @@ quests:
     source_ref: rosa_delgado
     objective: Support MTF Pi-1 when SCP-4557 manifests at a Brooklyn burglary scene; keep the witnesses calm,
       the evidence intact and the raccoons together long enough to tranquilise.
+    spine:
+      question: Can West help Pi-1 get SCP-4557 home before a witness films five raccoons in a trench coat?
+      stake_hooks:
+        probationary_agent: a clean, quiet assist for a real MTF is exactly what a probation file wants
+        omega_99_member: Pi-1 does this every week; Omega-99 is there to learn how it is done
+      pressure: SCP-4557 manifests at felony scenes on its own pattern and leaves when its "investigation" ends; it cannot be held, only walked home
+      end: SCP-4557 tranquilised and relocated to SCP-4557-1, its apartment in the Area-555 building — or it demanifests back there on its own once the scene closes; witnesses amnesticised either way
+    hook: A noir detective made of five raccoons has turned up at a Brooklyn crime scene and started working it. Help Pi-1 walk it home.
     quest_level: 2
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
-    end: SCP-4557 returned to Area-555 and witnesses amnesticised
     routes: [tranquilise, distract it with a "case", play along as its "Watson"]
   vermin_supreme:
     role: SIDE
@@ -392,10 +460,17 @@ quests:
     source_ref: rosa_delgado
     objective: Ride along with MTF Tau-63 out of Site-119 (Butler County, Kansas) collecting squirrel carvings
       before civilians see them; deal with a Neo squirrel cell field-testing weapons in the same woods.
+    spine:
+      question: Can the carvings be collected before the public reads them — and what is the Neo cell testing in the same woods?
+      stake_hooks:
+        probationary_agent: ridiculous work, until it sits in the probation file next to the real kind
+        omega_99_member: Tau-63 sets the standard on this job; West is along to meet it
+      pressure: the Neo cell field-tests its weapons on its own schedule, and carvings keep appearing whether anyone collects them or not
+      end: carvings collected and the Neo test site shut down, or the team withdraws with what it has
+    hook: Sapient squirrels are carving messages in Kansas woods, and one faction is out there testing weapons. Collect the carvings before a civilian reads one.
     quest_level: 3
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
-    end: carvings collected and the Neo test site shut down, or the team withdraws with what it has
     routes: [fight the Neo cell, help the Proto squirrels who are already planning a raid, call in the Church of
       Patteeism contact, collect quietly and leave]
   pest_control:
@@ -404,10 +479,17 @@ quests:
     source_ref: rosa_delgado
     objective: Help MTF Gamma-119 kill or capture an escaped flock of SCP-3683 pigeons near Oneida Lake before
       they recombine or mate with the raptors at a local bird sanctuary.
+    spine:
+      question: Can every escaped SCP-3683 instance and fragment be accounted for before the flock recombines or reaches the sanctuary's raptors?
+      stake_hooks:
+        probationary_agent: a botched count is exactly the kind of mistake that follows a rookie
+        omega_99_member: Gamma-119 owns this anomaly; West is trusted help, not decoration
+      pressure: fragments recombine on a 12-hour cycle once the quest opens, and one instance is heading for the raptor sanctuary
+      end: every instance and fragment accounted for, or a hawk-mix hatches and Gamma-119 takes over
+    hook: Giant pigeons that burst into ordinary pigeons when killed are loose near Oneida Lake — next door to a raptor sanctuary. Count every fragment.
     quest_level: 4
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
-    end: every instance and fragment accounted for, or a hawk-mix hatches and Gamma-119 takes over
     support_refs: [pigeon_breakout]
   megs_diner:
     role: SIDE
@@ -415,10 +497,17 @@ quests:
     source_ref: rosa_delgado
     objective: Fill in as a waiter at Meg's Good Eatin' (SCP-1295, Outpost-618) for three days; keep the four
       regulars' routine exactly as it is and never let them learn they are contained.
+    spine:
+      question: Can West wait tables for three days without the four regulars ever noticing they are contained?
+      stake_hooks:
+        probationary_agent: Outpost-618 reports every wobble; three quiet days is a strong line in the file
+        omega_99_member: the strangest cover job the unit draws — and the one where nothing happening is total success
+      pressure: the regulars' routine runs 09:00–18:00 every day; anything that breaks it is the emergency
+      end: three days served with routine intact, or a disruption repaired before closing
+    hook: Three days as a waiter at a highway diner. Four old men, one standing order, zero disturbances — the staff say they are the Four Horsemen. Do not spill anything.
     quest_level: 3
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
-    end: three days served with routine intact, or a disruption repaired before closing
     routes: [smooth talk, quiet fixes behind the counter, call in Outpost-618 "police", improvise a stand-in pie]
   ice_cream_rider:
     role: SIDE
@@ -426,10 +515,17 @@ quests:
     source_ref: rosa_delgado
     objective: Join the SCP-3870 surveillance team in Maryland; protect an ice-cream truck driver from the boy on
       the bike without breaking SCP-3870-1's contracts.
+    spine:
+      question: Can Dale Huxley be kept safe without breaking the contract SCP-3870-1 is working off?
+      stake_hooks:
+        probationary_agent: a civilian's safety on West's watch, with a deal-entity's terms in the way
+        omega_99_member: the unit's judgement call — protect the man, respect the contract, or find the third option
+      pressure: SCP-3870-1 works its contract on its own schedule; two more jobs and it completes around Day 58
+      end: the target survives and the contract stands — or West breaks something and lives with what follows
+    hook: A comatose boy's double is riding a bicycle after ice-cream drivers in Maryland. Protect the next driver — without breaking the deal the double is working off.
     quest_level: 4
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
-    end: the target survives and the contract stands — or West breaks something and lives with what follows
     routes: [protect the target physically, warn the driver off his route, talk to SCP-3870-1 through Dr. Brickston,
       sit with the comatose boy]
     support_refs: [rider_case]
@@ -439,10 +535,19 @@ quests:
     source_ref: rosa_delgado
     objective: Help the Foundation's New Jersey team break the SCP-4968 deer network — scouts, a cell leader, then
       its coordinator — capturing rather than killing wherever the Ethics Committee rules require.
-    quest_level: 12   # the SCP-4968 deer network; Twelve-Point, L12
+    spine:
+      question: Who is really coordinating the SCP-4968 deer network — and can they be taken alive?
+      stake_hooks:
+        probationary_agent: the chapter's biggest job; how West handles the Ethics Committee's capture-first rules is what the board will ask about
+        omega_99_member: the New Jersey team asked for Omega-99 by name; the unit's reputation rides on the result
+      pressure: the network attacks on the coordinator's cycle — cell visits, then an attack two days later — for as long as she stays free
+      end: the coordinator captured (or killed under allowed termination), or the network scatters
+    hook: Deer in one New Jersey county are organising to ram cars, and the hits keep getting bolder. Find whoever is coordinating them — capture first, per the Ethics Committee.
+    quest_level: 12   # §14.1 derivation: the opposition is the SCP-4968-C network as a whole — 300+ cells,
+                       # coordinated dusk attacks, capture-first Ethics Committee rules, reinforced vehicles
+                       # required; not any single deer (the coordinator is L3, cell leaders run to L12)
     status: blocked
     trigger: Rosa assigns it (her work-source pace, one job every 4–6 days), or a site alert drags West in
-    end: the coordinator captured (or killed under allowed termination), or the network scatters
     stages: [scouts and road watch, a cell leader's ambush corridor, the coordinator in the pine barrens]
     support_refs: [stag_case, stag_network]
   darrows_list:
@@ -450,20 +555,34 @@ quests:
     type: LONG
     source_ref: leo_brandt
     objective: Find out why Leo is scared, and stop a broker turning him into a leak.
+    spine:
+      question: What is Leo hiding — and can West stop the broker turning him into a leak before Day 29?
+      stake_hooks:
+        roommate: it is West's roommate, cards partner and first friend at the site who is in trouble
+        probationary_agent: a leak out of West's own dorm lands in West's probation file too
+      pressure: Darrow squeezes Leo weekly; if nobody helps him, Leo copies the disposal list on Day 29
+      end: Darrow exposed, caught, bought off or beaten; Leo safe, disciplined or gone
+    hook: Your roommate has stopped playing cards, takes calls at 3 a.m., and jumps every time his phone buzzes. Find out what he is scared of.
     quest_level: 10   # Felix Darrow and MC&D's armed professionals
     status: blocked
     trigger: Leo's behaviour becomes noticeable (see npcs.leo_brandt due), or West notices it earlier
-    end: Darrow exposed, caught, bought off or beaten; Leo safe, disciplined or gone
     support_refs: [darrow_case, darrow_scheme]
   probation_review:
     role: MAIN
     type: SHORT
     source_ref: site19_director_office
     objective: Day 90 review before the Site-19 field board.
+    spine:
+      question: What does the board make of West's 90 days?
+      stake_hooks:
+        probationary_agent: the whole file — every job, cover and favour — is weighed at once
+        omega_99_member: the unit's people speak for West at the board, or they do not
+      pressure: Day 90 arrives on the calendar whatever the file holds by then
+      end: CHAPTER BREAK — the review is weighed and stated; then the GM prompts the player to continue or extend
+    hook: Day 90. The board has your file — every job, every cover, every favour. Time to hear what kind of agent they think you are.
     quest_level: 1
     status: blocked
     trigger: Day 90
-    end: CHAPTER BREAK — the review is weighed and stated; then the GM prompts the player to continue or extend
       (new chapter by the chapter rebase, engine §16.8). Never a forced campaign end.
 
 rights_obligations:
@@ -610,6 +729,19 @@ npcs:
       plan: train West in close combat; be first through any door
       due: Day 4 sparring session
     drives: {wants: [everyone home], fears: [losing someone again], values: [loyalty]}
+    relationships:
+      pc:
+        tie: unit teammate; West's close-combat trainer
+        attitude: warm, big-brotherly
+        credit: []
+        grievance: []
+        believes_identity: the new kid he is going to teach not to get hit
+        bond: {history: none yet, means: his newest trainee, habits: gym first; hugs after,
+          wants: West able to look after themselves, unsaid: he has lost a trainee before and does not talk about it}
+    knowledge:
+      facts:
+        safe_trivia: encyclopaedic on Safe-class items and how each is safely handled.
+      channels: [unit ops, gym talk, cafeteria]
     capability: {overall_level: 6, skills: {close_combat: T3, firearms: T2}}
     discovered_information: {}
   priya_raman:
@@ -625,6 +757,19 @@ npcs:
       plan: build the right box for every job; win the unit's betting pool on how each op goes wrong
       due: Day 3 shows West the van
     drives: {wants: [better kit], fears: [a cage that fails], values: [getting it right]}
+    relationships:
+      pc:
+        tie: unit teammate
+        attitude: brisk, amused
+        credit: []
+        grievance: []
+        believes_identity: the rookie whose kit she will end up fixing
+        bond: {history: none yet, means: the new pair of hands, habits: van tours; betting-pool odds quoted at West,
+          wants: West to stop breaking her training cages, unsaid: she rates West's chances better than the pool does}
+    knowledge:
+      facts:
+        kit: knows every cage, net and tranq rig Omega-99 owns, and what each one actually holds.
+      channels: [van bay, unit ops, stores]
     capability: {overall_level: 5, skills: {containment_tech: T3}}
     discovered_information: {}
   tomas_reyes_hart:
@@ -640,6 +785,10 @@ npcs:
       plan: write the best addenda in the Foundation; get West to file reports properly
       due: Day 5 hands West a report template "with love"
     drives: {wants: [good data], fears: [a missed rule], values: [curiosity]}
+    knowledge:
+      facts:
+        addenda: reads every addendum on the unit's cases; briefs the gist at Level 2.
+      channels: [labs, RAISA archive front desk]
     capability: {overall_level: 4, skills: {research: T3}}
     discovered_information: {}
   felix_darrow:
@@ -677,6 +826,11 @@ npcs:
       plan: keep the boy safe and the contract honoured
       due: next interview on Day 30
     drives: {wants: [the boy safe], fears: [breaking the contract], values: [his word]}
+    knowledge:
+      facts:
+        contract: holds the monthly interview contract with SCP-3870-1 and takes its terms literally; the
+          interview transcripts are the unit's best record of the entity.
+      channels: [SCP-3870 surveillance team, interview transcripts]
     capability: {overall_level: 3}
     discovered_information: {}
   stag_coordinator:
@@ -690,6 +844,10 @@ npcs:
       position: pine barrens near Cedar Run, New Jersey
       plan: visit each cell before an attack; pick targets near traffic and forest cover
       due: Day 10 visits the new cell; cycle every 5 days
+    knowledge:
+      facts:
+        cells: knows every cell in the county network; visits each one before its attack.
+      channels: [cell visits, scout reports]
     capability: {overall_level: 3}
     discovered_information: {}
   stag_cell_leader_east:
@@ -700,6 +858,11 @@ npcs:
     character: big buck, aggressive in front of his cell; the team's main suspect
     in_disorder: thrives
     state: {position: woods east of Route 9, plan: run his cell's attacks, due: Day 12}
+    knowledge:
+      facts:
+        own_cell: knows his own cell's ground and its attacks; knows the coordinator only as the doe whose
+          visits come two days before an attack.
+      channels: [his cell]
     capability: {overall_level: 12}
     discovered_information: {}
 
@@ -718,7 +881,7 @@ factions:
     in_disorder: suffers
     state: {members: [commander_lindqvist, rosa_delgado, dmitri_volkov, priya_raman, tomas_reyes_hart, pc], budget: tight}
     drives: {wants: [prove the unit worth keeping], fears: [being folded into a bigger MTF]}
-    capability: {reach: one van; one plane seat budget per month; borrowed specialists}
+    capability: {reach: "one van; pooled Foundation transport and charter seats booked through Site-19 logistics on Rosa's assignment chit — the unit's travel budget covers several flights a month; borrowed specialists"}
     discovered_information: {}
   mcd:
     name: Marshall, Carter & Dark Ltd.
@@ -742,19 +905,45 @@ factions:
     in_disorder: thrives
     state: {ollie: a hanger-on; not a real member}
     drives: {wants: [art, attention]}
-    capability: {reach: galleries, forums}
+    capability: {reach: "galleries, forums"}
+    discovered_information: {}
+  foundation_nj_team:
+    name: Foundation New Jersey field team (SCP-4968 response)
+    role: the Foundation's standing team on the SCP-4968 deer network in the county
+    in_disorder: suffers
+    state:
+      position: New Jersey county; pine barrens road watch
+      status: running road watch and collar-data review; capture teams on standby
+      plan: break the network's coordination — identify and capture whoever coordinates the cells, capture-first
+        under the Ethics Committee rules
+      due: road watch nightly; a capture push as soon as the coordinator is identified
+    drives: {wants: [attack rates back to the state average, no civilian deaths], fears: [a mass-casualty pile-up on Route 9]}
+    capability: {reach: county-wide road watch; reinforced vehicles; capture gear and tranq rifles; can take Omega-99 attachments}
+    discovered_information: {}
+  mtf_gamma_119:
+    name: MTF Gamma-119 "Air Superiority"
+    role: SCP-3683 containment unit (the entry's own unit), working as a pest-control front company
+    in_disorder: suffers
+    state:
+      position: Syracuse quarantine; a detachment at Oneida Lake
+      status: holding the Syracuse quarantine; counting the storm breakout's escapees
+      plan: exterminate or capture every escaped SCP-3683 instance and fragment before recombination or
+        cross-species mating spreads the traits
+      due: continuous while the breakout lasts; the Oneida Lake detachment works the pest_control clock
+    drives: {wants: [every fragment accounted for], fears: [an anomalous avian reaching the quarantine zone]}
+    capability: {reach: Syracuse quarantine and detachments; anti-pigeon structures; avian capture and culling gear}
     discovered_information: {}
 
 active_world_pressures:
   darrow_scheme:
     name: Darrow's list
     origin: Felix Darrow bought Leo Brandt's betting debt and wants a list of Safe items scheduled for disposal
-    state: {current: Leo has not given anything yet; Darrow wants the list by the end of week 5}
+    state: {current: "Leo has not given anything yet; if nobody helps him, Leo copies the list on Day 29"}
     actors: [felix_darrow, leo_brandt]
     trajectory: Darrow presses harder each week; if he gets the list, he arranges a buy from a disposal truck
     clock:
       name: squeeze
-      segments: 5
+      segments: 4   # first squeeze Day 8, then weekly — fills on Day 29, Leo's handover date
       filled: 0
       pace: every 7 days while Leo stays under Darrow's debt and nobody interferes
       due: Day 8
@@ -773,6 +962,8 @@ active_world_pressures:
         pace: every 5 days while the coordinator is free
         due: Day 10
         on_step:
+          -2: deer gather at dusk along the Route 9 corridor and locals blame the highway works; collar
+            reports show cells visiting each other's ground
           -3: a coordinated multi-deer attack on the Route 9 corridor at dusk; real civilian injuries,
             amnestic cleanup, Foundation embarrassment
     discovered_information: {}
@@ -818,9 +1009,15 @@ locked_case_truths:
         joined the Foundation; he has never told her.
     state: {file: sealed Level 3 folder "1999-EP-04" in RAISA archive; Rosa does not remember; Gus remembers}
     evidence:
-      file: the sealed folder holds a photo of five kids with a hammer; Rosa is second from left.
-      gus: Gus knows; he answers only if West asks him directly and kindly, and even then he asks West to let it be.
-      rosa: Rosa has a scar on her thumb from "a hammer when I was a kid" and no memory of why.
+      file:
+        establishes: the sealed folder holds a photo of five kids with a hammer; Rosa is second from left.
+        does_not_establish: that Rosa remembers any of it, or that the unit's 1999 joke has anything to do with EP-04
+      gus:
+        establishes: Gus knows what happened and will confirm it if West asks him directly and kindly.
+        does_not_establish: anything unprompted — he volunteers nothing, and his silence does not establish that Rosa suspects
+      rosa:
+        establishes: Rosa has a scar on her thumb from "a hammer when I was a kid" and no memory of why.
+        does_not_establish: that the scar came from EP-04 — a childhood scar alone ties her to no specific day
     routes: [request the file through proper clearance (needs Level 3 or a read-in), ask Gus, notice the scar and
       the date, never find out]
     trajectory: nothing changes unless someone digs; the folder may appear at the Day 90 review if West has earned
@@ -834,9 +1031,15 @@ locked_case_truths:
       new_marks: two new marked objects at a small Manhattan museum this week (a teapot and a guest book)
       copycat: Oliver "Ollie" Sandoval, 23, an AWCY hanger-on, painted the newest tag
     evidence:
-      bar: Ollie heard two off-duty Iota-9 agents say "Loewes" in a bar near the museum and thought it sounded cool.
-      gallery: Ollie posts blurred photos of his tags on an art forum under the handle "Not_Elfie".
-      marks: the real marks are ballpoint or felt-tip; the tags are spray paint — not SCP-1999 by the rules.
+      bar:
+        establishes: Ollie heard two off-duty Iota-9 agents say "Loewes" in a bar near the museum and thought it sounded cool.
+        does_not_establish: a leak from inside RAISA or Iota-9 — the agents were off duty and careless, not compromised
+      gallery:
+        establishes: Ollie posts blurred photos of his tags on an art forum under the handle "Not_Elfie".
+        does_not_establish: that Ollie is an AWCY member, or that anyone instructed or paid him
+      marks:
+        establishes: the real marks are ballpoint or felt-tip; the tags are spray paint — not SCP-1999 by the rules.
+        does_not_establish: who painted the tags, or that SCP-1999 produced them — the medium rules SCP-1999 out for the tags
     routes: [museum sweep, stake out a museum near the next op, the art forum, ask the bar staff]
     trajectory: Ollie tags one more site in a week, then gets bored; RAISA's "leak" was two agents talking in a bar.
     discovered_information: {}
@@ -848,8 +1051,12 @@ locked_case_truths:
       programmes deliberately bad.
     state: {cover: West is placed at a Chicago warehouse with a genuine certificate from a Foundation-run course}
     evidence:
-      pictograms: the Foundation's pictogram reading (Level 3, Rosa can brief the gist).
-      interviewee: a real worker, Cole Peterson Jr.'s story is the known template of the interview.
+      pictograms:
+        establishes: the Foundation's pictogram reading (Level 3, Rosa can brief the gist).
+        does_not_establish: the aliens' true goal — the crown reading is the Foundation's best reading only, never confirmed
+      interviewee:
+        establishes: a real worker, Cole Peterson Jr.'s story is the known template of the interview.
+        does_not_establish: that West's interview will follow Cole Peterson Jr.'s in detail, or what a "good" answer earns
     routes: [answer honestly and well, answer badly on purpose, ask the interviewer about the crown, stay silent]
     trajectory: if West answers like a highly competent operator, the craft's interest in Chicago rises (more
       abductions next month — a real, small consequence); answering badly gets West "decertified" and safely
@@ -864,8 +1071,12 @@ locked_case_truths:
         which matters a lot to her and nothing to the ducks
       stash: a ceiling crawlspace above the staff kitchen, behind the vending machine
     evidence:
-      crumbs: cigarette ash and duck-shaped footprints in the ceiling dust.
-      natasha: the security camera loop was set by SCP-3947-4; the loop repeats a guard sneezing.
+      crumbs:
+        establishes: cigarette ash and duck-shaped footprints in the ceiling dust.
+        does_not_establish: which duck took the watch, or that the stash is the ducks' only hiding place
+      natasha:
+        establishes: the security camera loop was set by SCP-3947-4; the loop repeats a guard sneezing.
+        does_not_establish: when the loop was set, or whether the ducks still rely on that camera
     routes: [brawl through Tiny and Blasty, bait them with someone loudly hating cartoons, deal with the Boss,
       follow the ash to the stash]
     trajectory: the ducks return to their bathtub on the Boss's word once they have "the job" done; the watch
@@ -877,9 +1088,15 @@ locked_case_truths:
       who died in the same crash. The contract completes on about Day 58 if he finishes two more jobs.
     state: {next_target: Dale Huxley; 52; ice-cream truck driver in Gaithersburg, Maryland; brother's return: pending}
     evidence:
-      brickston: Dr. Brickston's interview transcripts (Level 3 read-in, Rosa can get the gist).
-      cemetery: the boy's double visits his brother's grave once a month.
-      pattern: attacks injure, they do not kill; victims recover fast after SCP-3870-1's visit.
+      brickston:
+        establishes: Dr. Brickston's interview transcripts (Level 3 read-in, Rosa can get the gist).
+        does_not_establish: the contract's full terms, or that SCP-3870-1 will honour any new bargain West proposes
+      cemetery:
+        establishes: the boy's double visits his brother's grave once a month.
+        does_not_establish: a schedule West can ambush — the visits are monthly and unannounced
+      pattern:
+        establishes: attacks injure, they do not kill; victims recover fast after SCP-3870-1's visit.
+        does_not_establish: that the next attack will be survivable, or that the pattern holds if the contract is interfered with
     routes: [shield the driver, change the driver's route, bargain with SCP-3870-1 through Brickston, keep vigil
       in the ICU]
     trajectory: if nobody breaks the contract, the brother returns around Day 58 and the attacks stop;
@@ -892,10 +1109,18 @@ locked_case_truths:
     state:
       coordinator: Scout 0417, pine barrens, near Cedar Run
       decoys: the bucks "Twelve-Point" and "Old Notch", real cell leaders
+      captured: captured SCP-4968-C are transported to the Woodland Forested Preserve at Biological Research
+        Site-104 and held separated from each other and from unaffected deer (the entry's own procedures)
     evidence:
-      collars: GPS on Scout 0417 shows her visiting every cell before each attack — logged but never read.
-      pattern: attacks follow her visits by two days.
-      bucks: both bucks behave like leaders in front of their own cells (true, but local).
+      collars:
+        establishes: GPS on Scout 0417 shows her visiting every cell before each attack — logged but never read.
+        does_not_establish: why she visits — the log shows movement, not intent — or that anyone has read it yet
+      pattern:
+        establishes: attacks follow her visits by two days.
+        does_not_establish: which cell attacks next, or that the coordinator attends the attack herself
+      bucks:
+        establishes: both bucks behave like leaders in front of their own cells (true, but local).
+        does_not_establish: that either buck coordinates beyond his own cell — leadership in front of a cell is local behaviour, not network command
     routes: [read the collar data, catch a buck and watch the network not stop, follow scouts to a meeting,
       ambush the next attack corridor and follow the retreat]
     trajectory: capturing either buck slows one cell; capturing Scout 0417 breaks coordination; the network decays
@@ -907,16 +1132,30 @@ locked_case_truths:
       scheduled for disposal at Site-19, to buy them off a disposal truck before destruction.
     state: {list: not handed over, leo: scared and hiding it, darrow: renting a storage unit in Trenton NJ}
     evidence:
-      leo: late-night calls; a new burner phone; he stops playing cards in the dorm.
-      debt: a debt-collection letter in the dorm bin, from "Pinnacle Recovery LLC" (Darrow's front).
-      storage: Darrow's storage unit holds crates labelled with Foundation disposal codes he has guessed.
-      mcd: MC&D's real management would drop Darrow fast if he caused a scene with the Foundation.
+      leo:
+        establishes: late-night calls; a new burner phone; he stops playing cards in the dorm.
+        does_not_establish: what Leo is hiding or who is calling — behaviour alone names no culprit
+      debt:
+        establishes: a debt-collection letter in the dorm bin, from "Pinnacle Recovery LLC" (Darrow's front).
+        does_not_establish: what Darrow wants from Leo — the letter proves who owns the debt, not the price being demanded
+      storage:
+        establishes: Darrow's storage unit holds crates labelled with Foundation disposal codes he has guessed.
+        does_not_establish: that Darrow holds any real disposal codes or schedule — the labels are his guesses
+      mcd:
+        establishes: MC&D's real management would drop Darrow fast if he caused a scene with the Foundation.
+        does_not_establish: that MC&D ordered, or even knows about, Darrow's scheme — he is a junior acting alone
     routes: [talk to Leo and report it properly, pay or renegotiate the debt, feed Darrow a fake list, raid the
       storage unit with Omega-99, tip off MC&D management, fight his hired men at the truck]
     trajectory: see darrow_scheme clock; once exposed, Darrow tries to cut a deal; he is not dangerous alone.
     discovered_information: {}
 
-development_threads: {}
+development_threads:
+  probation_record: {direction: build a probation file that survives the Day 90 board, origin: the probation
+    terms in rights_obligations.probation, state: the file opens empty on Day 1; every notable act is entered,
+    status: open}
+  earning_the_unit: {direction: go from the new kid the 1999 joke lands on to someone Omega-99 trusts on a job,
+    origin: joining Omega-99 as its probationary liaison, state: nobody has worked a job with West yet,
+    status: open}
 
 locations:
   site19:
@@ -983,7 +1222,7 @@ locations:
       - the duck gets out again
       ordinary:
       - Omega-16 runs a drill
-    conditions: {duck_chamber: high-value chamber with a bathtub; Task Force Omega-16 on site}
+    conditions: {duck_chamber: high-value chamber with a bathtub; Task Force Omega-16 (this file's own unit) on site}
     challenge_band: {min: 2, max: 7, basis: slapstick breach; no permanent harm}
   site119:
     name: Site-119, Butler County, Kansas
@@ -1055,11 +1294,72 @@ locations:
       - the storage manager asks for ID
     conditions: {guard: two hired men when Darrow is there}
     challenge_band: {min: 3, max: 10, basis: MC&D's armed professionals}
+  manhattan_museum_district:
+    name: Manhattan museum district, New York City
+    surface: {baseline: 1, current: 1, tension: 0}
+    encounters:
+      hostile:
+      - a fire alarm empties a gallery mid-sweep
+      ordinary:
+      - museum staff guarding their own objects
+      - tourists filming everything
+    conditions: {work: Iota-9 checks objects for "Loewes" marks; civilians everywhere}
+    challenge_band: {min: 1, max: 5, basis: "civilian museum space; the risks are exposure and a copycat painter, not force"}
+  chicago_warehouse_district:
+    name: Chicago warehouse district
+    surface: {baseline: 0, current: 0, tension: 0}
+    undercurrent:
+      baseline: -2
+      current: -2
+      tension: 0
+      sites:
+      - the warehouse workers' bunks at night
+      hours: night, during REM sleep
+      nature: SCP-4048's invisible craft
+    encounters:
+      hostile: []
+      ordinary:
+      - night-shift pickers and a suspicious supervisor
+      - a certification course run deliberately badly
+    conditions: {work: forklift-certified warehouse crews; abductions happen in sleep}
+    challenge_band: {min: 2, max: 8, basis: an invisible craft that takes certified workers in their sleep; there is nothing to fight}
+  brooklyn_area_555:
+    name: Brooklyn felony scenes and Area-555, New York City
+    surface: {baseline: 1, current: 1, tension: 0}
+    encounters:
+      hostile: []
+      ordinary:
+      - NYPD officers who want their crime scene back
+      - witnesses with phones out
+    conditions:
+      area_555: the Foundation research post inside the building housing SCP-4557-1, the entity's apartment;
+        CCTV-monitored
+      response: MTF Pi-1 tranquilises SCP-4557 and relocates it to SCP-4557-1 when it manifests
+    challenge_band: {min: 1, max: 8, basis: SCP-4557 is Keter because reliable containment is impossible; it harms no one — the risk is witnesses and evidence}
+  gaithersburg_md:
+    name: Gaithersburg and Kentlands, Maryland
+    surface: {baseline: 1, current: 1, tension: 0}
+    undercurrent:
+      baseline: -2
+      current: -2
+      tension: 0
+      sites:
+      - the ice-cream truck routes
+      - the hospital in Kentlands where SCP-3870 lies
+      hours: day
+      nature: SCP-3870-1's contract work
+    encounters:
+      hostile:
+      - the boy on the bike, mid-job
+      ordinary:
+      - suburban traffic and school runs
+    conditions: {work: SCP-3870 surveillance team based at the Kentlands hospital}
+    challenge_band: {min: 2, max: 9, basis: SCP-3870-1's attacks injure but do not kill; the real danger is breaking its contract}
 
 player:
   identity:
     name: '[UNASSIGNED given name] West'
-    age: '[UNASSIGNED 24–30]'
+    age: '[UNASSIGNED 26–29]'
     origin: United States; recruited after a short police or EMS stint (player may choose which)
     history:
       - Recruited after a call where something impossible happened and West kept their head; amnesticised
@@ -1067,7 +1367,8 @@ player:
       - Finished the Foundation field-agent academy last week — law, cover identities, amnestic protocol,
         firearms, first aid, containment basics.
       - Posted to Site-19 as a probationary field agent and attached as liaison to MTF Omega-99.
-      - Born in the late 1990s — too young to be "Class of '99", which the unit will not let go.
+      - Born 1997–1999 — a toddler, or not yet born, in the summer of 1999; too young to be "Class of '99",
+        which the unit will not let go.
   appearance: '[UNASSIGNED]'
   archetype: field agent (probationary)
   job: Foundation field agent, Level 2, Personnel Class C, liaison to MTF Omega-99
@@ -1119,6 +1420,7 @@ player:
     system: numeric_level_xp
     state: {level: 2, xp: 0}
   condition:
+    hp: 12          # current; maximum derived: 8 + 2×level (level 2 → 12)
     nerve: {baseline: 1, current: 1, tension: 0}
     conditions: []
     fatigue: rested
@@ -1190,6 +1492,7 @@ world_state:
     - West finished the field-agent academy last week.
     - The SCP-3683 storm breach happened two days ago; Gamma-119 is still counting.
     - SCP-4968 attack rates are rising near a new highway expansion.
+  pending: {}
   unowned_facts:
     visible:
       - Everyone in Omega-99 tells the "Class of '99" joke.
@@ -1236,7 +1539,7 @@ world_state:
       tau_63: MTF Tau-63 "Vermin Supreme" = 机动特遣队Tau-63“害兽至尊”
       pi_1: MTF Pi-1 "City Slickers" = 机动特遣队Pi-1“城里人”
       alpha_10: MTF Alpha-10 = 机动特遣队Alpha-10
-      omega_16: Task Force Omega-16 "That's all, Folks!" = 特遣队Omega-16“就这样了，伙计们！”
+      omega_16: Task Force Omega-16 "That's all, Folks!" (this file's own unit) = 特遣队Omega-16“就这样了，伙计们！”（本档案自设单位）
       outpost_618: Outpost-618 = 前哨站-618
       mcd: Marshall, Carter & Dark Ltd. = 马歇尔、卡特与黑暗有限公司（MC&D）
       awcy: Are We Cool Yet? = 我们酷吗？（AWCY）
@@ -1247,7 +1550,7 @@ world_state:
       site19: Site-19 = 站点-19
       dorm_c: dorm block C = C栋宿舍
       site88: Site-88 = 站点-88
-      site104: Site-104 = 站点-104
+      site104: Biological Research Site-104 = 生物研究站-104（其林地森林保护区关押被捕的SCP-4968-C）
       site119: Site-119 = 站点-119
       area555: Area-555 = 区域-555
       megs: Meg's Good Eatin' = 梅格好吃餐馆
@@ -1328,40 +1631,22 @@ world_state:
 - **Quest order.** Any order fits. Suggested first three: Night Shift, Loewes File, Trench-Coat Raccoon (short, low risk). Hold the Ice-Cream Rider until West has done at least two jobs. The Buck Stops Here opens by Day 20 at the latest.
 - **Every quest ends.** Each quest's `end` line is its finish. When it is met, close it in the same GM-Δ, pay XP, write one line in `probation_file`.
 - **Control-style site alerts.** Short, sudden, funny: a loose SCP-131 escorting the wrong person, a lockdown drill in the shower block, a stuck blast door Gus fixes with a kick. One scene each, never a quest.
-- **Old-timer lore** (`development_threads.staff_lore`) is flavour, told by Gus, Dima and cafeteria staff. Those famous anomalies are not West's jobs this chapter.
-- **Perks** give comfort and a good story, never a combat edge or a cure.
+- **Perks.** Form MU-2 (Morale Use Request) is approved in 1–3 days, a limited number per month; the bookable items are the ones in the primer (SCP-999, SCP-294, SCP-458, SCP-261, SCP-131). A perk gives comfort, rest or a good story — never a combat bonus, a cure or a plot key.
+- **Old-timer lore** is flavour, told by Gus, Dima and cafeteria staff; may be exaggerated. The lines as told:
+  - "Don't blink — everyone has a SCP-173 story; Gus has three."
+  - '"682 got out again" is how Site-19 says "bad Monday".'
+  - "Don't look at the photo — SCP-096 drills; one rookie a year looks."
+  - "What was I saying? — the SCP-055 joke nobody can finish."
+  - "Never put your lunch in 914 on Very Fine."
+  - "SCP-500? You could be dying and they'd still say no."
+  - "The Horsemen eat pie at a highway diner — nobody believes Meg's Diner is real until they get the job."
+  - "The Class of '99 already handled it. You're welcome."
+  Those famous anomalies are not West's jobs this chapter.
 - **1999 joke.** Keep it light and constant. The truth (Incident 1999-EP-04) is dramatic irony; never push it at the player.
 - **Day 90.** Run the review, then prompt: continue or extend (chapter rebase, engine §16.8). Never write "the end".
-- **Fights.** Ducks: slapstick, painful, no lasting harm either way. Squirrels and pigeons: real fights at small scale. Deer: capture first (Ethics Committee rules); termination is allowed only for self-defence, collision cleanup, migration out of the area, or culling within state hunting quotas. Darrow's men: ordinary human fight, breakable.
+- **Fights.** Ducks: slapstick, painful, no lasting harm either way. Squirrels and pigeons: real fights at small scale. Deer: capture first. The SCP-4968 entry's default is that SCP-4968-B individuals are not to be terminated without specific authorization, pending Ethics Committee review; its broadly authorized termination scenarios are self-defence, euthanization following collisions, prevention of migration out of SCP-4968-A, and culling in line with state hunting quotas. Captured SCP-4968-C go to the Woodland Forested Preserve at Biological Research Site-104 (see `locked_case_truths.stag_case`). Darrow's men: ordinary human fight, breakable.
 
 ## Sources (CC BY-SA 3.0, SCP Wiki)
 
 Entries adapted (paraphrased, not copied): SCP-1999 "Loewes" by TL333s · SCP-4711 · SCP-4048 by notgull · SCP-3947 by Crocket_Lawnchair and Doctor Cimmerian · SCP-4557 by JanitorCakeworth · SCP-3761 by Westrin · SCP-3683 by Weryllium · SCP-4968 · SCP-3870 by CuriousCoffee and Zyn · SCP-1295 "Meg's Diner". Lore mentions: SCP-173, SCP-682, SCP-096, SCP-055, SCP-914, SCP-500, SCP-999, SCP-294, SCP-458, SCP-261, SCP-131. Foundation structure: the wiki's Security Clearance Levels and Object Classes guides. All at https://scp-wiki.wikidot.com. This background is a derivative work under CC BY-SA 3.0.
 
-### Staff perks and staff lore
-
-```text
-safe_perks:
-  note: Safe-class (and a few Euclid) items used for staff morale need a Morale Use Request, Form MU-2,
-    approved in 1–3 days, a limited number per month. Real perks, real paperwork.
-  perks:
-    - SCP-999 visit — the orange tickle blob; clears stress and fatigue from one bad week (Safe).
-    - SCP-294 drink — the coffee machine that pours any liquid you name; staff may request ordinary drinks
-      only, tested first; dangerous requests get you banned (Euclid; the joke is that it is not even Safe).
-    - SCP-458 slice — the never-ending pizza box, for unit parties if someone has a researcher friend (Safe).
-    - SCP-261 snack — the vending machine with strange snacks; you pay in yen (Safe).
-    - SCP-131 escort — the "eye pods" follow you around while you file reports; harmless and adorable (Safe).
-  note_on_effects: a perk gives comfort, rest or a good story; never a combat bonus, cure or plot key.
-staff_lore:
-  note: Old-timers' stories in the cafeteria and smoking area; told for laughs or chills; may be exaggerated.
-    These anomalies are never West's jobs in this chapter.
-  lines:
-    - 'Don''t blink — everyone has a SCP-173 story; Gus has three.'
-    - '"682 got out again" is how Site-19 says "bad Monday".'
-    - 'Don''t look at the photo — SCP-096 drills; one rookie a year looks.'
-    - 'What was I saying? — the SCP-055 joke nobody can finish.'
-    - 'Never put your lunch in 914 on Very Fine.'
-    - 'SCP-500? You could be dying and they''d still say no.'
-    - 'The Horsemen eat pie at a highway diner — nobody believes Meg''s Diner is real until they get the job.'
-    - 'The Class of ''99 already handled it. You''re welcome.'
-```

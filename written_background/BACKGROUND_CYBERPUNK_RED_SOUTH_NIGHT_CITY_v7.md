@@ -8,7 +8,7 @@ Design: lethal-feeling, resource-constrained street-level edgerunner survival in
 
 ```text
 POSSIBLE DEVELOPMENT                 BAND   PRINCIPAL OPPOSITION       REVEAL / CHANGE
-1      Q00: Getting Paid               1–3    Harbor Cops                stolen cash is being laundered as seized evidence
+1      Q00: Getting Paid               6      Harbor Cops                stolen cash is being laundered as seized evidence
 2      Medical Supply Run (not a quest yet)         3–5    Iron Sights; AV defenses   the meds are legitimate Trauma Team cargo, contested by several buyers
 3      Precinct Blackmail (not a quest yet)         5–7    Harbor Cops; NET security  the extortion ledger is offline in Vance's office
 4      Chrome Scavenger (not a quest yet)        7+     Corporate security; mechs a reclamation contractor is profiting from chrome removed without consent
@@ -33,7 +33,7 @@ The developments below are **possibilities and current case causes**, not an obl
 - Only Q00 is a quest at Round 0; AV-4, the Vance ledger and Pier Nine are real cases that become quests only on a real offer or commitment.
 
 ```yaml
-background_id: cyberpunk_red_south_nc_phased_v4_4
+background_id: cyberpunk_red_south_nc_v7
 provenance: mixed
 requested:
   - Cyberpunk Red tone and structure: desperate edgerunners, street-level economy, lethal combat, cyberware.
@@ -43,7 +43,7 @@ requested:
   - High-lethality survival in South Night City; debt, a rented cargo container, and an immediate threat.
   - A simple robbery-recovery opening (Q00), branches on outcomes and faction heat, then a Trauma crash,
     precinct blackmail, and a higher-tier chrome heist.
-design_logic: {mystery: {rolled_n: none (rework), picked: [M1, M4, M5, M6]}, lenses: [combat, factions]}
+design_logic: {mystery: {rolled_n: none (rework), picked: [M1, M4, M5, M6], weighted: []}, spine_topic: none, lenses: [combat, factions]}
 
 setting:
   world: Night City, southern waterfront districts. A hard-scrabble 2045 port economy between corporate enclaves,
@@ -53,6 +53,13 @@ setting:
   mode: original
   allowed_deviations: Every generated character, allegiance, business, deadline outcome, heist, injury, betrayal,
     life, and death can change through valid world action. No canon or quest outcome is protected.
+  canon_deviation: "DELIBERATE DEVIATION FROM RED CANON, this background's own choice: in canon, South Night City
+    is itself a Combat Zone (R. Talsorian, Cyberpunk RED corebook and RED Alert: Night City: 'South Night City
+    remains an industrial sprawl but more run by gangs than companies these days'). This background deliberately
+    does NOT follow that: here the South Docks are an ordinary working district with functioning (if corrupt and
+    franchised) policing, a claims window, rents and shift work, and 'the Combat Zone' is a separate, worse area
+    further south where the AV-4 crashed. The played geography is the South Docks as written; do not re-anchor
+    it to canon's Combat Zone status in play."
 
 setting_anchors:
   peoples_or_species:
@@ -76,9 +83,33 @@ setting_anchors:
     - Hospitals, unions, tenants, market brokers, auditors, freight offices and corporate insurers continue their
       own business without knowing every plot or instantly noticing every player action.
   economics_or_trade:
-    - Eurobucks (eb) buy access, trust, ammunition, food, housing, repairs, therapy and medical treatment.
-    - Scarcity matters: back-alley barter, seized goods and credit terms exist, but every lender has conditions.
-    - Job pay is negotiated against risk, proof and intermediaries; finding merchandise is not the same as selling it.
+    notes:
+      - Eurobucks (eb) buy access, trust, ammunition, food, housing, repairs, therapy and medical treatment.
+      - Scarcity matters: back-alley barter, seized goods and credit terms exist, but every lender has conditions.
+      - Job pay is negotiated against risk, proof and intermediaries; finding merchandise is not the same as selling it.
+    prices:
+      currency: Eurobucks (eb), South Night City 2045
+      work:
+        simple_street_hustle: 100eb per full working week, variable and never instant free money
+        minor_heist: 500–1000eb gross, before expenses and cuts
+        corporate_extraction: 5000eb or more gross for high risk, if a legitimate buyer actually pays
+        fixer_cut: 20% of brokered proceeds unless negotiated otherwise; never charged on recovering one's own cash
+      living:
+        cargo_container_rent: 1000eb per month
+        kibble_groceries: 50eb per week  # local South Docks price choice, stated as such: dearer than RED's Kibble lifestyle figure of 100eb per month all-in; dockside retail markup, not a canon price
+        good_prepak_meal: 20eb
+        smash_drink: 10eb
+      gear:
+        internal_agent: 100eb
+        disposable_cell: 10eb
+        heavy_pistol: 100eb
+        assault_rifle: 500eb
+        basic_armor_jack: 100eb
+        standard_ammo_pack_10: 10eb   # basic ammunition prices at 10eb per 10 rounds; the PC's starting 30 rounds are three packs' worth
+      services:
+        street_doc_surgery: 500eb basic fee, plus any scarce consumables
+        trauma_team_subscription: "500eb per month (RED Silver tier: extraction is covered by the subscription; surgery and hospital care are billed at hospital rates, not as per-extraction fees)"
+        disputed_evidence_custody_check: cost and access depend on actual official or intermediary
   tool_prices: cheap          # the street runs on tools, agents and kits (engine §D)
   economy_model: "present-day US port city; 1 eb ≈ 1 USD"   # real economy that off-list prices follow (engine §15 PRICES)
   law_and_social_structure:
@@ -100,48 +131,25 @@ setting_anchors:
       professional_security: holds while orders, equipment and extraction support remain credible; may withdraw when cut off
       corporate_drone: follows installed control rules until disabled, exhausted, recalled or cut off
       cyberpsycho: dangerous behavior requires an individually established cause; not a default outcome of buying chrome
-  prices:
-    currency: Eurobucks (eb), South Night City 2045
-    work:
-      simple_street_hustle: 100eb per full working week, variable and never instant free money
-      minor_heist: 500–1000eb gross, before expenses and cuts
-      corporate_extraction: 5000eb or more gross for high risk, if a legitimate buyer actually pays
-      fixer_cut: 20% of brokered proceeds unless negotiated otherwise; never charged on recovering one's own cash
-    living:
-      cargo_container_rent: 1000eb per month
-      kibble_groceries: 50eb per week
-      good_prepak_meal: 20eb
-      smash_drink: 10eb
-    gear:
-      internal_agent: 100eb
-      disposable_cell: 10eb
-      heavy_pistol: 100eb
-      assault_rifle: 500eb
-      basic_armor_jack: 100eb
-      standard_ammo_box_50: 10eb
-    services:
-      street_doc_surgery: 500eb basic fee, plus any scarce consumables
-      trauma_team_subscription: 500eb per month plus extraction fees
-      disputed_evidence_custody_check: cost and access depend on actual official or intermediary
-  calibration_notes:
-    skill_tiers:
-      T1: street-trained or basic specialist competency; not elite
-      T2: practiced professional with repeated demonstrated field success
-      T3: veteran mercenary, specialized corporate operator or equivalent
-      T4: rare Night City legend with a justified record and source
-    class_sources:
-      ELITE: repeated advanced training or long documented high-risk operations
-      LEGENDARY: exceptional verified mastery and a genuinely rare training or technical source
-    equipment_tiers:
-      T1: ordinary civilian or street-surplus serviceable equipment
-      T2: professional or specialized military-grade equipment
-      T3: rare prototype or secured high-grade corporate equipment
-      T4: unique, exceptional technology with narrow established capabilities
-    weapon_and_armour_classes:
-      t1_pistol: ordinary one-handed firearm; assign base harm under engine §10.5 during pre-start setup
-      t1_longarm: ordinary two-handed firearm; assign base harm under engine §10.5 during pre-start setup
-      t1_melee: ordinary handheld melee weapon; assign base harm under engine §10.5 during pre-start setup
-      basic_armor_jack: protective torso garment; soak set by engine §10.5 and actual coverage, never invulnerability
+calibration_notes:
+  skill_tiers:
+    T1: street-trained or basic specialist competency; not elite
+    T2: practiced professional with repeated demonstrated field success
+    T3: veteran mercenary, specialized corporate operator or equivalent
+    T4: rare Night City legend with a justified record and source
+  class_sources:
+    ELITE: repeated advanced training or long documented high-risk operations
+    LEGENDARY: exceptional verified mastery and a genuinely rare training or technical source
+  equipment_tiers:
+    T1: ordinary civilian or street-surplus serviceable equipment
+    T2: professional or specialized military-grade equipment
+    T3: rare prototype or secured high-grade corporate equipment
+    T4: unique, exceptional technology with narrow established capabilities
+  weapon_and_armour_classes:
+    t1_pistol: ordinary one-handed firearm; assign base harm under engine §10.5 during pre-start setup
+    t1_longarm: ordinary two-handed firearm; assign base harm under engine §10.5 during pre-start setup
+    t1_melee: ordinary handheld melee weapon; assign base harm under engine §10.5 during pre-start setup
+    basic_armor_jack: protective torso garment; soak set by engine §10.5 and actual coverage, never invulnerability
 
 content_bounds:
   depicts:
@@ -173,11 +181,48 @@ narrative_theme:
       readable physical stakes, concrete evidence, non-graphic conflict and clear accounting
 
 
+premise: "A broke South Docks edgerunner whose small crew was ambushed by the Harbor Cops who police the waterfront, and whose 1000eb rent money was taken as a false seizure, has until 08:00 tomorrow to get it back before it is laundered away."
+question: "How far into South Night City's separate corruptions — Harbor Cop graft, gang salvage, corporate chrome — will the PC go to survive, and what does each step cost them?"
+storylines:
+  briefcase_recovery:
+    kind: main
+    line: "The Harbor Cops stole the PC's 1000eb case in an ambush set up on a route the PC's own driver sold, and are laundering it as a seized-evidence settlement; recovering it means beating Holt's inventory and Vance's transfer, or finding another enforceable way to be made whole."
+    refs: [quests.south_docks_survival, quests.q00_getting_paid, locked_case_truths.briefcase_case, active_world_pressures.launder_clock, npcs.crew_rook, npcs.officer_kerr, npcs.deputy_holt, factions.south_dock_harbor_cops]
+  av4_medical_salvage:
+    kind: side
+    line: "A crashed Trauma Team AV's refrigerated medicine is wanted by its corporate owner, the Iron Sights, and the street clinics that need it; it becomes the PC's work only on a real offer or commitment, and every hour of delay spoils value and invites rivals."
+    refs: [locked_case_truths.av4_case, active_world_pressures.crash_recovery, active_world_pressures.medicine_cold_chain, npcs.fixer_contact, npcs.trauma_medic, npcs.trauma_recovery, npcs.sights_leader, factions.trauma_team, factions.iron_sights]
+  precinct_blackmail:
+    kind: side
+    line: "Captain Vance's offline extortion ledger sits in his precinct office while a municipal auditor closes on his reimbursement batches from outside; the ledger, the audit, and the people named in both move whether or not the PC ever touches them."
+    refs: [locked_case_truths.extortion_ledger_case, npcs.harbor_captain, npcs.records_auditor, npcs.deputy_holt, npcs.hensel, factions.ncpd]
+  pier_nine_chrome:
+    kind: wrongdoer
+    line: "Behind Pier Nine's licensed salvage business, Dax Orrell runs an off-book stream of implants removed without consent, fed mainly by a Northside charity clinic's night orderly, toward an April 16 transfer; it is no part of Vance's graft and proves nothing about him."
+    refs: [locked_case_truths.pier_nine_case, active_world_pressures.chrome_transfer, npcs.cobalt_manager, npcs.cobalt_technician, npcs.clinic_orderly, npcs.street_doc, factions.cobalt_reclamation]
+  container_park_life:
+    kind: ordinary_life
+    line: "The Container Park's tenants and their landlord — himself in arrears to his power contractor — are trying to keep housing, shifts, and sleep while the cases move around them; the PC's rent is one thread of that ordinary pressure, not the whole of it."
+    refs: [quests.south_docks_survival, rights_obligations.container_lease, active_world_pressures.rent_clock, active_world_pressures.park_power_arrears, npcs.cargo_landlord, npcs.dock_witness]
+
 quests:
   south_docks_survival:
     role: MAIN
     type: CHAIN
     source_ref: pc
+    spine_scope: "spine-holder for the whole background (template §0.5 SCOPE): this chain is the background's one big quest, so it carries no single quest_level; each child quest carries its own"
+    spine:
+      question: "Can the PC survive the debt crisis the ambush left them in — and how deeply into the medical, police, and chrome conflicts around the South Docks do they choose to go?"
+      stake_hooks:
+        solo: "the crew that was hit was partly theirs to protect; surviving this with a name intact is what gets a Solo hired again"
+        netrunner: "the docks run on custody registers, dockets, and one precinct NET; what is written about the PC there decides what doors stay open to them"
+        tech: "everything on the waterfront is gear, cargo, and machines someone else controls; staying housed and equipped is the Tech's whole working life"
+        medtech: "the clinics around the docks run short of exactly what crashes, gets seized, and gets sold; a Medtech who survives here decides who gets treated"
+        media: "every thread in this chain is a story someone is paying to keep buried; the Media's survival and their material are the same problem"
+        rockerboy: "the Container Park is the Rockerboy's own people; whether the street still stands with them after this week is the stake"
+      pressure: "the world's own schedules, never a countdown aimed at the PC: Yul's eviction deadline and Vance's laundering transfer (rent_clock, launder_clock), the AV recovery and cold chain, Ortez's audit filing, and Cobalt's April 16 shipment all run whether or not the PC engages"
+      end: "the debt crisis is settled — rent paid, a binding new deal struck, or eviction carried out — and the PC has chosen which of the deeper conflicts, if any, are theirs; the chain closes there even if the wider truths stay unclear (M7)"
+    hook: "Twelve hours ago a Harbor Cop crew ambushed yours and took the briefcase with your 1000eb — every cent of it rent money, due at 08:00 tomorrow. Seized goods at the dock lockup do not stay seized for long, and nobody at the precinct is answering questions."
     objective: Survive the immediate debt crisis and establish what happened to the stolen case; subsequently
       choose how deeply to enter the medical, police, and chrome conflicts.
     status: available
@@ -187,8 +232,25 @@ quests:
     role: MAIN
     type: SHORT
     source_ref: pc
+    spine:
+      question: "Can the PC recover the stolen 1000eb case, or secure an enforceable equivalent, before the Harbor Cops' settlement transfer launders it out of reach?"
+      stake_hooks:
+        solo: "the case was taken on a job the Solo was part of; getting it back is the difference between a professional setback and a reputation for losing other people's money"
+        netrunner: "the seizure lives in registers and dockets before it lives in a vault; if anyone can prove the paper is false in time, it is the Netrunner"
+        tech: "1000eb is tools, parts, and a workshop's worth of working life; without it the Tech starts the season owing and unequipped"
+        medtech: "that money is rent, stock, and the clinic-grade supplies goodwill does not buy; the Medtech knows exactly what 1000eb of medicine looks like"
+        media: "a false seizure with a paper trail is the one kind of Harbor Cop story that can actually be proven; the case is both the Media's rent and their evidence"
+        rockerboy: "the money was raised from the Park's own people and shifts; losing it to a badge is the kind of thing the Rockerboy's audience will hear about either way"
+      pressure: "Holt closes the H-41 inventory at 20:00 tonight and the courier takes sealed batch custody at 07:30 tomorrow; the laundering transfer completes at 08:00 April 13 if nobody intervenes (launder_clock)"
+      end: "the case or an enforceable equivalent is in the PC's hands, the transfer is prevented, or the batch settles and the original cash is gone into Vance's accounts — records and other remedies may survive any of the three"
+    hook: "The Harbor Cops who ambushed your crew logged your briefcase as a smuggling seizure. Word at the docks is that seized goods are inventoried overnight and transferred out first thing tomorrow — after that, your 1000eb is just numbers in someone else's settlement."
     objective: Recover the stolen 1000eb case or secure an enforceable equivalent before the laundering transfer.
     quest_level: 6   # the Harbor lockup under Deputy Holt, firearms L5+T1, with police backup in reach
+    gate_design: "DESIGN INTENT, read before running Q00: this gate is meant to be beaten at low level by
+      exposure, bargaining or infiltration — not by fighting through the lockup. Vance has no firearms skill;
+      what he fears is oversight, corporate retaliation and a subordinate trading evidence, and Holt's own
+      record-keeping and resentment are levers, not locks. The case routes mandate no violent entry: a GM
+      running this cold must not treat Holt's lockup as a combat gate the PC has to shoot their way past."
     status: available
     participants: []
     support_refs: [briefcase_case, cargo_landlord, south_dock_harbor_cops]
@@ -214,7 +276,7 @@ rights_obligations:
       possessor: south_dock_harbor_cops
       status: stolen in an ambush and falsely recorded as a seizure
       limits: a stolen asset does not confer legitimate rights on its holder
-active_commitments: []
+active_commitments: [container_lease]
 
 npcs:
   cargo_landlord:
@@ -262,6 +324,10 @@ npcs:
       plan: broker lawful and questionable recoveries for a 20 percent cut; offer the AV-4 job when the crash
         information reaches the bar and the PC has a believable way to do it; if refused, contact another runner
       due: 2045-04-12 09:30 AV-4 rumour confirmed by trucker calls; then offers the job to the first capable runner who calls or walks in, the PC first if reachable
+      routines:
+        work_source:
+          pace: new brokered work surfaces every 2-3 days while the Gull & Chain stays open and the fixer is reachable
+          kinds: [recovery, delivery, salvage brokerage, information, escort]
     drives:
       wants: [successful contracts, paid intermediaries, reliable people]
       fears: [bad publicity, unpaid crews, Harbor Cops learning which clients came through the bar]
@@ -273,6 +339,14 @@ npcs:
         credit: []
         grievance: []
         believes_identity: small-time independent edgerunner
+        bond:
+          history: a handful of small brokered jobs through the Gull & Chain, all settled at the agreed cut
+            and none of them brought police attention to the bar
+          means: a runner who has so far been worth the table space — employable, payable, and not a liability
+          habits: business at the back table only; percentages stated once, in full, before any names are named
+          wants: the PC to stay reliable and reachable, and to bring trade to the bar rather than trouble
+          unsaid: rates the PC as more careful than most dock runners but has never said so, in case it
+            becomes a reason to ask for a better cut
     knowledge:
       facts:
         docks: stolen property often emerges through sham evidence auctions.
@@ -374,6 +448,47 @@ npcs:
       channels: [guard log, colleagues, direct sightings]
     capability: {overall_level: 4, skills: {observation: T1, firearms: T1}}
     discovered_information: {}
+  officer_kerr:
+    name: Officer Mateo Kerr
+    job: Harbor Cop day patrol officer, Pier 3 to Dock Lane beat
+    belongs: [south_dock_harbor_cops]
+    gender: man
+    character: loud, tips big when flush, careless with talk after a drink; proud of being an officer worth paying
+    in_disorder: thrives
+    state:
+      position: Pier 3 to Dock Lane day patrol beat
+      status: flush since the ambush; the 300eb he paid Rook was an investment, and Vance paid him a bonus for the
+        April 11 seizure
+      plan: work his day patrol and collect protection envelopes from Pier 3 stalls; off shift at 18:00, then
+        drink at the Saltline; keep the route purchase quiet, since it ties him directly to the ambush if it
+        surfaces; if he ever places a face from that night in a bar, decide whether it is worth reporting up
+      due: 2045-04-12 18:00 off shift, then at the Saltline; 2045-04-13 08:00 next day patrol
+    drives:
+      wants: [money, bonuses, a reputation as an officer worth paying]
+      fears: [the route purchase being traced back to him, Vance cutting him out of future bonuses]
+      values: [cash, being seen as connected]
+    relationships:
+      crew_rook:
+        tie: paid informant
+        attitude: transactional; indifferent to what happens to him now
+        credit: [delivered the crew's route and pickup time exactly as sold]
+        grievance: []
+        believes_identity: a broke driver who sold out his own crew for 300eb
+      harbor_captain:
+        tie: superior who pays the bonuses
+        attitude: eager to stay in favor
+        credit: []
+        grievance: []
+        believes_identity: the man who turns seizures into money
+    knowledge:
+      facts:
+        ambush: he led the April 11 Dock Lane ambush on the tip he bought and his crew took the silver case;
+          he remembers the faces of the crew, including the one who ran the other way.
+        tip: his knowledge of the exact pickup point could only have come from inside the crew; he knows Rook
+          was the source because he paid him the 300eb himself.
+      channels: [patrol radio, dockside talk, direct observation]
+    capability: {overall_level: 4, skills: {firearms: T1, streetwise: T1}}
+    discovered_information: {}
   dock_claims_clerk:
     name: Lita Morrow
     job: private Dock Intake claims clerk
@@ -422,6 +537,16 @@ npcs:
         credit: []
         grievance: []
         believes_identity: struggling fellow tenant
+        bond:
+          history: neighboring containers and overlapping shift ends; small favors traded — watching a door,
+            sharing a kettle, passing word of kiosk notices — without ever becoming close
+          means: one of the few people in the Park he treats as his own side of the fence — a fellow tenant,
+            not badge, gang or management
+          habits: loud complaints over the shared cable run; knocks rather than shouts when the PC is sleeping
+            after a shift; saves the PC a place in the wash queue
+          wants: the Park's tenants to look out for each other, and to be believed when he says what he saw
+          unsaid: he saw the Harbor van's irregular turn on the night of the ambush and is afraid that
+            saying so to the wrong listener makes him the witness the badges come for
     knowledge:
       facts:
         truck: saw a Harbor van take an irregular after-hours turn toward the evidence compound around 23:40.
@@ -546,6 +671,10 @@ npcs:
       plan: treat clients able to pay or offer credible arrangements; alert nearby clinics to genuine supply shortages;
         decline cargo she believes would expose her patients to retaliation unless protection is real
       due: 2045-04-12 18:00 evening supply-shortage call round
+      routines:
+        work_source:
+          pace: small clinic jobs surface as need arises, typically one every few days; the PC can ask at the clinic or through the clinic network
+          kinds: [clinic assistance, supply runs, equipment and generator repair, patient escort]
     drives:
       wants: [medical stock, living patients, clean power]
       fears: [Iron Sights demands, seized medicine being resold instead of used]
@@ -579,6 +708,31 @@ npcs:
         discrepancy: three Harbor claims batches show suspect rounding and repeated signoffs.
       channels: [public contracts, sealed audit requests, liaison reports]
     capability: {overall_level: 4, skills: {investigation: T2, bureaucracy: T2}}
+    discovered_information: {}
+  hensel:
+    name: Hensel
+    job: Watson ripperdoc broker
+    belongs: []
+    gender: unknown
+    character: unknown at Round 0 beyond his trade; buys quietly and asks no provenance questions
+    in_disorder: thrives
+    state:
+      position: Watson
+      status: receiving occasional seized implants from Vance through a contractor; not expecting any contact
+        from the PC, and unaware of the auditor
+      plan: keep buying diverted implants at broker prices and move them on through his own buyers; if a
+        shipment is late, chase the contractor, never the precinct
+      due: when the next diverted shipment reaches him through Vance's contractor
+    drives:
+      wants: [cheap chrome with resale margin, a steady diverted supply]
+      fears: [a provenance trail reaching his door, a supplier who talks]
+      values: [discretion, margin]
+    knowledge:
+      facts:
+        supply: some implants he buys arrive through a Harbor contractor, and their delivery dates match
+          precinct seizure activity; he does not ask why.
+      channels: [contractor representative, broker network]
+    capability: {overall_level: 3, skills: {tech: T2, streetwise: T1}}
     discovered_information: {}
   cobalt_manager:
     name: Dax Orrell
@@ -636,6 +790,31 @@ npcs:
       channels: [test benches, authorized work orders, shift colleagues]
     capability: {overall_level: 4, skills: {tech: T2, investigation: T1}}
     discovered_information: {}
+  clinic_orderly:
+    name: unknown
+    job: night orderly, Northside charity clinic
+    belongs: []
+    gender: unknown
+    character: unknown at Round 0; careful enough to sell only implants he can call unclaimed
+    in_disorder: thrives
+    state:
+      position: Northside charity clinic
+      status: selling 'unclaimed' implants from the clinic into the stream that reaches Cobalt Reclamation's
+        off-book buyers; the clinic's missing-implant complaints have not yet been matched to his shifts
+      plan: keep skimming implants he can plausibly record as unclaimed and sell them on; if the complaints are
+        formally investigated, stop selling and deny knowledge
+      due: on his next night shift at the clinic; immediately if the missing-implant complaints are formally investigated
+    drives:
+      wants: [the extra income, no questions at the clinic]
+      fears: [the missing-implant complaints being matched to his shift dates, a claimant identifying an implant]
+      values: [deniability]
+    knowledge:
+      facts:
+        sales: the implants he sells carry serials Edda Quill has flagged at Pier Nine; he does not know where
+          they end up after the sale, only that they pay.
+      channels: [clinic shift records, his buyer]
+    capability: {overall_level: 1, skills: {streetwise: T1}}
+    discovered_information: {}
   rival_runner:
     name: Mox Alder
     job: independent salvage runner
@@ -690,6 +869,16 @@ npcs:
         credit: []
         grievance: []
         believes_identity: someone who would kill him if they knew
+        bond:
+          history: ran jobs and split lean months together as the PC's crew driver; he was trusted with the
+            crew's routes, pickup times and the car, which is exactly what he sold
+          means: the crewmate he most wants to still be liked by; the person whose good opinion was his
+            standing on the docks
+          habits: jokes first when a job turns tense; brings food for the car on long waits; never talks
+            money until the job is done
+          wants: to be forgiven and taken back without ever having to say plainly what he did
+          unsaid: he sold the route for 300eb to clear a loan-shark payment and expected a shakedown, not the
+            whole case taken; his guilt and avoidance, not indifference, are why he has not called
     knowledge:
       facts:
         tip: two days before the ambush he sold the crew's route and pickup time for 300eb to Officer Kerr, one of
@@ -725,6 +914,45 @@ factions:
         seizure: Holt's lockup team holds the false seizure record; other precinct staff see only its official label.
       channels: [patrol radio, evidence shifts, civilian complaints, Vance's directives]
     capability: {institutional_reach: local cars; a precinct; small armed backup teams; custody records}
+    discovered_information: {}
+  ncpd:
+    name: NCPD — the real Night City Police Department
+    role: the actual city police department; the South Dock Harbor Cops are its corrupt waterfront subcontractor, not the department itself
+    in_disorder: suffers
+    state:
+      public_status: legitimate city police with uneven reach; thin on the ground in the South Docks, routinely present in districts like Heywood
+      reach: patrol units answer calls in their own districts, dock-adjacent streets and Heywood included; a reported
+        incident gets a patrol response, a canvass, and a filed case, worked at ordinary priority unless evidence,
+        a witness, or outside pressure raises it; victims who will not talk leave a case open and unworked, not escalated
+      attribution: NCPD pressure travels the same way Harbor Cop pressure does, through officers who learn facts
+        through real channels — a call, a witness statement, a patrol's own report, a canvass; the department does
+        not collectively know what one patrol has filed, a report names no suspect the evidence has not named, and
+        no case moves faster than the officers actually working it
+      liaison: Auditor Ortez holds limited NCPD liaison powers; substantiated accounting evidence passed through
+        her liaison channel reaches officers with actual authority over the Harbor subcontract, which is the route
+        her audit plan depends on; rumor passed the same way gets filed, not raided on
+    drives:
+      wants: [reported incidents closed or filed, districts kept workable, the subcontract administered without scandal]
+      fears: [corporate complaints, public disorder it cannot answer, a subcontract scandal landing on the department]
+    relationships:
+      south_dock_harbor_cops:
+        tie: subcontractor
+        attitude: distant oversight; the subcontract is administered on paper, not supervised day to day
+        credit: []
+        grievance: []
+        believes_identity: a contracted local patrol outfit handling the waterfront
+      records_auditor:
+        tie: liaison channel
+        attitude: procedural; acts on substantiated paperwork, not rumor
+        credit: []
+        grievance: []
+        believes_identity: a municipal contracts investigator with limited liaison powers
+    knowledge:
+      facts:
+        subcontract: the Harbor Cop subcontract and its reimbursement paperwork are on department file; at Round 0
+          no NCPD suspicion attaches to the PC, who has no NCPD record.
+      channels: [emergency and station calls, witness statements, patrol reports and canvasses, liaison reports from Ortez]
+    capability: {institutional_reach: district patrol cars and canvass teams; case files and follow-up interviews; no standing presence inside the Harbor precinct or lockup}
     discovered_information: {}
   iron_sights:
     name: The Iron Sights
@@ -811,6 +1039,12 @@ active_world_pressures:
       due: 2045-04-12 09:00
       on_fill: at 08:00 April 13 Yul enforces the lease using real access control and any staff he can muster;
         eviction does not automatically kill the PC or erase carried property
+      stages: {early: 6, late: 18}
+      signs:
+        early: Yul's reminder notices multiply on the kiosk and stack doors; tenants start asking each other
+          who is paid up
+        late: Yul is seen measuring the PC's container for impound and telling neighbors the unit may be
+          re-let; the kiosk posts the final notice
     discovered_information: {}
   launder_clock:
     name: False-seizure transfer
@@ -827,6 +1061,12 @@ active_world_pressures:
       on_fill: at 08:00 April 13 Vance's people move the case or money into corrupt accounts. Retrieving the
         original cash becomes much harder and Q00 may fail, but records and other remedies survive; no automatic
         grievance or omniscient retaliation is added
+      stages: {early: 6, late: 18}
+      signs:
+        early: lockup clerks work past shift end and batch H-41 tags appear on sealed crates at the compound;
+          Holt is seen checking custody tags twice in one evening
+        late: an armored courier booking is posted for the morning run and the sealed batch is staged by the
+          compound gate under guard
     discovered_information: {}
   crash_recovery:
     name: Trauma Team crash recovery
@@ -842,6 +1082,12 @@ active_world_pressures:
       due: 2045-04-12 08:50
       on_fill: a Trauma Team recovery detachment reaches the general crash area if its route and resources remain
         available; it secures what it can actually find, not items already moved by others
+      stages: {early: 2, late: 5}
+      signs:
+        early: dispatch chatter and a repeated distress-beacon acknowledgement are heard on dock radios;
+          a Trauma Team spotter drone crosses the southern approach
+        late: recovery vehicle lights and rotor noise close on the crash area; dispatch announces a perimeter
+          on the emergency frequency
     discovered_information: {}
   medicine_cold_chain:
     name: Medical cargo cooling
@@ -857,6 +1103,12 @@ active_world_pressures:
       due: 2045-04-12 09:00
       on_fill: unprotected temperature-sensitive contents are medically suspect and require testing or disposal;
         boxed goods already placed into reliable cold storage are not automatically spoiled
+      stages: {early: 3, late: 9}
+      signs:
+        early: the medical cases' sensor labels tick from green toward amber and the pod's refrigeration
+          cycles audibly longer between runs
+        late: sensor labels show red on exposed cases and a chemical-sweet spoilage smell hangs at the pod
+          seals; clinic buyers start discounting the cargo sight unseen
     discovered_information: {}
   chrome_transfer:
     name: Pier Nine controlled inventory transfer
@@ -872,6 +1124,34 @@ active_world_pressures:
       due: 2045-04-13 08:00
       on_fill: on April 16 Cobalt's freight contractor attempts transfer of its remaining secured stock;
         incomplete goods, changed buyers, audits and sabotage can alter the shipment
+      stages: {early: 1, late: 3}
+      signs:
+        early: annex testing runs later into the evening and extra freight paperwork clerks are seen at
+          Pier Nine
+        late: a sealed freight container is staged at the Pier Nine gate and the annex goes dark and guarded
+    discovered_information: {}
+  park_power_arrears:
+    name: Container Park power arrears
+    origin: Yul has let the Park's power-contract payments slide for months; the arrears now stand at 4000eb
+    state: {current: 4000eb in park-wide arrears owed to Yul's power contractor; supplier deadline April 15}
+    actors: [cargo_landlord]
+    trajectory: the slow pressure under the rent crisis — arrears built up over months, and whatever happens
+      on April 15 (payment, a renegotiated schedule, or a cut feed) plays out over the following weeks in
+      Park power, rents and Yul's willingness to carry tenants
+    clock:
+      name: power supplier deadline
+      segments: 4
+      filled: 0
+      pace: every in-game day starting April 12 while the arrears remain unpaid and unrenegotiated
+      due: 2045-04-13 08:00
+      on_fill: on April 15 the power contractor enforces its terms — cuts the Park feed, or binds Yul to a
+        harsher repayment schedule if he can pay or bargain; the Park lives with the result for weeks after
+      stages: {early: 1, late: 3}
+      signs:
+        early: Yul is seen arguing with a contractor's meter reader at the gatehouse and starts chasing
+          every tenant's arrears, not only the PC's
+        late: a contractor notice goes up on the gatehouse door and the stack lights brown out twice in one
+          evening as the feed is load-shed
     discovered_information: {}
 
 locked_case_truths:
@@ -890,12 +1170,12 @@ locked_case_truths:
         Basco's skim run, not the case delivery (21:00, patrol car); read as delivery it gives the wrong time and vehicle.
       tipster: Rook's loan shark knows he paid off 300eb on April 10; Kerr's knowledge of the exact pickup point
         could only have come from inside the crew.
-      docket: the registry shows a post-event intake number and inconsistent officer signoffs.
-      officer: Basco saw the distinctive case and can identify its custody marking.
-      claim: a property-claim mismatch can be verified by Lita Morrow using independent intake records.
+      docket: the registry shows a post-event intake number and inconsistent officer signoffs. It does not establish who ordered the seizure falsified, or where the case is physically held now.
+      officer: Basco saw the distinctive case and can identify its custody marking. His sighting does not establish who took the case in the ambush, or that he handled it himself.
+      claim: a property-claim mismatch can be verified by Lita Morrow using independent intake records. The mismatch does not by itself establish theft by any named officer, or oblige the precinct to release the case without process.
       guard: the compound has one desk officer plus perimeter coverage; access is an encounter governed by
         actual security, social pressure and skills, not a guaranteed successful trick.
-      audit: Holt's own paperwork ties the case to Lockup C and the settlement batch.
+      audit: Holt's own paperwork ties the case to Lockup C and the settlement batch. It does not establish that Holt originated the false seizure rather than processed it, or what Vance intended for the proceeds.
     routes: Evidence-based claim and audit; civilian witness plus pressure through an intermediary; bargaining with
       informed officers; or risky direct access to the compound. Any of these can establish where the case is;
       none mandates a specific class or a violent entry.
@@ -909,15 +1189,19 @@ locked_case_truths:
       sellable medications; Trauma Team intends recovery. These parties do not share a secret master plan.
     state:
       crew: Vale and the two pilots are alive at the site; one pilot is immobilized in the cockpit and the
-        other stays inside to monitor emergency communications
+        other stays inside to monitor emergency communications. CREW VARIANT, stated as this franchise's own
+        arrangement — a standard RED Trauma Team AV-4 squad is Doctor, Medical Assistant, Pilot and 2 Security
+        Officers; this franchise flies leaner — Vale covers doctor and medical-assistant duties, both pilots
+        double as crew, and site security is the AV's automated defensive turret instead of security officers.
+        There are no missing security officers to account for.
       cargo: one main refrigerated medical pod and two smaller cases displaced by the impact
       chain_of_custody: Trauma Team's manifest remains on dispatch systems
     evidence:
-      beacon: local distress reports and smoke lead to the downed craft without a fixer introduction.
-      medic: Vale knows the crash cause, legal owner, medical needs and surviving refrigerated cargo.
-      manifest: dispatch and clinic receipts independently identify clinical buyers, lot numbers and cargo rights.
-      scouts: Zip reports the first gang sightings; following the gang's market chatter points to potential buyers.
-      cooling: medical sensor labels visibly show whether individual cases still meet storage conditions.
+      beacon: local distress reports and smoke lead to the downed craft without a fixer introduction. It does not establish who owns the cargo, who survived, or who may lawfully take anything from the site.
+      medic: Vale knows the crash cause, legal owner, medical needs and surviving refrigerated cargo. Her account does not establish who may be paid for recovery, or what any outside party did before reaching the site.
+      manifest: dispatch and clinic receipts independently identify clinical buyers, lot numbers and cargo rights. It does not establish the cargo's current condition or that every listed item is still at the crash site.
+      scouts: Zip reports the first gang sightings; following the gang's market chatter points to potential buyers. It does not establish that the Iron Sights have taken any cargo, or that a named buyer has agreed to anything.
+      cooling: medical sensor labels visibly show whether individual cases still meet storage conditions. A label does not establish a case's contents, ownership, or that an in-range case was never mishandled.
     routes: Rescue or verified delivery on Trauma terms; independently tracing clients to bargain for a legal
       recovery fee; negotiation with the gang or a street doc; competing salvage with legal and reputational risks;
       or refusing the job. Medical cargo can be identified from witnesses, labels, dispatch or clinicians without NET.
@@ -971,6 +1255,10 @@ locked_case_truths:
     trajectory: Dax moves or sells what he still controls on schedule and defends his interests through available
       people, contracts and machinery. Exposing the scheme may stop sales but does not grant chrome to the PC.
     discovered_information: {}
+
+development_threads:
+  # none at Round 0 — a decision, not an omission: no player-development direction is recorded yet, because
+  # none arises from explicit intent or recorded history before play (template §13). Threads open in play only.
 
 locations:
   cargo_container_home:
@@ -1033,6 +1321,12 @@ locations:
     conditions:
       surface: chain-link barrier; one desk officer, one perimeter patrol, electronic doors and camera coverage
       use: seized goods including the briefcase are held here until Vance's laundering transfer
+      perimeter_patrol_stop: the perimeter patrol (Basco's rotation, per officer_basco) stops and searches
+        only someone at or inside the fence line whom it cannot place on the dock — no delivery, pickup or
+        shift business it can name — or whose disguise or story fails on a direct question, or who is seen
+        handling the fence, doors or camera coverage. A person with ordinary dock business it can place is
+        waved on. The stop ends when the person is placed, is escorted off the compound apron, or is taken
+        to the desk officer; it is a search and a challenge, not an arrest or an attack on sight
     challenge_band: {min: 1, max: 7, basis: storage under Deputy Holt; local police backup within reach}
   combat_zone_crash_site:
     name: Trauma Team AV-4 crash site, south Combat Zone approach
@@ -1042,7 +1336,10 @@ locations:
       - Iron Sights scouts after the containers
       - boostergang scavengers
       - the AV's defensive system wakes
-      ordinary: []
+      ordinary:
+      - a scavenger family picks through unrelated wreckage downwind, keeping clear of the AV
+      - a stray dog pack noses through the debris field
+      - a freelance camera drone films the wreck from a distance until chased off
     conditions:
       problem: AV-4 is down as of 07:50, distress beacon emitting, limited onboard defenses awake,
         cargo refrigeration running on backup power; Iron Sights scouts are approaching
@@ -1075,7 +1372,10 @@ locations:
     name: Harbor Precinct, street offices and Captain Vance's suite
     surface: {baseline: 2, current: 2, tension: 0}
     encounters:
-      hostile: []
+      hostile:
+      - a prisoner makes a break for the door during a perp walk and officers tackle through the lobby
+      - an armed suspect fights arrest at the front desk
+      - a gang crew probes the precinct steps at shift change, testing how fast armed backup answers
       ordinary:
       - a records clerk asks the PC's business
       - a perp walk comes through
@@ -1152,6 +1452,7 @@ player:
     system: numeric_level_xp
     state: {level: 1, xp: 0}
   condition:
+    hp: 10   # current, at the engine-derived maximum for level 1, normal size (helper vitals: 8 + 2 x level)
     nerve: {baseline: 0, current: 0, tension: 0}
     conditions: []
     fatigue: rested
@@ -1165,10 +1466,7 @@ player:
       special_properties: []
       tier: T1
       abilities: []
-  money:
-    cash_and_accessible_funds: 0
-    currency: eb
-    note: 1000eb rent liability outstanding. Stolen funds are not in inventory.
+  money: 0   # eb, cash and accessible funds; the 1000eb rent liability is recorded at rights_obligations.container_lease and in status, not netted here; stolen funds are not in inventory
   resources:
     standard_ammo:
       name: standard rounds (weapon compatibility to be set before play)
@@ -1203,7 +1501,8 @@ world_state:
   location: cargo_container_home
   time:
     season: spring
-    day_index: 1
+    day_index: 1   # CONSCIOUS CHOICE, recorded: the template's Round-0 schema shows 0, but this background
+    # counts day_index from 1, matching the played save's counting (R80 save line); keep 1, do not 'fix' to 0
     date: '2045-04-12'
     clock_minutes: 480
     daypart: morning
@@ -1212,6 +1511,13 @@ world_state:
     weather: corrosive mist and intermittent acid rain under red-brown smog
     streets: wet service roads, early shift changes, crowded freight queues
     transit: local NCART unreliable in dock-adjacent districts
+    travel_anchor:
+      on_foot: container park to the evidence lockup about 15 minutes; container park to the Gull & Chain
+        about 10 minutes; container park to Pier Nine about 25 minutes; the lockup to the Harbor Precinct
+        about 10 minutes; the container park to the Combat Zone crash site approach about 40 minutes,
+        longer once off the maintained roads
+      by_cab: roughly half the on-foot time on dock roads when a cab can be hailed at all; cabs do not
+        run into the Combat Zone, so the crash site's last stretch is always on foot
     at_home: eviction notice flashing on terminal; 1000eb due April 13 at 08:00
     farther_away: crash-site smoke may be noticed from the southern approach, if line of sight permits
   material_history:
@@ -1251,7 +1557,7 @@ world_state:
       cobalt_technician: Edda Quill = 艾达·奎尔
       rival_runner: Mox Alder = 莫克斯·奥尔德
       crew_rook: Teo "Rook" Marsh = 泰奥·马什（"车"）
-      kerr: Officer Kerr = 克尔警员
+      officer_kerr: Officer Kerr = 克尔警员
       hensel: Hensel = 亨塞尔
       # places
       night_city: Night City = 夜之城
@@ -1308,3 +1614,5 @@ world_state:
 - Humanity has no universal loss per install: set each item's cost before an installation is resolved.
 - Danger stays non-graphic: conveyed through time, injury, space, money and consequence.
 - Item points can't conjure the 1000eb: rent and the stolen case are money, and points buy only skipped prep, never cash (engine §D).
+- Day_index counts from 1 in this background by conscious choice (see world_state.time), matching the played save's counting, against the template schema's 0.
+- Provenance (Auditor note A1): Kerr's off-shift drinking spot, the Saltline, is PLAY-DERIVED, not a pre-existing background fact — it first appears in the R80 save in play (location created at R65, a cop bar two streets behind the Harbor Precinct). This redo adopts it as authored Round-0 routine for Kerr (officer_kerr.state) on the author's decision. The officer_kerr record itself is also new in this redo, authored because the template requires a record for every case-named actor, and it likewise adopts play-derived colour from the R80 save's generated Kerr capsule (R65, with the protection routine at R70) — his first name Mateo, his Pier 3 to Dock Lane day-patrol beat, his character notes (loud, tips big when flush), his flush-since-the-ambush status, and his routine of collecting protection envelopes from Pier 3 stalls while on patrol — adopted deliberately as authored Round-0 background, consistent with the file's pre-existing facts about Kerr (he led the ambush and bought Rook's route for 300eb). These two adoptions, the Saltline and Kerr's play-derived colour, are the only R80-derived elements in Round 0; everything else in Round 0 is authored background.

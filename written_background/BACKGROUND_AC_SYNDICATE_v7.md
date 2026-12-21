@@ -69,15 +69,16 @@ WORK     what moves a borough is what the world there offers, never a checklist:
   successful one is a mark on that borough's grip track (engine §13.4: a hidden cause
   removed +1, a decisive act +2); the Templar lieutenant there acts on his own plan
   meanwhile
-GANG WAR  when a borough's undercurrent rises to −1, its on_step fires: the Blighter
-  leader calls the open fight for the borough; the winner holds the streets; a fight of
-  30+ a side runs as engine §E (crews as unit_types)
+GANG WAR  one rule only: when rooks_rising raises a borough's undercurrent to −1, that
+  track's on_step −1 fires and the Blighter leader calls the open fight for the borough;
+  templar_grip never calls a gang war (it only deepens toward −3); the winner holds the
+  streets; a fight of 30+ a side runs as engine §E (crews as unit_types)
 EITHER WAY  a Blighter or Templar-side PC moves the same tracks the other way; the
   twins' Rooks move them by canon_course
 ```
 
 ```yaml
-background_id: ac_syndicate_london_v6_0
+background_id: ac_syndicate_london_v7
 provenance: mixed
 requested:
   - A new background based on Assassin's Creed Syndicate (London).
@@ -88,6 +89,20 @@ design_logic:
   mystery: {rolled_n: null, picked: [M2, M5, M6, M8], weighted: [M5, M8]}
   spine_topic: "copied story — the game's spine: who holds London's throat, and who takes it back"
   lenses: [factions, combat, romance]
+annotations:
+  war_norms_line:
+    line: "§3 norms.law_and_outlaws carries: 'War: Assassins, Rooks and their allies feel no pity for Blighters or Templars killed in the war…'"
+    provenance: the author's own text, entered by his in-run revision at R23 of the AC-1 run and recorded in the R30 save; kept as his ruling. It is not game canon and was not in this background's original draft; no future reader should mistake it for either.
+  resolved_questions:
+    bell_and_the_launcher: {resolution: "Henry Green took the twins to Alexander Graham Bell, who repaired Kaylock's broken grappling pistol and rebuilt its mechanism into their gauntlets as the rope launcher (the game's 'Freedom of the Press')", basis: game canon}
+    capture_order_in_beat_5: {resolution: "Evie's hunt for the vault plans and Henry's capture and rescue ('Change of Plans') fall before Jacob's killing of Cardigan ('Motion to Impeach') — memories 4 and 6 of the game's Sequence 7", basis: game canon}
+    millner_and_attaway: {resolution: "Starrick bought the Millner Company in 1867 and inducted Millner into the Order; Attaway Transport is Pearl's own separate company, and Starrick set Millner against his own cousin to squeeze her", basis: game canon}
+    mr_b: {resolution: "'Mr. B' is James Brudenell, 7th Earl of Cardigan, a sworn member of the British Rite of the Templar Order", basis: game canon}
+    kenway_mansion_borough: {resolution: "the game places Kenway's mansion (Queen Anne's Square) in the City of London borough; the location record's zone follows it", basis: game canon}
+    constable_wage_1868: {resolution: "19–25s a week by class — third class 19s, second class £1 3s (23s)", basis: "Hansard, 29 June 1868, Metropolitan Police pay debate"}
+    hansom_tariff_1868: {resolution: "6d a mile within the four-mile radius, with a shilling minimum fare (the minimum introduced in 1867); 1s a mile beyond the radius", basis: "the Hackney Carriage Acts and the 1867 minimum-fare change"}
+    revolver_price_1868: {resolution: "£1–£4 — a cheap pocket piece near £1, a sound Adams or Webley £2–£3, best London makes above", basis: period makers' prices}
+    syrup_price: {resolution: "a penny (1d) a bottle, as the case, the quest hook and the streets all say; the prices table's old 1–2d range is corrected to it", basis: this background's own settled fact}
 chapter: {campaign: ac_syndicate_london, n: 1, previous: none, end: canon beat_7_ball resolved (the Shroud vault) or Day 180}
 # canon background built from the game; principles picked, not rolled
 
@@ -104,7 +119,7 @@ setting:
 canon_course:
   # The game's story as the actors' default plans, in order. Each beat: when it opens (an event, not a date), what the
   # twins do (game), how the Templars answer (game). Only the opening week and three Templar plans carry dates
-  # (timed_templar_plans). A borough is held when the Rooks win its gang war (templar_grip on_step −1).
+  # (timed_templar_plans). A borough is held when the Rooks win its gang war (rooks_rising on_step −1).
   beat_1_whitechapel:
     opens: Day 0 (the twins arrive); the opening week is dated, the rest of the beat runs on events
     quest: tq_whitechapel
@@ -118,7 +133,7 @@ canon_course:
       Kaylock answers by breaking Rook pubs and doubling protection (Day 7); when Whitechapel's grip is broken he calls
       the gang war and rides his train as headquarters. In the game Kaylock dies on the train's roof; the twins take the
       train and his broken rope launcher. Agnes MacBean claims her train back and runs it for them; the twins get the launcher
-      working again (Bell's part in it: not sure of the game's details — check before playing it). When the first Whitechapel stronghold falls, Starrick hears of the new gang and orders his
+      working again (Bell's part in it: Henry takes the twins to Alexander Graham Bell, who repairs the broken launcher and rebuilds its mechanism into their gauntlets as the rope launcher). When the first Whitechapel stronghold falls, Starrick hears of the new gang and orders his
       lieutenants to crush it; when Kaylock dies, the other six borough leaders double their guards.
   beat_2_kenway_and_syrup:
     opens: beat_1 closed (Whitechapel's gang war resolved)
@@ -165,8 +180,8 @@ canon_course:
     twins: >-
       Jacob, helped by Benjamin and Mary Anne Disraeli, protects the Prime Minister and kills the Earl of Cardigan
       ("Mr. B") at the Palace of Westminster. Evie hunts the plans to the Buckingham Palace vault with Henry in the field;
-      Henry is captured by Blighters, and Evie abandons her objective to rescue him. (Where the capture falls against
-      the other beats is not sure; the GM checks the game before playing it.)
+      Henry is captured by Blighters, and Evie abandons her objective to rescue him. (In the game's order the capture falls first: Evie's hunt for the plans, and Henry's capture and rescue,
+      come before Jacob's killing of Cardigan — 'Change of Plans' before 'Motion to Impeach' in the same sequence.)
     templars: >-
       Cardigan had planned Disraeli's assassination. Because Evie turned back for Henry, the Templars get the vault
       plans first. Evie, shaken that her feelings cost the mission, briefly ends her partnership with Henry; after
@@ -200,9 +215,10 @@ canon_course:
   later_steps: as in the game — the remaining Templars plan bombings in Parliament and are stopped; the British India
     Company plot against Duleep Singh; Darwin targeted again; Evie and Henry engaged; the 1888 Jack the Ripper
     events are a later chapter, not this one
-  boroughs: the Rooks contest boroughs in this order unless play changes it — Whitechapel; then Lambeth and Southwark;
-    then the City and the Thames; then Westminster and the Strand; each borough's leader falls in its gang war
-    (templar_grip on_step −1); by the ball the game's Rooks hold all seven
+  boroughs: the Rooks contest boroughs one at a time in this order unless play changes it — Whitechapel; then
+    Lambeth; then Southwark; then the City; then the Thames; then Westminster; then the Strand; each borough's
+    leader falls in its gang war (rooks_rising on_step −1 — the single gang-war rule); by the ball the game's
+    Rooks hold all seven
   timed_templar_plans:
     # these run on their own dates whether or not anyone is ready (engine §13.1 PLAN)
     twopenny: Day 110 the great Plutus robbery and the flood of false notes — unstopped, the City's surface takes −2
@@ -277,46 +293,56 @@ setting_anchors:
       child_factory_hand: 2–5s a week
       unskilled_labourer: 15–20s a week (when in work)
       skilled_artisan: 25–35s a week
-      constable: about 20–25s a week (not sure of the exact 1868 scale)
+      constable: 19–25s a week by class (third class 19s; second class £1 3s)
       clerk: £60–£100 a year
       gang_job_or_odd_job: 1s–5s a day by danger
-      bounty_or_hazardous_job: 10s–£2 by days, danger and who pays
+      minor_hazardous_job: 10s–£2 by days, danger and who pays
+      posted_bounty_named_man: £2–£5 a head (Abberline's posted bounties on named men, wanted for assault and extortion)
     gear:
       knife: 6d–2s
       kukri_or_cane_sword: 5s–£1
-      revolver: £2–£4 (not sure of the exact 1868 price; good makes cost more)
+      revolver: £1–£4 (a cheap pocket piece near £1; a sound Adams or Webley £2–£3; best London makes above that)
       cartridges: about 1s for twenty
       boots: 5–12s
       working_coat: 10s–£1
       gentleman's_suit: £3–£6
     transport:
       omnibus_fare: 2–6d
-      hansom_cab: about 6d a mile (not sure of the exact 1868 tariff)
+      hansom_cab: 6d a mile within the four-mile radius, with a shilling minimum fare (since 1867); 1s a mile beyond the radius
       underground_third_class: 2–4d
+    travel_times:
+      note: times, not fares — on foot at a working London pace in ordinary traffic; fog, a crowd, a blocked bridge or a chase can stretch any of these by half again or more
+      within_a_borough: 10–30 minutes on foot; a rooftop run can halve it where the roofs allow
+      whitechapel_to_lambeth: about 1¼ hours on foot (through the City and over a bridge); 35–50 minutes by hansom; about 40 minutes by river steamboat from the Wapping stairs, plus the walk at each end
+      whitechapel_to_westminster: about 1¼–1½ hours on foot; 40–55 minutes by hansom; about 45 minutes by road and rail via London Bridge station, door to door
+      lambeth_to_city_of_london: about 45 minutes on foot over Blackfriars Bridge; 20–30 minutes by hansom; a train ride of minutes where a line runs, plus the walk at each end
+      southwark_to_westminster: about 35 minutes on foot over Westminster Bridge; 15–25 minutes by hansom or river steamboat
+      strand_to_whitechapel: about 1 hour on foot along the Strand and through the City; 30–40 minutes by hansom
+      river_vs_rail_vs_road: the river steamboats are fastest bank to bank where stairs serve both ends; a train leg itself is minutes, but the station, the wait and the walk at the far end usually cost more than the ride; on the road a hansom beats an omnibus, and both crawl at market and theatre hours
     services:
       doctor_visit: 2s 6d–£1
       bribe_to_a_constable: 1–5s to look away; more to lose a report
     values:
-      bottle_of_soothing_syrup: 1–2d
+      bottle_of_soothing_syrup: 1d
       pocket_watch: 10s–£5
-  calibration_notes:
-    skill_tiers:
-      T1: trained and reliable at ordinary tasks
-      T2: a solid professional — a Rook enforcer, a Yard detective, a trained initiate
-      T3: master — Jacob's fists, Evie's stealth, Henry Green's blade, Lucy Thorne's mind
-      T4: legendary — once in a generation
-    class_sources:
-      ELITE: Assassin training under a master, a Templar's schooling, a profession practised at the top
-      LEGENDARY: a Piece of Eden's touch or a legend of the Brotherhood
-    equipment_tiers:
-      T1: common gear — a knife, a cosh, a cheap revolver
-      T2: good gear — a well-made kukri, a cane sword, a quality revolver, Bell's rope launcher
-      T3: master gear — an Assassin's custom gauntlet, a famous maker's piece
-      T4: First Civilisation — a Piece of Eden
-    weapon_and_armour_classes:
-      t1_weapon: knife, cosh, knuckle-duster (light); cane, kukri (one-handed); revolver as bow-class (1d8) per shot
-      t1_light_armour: heavy coat, padded waistcoat; soak per engine §10.5
-      t2_armour: none common in 1868 London
+calibration_notes:
+  skill_tiers:
+    T1: trained and reliable at ordinary tasks
+    T2: a solid professional — a Rook enforcer, a Yard detective, a trained initiate
+    T3: master — Jacob's fists, Evie's stealth, Henry Green's blade, Lucy Thorne's mind
+    T4: legendary — once in a generation
+  class_sources:
+    ELITE: Assassin training under a master, a Templar's schooling, a profession practised at the top
+    LEGENDARY: a Piece of Eden's touch or a legend of the Brotherhood
+  equipment_tiers:
+    T1: common gear — a knife, a cosh, a cheap revolver
+    T2: good gear — a well-made kukri, a cane sword, a quality revolver, Bell's rope launcher
+    T3: master gear — an Assassin's custom gauntlet, a famous maker's piece
+    T4: First Civilisation — a Piece of Eden
+  weapon_and_armour_classes:
+    t1_weapon: knife, cosh, knuckle-duster (light); cane, kukri (one-handed); revolver as bow-class (1d8) per shot
+    t1_light_armour: heavy coat, padded waistcoat; soak per engine §10.5
+    t2_armour: none common in 1868 London
 
 content_bounds:
   depicts:
@@ -483,7 +509,7 @@ quests:
     status: blocked
     trigger: beat_2 opens (Evie's search reaches the Kenway mansion), or the PC's channel reaches the Shroud hunt; it runs through beat_3 (St Paul's) to beat_4 (the Tower)
     support_refs: [shroud_of_eden]
-    routes: [the Kenway mansion and its piano code, the St Paul's gear puzzle, the Tower casket, Henry and Evie's research, Lucy's own people]
+    routes: [the Kenway mansion and its piano code (opens with beat_2), the St Paul's gear puzzle (opens with beat_3), the Tower casket (opens with beat_4), Henry and Evie's research, Lucy's own people]
   tq_parliament:
     role: MAIN
     type: SHORT
@@ -565,7 +591,23 @@ quests:
     status: available
     routes: [the night shift, the foreman's office, the yard gate, a fire alarm, Clara's tunnel]
 
-rights_obligations: {}
+rights_obligations:
+  agnes_train:
+    type: ownership held by another
+    parties: [agnes_macbean, rexford_kaylock, crawford_starrick]
+    state: {owner: Agnes MacBean, held_by: Rexford Kaylock as the Blighters' Whitechapel headquarters, by: Starrick's gift, claim: Agnes's ownership stands and she means to have the train back}
+  millner_company:
+    type: ownership
+    parties: [crawford_starrick, malcolm_millner]
+    state: {owner: Crawford Starrick, since: bought in 1867, run_by: Malcolm Millner in name, use: set against Attaway Transport and run for Templar goods}
+  twins_orders:
+    type: duty owed and defied
+    parties: [jacob_frye, evie_frye, assassins]
+    state: {owed_to: the Crawley Council of the Brotherhood, duty: obedience to its orders, standing: the twins are in London against its orders from Day 0}
+  shroud_key_custody:
+    type: custody
+    parties: [crown, lucy_thorne]
+    state: {held: the key to the Shroud vault, held_by: the Tower of London in the Crown's keeping, sought_by: Lucy Thorne for the Templars}
 active_commitments: []
 
 npcs:
@@ -578,13 +620,16 @@ npcs:
     in_disorder: thrives
     state:
       position: Whitechapel
-      plan: take over the Clinkers as the Rooks and win Whitechapel from Kaylock; then Starrick's lieutenants beat by beat (canon_course)
+      plan: take over the Clinkers as the Rooks and win Whitechapel from Kaylock; then Starrick's lieutenants beat by beat
       due: Day 3 takes over the Clinkers in a Whitechapel pub and renames them the Rooks
+      routines:
+        work_source: {pace: every 7 days while the Rooks hold a borough, kinds: [gang work against the Blighters, stronghold and street work, guarding Rook pubs and people]}
     drives: {wants: [London free of Starrick, his gang strong, to prove the Council wrong], fears: [being his father's lesser], values: [his people, freedom]}
     relationships:
       evie_frye: {tie: twin, attitude: loving, impatient, bond: {history: raised together; trained by their father,
         means: the half of him that thinks first, habits: teasing; bets; cutting each other off, wants: her to see the
         gangs matter, unsaid: afraid she'll leave him behind}}
+    knowledge: {facts: {starricks_london: Henry's layout of Starrick's lieutenants and boroughs (Day 1), kaylock: runs Whitechapel from Agnes MacBean's train}, channels: [Henry Green, the Rooks' street talk, Clara's urchins], suspicions: {}}
     capability: {overall_level: 13, skills: {brawling: T3, freerunning: T3, blades: T2, leadership: T2}}
     discovered_information: {}
   evie_frye:
@@ -596,7 +641,7 @@ npcs:
     in_disorder: neither
     state:
       position: Whitechapel
-      plan: find the Piece of Eden before the Templars, with Henry Green — the hidden map, the Kenway mansion, St Paul's, the Tower (canon_course)
+      plan: find the Piece of Eden before the Templars, with Henry Green — the hidden map, the Kenway mansion, St Paul's, the Tower
       due: Day 2 starts Henry's records and her father's notes on the Piece of Eden
     drives: {wants: [the Piece of Eden safe, her father's work finished], fears: [Jacob getting them both killed], values: [the Creed, knowledge]}
     relationships:
@@ -604,6 +649,7 @@ npcs:
         never looks before he leaps, habits: correcting him; saving him, wants: him to think, unsaid: she envies how
         easily people follow him}}
       henry_green: {tie: ally, attitude: warm, curious, bond: {history: met Day 1, means: a quiet man who knows more than he says, habits: research late in his shop, wants: him in the field beside her, unsaid: she likes him more than is useful}}
+    knowledge: {facts: {piece_of_eden: her father's notes point to a Piece hidden in London, near the Crown, kenway_mansion: the hidden map in her father's notes leads to Edward Kenway's old house}, channels: [her father's notes, Henry Green, Lucy Thorne's visible trail], suspicions: {thorne: {description: Lucy Thorne is hunting the same Piece for the Templars, concerns_act: true, attached_to: lucy_thorne}}}
     capability: {overall_level: 13, skills: {stealth: T3, freerunning: T3, blades: T2, scholarship: T2}}
     discovered_information: {}
   henry_green:
@@ -617,7 +663,10 @@ npcs:
       position: Henry Green's shop
       plan: guide the twins; find the Piece of Eden; keep Whitechapel's people safe
       due: Day 1 meets the twins at his shop
+      routines:
+        work_source: {pace: every 7 days while his shop stands, kinds: [shop and antiquities work, Assassin errands and research, help asked by Whitechapel people]}
     drives: {wants: [the Templars out, the Shroud safe], fears: [failing his father's name], values: [the Creed, patience]}
+    knowledge: {facts: {twins: who Jacob and Evie are, and their father's work on the Pieces, bell: Bell can rebuild the twins' broken launcher}, channels: [his shop's customers, Assassin correspondence, Whitechapel people], suspicions: {}}
     capability: {overall_level: 11, skills: {blades: T3, stealth: T2, scholarship: T3}}
     discovered_information: {}
   frederick_abberline:
@@ -631,7 +680,10 @@ npcs:
       position: Whitechapel police station
       plan: put Kaylock away; find honest help outside the force
       due: Day 4 posts bounties on Blighter men at the station board
+      routines:
+        work_source: {pace: every 7 days while Blighter men are wanted, kinds: [posted bounties on named Blighter men, information wanted for the station, witness and escort work]}
     drives: {wants: [a clean force, Kaylock jailed], fears: [being bought or buried], values: [the law, proof]}
+    knowledge: {facts: {his_station: the Whitechapel station is half-bought, though he cannot prove which men}, channels: [station reports, witnesses, the bounty board], suspicions: {own_men: {description: some of his own constables are on Starrick's money, concerns_act: true, attached_to: metropolitan_police}}}
     capability: {overall_level: 7, skills: {investigation: T3, firearms: T2, brawling: T1}}
     discovered_information: {}
   clara_odea:
@@ -645,7 +697,10 @@ npcs:
       position: Whitechapel streets
       plan: get children out of Starrick's mills; trade what her kids see for help
       due: Day 5 sends a runner to whoever is fighting the Blighters
+      routines:
+        work_source: {pace: every 7 days while children work Starrick's mills, kinds: [mill children to get out, watching and message-running for her urchins, street information traded for help]}
     drives: {wants: [the mill children free], fears: [the workhouse], values: [her kids]}
+    knowledge: {facts: {mills: which mills hold children, and when their shifts change}, channels: [her urchins, the streets], suspicions: {}}
     capability: {overall_level: 2, skills: {streetwise: T3, stealth: T2}}
     discovered_information: {}
   ned_wynert:
@@ -660,7 +715,10 @@ npcs:
       position: the rail yards and the Thames
       plan: keep his trade alive against Starrick's lines; find allies who pay
       due: when Whitechapel changes hands, offers cargo work to whoever holds it
+      routines:
+        work_source: {pace: every 7 days while his trade runs, kinds: [cargo work, moving goods the Templars want stopped, driving and river work]}
     drives: {wants: [free trade, profit], fears: [Starrick's monopoly], values: [his word]}
+    knowledge: {facts: {templar_lines: which lines carry Starrick's goods, and when they run}, channels: [drivers, dockers, yard men], suspicions: {}}
     capability: {overall_level: 3, skills: {smuggling: T3, driving: T2}}
     discovered_information: {}
   agnes_macbean:
@@ -675,6 +733,7 @@ npcs:
       plan: get her train back from Kaylock
       due: when Kaylock's train changes hands, claims it
     drives: {wants: [her train back], fears: [losing her livelihood]}
+    knowledge: {facts: {her_train: the train is hers by right; Starrick gave it to Kaylock}, channels: [railway men], suspicions: {}}
     capability: {overall_level: 2, skills: {engineering: T2}}
     discovered_information: {}
   crawford_starrick:
@@ -686,11 +745,13 @@ npcs:
     in_disorder: suffers
     state:
       position: The City of London (his office); his estates
-      plan: hold London through industry, telegraph and gangs; answer each loss (canon_course templars lines); take the Shroud and kill the Queen and London's elite at the ball
+      plan: hold London through industry, telegraph and gangs; answer each loss as it lands; take the Shroud and kill the Queen and London's elite at the ball
       due: when the Rooks' first mark lands on Whitechapel (rooks_rising; the first stronghold falls), hears of the new gang and orders his lieutenants to crush it
       if_blocked: brings more Templars into London; buys loyalty (raises wages); takes what he needs himself
+      shroud: with the Shroud on, blows mostly fail until it is torn off (game); the Shroud is T4 and can be removed
     drives: {wants: [total control, the Shroud], fears: [disorder, losing face], values: [order, himself]}
-    capability: {overall_level: 15, skills: {command: T3, brawling: T3, wealth: T4}, note: "with the Shroud on, blows mostly fail until it is torn off (game); the Shroud is T4 and can be removed"}
+    knowledge: {facts: {london: his lieutenants' reports on every borough, shroud: Lucy Thorne's research on the vault and its key}, channels: [lieutenants' reports, his telegraph company, bought officials], suspicions: {}}
+    capability: {overall_level: 15, skills: {command: T3, brawling: T3, wealth: T4}}
     discovered_information: {}
   lucy_thorne:
     name: Lucy Thorne
@@ -701,9 +762,10 @@ npcs:
     in_disorder: neither
     state:
       position: the Templar archive; later the Tower of London
-      plan: find the key to the Shroud vault — the Kenway mansion, St Paul's necklace, the Tower casket (canon_course)
+      plan: find the key to the Shroud vault — the Kenway mansion, St Paul's necklace, the Tower casket
       due: her men already hold the Kenway mansion; when beat_2 opens she searches it; when beat_3 opens she goes to St Paul's; after that, the Tower
     drives: {wants: [the Shroud, recognition in the Order], fears: [Starrick taking the credit]}
+    knowledge: {facts: {kenway_mansion: a clue to the Shroud lies in Edward Kenway's old house, the_key: the vault's key is in the Tower's keeping}, channels: [the Templar archive, her searchers], suspicions: {}}
     capability: {overall_level: 12, skills: {scholarship: T3, blades: T2}}
     discovered_information: {}
   rexford_kaylock:
@@ -715,10 +777,12 @@ npcs:
     in_disorder: thrives
     state:
       position: his train, Whitechapel
-      plan: hold Whitechapel; break Rook pubs; call the gang war when the grip breaks, the train as headquarters (canon_course)
+      plan: hold Whitechapel; break Rook pubs; call the gang war when the grip breaks, the train as headquarters
       due: Day 7 his men start breaking Rook pubs
+      crew: a train full of Blighters, T1–T2
     drives: {wants: [Whitechapel, Starrick's favour], fears: [Roth's contempt]}
-    capability: {overall_level: 7, skills: {brawling: T2, intimidation: T3}, crew: "a train full of Blighters, T1–T2"}
+    knowledge: {facts: {whitechapel: every pub, stronghold and protection round in his borough}, channels: [his train crew, his protection collectors], suspicions: {}}
+    capability: {overall_level: 7, skills: {brawling: T2, intimidation: T3}}
     discovered_information: {}
   cletus_strain:
     name: Cletus Strain
@@ -727,8 +791,9 @@ npcs:
     gender: man
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
-    state: {position: Lambeth, plan: hold Lambeth for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest Lambeth (rooks_rising)}
-    capability: {overall_level: 8, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    state: {position: Lambeth, plan: hold Lambeth for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest Lambeth (rooks_rising), crew: a borough of Blighters, T1–T2}
+    knowledge: {facts: {his_borough: its strongholds, crews and protection rounds}, channels: [his crews, Roth's word], suspicions: {}}
+    capability: {overall_level: 8, skills: {brawling: T2, intimidation: T2}}
     discovered_information: {}
   octavia_plumb:
     name: Octavia Plumb
@@ -737,8 +802,9 @@ npcs:
     gender: woman
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
-    state: {position: Southwark, plan: hold Southwark for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest Southwark (rooks_rising)}
-    capability: {overall_level: 8, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    state: {position: Southwark, plan: hold Southwark for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest Southwark (rooks_rising), crew: a borough of Blighters, T1–T2}
+    knowledge: {facts: {her_borough: its strongholds, crews and protection rounds}, channels: [her crews, Roth's word], suspicions: {}}
+    capability: {overall_level: 8, skills: {brawling: T2, intimidation: T2}}
     discovered_information: {}
   bloody_nora:
     name: Bloody Nora
@@ -747,8 +813,9 @@ npcs:
     gender: woman
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
-    state: {position: The City of London, plan: hold the City of London for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest the City of London (rooks_rising)}
-    capability: {overall_level: 9, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    state: {position: The City of London, plan: hold the City of London for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest the City of London (rooks_rising), crew: a borough of Blighters, T1–T2}
+    knowledge: {facts: {her_borough: its strongholds, crews and protection rounds}, channels: [her crews, Roth's word], suspicions: {}}
+    capability: {overall_level: 9, skills: {brawling: T2, intimidation: T2}}
     discovered_information: {}
   edith_swinebourne:
     name: Edith Swinebourne
@@ -757,8 +824,9 @@ npcs:
     gender: woman
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
-    state: {position: The Thames, plan: hold the Thames for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest the Thames (rooks_rising)}
-    capability: {overall_level: 9, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    state: {position: The Thames, plan: hold the Thames for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest the Thames (rooks_rising), crew: a borough of Blighters, T1–T2}
+    knowledge: {facts: {her_borough: its strongholds, crews and protection rounds}, channels: [her crews, Roth's word], suspicions: {}}
+    capability: {overall_level: 9, skills: {brawling: T2, intimidation: T2}}
     discovered_information: {}
   victor_lynch:
     name: Victor Lynch
@@ -767,8 +835,9 @@ npcs:
     gender: man
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
-    state: {position: The Strand, plan: hold the Strand for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest the Strand (rooks_rising)}
-    capability: {overall_level: 10, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    state: {position: The Strand, plan: hold the Strand for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest the Strand (rooks_rising), crew: a borough of Blighters, T1–T2}
+    knowledge: {facts: {his_borough: its strongholds, crews and protection rounds}, channels: [his crews, Roth's word], suspicions: {}}
+    capability: {overall_level: 10, skills: {brawling: T2, intimidation: T2}}
     discovered_information: {}
   lilla_graves:
     name: Lilla Graves
@@ -777,8 +846,9 @@ npcs:
     gender: woman
     character: one of Roth's seven trained lieutenants; Templar-backed; the GM develops the rest from the game
     in_disorder: thrives
-    state: {position: Westminster, plan: hold Westminster for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest Westminster (rooks_rising)}
-    capability: {overall_level: 10, skills: {brawling: T2, intimidation: T2}, crew: "a borough of Blighters, T1–T2"}
+    state: {position: Westminster, plan: hold Westminster for Starrick; answer every stronghold lost with raids on the Rooks; call the gang war when the grip breaks, due: when the Rooks contest Westminster (rooks_rising), crew: a borough of Blighters, T1–T2}
+    knowledge: {facts: {her_borough: its strongholds, crews and protection rounds}, channels: [her crews, Roth's word], suspicions: {}}
+    capability: {overall_level: 10, skills: {brawling: T2, intimidation: T2}}
     discovered_information: {}
   john_elliotson:
     name: Dr John Elliotson
@@ -787,17 +857,19 @@ npcs:
     gender: man
     character: old, proud, a believer in his own cures; mesmerist; experiments on asylum patients
     in_disorder: neither
-    state: {position: Lambeth, plan: spread the syrup across London from the distillery; experiment on asylum patients (canon_course), due: Day 20 a new shipment from the docks; then every 14 days}
+    state: {position: Lambeth, plan: spread the syrup across London from the distillery; experiment on asylum patients, due: Day 20 a new shipment from the docks; then every 14 days}
+    knowledge: {facts: {the_syrup: its recipe, and what it does to those who drink it}, channels: [asylum staff, the dock deliveries], suspicions: {}}
     capability: {overall_level: 3, skills: {medicine: T3}}
     discovered_information: {}
   malcolm_millner:
     name: Malcolm Millner
-    job: industrialist; freight lines (one source says Starrick bought Millner's omnibus company in 1867; how that relates to Pearl's company is not sure — check the game)
+    job: industrialist; owner of the Millner Company (omnibuses and freight) — Starrick bought his company in 1867 and set it against Pearl Attaway's
     belongs: [templars]
     gender: man
     character: hard-nosed businessman; moves Templar contraband on his lines
     in_disorder: neither
-    state: {position: Southwark, plan: keep the lines moving Templar goods (canon_course), due: Day 14 a contraband train runs; then every 14 days}
+    state: {position: Southwark, plan: keep the lines moving Templar goods, due: Day 14 a contraband train runs; then every 14 days}
+    knowledge: {facts: {contraband: what his lines carry for Starrick, and when, attaway: Pearl Attaway is Starrick's cousin and no true rival of his}, channels: [his yard men, Starrick's orders], suspicions: {}}
     capability: {overall_level: 4, skills: {business: T3}}
     discovered_information: {}
   pearl_attaway:
@@ -807,8 +879,20 @@ npcs:
     gender: woman
     character: Starrick's cousin, which she hides; gracious, ambitious, a better schemer than she shows; uses charm as a tool
     in_disorder: neither
-    state: {position: Southwark, plan: pose as Starrick's rival and hire the Rooks' leader to kill Millner; then take his lines (canon_course), due: when beat_3 opens; invites the Rooks' leader to her office}
+    state: {position: Southwark, plan: pose as Starrick's rival and hire the Rooks' leader to kill Millner; then take his lines, due: when beat_3 opens; invites the Rooks' leader to her office}
+    knowledge: {facts: {millner: Starrick bought the Millner Company in 1867 and set it on hers, her_game: she means to use the Rooks' leader to remove Millner and take his lines}, channels: [her company men, Starrick himself], suspicions: {}}
     capability: {overall_level: 8, skills: {business: T3, persuasion: T3}}
+    discovered_information: {}
+  edward_bayley:
+    name: Edward Bayley
+    job: engineer; builder of buses
+    belongs: [independent]
+    gender: man
+    character: a working engineer in the Blighters' hands; builds because he is forced to, not for Starrick
+    in_disorder: suffers
+    state: {position: Southwark, plan: build buses for the Blighters under compulsion and get free if he can, due: when beat_3 opens — the Blighters hold him to building buses}
+    knowledge: {facts: {the_deed: the Blighters hold Attaway Transport's deed and his workshop}, channels: [the men guarding him], suspicions: {}}
+    capability: {overall_level: 3, skills: {engineering: T3}}
     discovered_information: {}
   philip_twopenny:
     name: Philip Twopenny
@@ -817,17 +901,19 @@ npcs:
     gender: man
     character: greedy, nervous, theatrical; fond of disguises
     in_disorder: neither
-    state: {position: The City of London, plan: rob his own bank as "Plutus" and flood the city with false notes and goods for Starrick (canon_course), due: Day 110 the great Plutus robbery (timed_templar_plans)}
+    state: {position: The City of London, plan: rob his own bank as "Plutus" and flood the city with false notes and goods for Starrick, due: Day 110 the great Plutus robbery}
+    knowledge: {facts: {plutus: his own robbery plan, and where the false notes are printed}, channels: [bank clerks he owns, Starrick], suspicions: {}}
     capability: {overall_level: 3, skills: {finance: T3, deception: T2}}
     discovered_information: {}
   earl_of_cardigan:
     name: James Brudenell, 7th Earl of Cardigan
-    job: peer; Starrick's ally ("Mr. B") — whether a sworn Templar is not sure; check the game
+    job: peer; James Brudenell, Earl of Cardigan — "Mr. B", a sworn Templar of the British Rite and Starrick's man in Parliament
     belongs: [templars]
     gender: man
     character: old soldier, arrogant, violent; hero of the Light Brigade in his own telling
     in_disorder: neither
-    state: {position: Westminster, plan: have Disraeli assassinated (canon_course), due: Day 130 the attempt on Disraeli (timed_templar_plans)}
+    state: {position: Westminster, plan: have Disraeli assassinated, due: Day 130 the attempt on Disraeli}
+    knowledge: {facts: {the_bill: Disraeli's Corrupt Practices Bill threatens the Order's grip on Parliament, his_plot: the hired men he has set on the Disraelis}, channels: [the Sinopean Club, his hired men, Starrick], suspicions: {}}
     capability: {overall_level: 10, skills: {command: T2, blades: T2}}
     discovered_information: {}
   maxwell_roth:
@@ -837,7 +923,8 @@ npcs:
     gender: man
     character: theatrical, witty, charming, bored, in love with chaos; founded the Blighters for Starrick and hates him for being dull; courts whoever interests him
     in_disorder: thrives
-    state: {position: The Strand (the Alhambra), plan: turn on Starrick — court the Rooks' leader; wreck Starrick's goods; then blow up a factory full of children and burn the Alhambra (canon_course), due: Day 150 the factory (timed_templar_plans) — and when beat_6 opens he courts the Rooks' leader}
+    state: {position: The Strand (the Alhambra), plan: turn on Starrick — court the Rooks' leader; wreck Starrick's goods; then blow up a factory full of children and burn the Alhambra, due: Day 150 the factory — and when beat_6 opens he courts the Rooks' leader}
+    knowledge: {facts: {the_blighters: he founded them and knows every leader's weakness}, channels: [his lieutenants, the Alhambra], suspicions: {}}
     capability: {overall_level: 12, skills: {blades: T3, persuasion: T3}}
     discovered_information: {}
   charles_darwin:
@@ -848,7 +935,19 @@ npcs:
     character: old, gentle, curious, stubborn about truth; hunted by Templars who want his silence
     in_disorder: suffers
     state: {position: Lambeth, plan: expose the syrup and help destroy the distillery, due: when the syrup case reaches him}
+    knowledge: {facts: {the_syrup: what the syrup is doing to those who drink it, from the cases brought to him}, channels: [Lambeth people, Richard Owen's correspondence], suspicions: {}}
     capability: {overall_level: 1}
+    discovered_information: {}
+  richard_owen:
+    name: Richard Owen
+    job: naturalist; comparative anatomist at the British Museum
+    belongs: [independent]
+    gender: man
+    character: eminent, proud, exact; Darwin's great rival in science, which does not stop word passing between them on a thing both have seen
+    in_disorder: neither
+    state: {position: the British Museum; London, plan: pass on what he knows of the syrup and of Templar questions after ancient objects, due: when the syrup case reaches him}
+    knowledge: {facts: {templar_questions: Templar men have asked him after ancient objects and old Assassin families}, channels: [the British Museum, Darwin's correspondence], suspicions: {}}
+    capability: {overall_level: 1, skills: {scholarship: T3}}
     discovered_information: {}
   charles_dickens:
     name: Charles Dickens
@@ -857,7 +956,8 @@ npcs:
     gender: man
     character: lively, sentimental, sharp-eyed; collects ghost stories and London's strange tales
     in_disorder: neither
-    state: {position: around London, plan: investigate London's odd tales for the Ghost Club, due: none — found by asking}
+    state: {position: around London, plan: investigate London's odd tales for the Ghost Club, due: when beat_1 opens — his Ghost Club evenings bring him in and out of Whitechapel, and he is found by asking after him there}
+    knowledge: {facts: {ghost_club: London's odd tales, collected first-hand}, channels: [the Ghost Club, his walks], suspicions: {}}
     capability: {overall_level: 1}
     discovered_information: {}
   karl_marx:
@@ -868,6 +968,7 @@ npcs:
     character: intense, kind to workers, hunted by bosses' men; organising unions
     in_disorder: neither
     state: {position: around the East End, plan: help workers organise, due: none — found by asking}
+    knowledge: {facts: {the_mills: which masters starve their hands, and who pays the bosses}, channels: [workers and union men], suspicions: {}}
     capability: {overall_level: 1}
     discovered_information: {}
   alexander_graham_bell:
@@ -878,6 +979,7 @@ npcs:
     character: young, eager, brilliant; makes gadgets for those he trusts (rope launcher, voltaic bombs)
     in_disorder: neither
     state: {position: his workshop, plan: build and test; help the twins, due: when the twins bring him the broken launcher}
+    knowledge: {facts: {the_wires: Starrick's company strangles the telegraph; his own independent line is nearly ready}, channels: [his workshop, Henry Green], suspicions: {}}
     capability: {overall_level: 1, skills: {invention: T3}}
     discovered_information: {}
   florence_nightingale:
@@ -888,6 +990,7 @@ npcs:
     character: brisk, formidable, tireless; fights the syrup with medicine
     in_disorder: suffers
     state: {position: St Thomas' and Lambeth, plan: stop the syrup's deaths, due: none — found by asking}
+    knowledge: {facts: {syrup_deaths: the pattern of sleeping children who do not wake, from her nurses' rounds}, channels: [St Thomas' nurses, Lambeth families], suspicions: {}}
     capability: {overall_level: 1, skills: {medicine: T3}}
     discovered_information: {}
   benjamin_disraeli:
@@ -897,8 +1000,20 @@ npcs:
     gender: man
     character: witty, ambitious, theatrical; target of the Earl of Cardigan
     in_disorder: suffers
-    state: {position: Westminster, plan: govern, due: none — canon_course reaches him}
+    state: {position: Westminster, plan: govern, due: none — Cardigan's plot reaches him}
+    knowledge: {facts: {the_bill: his Corrupt Practices Bill, and who in Parliament opposes it}, channels: [Parliament, Mary Anne], suspicions: {}}
     capability: {overall_level: 2}
+    discovered_information: {}
+  mary_anne_disraeli:
+    name: Mary Anne Disraeli
+    job: wife of the Prime Minister; society hostess
+    belongs: [crown]
+    gender: woman
+    character: warm, shrewd, devoted to Benjamin; opens doors at Westminster and at court that no one else can
+    in_disorder: suffers
+    state: {position: Westminster, plan: help protect Benjamin against Cardigan's plot, and present the twins at court, due: when beat_5 opens — she takes up Benjamin's protection; at beat_7 she introduces Evie to the Queen at the ball}
+    knowledge: {facts: {the_court: who at court and at Westminster can be reached, and how}, channels: [society, Benjamin], suspicions: {}}
+    capability: {overall_level: 2, skills: {persuasion: T2}}
     discovered_information: {}
   queen_victoria:
     name: Queen Victoria
@@ -907,8 +1022,20 @@ npcs:
     gender: woman
     character: grave, dutiful, private, still in mourning
     in_disorder: suffers
-    state: {position: Buckingham Palace (from the ball), plan: reign, due: none — canon_course reaches the ball}
+    state: {position: Buckingham Palace (from the ball), plan: reign, due: none — the ball brings her into play}
+    knowledge: {facts: {}, channels: [her ministers and household], suspicions: {}}
     capability: {overall_level: 1}
+    discovered_information: {}
+  the_gladstones:
+    name: William Ewart Gladstone and Catherine Gladstone
+    job: statesman, Leader of the Opposition, and his wife
+    belongs: [crown]
+    gender: man and woman
+    character: grave, earnest, well-connected; their names open the doors of the Queen's ball
+    in_disorder: neither
+    state: {position: Westminster; their London house, plan: lend their invitations and carriage so the twins can enter the Queen's ball, due: when beat_7 opens — their invitations and carriage are sought for the ball}
+    knowledge: {facts: {the_ball: the Queen's ball, its invitations and its carriage order}, channels: [Parliament, society], suspicions: {}}
+    capability: {overall_level: 2}
     discovered_information: {}
 
 factions:
@@ -918,6 +1045,7 @@ factions:
     in_disorder: suffers
     state: {condition: at the height of its power; each lieutenant running their own empire}
     drives: {wants: [control of London, the Shroud], fears: [disorder, exposure]}
+    knowledge: {facts: {london: their lieutenants hold every borough at Round 0}, channels: [lieutenants' reports, the telegraph]}
     capability: {reach: all of London}
     discovered_information: {}
   blighters:
@@ -926,6 +1054,7 @@ factions:
     in_disorder: thrives
     state: {condition: hold every borough; led by Roth; with a leader per borough}
     drives: {wants: [the streets, pay, fun], fears: [Roth when he's bored]}
+    knowledge: {facts: {}, channels: [borough leaders, protection rounds]}
     capability: {reach: every borough's streets}
     discovered_information: {}
   rooks:
@@ -934,13 +1063,16 @@ factions:
     in_disorder: thrives
     state: {condition: founded from Day 3; a handful in Whitechapel pubs}
     drives: {wants: [the streets, the Blighters gone, a share]}
+    knowledge: {facts: {}, channels: [Whitechapel pubs]}
     capability: {reach: Whitechapel at first}
     discovered_information: {}
   assassins:
     name: The Assassin Brotherhood in London
     role: Henry Green and the Frye twins; the Crawley Council far off and against it
     in_disorder: neither
+    state: {condition: three people in London; the Council's refusal to send help stands}
     drives: {wants: [the Templars broken, the Piece of Eden safe]}
+    knowledge: {facts: {the_council: the Crawley Council refused to send help to London}, channels: [Henry's shop, the twins]}
     capability: {reach: three people; until they have more}
     discovered_information: {}
   metropolitan_police:
@@ -949,12 +1081,15 @@ factions:
     in_disorder: suffers
     state: {condition: Whitechapel station half-bought; Abberline one of the honest ones}
     drives: {wants: [order, quiet], fears: [scandal]}
+    knowledge: {facts: {}, channels: [station reports, Abberline]}
     capability: {reach: all of London, slowly}
     discovered_information: {}
   crown:
     name: The Crown and Government
     role: the Queen, the Prime Minister, Parliament
     in_disorder: suffers
+    state: {condition: the Queen in mourning; the government holds Parliament against Starrick's bought men}
+    knowledge: {facts: {}, channels: [ministers, the household]}
     capability: {reach: everything; through others}
     discovered_information: {}
 
@@ -972,7 +1107,6 @@ active_world_pressures:
         pace: every 30 days while the Blighters hold it and the Rooks are not contesting it
         due: Day 30
         on_step:
-          -1: Rexford Kaylock calls the gang war for Whitechapel, his train as headquarters (tq_whitechapel's end)
           -3: the Blighters crush every rival and squeeze the borough; protection rates double
       lambeth:
         layer: undercurrent
@@ -980,7 +1114,6 @@ active_world_pressures:
         pace: every 30 days while the syrup runs and the Rooks are not contesting it
         due: Day 30
         on_step:
-          -1: Cletus Strain calls the gang war for Lambeth
           -3: the syrup goes into the workhouses
       southwark:
         layer: undercurrent
@@ -988,7 +1121,6 @@ active_world_pressures:
         pace: every 30 days while the omnibus lines run for Starrick and the Rooks are not contesting it
         due: Day 30
         on_step:
-          -1: Octavia Plumb calls the gang war for Southwark
           -3: the omnibus fares double and the drivers go unpaid
       city_of_london:
         layer: undercurrent
@@ -996,7 +1128,6 @@ active_world_pressures:
         pace: every 30 days while Twopenny's plan runs and the Rooks are not contesting it
         due: Day 30
         on_step:
-          -1: Bloody Nora calls the gang war for the City
           -3: the counting houses pay protection; small banks fail
       westminster:
         layer: undercurrent
@@ -1004,7 +1135,6 @@ active_world_pressures:
         pace: every 30 days while Cardigan's circle holds Parliament and the Rooks are not contesting it
         due: Day 30
         on_step:
-          -1: Lilla Graves calls the gang war for Westminster
           -3: bought votes carry Starrick's bills through Parliament
       strand:
         layer: undercurrent
@@ -1012,7 +1142,6 @@ active_world_pressures:
         pace: every 30 days while Roth holds the Strand and the Rooks are not contesting it
         due: Day 30
         on_step:
-          -1: Victor Lynch calls the gang war for the Strand
           -3: the theatres pay Roth or burn
       the_thames:
         layer: undercurrent
@@ -1020,7 +1149,6 @@ active_world_pressures:
         pace: every 30 days while the river gangs pay Starrick and the Rooks are not contesting it
         due: Day 30
         on_step:
-          -1: Edith Swinebourne calls the gang war on the river
           -3: no barge moves without Starrick's mark
     discovered_information: {}
   rooks_rising:
@@ -1028,58 +1156,68 @@ active_world_pressures:
     origin: Jacob's gang, from Day 3, taking London street by street
     state: {current: a handful of Clinkers in Whitechapel pubs; contesting Whitechapel only}
     actors: [jacob_frye, evie_frye, rooks]
-    trajectory: one borough at a time in canon_course.boroughs order; a borough is taken when its gang war is won;
-      the next is contested from the day after
+    trajectory: one borough at a time in canon_course.boroughs order; at most one step a week in the borough
+      being contested, so the whole war runs across the chapter span alongside the timed Templar plans; a
+      borough's undercurrent rising to −1 on this track calls its gang war (the single gang-war rule); a
+      borough is taken when its gang war is won, and only then is the next borough in the order contested,
+      from the day after
     track:
       whitechapel:
         layer: undercurrent
         direction: stabilising
-        pace: every 4 days while the Rooks contest it (a lasting cause each time — a stronghold, a street, a mill)
+        pace: every 7 days while the Rooks contest it (a lasting cause each time — a stronghold, a street, a mill)
         due: Day 7
         on_step:
-          0: the Rooks hold Whitechapel; the Blighters are gone from its streets; the Rooks contest Lambeth and Southwark next
+          -1: Rexford Kaylock calls the gang war for Whitechapel, his train as headquarters (tq_whitechapel's end)
+          0: the gang war won — the Rooks hold Whitechapel; the Blighters are gone from its streets; the Rooks contest Lambeth next, and no other borough until Lambeth is taken
       lambeth:
         layer: undercurrent
         direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when Whitechapel is taken, +4 days
+        pace: every 7 days while the Rooks contest it (lasting)
+        due: when Whitechapel is taken, +7 days
         on_step:
-          0: the Rooks hold Lambeth
+          -1: Cletus Strain calls the gang war for Lambeth
+          0: the gang war won — the Rooks hold Lambeth; the Rooks contest Southwark next
       southwark:
         layer: undercurrent
         direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when Whitechapel is taken, +4 days
+        pace: every 7 days while the Rooks contest it (lasting)
+        due: when Lambeth is taken, +7 days
         on_step:
-          0: the Rooks hold Southwark
+          -1: Octavia Plumb calls the gang war for Southwark
+          0: the gang war won — the Rooks hold Southwark; the Rooks contest the City next
       city_of_london:
         layer: undercurrent
         direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when the Rooks hold 3 boroughs, +4 days
+        pace: every 7 days while the Rooks contest it (lasting)
+        due: when Southwark is taken, +7 days
         on_step:
-          0: the Rooks hold the City
+          -1: Bloody Nora calls the gang war for the City
+          0: the gang war won — the Rooks hold the City; the Rooks contest the Thames next
       the_thames:
         layer: undercurrent
         direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when the Rooks hold 3 boroughs, +4 days
+        pace: every 7 days while the Rooks contest it (lasting)
+        due: when the City is taken, +7 days
         on_step:
-          0: the Rooks hold the Thames
+          -1: Edith Swinebourne calls the gang war on the river
+          0: the gang war won — the Rooks hold the Thames; the Rooks contest Westminster next
       westminster:
         layer: undercurrent
         direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when the Rooks hold 5 boroughs, +4 days
+        pace: every 7 days while the Rooks contest it (lasting)
+        due: when the Thames is taken, +7 days
         on_step:
-          0: the Rooks hold Westminster
+          -1: Lilla Graves calls the gang war for Westminster
+          0: the gang war won — the Rooks hold Westminster; the Rooks contest the Strand next
       strand:
         layer: undercurrent
         direction: stabilising
-        pace: every 4 days while the Rooks contest it (lasting)
-        due: when the Rooks hold 5 boroughs, +4 days
+        pace: every 7 days while the Rooks contest it (lasting)
+        due: when Westminster is taken, +7 days
         on_step:
-          0: the Rooks hold the Strand
+          -1: Victor Lynch calls the gang war for the Strand
+          0: the gang war won — the Rooks hold the Strand; all seven boroughs held
     discovered_information: {}
   twins_rift:
     name: The twins' rift
@@ -1108,21 +1246,64 @@ locked_case_truths:
       - Ethan Frye, the twins' late father, researched Pieces of Eden in London; his notes passed to Evie.
     state: {shroud: sealed in the vault under the palace, key: in the Tower's keeping, records: scattered (palace; Tower; Templar archive)}
     evidence:
-      ethan_notes: what Evie carries — her father's notes, pointing to London and to a Piece hidden near the Crown
-      tower_records: Tower of London documents naming the vault and its key, read only by someone who knows what to look for
-      lucy_trail: Lucy Thorne's searches, letters and hired men — visible to anyone watching her
-      darwin: Darwin and Owen have seen enough of Templar interest in "ancient objects" to be worried
+      ethan_notes:
+        source_thread: Ethan Frye's research, carried by Evie
+        objectively_true: her father's notes, pointing to London and to a Piece hidden near the Crown
+        establishes: Ethan Frye believed a Piece of Eden was hidden in London, near the Crown
+        does_not_establish: that the Piece is the Shroud, where its vault lies, or who holds its key
+      tower_records:
+        source_thread: the Tower of London's keeping
+        objectively_true: Tower documents naming the vault and its key, read only by someone who knows what to look for
+        establishes: a vault and a key exist, and the key is in the Tower's keeping
+        does_not_establish: the vault's exact place under the palace, how the key is used, or who else has read the documents
+      lucy_trail:
+        source_thread: Lucy Thorne's search for the key
+        objectively_true: her searches, letters and hired men — visible to anyone watching her
+        establishes: Lucy Thorne is hunting something for the Templars, in the places her trail touches
+        does_not_establish: what she has actually found, how close she is to the key, or that Starrick knows all she does
+      darwin:
+        source_thread: Charles Darwin's and Richard Owen's own observations
+        objectively_true: both men have themselves seen Templar men asking after "ancient objects" and old Assassin families, and have noted it in their correspondence
+        establishes: Templar interest in ancient objects has reached two men outside the war, independently
+        does_not_establish: what the object is, where it is, or that the interest concerns the Shroud at all
+    routes: [the Kenway mansion and its piano code, the St Paul's gear puzzle, the Tower casket, Henry and Evie's research, Lucy's own people]
     trajectory: Lucy reaches the key by canon_course; Starrick moves at the Queen's ball
     discovered_information: {}
   soothing_syrup:
     cause: Dr John Elliotson brews Starrick's Soothing Syrup — laudanum and worse — sold at a penny a bottle to tired
       mothers and workers across Lambeth and Whitechapel. It keeps the poor docile and buying.
+    prior_events:
+      - Starrick put Elliotson to brewing a cheap sedative for the city's tired poor; the first batches came out of the
+        Lambeth asylum, where Elliotson could work unobserved on his own patients.
+      - The syrup went on open sale at a penny a bottle through chemists and street sellers, and dock shipments to the
+        asylum settled into a run every fourteen days.
+      - Children in Lambeth and Whitechapel began sleeping and not waking; coroners wrote the deaths down as fever,
+        and no authority joined them up.
+      - Florence Nightingale's nurses at St Thomas' noted the pattern on their rounds — the one record outside
+        Starrick's people that something in the syrup kills.
+    routes: [the Lambeth asylum, the docks and the syrup crates, Darwin and Owen, the chemists who sell it, the press]
     state: {brewery: Lambeth asylum, distribution: dock crates; chemists; street sellers}
     evidence:
-      bottles: a cheap brown bottle with Starrick's company mark — sold everywhere, proves nothing alone
-      deaths: children who sleep and don't wake, in streets where it's sold — the coroner calls it fever
-      crates: dock crates marked for the asylum
-      chemist: a Lambeth chemist who knows what's in it and is afraid
+      bottles:
+        source_thread: the syrup's open sale
+        objectively_true: a cheap brown bottle with Starrick's company mark — sold everywhere
+        establishes: the syrup is a Starrick-company product, sold openly at a penny a bottle
+        does_not_establish: what is in any bottle, who brewed it, or that it harmed anyone — a bottle alone proves nothing beyond the sale
+      deaths:
+        source_thread: the streets where the syrup is sold
+        objectively_true: children who sleep and don't wake, in streets where it's sold — the coroner calls it fever
+        establishes: such deaths happen in the streets where the syrup is sold, and no authority is treating them as poisoning
+        does_not_establish: that the syrup caused any death, what dose was taken, or that anyone intended the deaths
+      crates:
+        source_thread: the docks and the asylum's deliveries
+        objectively_true: dock crates marked for the asylum
+        establishes: goods move from the docks to the Lambeth asylum under that mark
+        does_not_establish: that the crates hold syrup, what is brewed at the asylum, or that Elliotson ordered them
+      chemist:
+        source_thread: a Lambeth chemist who sells the syrup
+        objectively_true: the chemist sells it, knows what is in it, and is afraid to speak
+        establishes: a named witness exists who could speak to the syrup's contents
+        does_not_establish: the contents themselves until he speaks, or who ordered the syrup made or sold
     trajectory: spreads borough by borough unless the brewery or Elliotson is stopped
     discovered_information: {}
 
@@ -1217,8 +1398,8 @@ locations:
     challenge_band: {min: 3, max: 9, basis: "Kaylock's own crew, up to Kaylock"}
   kenway_mansion:
     name: Kenway mansion
-    zone: westminster
-    conditions: {features: [Edward Kenway's old London house, a piano with a hidden hatch, Blighters and Lucy Thorne's searchers], note: which borough the game puts it in is not sure — check the game}
+    zone: city_of_london
+    conditions: {features: [Edward Kenway's old London house, a piano with a hidden hatch, Blighters and Lucy Thorne's searchers], note: the game puts the mansion (Queen Anne's Square, by St Paul's) in the City of London borough}
     challenge_band: {min: 3, max: 14, basis: "Blighter guards and Lucy Thorne's searchers, up to Lucy"}
   buckingham_palace:
     name: Buckingham Palace
@@ -1266,6 +1447,7 @@ player:
     system: numeric_level_xp
     state: {level: 3, xp: 0}
   condition:
+    hp: 14   # the derived maximum at level 3 (engine §10.5)
     nerve: {baseline: 1, current: 1, tension: 0}
     conditions: []
     fatigue: rested
@@ -1369,7 +1551,7 @@ world_state:
 - **Role first.** Every beat reaches the PC through their own channel: Henry for an initiate, Jacob for a Rook, Kaylock or Roth for a Blighter, Abberline for a constable, their street for a Londoner. A beat with no channel to the PC happens anyway, and they hear of it the way Londoners would.
 - **The twins are people.** Jacob is fun and reckless; Evie is sharp and dry. They argue (twins_rift). They help the PC when it suits them, and they can be wrong.
 - **Templars are not one villain.** Starrick wants control; Lucy wants the Shroud; Roth wants a show; Twopenny wants money; Pearl wants her own empire. They work together and against each other.
-- **Boroughs.** Each borough lists what it offers; the PC chooses. No quota, no map icons. A borough flips by its gang war when its grip track reaches −1.
+- **Boroughs.** Each borough lists what it offers; the PC chooses. No quota, no map icons. A borough's gang war is called only when rooks_rising raises its undercurrent to −1 (the single gang-war rule); the borough flips when that gang war is won.
 - **Comedy.** Crew banter, swagger, Victorian absurdity. Jacob and Evie's sniping, Henry's shyness, Ned's patter, Roth's theatre. Short setups, quick punchlines. Sincere when it counts.
 - **Pay and prices.** Real 1868 London (economy_model). A gang job pays shillings, not pounds; a pound is a week's wage for most.
 - **Canon holes.** If unsure what the game says, search; never guess.

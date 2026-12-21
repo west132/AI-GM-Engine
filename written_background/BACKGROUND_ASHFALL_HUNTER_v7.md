@@ -55,6 +55,10 @@ setting_anchors:
     individual.
   - Demon-blooded humans are rare. They can look fully human and can possess supernatural growth potential without 
     automatically possessing any particular power.
+  - Hunters run as people everywhere — independent hunters live and work as ordinary people in many places
+    across the world, taking local work where they live. Rin is one hunter among many, not the only one.
+  - The demon problem is not local to Ashfall — demonic activity, breaches and things that hunt or bargain
+    with people occur all around the world, and other places deal with their own cases.
   powers_or_supernatural_rules:
   - Demons reach the surface through established breaches, hosts, gates, bound sites, or other causal routes; they 
     do not appear anywhere merely because a scene needs one.
@@ -86,6 +90,28 @@ setting_anchors:
     Surveyor, large Court agents or squads. The main ward still blocks those larger entities. Mercer pump and 
     Southport outfall reach the accessible outer spur galleries without using Halden door 7-B; their grilles, flows
     and pump machinery impose independent physical access hazards. Repair can close the slit.
+  - Below the Red Line, past the Lower Works, there is one real top power of this world — the one below. It
+    is set fact, not rumour. The Red Spur seal is a barrier against IT, not merely against Cinder Court
+    entities trying to pass.
+  - Ashfall's own power caps at about level 15. That cap covers the city's hunters, the Lantern Office,
+    surface authorities, and Court functionaries operating at city level; the Tallow Magistrate, at
+    level 14, sits under it. The Surveyor, at level 16, is not an exception; it is a below-side power
+    working upward from below, not power Ashfall can field.
+  - The city was not always meant to be this thin. After the Red Spur trouble was sealed in 2004, the
+    ending was taken as proof the issue had been fixed in the older days — Ada's own line was that 2004
+    was 'when the trouble under the Red Line ended'. Over the following two decades of quiet, readiness
+    stood down, old posts and arrangements lapsed, and the power the city kept thinned to the level-15 cap.
+  - What remains is breaking down during this case. The Lantern cell is only Mara Quill and one part-time
+    field assistant, able to inspect but not to raid; Merrow's night operation is compromised through
+    Jonas Rusk and two crew men; the city's records and access are split among institutions that cannot
+    act as one field power; and the Court's city-level functionaries obstruct one another while the
+    patched seal keeps straining.
+  - The power gap is plain — the one below stands beyond the named Court functionaries (the Surveyor, the
+    Tallow Magistrate, the spur warden), beyond Rin, and beyond any hunter or party this city could field.
+    At anchor level it sits above Ashfall's own scale. Its exact GM calibration is recorded only in
+    calibration_notes.power_scale and locked_case_truths.below_and_help; it has no stat block in this
+    background and no name here, and it is not an encounter level inside the location challenge bands.
+    No lone hunter faces it alone; that is a structural fact of the world, not a difficulty rating.
   technology:
   - Modern smartphones, internet access, CCTV, digital records, electric transit, motorcycles, cars, hospitals, 
     utilities, and contemporary forensic capability exist.
@@ -98,6 +124,15 @@ setting_anchors:
   - Merrow Utility Solutions is a major private infrastructure contractor with municipal access.
   - The Lantern Office is a small unofficial occult-containment cell hidden inside the city risk-management 
     bureaucracy; its existence is not public.
+  - The Lantern Office in Ashfall is a sub-office — a small local cell of a bigger structure above it. That
+    structure is real and senior to the local Office; the local Office answers to it and can escalate a
+    matter to it through its own channels. The bigger structure's name, head, full shape and price are not
+    recorded in this background.
+  - Knowledge and offices are distributed — the bigger structure holds knowledge the local cell does not
+    (archives, case records and demon lore gathered across many cases) and keeps offices in other places;
+    Ashfall's cell is one local office among others, not the whole of it.
+  - Independent hunters elsewhere are part of the same distributed picture — local people doing local work,
+    not a single central hunting organisation run from Ashfall.
   - Hospitals, newsrooms, property owners, insurers, contractors, universities, and emergency services behave as 
     ordinary modern institutions unless established otherwise.
   religions_or_beliefs:
@@ -226,6 +261,39 @@ calibration_notes:
   weapon_and_armour_classes:
     nightglass_blade: one-handed weapon; 1d8 base harm under engine §10.5
     riding_jacket: light armour; soak 1 where applicable under engine §10.5
+  power_scale:
+    city_cap:
+      level: 15
+      scope: 'Ashfall-side power only: the city''s hunters, Lantern Office staff, surface authorities,
+        and Court functionaries operating at city level.'
+      named_check: 'The Tallow Magistrate is overall_level 14 and sits under the cap; no Ashfall-side
+        actor in this background is calibrated above it.'
+      boundary: 'The Surveyor''s overall_level 16 does not break the cap. The Surveyor is a below-side
+        power working upward from below, not a local power Ashfall can field.'
+    one_below:
+      gm_calibration_level: 20
+      visibility: 'GM-only hidden calibration. It is not player knowledge and must not be surfaced as a
+        number Rin can read, learn from a record, or use to plan around.'
+      use: 'Calibrate the one below as level 20: five full levels above the city cap. Never reduce it
+        to a beatable level 16-18 encounter.'
+      not_a_character_sheet: 'The number is calibration only. The one below still has no name and no
+        stat block in this background.'
+    gap: 'Five levels: city cap 15 against the one below at 20. No local reinforcement closes it.'
+    why_the_gap_exists:
+      believed_fixed_in_the_older_days: 'The 2004 Red Spur ending was taken as the end of the trouble
+        under the Red Line. Over two decades of quiet, readiness stood down, old posts and arrangements
+        lapsed, and Ashfall''s kept power thinned to the level-15 cap.'
+      local_breakdown_during_this_case:
+      - 'The Lantern Office is a thin cell: Mara Quill and one part-time field assistant, with limited
+        inspection strength and no raid strength.'
+      - 'Merrow''s night operation is compromised through Jonas Rusk and two crew men.'
+      - 'City records, access and authority are split among the Transit Authority, Merrow, municipal
+        risk management and police procedure; they do not combine into one field power.'
+      - 'The Cinder Court''s city-level functionaries work at cross purposes: the Tallow Magistrate
+        obstructs the Surveyor from inside while the patched seal continues to strain.'
+    escalation_implication: 'Mara''s escalation is the only credible answer because it goes outside the
+      capped and breaking-down local structure. Its stated purpose is help able to answer a level-20
+      power. Do not stat the incoming help and do not specify the bigger structure.'
 content_bounds:
   depicts:
   - modern occult investigation
@@ -259,34 +327,111 @@ narrative_theme:
     style: rain, neon, flooded pump galleries, occult freight and ordinary shop work; sharp personal dialogue, 
       consequential physical investigation, clear cinematic non-graphic demon fights when actors meet and conflict 
       actually arises. No scene or fight is guaranteed and no named NPC has plot armour.
+premise: Rin Hale, a demon-blooded hunter and licensed PI in Ashfall City, is asked to find a missing
+  maintenance worker; the job opens onto a cinder-glass trade, a weakening 2004 seal under the Red Line,
+  and powers far above the city's scale moving underneath it.
+question: What happened to Eli Voss, who is moving cinder glass out from under the Red Line, and what does
+  Rin do about the seal and the accesses that lead toward it?
+storylines:
+  ash_beneath_main:
+    kind: main
+    line: Crews are carrying cinder glass out of the sealed Red Spur through door 7-B while the Surveyor
+      works to open the 2004 seal and find the sealer's line.
+    refs: [quests.ash_beneath, quests.find_eli_voss, locked_case_truths.red_line_case,
+      locked_case_truths.old_seal, locked_case_truths.hale_bloodline, active_world_pressures.seal_erosion]
+  find_eli_line:
+    kind: side
+    line: Eli Voss followed a Merrow van on Oct 4, took a shard, was chased and injured, and is hiding in
+      relay hut 3 while a cinderling hunts the shard.
+    refs: [quests.find_eli_voss, locked_case_truths.red_line_case, active_world_pressures.eli_condition,
+      npcs.eli_voss, npcs.nadia_voss, npcs.tomas_reyes]
+  glass_trade_line:
+    kind: wrongdoer
+    line: Orin Sable buys extracted cinder glass and sells it on as luck stones through Gallo and Ash Choir
+      cells; the stones draw lesser demons and hollow their wearers.
+    refs: [locked_case_truths.glass_trade, active_world_pressures.glass_spread, quests.laundromat_job,
+      npcs.orin_sable, npcs.gallo_pawnbroker, npcs.l_warren, npcs.imran_dalen, npcs.jo_kestrel]
+  civic_collision_line:
+    kind: side
+    line: Mara Quill's ordinary outage inquiry at Merrow has collided, without either side knowing it, with
+      the compromised crew's smuggling windows.
+    refs: [locked_case_truths.civic_collision, npcs.mara_quill, factions.lantern_office,
+      factions.merrow_utility_solutions, factions.ashfall_transit_authority, npcs.jonas_rusk]
+  hale_bloodline_line:
+    kind: side
+    line: Rin's absent parent is the demon who set the Red Spur seal in 2004; Ada Hale hid the parentage
+      to keep the Court and occult brokers away from the line.
+    refs: [locked_case_truths.hale_bloodline, locked_case_truths.old_seal, npcs.ada_hale,
+      npcs.the_surveyor, quests.ash_beneath]
+  below_and_help_line:
+    kind: main
+    line: The one below the Red Line is a real top power the seal was set against; through the bigger
+      structure above the Lantern Office, strong help is quietly being arranged to meet it, at a real and
+      unspecified price, without Rin's knowledge.
+    refs: [locked_case_truths.below_and_help, locked_case_truths.old_seal, factions.lantern_office,
+      npcs.mara_quill, active_world_pressures.escalation_arrangement]
+  ordinary_work_line:
+    kind: ordinary_life
+    line: Rin earns a living between the big case — Pike's fitting odd jobs at the bar and documented
+      Lantern Office freelance work, alongside ordinary PI work at Rin's own rate card.
+    refs: [quests.laundromat_job, npcs.pike_adeyemi, npcs.mara_quill, factions.lantern_office]
 quests:
   ash_beneath:
-    role: MAIN
-    type: CHAIN
-    source_ref: nadia_voss
-    objective: Find out what happened to Eli Voss and who is sending crews below the Red Line.
+    spine:
+      question: Who is sending crews below the Red Line, what are they taking out, and what happens to
+        the seal and its accesses?
+      stake_hooks:
+        hunter: The route below is drawing lesser demons into places Rin works and people Rin knows
+          use; leaving it running makes every ordinary job in Lowfield and Kettering more dangerous.
+        investigator: Nadia's missing-person job and Mara's outage inquiry both point at the same
+          compromised route; the answers are physical and findable, and nobody else is positioned to
+          follow both.
+        sealer_line: The seal answers Rin's blood. Whatever is working on it from below is also, in
+          effect, looking for Rin.
+      pressure: Orin's extraction and the Surveyor's work keep straining the patched seal on the seal
+        erosion track's own pace; Rusk's crews keep running their windows while the trade pays, and
+        Mara's municipal inquiry keeps moving on its own schedule whether Rin acts or not.
+      end: The main arc closes when its final real undertaking decisively resolves access and the
+        seal (stable restoration or isolation, a negotiated arrangement, actual breach and new
+        control, informed withdrawal, or a genuinely impossible objective). It does NOT require Rin
+        to defeat the one below, and Rin cannot face the one below alone — that is a structural fact,
+        not a difficulty note. This closure does NOT close the below/help line, which stays open past
+        the arc's end.
+    hook: A restaurant manager comes to the workshop with her brother's badge, a map and a voicemail.
+      Eli Voss never came home from a night maintenance call on Oct 4. Find him.
+    quest_level: 10   # inside both location bands it runs through: sealed_red_spur 3-13, lower_works 7-19
     status: available
-    participants: []
-    child_quests:
-    - find_eli_voss
   find_eli_voss:
-    role: SIDE
-    type: SHORT
-    source_ref: nadia_voss
-    objective: Find Eli Voss and get him somewhere safe.
+    spine:
+      question: Where is Eli Voss, and can he be got somewhere safe?
+      stake_hooks:
+        hired_hand: Nadia Voss is paying Rin's missing-person trace rate ($700 flat) for a straight
+          answer about her brother.
+        hunter: Something that hunts by scent is already circling where Eli is hiding; every night he
+          spends alone there is worse than the last.
+      pressure: Eli's cut worsens and the cinderling drawn by his shard grows bolder each night he
+        spends alone in the hut (the eli_condition clock); Rusk's crew watches his flat some evenings.
+      end: Eli is found and got somewhere safe, or his fate is otherwise decisively established and
+        Nadia has a straight answer.
+    hook: Nadia Voss asks Rin to find her brother Eli, missing since a night maintenance call on Oct 4,
+      and get him somewhere safe.
     quest_level: 6   # the cinderling at the embankment; Rusk's crew watching
     status: available
-    participants: []
-    support_refs: []
   laundromat_job:
-    role: SIDE
-    type: SHORT
-    source_ref: pike_adeyemi
-    objective: Clear whatever is in the Suds & Spin basement; $400 via Pike.
+    spine:
+      question: What is in the Suds & Spin basement, and is it cleared?
+      stake_hooks:
+        hired_hand: A $400 job through Pike, who takes his 15% — ordinary rent money for ordinary work.
+        hunter: Something down there is killing animals and scorching pipes in a building full of
+          tenants; left alone it does not stay a basement problem.
+      pressure: The thing in the basement keeps nesting by the heat and the cache beside it, and the
+        cache's owner and collectors move on their own schedules whether Rin takes the job or not.
+      end: The basement is cleared and its cause dealt with, or the job is decisively refused,
+        lost to another hunter, or overtaken by what was actually down there.
+    hook: Through Pike at The Last Stop — the Suds & Spin laundromat owner says something in the basement
+      is killing rats and cats and scorching the pipes. $400 via Pike to clear whatever is in it.
     quest_level: 6   # one cinderling at its nest
     status: available
-    participants: []
-    support_refs: []
 rights_obligations:
   workshop_lease:
     type: leasehold
@@ -797,6 +942,25 @@ npcs:
         solve the Red Spur alone. An inspection notice may make Rusk move or hide stock, leaving its own traces.
       due: 2026-10-09 10:00 scheduled review of the Oct 5 request; sooner only on a documented refusal, incident or
         concrete hazard report
+      routines:
+        work_source:
+          pace: documented freelance jobs arise as verified hazards and cases reach the Office,
+            typically one fitting job every few weeks; each is offered in writing with scope and fee
+            before work starts
+          kinds:
+          - 'documented hazard verification and site inspection support ($500-2,500 per documented
+            job, paid on proof)'
+          - occult-incident evidence documentation for the Office archive
+          - escort and witness cover for a permitted municipal inspection
+          - retrieval or securing of a documented occult hazard item
+      escalation_plan: Through her field-coordinator role she has quietly escalated the power below the
+        Red Line upward through the bigger structure the local Office answers to, and she keeps that
+        escalation moving in writing. She is the arrangement's local coordinator, not its negotiator
+        with Rin — Rin is not told, and she does not discuss it with freelancers. Staged — request sent,
+        then acknowledged, then help in motion (see active_world_pressures.escalation_arrangement).
+      escalation_due: staged in weeks, not days — acknowledgement already received by Round 0; next
+        routine escalation review with the monthly Lantern return, and sooner only if the structure
+        itself replies or the seal's state materially changes
     drives:
       wants:
       - contain real hazards quietly
@@ -850,6 +1014,18 @@ npcs:
         check fitting paid jobs weekly; if a credible demon case arrives, call Rin first, but there may be no 
         suitable job or Jo may take it. Refusal never forces a second main quest.
       due: 2026-10-07 17:00 next bar work check; weekly thereafter only for fitting work that actually comes in
+      routines:
+        work_source:
+          pace: check fitting paid jobs weekly at the bar work check; a fitting job typically reaches
+            Rin every week or two, and there may be none in a given week
+          kinds:
+          - 'small demon or pest clearance in a cellar, shop or tenement ($400 small via Pike; Pike
+            takes 15%)'
+          - 'dangerous odd jobs with a real demon in them ($1,000-3,000 via Pike; Pike takes 15%)'
+          - finding a missing person or a missing thing for a bar regular at Rin's own rate card
+            (background check $150, surveillance $40/hr, serving papers $75, missing-person trace
+            $700)
+          - watching a place or a person for a night for a regular who pays cash
     drives:
       wants:
       - his cut
@@ -1332,6 +1508,21 @@ factions:
       public_status: unacknowledged
       site_attention: Ferris Yard and other old-route outages are under routine risk review, not confirmed demonic 
         incidents
+      structure: sub-office of a bigger structure above it. The structure is real and senior; this
+        Office answers to it and can escalate a matter to it through its own channels. Its name, head,
+        full shape and price are not recorded here.
+      staffing_limit_consequence: because the local cell is this thin (Mara and one part-time field
+        assistant, no raid strength, small fees only), it works through freelancers for field work it
+        cannot staff itself; that is why documented Lantern freelance jobs exist at all.
+      escalation: the power below the Red Line has been quietly escalated upward by Mara Quill as
+        field coordinator; the request was sent and has been acknowledged, and strong help is being
+        arranged through the structure (see locked_case_truths.below_and_help). Its stated purpose is
+        help able to answer a level-20 power; the helper and the structure remain unspecified. Rin is
+        unaware.
+      plan: hold the municipal cover, verify hazards on evidence, work field jobs through freelancers,
+        and keep the upward escalation moving in writing
+      due: 2026-10-09 10:00 for the Merrow request review; the escalation runs staged in weeks with
+        the monthly Lantern return
     drives:
       wants:
       - verify and contain real hazards
@@ -1343,6 +1534,9 @@ factions:
     knowledge:
       facts:
         demons: real and poorly catalogued
+        parent_structure: a bigger structure above this Office holds the deeper archives, case
+          records and demon lore, and keeps offices in other places; this cell can request and
+          escalate, it does not command
       channels:
       - restricted incident reports
       - archived cases
@@ -1437,7 +1631,11 @@ active_world_pressures:
         direction: destabilising
         pace: every 4 days while Warren's cache or charm stays at Suds & Spin
         due: 2026-10-10 19:40
-        on_step: {}
+        on_step:
+          -3: If Warren's cache or charm remains at Suds & Spin, the cinderling nesting by it claims
+            more of the boiler basement — more dead animals, scorch marks spreading from the storage
+            recess, and the hot smell reaching the shop floor, where tenants and the landlord's
+            boiler man can notice it.
     discovered_information: {}
   seal_erosion:
     name: Red Spur seal erosion
@@ -1474,13 +1672,19 @@ active_world_pressures:
         direction: destabilising
         pace: same as sealed_red_spur
         due: 2026-10-20 04:00
-        on_step: {}
+        on_step:
+          -3: Hot cinder grit and residue build up in the Mercer sump and the damaged screen loosens
+            further; lesser demons come up the gallery stairs more freely and the night pump worker's
+            own shift notes record the change.
       southport_outfall:
         layer: undercurrent
         direction: destabilising
         pace: same as sealed_red_spur
         due: 2026-10-20 04:00
-        on_step: {}
+        on_step:
+          -3: Black-red sediment thickens at the Southport culvert mouth and its displaced grate
+            fasteners work looser; small hot things come out at low water more often, and dog walkers
+            and the municipal inspector have more to report.
     discovered_information: {}
   eli_condition:
     name: Eli's wound and the shard
@@ -1501,6 +1705,45 @@ active_world_pressures:
         resolve Eli and the creature independently. Retire this emergency clock once the hiding-place crisis ends; 
         injury, disappearance, witnesses or obligations remain with their natural owners.
     discovered_information: {}
+  escalation_arrangement:
+    name: Help arranged through the bigger structure
+    origin: Mara Quill, as Lantern Office field coordinator, quietly escalated the power below the Red
+      Line through the bigger structure the local Office answers to; the local cell cannot meet that
+      power and was never meant to. The request's stated purpose is help able to answer a level-20
+      power; it does not stat that help or specify the bigger structure.
+    power_gap: 'City cap 15; one below at GM calibration level 20; five levels. No local reinforcement
+      closes the gap.'
+    state:
+      current: 'Stage: sent and acknowledged. The request has gone up through the structure and an
+        acknowledgement has come back; strong help - a real power answering a real power - is being
+        arranged through the structure to meet the one below at the ending of the run. The helper''s
+        identity and nature, its arrival time, and the price are not recorded and are not known to
+        the local Office in any detail. There is no guarantee the help arrives in time or prevails.
+        Rin is unaware of all of this.'
+      rin_awareness: none; Rin is not the arrangement's negotiator and does not become aware by design
+    actors:
+    - mara_quill
+    - lantern_office
+    trajectory: the arrangement moves in weeks through the structure's own channels — acknowledgement,
+      then arrangement, then help in motion. It may arrive late, arrive at a price, or fail to
+      prevail; none of that is settled here. It stays open past the main arc's end.
+    clock:
+      segments: 6
+      filled: 2
+      pace: every 2 weeks while the escalation remains live and the seal situation stands
+      due: 2026-10-20 10:00
+      on_fill: the arranged help is in motion toward meeting the one below. In motion is not arrived,
+        not in time, and not victorious — what it is, when it lands, and what it costs are settled
+        only when it actually lands, if it does.
+      stages: {early: 2, late: 5}
+      signs:
+        early: only mundane bureaucratic traces — a routine-looking Lantern form filed on time, a
+          coded line in the monthly return, a reply that takes longer than the local Office's own
+          paperwork ever does
+        late: still only mundane traces, slightly heavier — an unexplained hold on a routine Lantern
+          request, a second acknowledgement reference number that matches no local file, Mara
+          quietly clearing her desk of everything else
+    discovered_information: {}
 locked_case_truths:
   red_line_case:
     cause: Jonas Rusk extends blackout windows for Orin's cash so crews can carry cinder glass out of the sealed 
@@ -1509,85 +1752,219 @@ locked_case_truths:
     state:
       windows: 2–3 nights a week
     evidence:
-      phone_location: family-plan location history shows Eli's phone last on the Canal Street embankment at 06:40 
-        Oct 5 (Nadia's account)
-      tomas: knows about the windows and that Eli goes to the embankment relay huts to think
-      crew_watch: Dale and Vic sit in a Merrow van outside Eli's flat some evenings; following them or leaning on 
-        Vic leads to Rusk and Halden Lane
-      cinderling: a lesser demon prowling the embankment at night is drawn by the shard; anyone who knows the signs
-        can follow it to hut 3
-      apartment_papers: work orders with Eli's real end times and "WHO EXTENDS? NOT US." in his flat
-      jeweller_receipt: also in the flat, a $1,800 jeweller's deposit and recent cash withdrawals; they read like
-        payoff money but are savings for an engagement ring (Priya Shah, his girlfriend, can confirm)
-      stairs: blood and a torn sleeve on the Halden Lane service stairs; the gate camera recorded the chase 
-        (Transit footage, 30-day retention)
-      van: the plate in Eli's photos is a Merrow van signed out to Rusk's crew
-      shared_records: Transit retains original gate video and shift sign-outs outside Rusk's edit access; publicly 
-        indexed outage dates allow licensed PI comparison without Mara or Nadia's cooperation
-      ferris_window: scheduled night traffic and missing authorizations identify 7-B as a physical destination, 
-        regardless of whether Eli can be rescued
-      southport_scour: at Southport outfall, cinder-coloured grit and a loosened old grille are observable; a 
-        maintenance stencil connects that culvert to Mercer without obtaining a private camera record
-      mercer_worker: pump operator's shift notices note unusual hot grit and a changed low-water flow; the operator
-        has ordinary local knowledge, not secret knowledge of Orin or the Court
+      phone_location:
+        objectively_true: family-plan location history shows Eli's phone last on the Canal Street embankment
+          at 06:40 Oct 5 (Nadia's account)
+        establishes: where Eli's phone last showed
+        does_not_establish: where Eli is now, whether he still has the phone, or who he was following
+      tomas:
+        objectively_true: knows about the windows and that Eli goes to the embankment relay huts to think
+        establishes: what Tomas knows and believes
+        does_not_establish: that his account of the windows' purpose is complete or correct
+      crew_watch:
+        objectively_true: Dale and Vic sit in a Merrow van outside Eli's flat some evenings; following them
+          or leaning on Vic leads to Rusk and Halden Lane
+        establishes: that the crew watches the flat and can lead an observer toward Rusk and Halden Lane
+        does_not_establish: Rusk's orders, Orin's identity, or anything below the seal
+      cinderling:
+        objectively_true: a lesser demon prowling the embankment at night is drawn by the shard; anyone who
+          knows the signs can follow it to hut 3
+        establishes: that a lesser demon is drawn by the shard around the embankment
+        does_not_establish: Eli's exact hut, his condition, or that the creature can be followed safely
+      apartment_papers:
+        objectively_true: work orders with Eli's real end times and "WHO EXTENDS? NOT US." in his flat
+        establishes: Eli's real end times and that he questioned the extensions
+        does_not_establish: who authorised them or why
+      jeweller_receipt:
+        objectively_true: also in the flat, a $1,800 jeweller's deposit and recent cash withdrawals; they read
+          like payoff money but are savings for an engagement ring (Priya Shah, his girlfriend, can confirm)
+        establishes: a deposit and withdrawals consistent with saving for a ring
+        does_not_establish: payoff money, and on its own it does not prove the ring explanation either - Priya
+          Shah can confirm that, the paper cannot
+      stairs:
+        objectively_true: blood and a torn sleeve on the Halden Lane service stairs; the gate camera recorded
+          the chase (Transit footage, 30-day retention)
+        establishes: blood, a torn sleeve and that a chase was recorded
+        does_not_establish: the identity of everyone in the footage or what Eli saw on the far platform
+      van:
+        objectively_true: the plate in Eli's photos is a Merrow van signed out to Rusk's crew
+        establishes: the plate is a Merrow van signed out to Rusk's crew
+        does_not_establish: who was driving it on Oct 4 or what it carried
+      shared_records:
+        objectively_true: Transit retains original gate video and shift sign-outs outside Rusk's edit access;
+          publicly indexed outage dates allow licensed PI comparison without Mara or Nadia's cooperation
+        establishes: that originals exist outside Rusk's edit access and can be compared
+        does_not_establish: what the comparison will show
+      ferris_window:
+        objectively_true: scheduled night traffic and missing authorizations identify 7-B as a physical destination,
+          regardless of whether Eli can be rescued
+        establishes: 7-B as a physical destination of scheduled night traffic
+        does_not_establish: safe access, who is inside, or what lies past the seal
+      southport_scour:
+        objectively_true: at Southport outfall, cinder-coloured grit and a loosened old grille are observable;
+          a maintenance stencil connects that culvert to Mercer without obtaining a private camera record
+        establishes: observable grit and a loosened grille at Southport and a stencil link toward Mercer
+        does_not_establish: who loosened it or that the route is passable
+      mercer_worker:
+        objectively_true: pump operator's shift notices note unusual hot grit and a changed low-water flow;
+          the operator has ordinary local knowledge, not secret knowledge of Orin or the Court
+        establishes: the operator's ordinary local observations
+        does_not_establish: secret knowledge of Orin, the Court, or the seal
     routes: 'Eli and his phone/Tomas/field marks lead to 7-B. Gallo stock, a cell courier or Suds & Spin cache identifies
       the Old Exchange supply. Southport runoff, Mercer worker reports and the damaged grille reveal a second physical
       way into the outer spur without Halden permission. The people, places and sites remain independent; any one can
       be lost.'
+    prior_events:
+    - Jonas Rusk began extending blackout windows for Orin's cash so crews could carry cinder glass
+      out of the sealed spur through door 7-B; the windows run 2-3 nights a week.
+    - Eli Voss noticed the windows and the pattern in his own work orders.
+    - 'On Oct 4 Eli followed a van, took a shard, saw a demon on the far platform, was spotted, fell,
+      and escaped injured.'
+    - Eli hid in relay hut 3 on the Canal Street embankment; his phone last showed on the family plan
+      at the embankment at 06:40 on Oct 5.
+    - Dale and Vic have since sat in a Merrow van outside Eli's flat some evenings.
+    trajectory: the windows continue 2-3 nights a week while Orin pays and Rusk's crews run them; the
+      crew watch on Eli's flat continues some evenings; Eli's own condition is carried by the
+      eli_condition pressure, not here. If the windows stop, the extraction they serve stops with
+      them; nothing here restarts them on its own.
     discovered_information: {}
   glass_trade:
     cause: Orin buys the glass from Rusk's crew, sells part as luck stones through Gallo and the rest to Ash Choir 
       cells. The stones work a little at first; they draw cinderlings, and a wearer of weeks starts to hollow until
       a lesser demon can ride them.
     evidence:
-      laundromat_box: Warren hides a small cell cache near the boiler beside a cinderling nest; the carton's 
-        freight stencil and a scorch-marked delivery tie mark identify a route, not a universal buyer roster
-      gallo: Gallo makes selective under-counter sales and has only partial batch and courier notes, not a complete
-        indexed list of buyers or an automatic confession
-      eli_shard: Eli's shard matches the stones
-      kestrel: Kestrel is already sniffing at Gallo's
-      hollowing_cabbie: Imran Dalen has worn his charm for five weeks; Lina noticed the changes and his dispatch 
-        colleagues know routes. He can recall the shop but there is no convenient receipt in his car.
-      courier: Orin's usual Old Exchange courier collects stock money through Gallo; separate small-cell stock 
-        moves through Warren and Mercer when the machinery permits.
-      jo: Jo is already testing a charm, so she can independently trace or intercept Gallo stock; she does not yet 
-        know Orin's purpose. If Orin recruits her later, she can learn a different partial story.
-      supply: physical glass lots and crate marks, courier movement, demon attraction and pump sediment link Old 
-        Exchange traffic with Halden and the Mercer/Southport outer route, without needing exhaustive records.
-      warren: Lucy Warren at Suds & Spin wore a charm for nine days and hides cell stock; a scheduled collector may 
-        move it. Warren can flee, bargain or be endangered before Rin arrives.
+      laundromat_box:
+        objectively_true: Warren hides a small cell cache near the boiler beside a cinderling nest; the carton's
+          freight stencil and a scorch-marked delivery tie mark identify a route, not a universal buyer roster
+        establishes: a cell cache, its freight stencil and a delivery-tie mark
+        does_not_establish: a universal buyer roster, the full route, or who will collect it
+      gallo:
+        objectively_true: Gallo makes selective under-counter sales and has only partial batch and courier notes,
+          not a complete indexed list of buyers or an automatic confession
+        establishes: Gallo's selective sales and partial notes
+        does_not_establish: a complete buyer list or Orin's purpose
+      eli_shard:
+        objectively_true: Eli's shard matches the stones
+        establishes: Eli's shard matches the stones
+        does_not_establish: how many stones exist or who holds them
+      kestrel:
+        objectively_true: Kestrel is already sniffing at Gallo's
+        establishes: Kestrel is already interested in Gallo's
+        does_not_establish: her reasons, her findings, or that she will share them
+      hollowing_cabbie:
+        objectively_true: Imran Dalen has worn his charm for five weeks; Lina noticed the changes and his dispatch
+          colleagues know routes. He can recall the shop but there is no convenient receipt in his car.
+        establishes: Imran's exposure length and that people around him noticed changes
+        does_not_establish: a diagnosis, a receipt, or that he can identify Orin
+      courier:
+        objectively_true: Orin's usual Old Exchange courier collects stock money through Gallo; separate small-cell
+          stock moves through Warren and Mercer when the machinery permits.
+        establishes: how stock money and small-cell stock move
+        does_not_establish: the courier's knowledge of what the stock does
+      jo:
+        objectively_true: Jo is already testing a charm, so she can independently trace or intercept Gallo stock;
+          she does not yet know Orin's purpose. If Orin recruits her later, she can learn a different partial
+          story.
+        establishes: Jo can independently trace or intercept Gallo stock
+        does_not_establish: Orin's purpose, which she does not yet know
+      supply:
+        objectively_true: physical glass lots and crate marks, courier movement, demon attraction and pump sediment
+          link Old Exchange traffic with Halden and the Mercer/Southport outer route, without needing exhaustive
+          records.
+        establishes: physical links between Old Exchange traffic, Halden and the Mercer / Southport route
+        does_not_establish: the identity of every handler or the state of the seal
+      warren:
+        objectively_true: Lucy Warren at Suds & Spin wore a charm for nine days and hides cell stock; a scheduled
+          collector may move it. Warren can flee, bargain or be endangered before Rin arrives.
+        establishes: Warren wore a charm for nine days and hides cell stock
+        does_not_establish: that she will stay, hand it over, or survive to be asked
     routes: 'Gallo or Jo/courier to Orin; Warren''s damaged basement cache to Old Exchange or Mercer; Imran, Lina and
       an actual public incident to contaminated stock; Eli''s shard to a matching physical lot. Each involves actors
       or contested terrain and may end peacefully, violently or inconclusively; no route requires a sequence of buyer
       interviews.'
+    state:
+      stock: Gallo holds three more stones for sale; a small cell cache sits at Suds & Spin beside a
+        cinderling nest; most supply remains in crates or cells, not in individual buyers' hands.
+      wearers: 'Two identified wearers are exposed: Imran Dalen (five weeks) and Lucy Warren (nine
+        days).'
+      supply_route: Orin buys from Rusk's crew and sells part through Gallo and the rest to Ash Choir
+        cells; separate small-cell stock moves through Warren and Mercer when the machinery permits.
+    prior_events:
+    - Rusk's crew began extracting cinder glass from the sealed spur and selling it on to Orin.
+    - Orin put part of the stock out as luck stones through Gallo and part to Ash Choir cells.
+    - Imran Dalen bought and wore a charm, now five weeks ago; Lucy Warren took a charm nine days ago
+      and hid a small cell cache at Suds & Spin.
+    - Jo Kestrel began testing a charm and sniffing at Gallo's for her own reasons.
+    trajectory: while stock circulates, wearers keep wearing, thinning toward hollowing, and the
+      stones keep drawing cinderlings to real locations; Gallo, Warren, the cells and Jo each keep
+      making their own moves. Stopping the supply stops new exposure; it does not undo the exposure
+      of anyone already wearing a stone.
     discovered_information: {}
   old_seal:
     cause: In 2004 a demon who had broken from the Cinder Court sealed the breach under the Red Spur and vanished. 
       The seal carries its mark. The Surveyor wants the seal open and the sealer's line found.
     evidence:
-      seal_mark: sigil responds to a sealer-line surge near unneutralized connected glass within 50 metres or 
-        inside the old connected route; approach within 20 metres of main seal itself also registers. This is not a
-        citywide bloodline beacon.
-      spur_warden: the warden guards the seam and will not cross the seal line
-      lantern_case: Lantern case LO-04 records a human-passing demon at the 2004 Red Spur incident; Mara can 
-        request it once she has physical proof
-      ada: Ada was there in 2004 and keeps the parent's letters in a deposit box
-      surveyor: the Surveyor's voice in the spur bargains and may reveal its intent or knowledge if a real channel 
-        opens
-      site_physics: the main 2004 patch divides outer spur galleries from the Lower Works. Old bleed-drain material
-        has fractured after residue removal; its slit passes only lesser-size entities under suitable low-water 
-        flow. Door 7-B and Mercer/Southport enter outer galleries separately; repairing the main seam and drain can
-        stop both the slow crack and the courier leak.
-      containment_options: work on the main seam requires access, documented alignment, glass/iron support and 
-        skills or qualified help; relieve pump loads or insert supports to arrest cyclic stress, reclose the bleed 
-        slit, shut down extraction, bargain for time or block physical approaches. Each option has practical cost 
-        and limits; successful repairs actually stop that cause rather than scheduling a new unavoidable breach.
-      mercer_path: Mercer pump and Southport outfall are an independent outer-gallery route. Grille marks, storm 
-        residue, actual pump workers and old municipal maintenance numbering provide evidence. The small bleed slit
-        is a physical messenger path from the Court side, not permission to move larger forces.
+      seal_mark:
+        objectively_true: sigil responds to a sealer-line surge near unneutralized connected glass within 50
+          metres or inside the old connected route; approach within 20 metres of main seal itself also registers.
+          This is not a citywide bloodline beacon.
+        establishes: that a sealer-line surge registered under the stated conditions
+        does_not_establish: a name, face, address, exact position, or that the Surveyor can reach the person
+      spur_warden:
+        objectively_true: the warden guards the seam and will not cross the seal line
+        establishes: the warden guards the seam and will not cross the seal line
+        does_not_establish: its orders, its master, or what it would do if the seal fell
+      lantern_case:
+        objectively_true: Lantern case LO-04 records a human-passing demon at the 2004 Red Spur incident; Mara
+          can request it once she has physical proof
+        establishes: what LO-04 records about 2004
+        does_not_establish: that its record is complete, and Mara can only request it once she has physical
+          proof - the record alone establishes nothing to anyone who has not seen it
+      ada:
+        objectively_true: Ada was there in 2004 and keeps the parent's letters in a deposit box
+        establishes: Ada was there and keeps the letters
+        does_not_establish: that she will produce them, or that the letters say everything she knows
+      surveyor:
+        objectively_true: the Surveyor's voice in the spur bargains and may reveal its intent or knowledge if
+          a real channel opens
+        establishes: the Surveyor bargains and may reveal intent or knowledge through a real channel
+        does_not_establish: that anything it says is true
+      site_physics:
+        objectively_true: the main 2004 patch divides outer spur galleries from the Lower Works. Old bleed-drain
+          material has fractured after residue removal; its slit passes only lesser-size entities under suitable
+          low-water flow. Door 7-B and Mercer/Southport enter outer galleries separately; repairing the main
+          seam and drain can stop both the slow crack and the courier leak.
+        establishes: the patch, the slit's size limits and the separate entrances
+        does_not_establish: that any approach is safe or that repair will succeed
+      containment_options:
+        objectively_true: work on the main seam requires access, documented alignment, glass/iron support and
+          skills or qualified help; relieve pump loads or insert supports to arrest cyclic stress, reclose the
+          bleed slit, shut down extraction, bargain for time or block physical approaches. Each option has practical
+          cost and limits; successful repairs actually stop that cause rather than scheduling a new unavoidable
+          breach.
+        establishes: the practical options and their costs as understood at Round 0
+        does_not_establish: that any one of them will work, be permitted, or be enough against the one below
+      mercer_path:
+        objectively_true: Mercer pump and Southport outfall are an independent outer-gallery route. Grille marks,
+          storm residue, actual pump workers and old municipal maintenance numbering provide evidence. The small
+          bleed slit is a physical messenger path from the Court side, not permission to move larger forces.
+        establishes: an independent outer-gallery route and its evidence
+        does_not_establish: passage past the main seal or safety on it
     routes: Find 2004 through Ada's letters, Lantern LO-04, site marks, surviving witness statements or Court 
       bargaining; approach the compromised patch through Halden or the independent Mercer route. Closing either 
       door alone never guarantees isolation; repair may be successful, fail or be refused.
+    prior_events:
+    - 'In 2004 a demon who had broken from the Cinder Court sealed the breach under the Red Spur and
+      vanished; the seal carries its mark.'
+    - Ada Hale was there in 2004; the Lantern case LO-04 recorded a human-passing demon at the
+      incident, and Ada kept the parent's letters in a deposit box.
+    - For months before Round 0, Orin's residue removal through door 7-B weakened the 2004 patch and
+      opened the hairline fracture at the bleed-drain.
+    trajectory: the thinned seal keeps holding against large Court entry while lesser-sized bodies keep leaking
+      through the bleed slit at low-water windows; cumulative extraction and slower cyclic loading keep straining
+      the patch toward material collapse, and purposeful sabotage with actual means remains a closure possibility
+      rather than an automatic outcome. If extraction stops, the strain it adds stops with it; the Surveyor
+      still wants the seal open and the sealer's line found, and the Tallow Magistrate still wants it kept shut.
     discovered_information: {}
     state:
       main_seal: holds against large Court entry while thinned and leaking lesser-sized bodies at the bleed drain
@@ -1596,9 +1973,6 @@ locked_case_truths:
         its superior. Not an ally of the city, just an enemy of the Surveyor's plan.
       failure_modes: material collapse from cumulative extraction and slower cyclic loading, or purposeful sabotage
         with actual means
-      main_arc_resolution_scope: 'The Red Spur main arc may close when its final real undertaking decisively resolves
-        access and the seal: stable restoration or isolation, a negotiated arrangement, actual breach and new control,
-        informed withdrawal or a genuinely impossible objective. Neither defeating Surveyor nor a revelation is a mandatory
         win condition. These are closure possibilities, not automatic scenario termination.'
   civic_collision:
     cause: Mara flagged three unexplained outages and requested ordinary records from Merrow on Oct 5. The 
@@ -1612,18 +1986,49 @@ locked_case_truths:
       archive: Transit retains originals, but records support evidence rather than replace physical action at the 
         compromised sites
     evidence:
-      public_outages: dates and sites in city risk summaries overlap Ferris and the Red Line service route; of
-        Mara's three, the Aug 22 Delancey substation outage is genuinely failed old switchgear (utility repair
-        ticket exists); only the other two are Rusk's windows. Mara does not know which is which.
-      transit_duplicates: Transit log copies disagree with Rusk's locally modified end times
-      camera: Halden footage recorded Eli being chased on Oct 4; retention is thirty days
-      inspector_notices: the October 5 document request can be followed through city and Merrow records
-      vic_testimony: Vic knows a specific van, run and unauthorized doorway; risk of testimony depends on his fear
-      mercers: independent stormwater notices report overheated sediment and a loose sump screen; Mara has not 
-        connected these to demon activity
+      public_outages:
+        objectively_true: dates and sites in city risk summaries overlap Ferris and the Red Line service route;
+          of Mara's three, the Aug 22 Delancey substation outage is genuinely failed old switchgear (utility
+          repair ticket exists); only the other two are Rusk's windows. Mara does not know which is which.
+        establishes: dates and sites that overlap the Red Line service route
+        does_not_establish: an occult cause, and not which of the three are Rusk's windows - one of them is
+          not
+      transit_duplicates:
+        objectively_true: Transit log copies disagree with Rusk's locally modified end times
+        establishes: the copies disagree with Rusk's locally modified end times
+        does_not_establish: who modified them or why
+      camera:
+        objectively_true: Halden footage recorded Eli being chased on Oct 4; retention is thirty days
+        establishes: Halden footage recorded Eli being chased on Oct 4 and is retained thirty days
+        does_not_establish: the full Oct 4 sequence or the identity of everyone in frame
+      inspector_notices:
+        objectively_true: the October 5 document request can be followed through city and Merrow records
+        establishes: the Oct 5 request can be followed through city and Merrow records
+        does_not_establish: that following it is safe, quick, or conclusive
+      vic_testimony:
+        objectively_true: Vic knows a specific van, run and unauthorized doorway; risk of testimony depends
+          on his fear
+        establishes: Vic knows a specific van, run and doorway
+        does_not_establish: that he will talk, or that his account covers Orin or the Court
+      mercers:
+        objectively_true: independent stormwater notices report overheated sediment and a loose sump screen;
+          Mara has not connected these to demon activity
+        establishes: independent stormwater notices about sediment and a loose screen
+        does_not_establish: a connection to demon activity, which Mara has not made
     routes: public incident witnesses, Ferris field observation, Merrow crew decisions or Mercer pump conditions 
       can generate independent action; ordinary logs corroborate but do not safely access the Spur. Mara can ask 
       for help, refer a hazard or pay a credible hunter but does not automatically close the site.
+    prior_events:
+    - Three unexplained outages were flagged in city risk summaries over two months, including Ferris
+      Yard on Sept 15; of Mara's three, the Aug 22 Delancey substation outage is genuinely failed old
+      switchgear.
+    - 'On Oct 5 Mara Quill flagged the pattern and requested ordinary records from Merrow.'
+    - The compromised crew quietly concealed its own log; Transit's original video and records were
+      never within its control.
+    trajectory: Mara's Oct 5 request stays pending until her Oct 9 review or an earlier refusal,
+      incident or hazard report; Rusk knows city staff may inspect and may move or hide stock in
+      response, leaving its own traces. Nothing here gives Mara field strength, automatic access, or
+      an occult culprit on its own.
     discovered_information: {}
   hale_bloodline:
     cause: Rin's absent parent is the demon who set the Red Spur seal. Ada hid this to keep the Court and occult 
@@ -1632,16 +2037,100 @@ locked_case_truths:
       future_power: not predetermined
       absent_parent_status: unknown
     evidence:
-      letters: Ada's deposit box
-      seal_reaction: the seal answers Rin's blood
-      recognition: only sealer-line surge near exposed connected cinder glass within 50 metres or inside the old 
-        route, or an actual approach within 20 metres of the main seal, registers the line. No name, precise 
-        location or mandatory encounter follows.
-      independent_proof: Ada's deposit box letters, Lantern LO-04 and the seal mark can establish the parentage 
-        even when the Surveyor never speaks to Rin
+      letters:
+        objectively_true: Ada's deposit box
+        establishes: the letters exist in Ada's deposit box
+        does_not_establish: their full contents, that Ada will hand them over, or the parent's present status
+      seal_reaction:
+        objectively_true: the seal answers Rin's blood
+        establishes: the seal answers Rin's blood under the stated conditions
+        does_not_establish: Rin's future power, the parent's intent, or any obligation on Rin
+      recognition:
+        objectively_true: only sealer-line surge near exposed connected cinder glass within 50 metres or inside
+          the old route, or an actual approach within 20 metres of the main seal, registers the line. No name,
+          precise location or mandatory encounter follows.
+        establishes: only that the line registers under the stated conditions
+        does_not_establish: a name, precise location, or any mandatory encounter
+      independent_proof:
+        objectively_true: Ada's deposit box letters, Lantern LO-04 and the seal mark can establish the parentage
+          even when the Surveyor never speaks to Rin
+        establishes: parentage can be established without the Surveyor
+        does_not_establish: that any one of the three sources will be produced or believed
     trajectory: dormant unless play opens a real channel; never revealed because of a level threshold
+    prior_events:
+    - Rin's parent, the demon who set the Red Spur seal, left in 2004 and vanished from the record.
+    - Ada Hale took Rin in, hid the parentage, and kept the parent's letters in a deposit box to keep
+      the Court and occult brokers away from the line.
+    - Rin has known since sixteen that the family blood is partly demonic, without knowing the
+      parent set the seal.
     discovered_information: {}
-development_threads: {}
+  below_and_help:
+    cause: 'GM calibration: the one below the Red Line is level 20. Ashfall''s own power caps at level
+      15 — its hunters, Lantern cell, surface authorities, and Court functionaries operating at city
+      level — so the gap is five full levels and no local reinforcement closes it. The gap exists
+      because the 2004 Red Spur ending was believed to have fixed the trouble in the older days, after
+      which readiness stood down and local power thinned over two decades of quiet; during this case,
+      what remains is breaking down as well. The Lantern Office in Ashfall is a sub-office of a bigger
+      structure, and a thin local cell is not the answer to a power of that scale — the answer, if
+      there is one, has to come through the structure. Mara Quill, as field coordinator, has quietly
+      escalated the matter upward.'
+    prior_events:
+    - The local Office's own records and the structure's archive references made clear the power below
+      the Red Line is of a scale the local cell has never held the means to meet.
+    - After 2004, the sealing of the Red Spur was treated as the end of the trouble under the Red Line.
+      Over the following two decades of quiet, readiness stood down, old posts and arrangements
+      lapsed, and Ashfall's kept power thinned to the level-15 cap.
+    - During the present case, the remaining local power is fragmented and degrading; the Lantern cell
+      has only Mara and one part-time field assistant; Merrow's night operation is compromised through
+      Rusk and two crew men; municipal records and access remain split among institutions; the Court's
+      city-level functionaries obstruct one another; and the patched seal keeps straining.
+    - Mara Quill sent a quiet escalation upward through the structure's own channels, in writing,
+      without telling any freelancer, including Rin.
+    - An acknowledgement came back through the same channels. No identity, nature, arrival time or
+      price was stated in it.
+    state:
+      power_gap: 'City cap 15; one below at level 20; five full levels. No local reinforcement closes
+        the gap.'
+      escalation: sent and acknowledged; strong help - a real power answering a real power - is being
+        arranged through the bigger structure to meet the one below at the ending of the run. Its
+        stated purpose is help able to answer a level-20 power; the help itself is not statted here
+      helper: identity, nature and arrival time unspecified and unknown to the local Office in any
+        detail; no guarantee it arrives in time, and no guarantee it prevails
+      price: real and unspecified; the structure charges for help of this scale, and what it will
+        charge this time is not recorded anywhere Rin or the local cell can read in advance
+      rin_awareness: Rin is unaware of the escalation, the arrangement and the price, and is not its
+        negotiator; nothing in this record makes Rin aware by design
+      scope_limit: this arrangement answers the one below only. It is not help with Rin's own arc —
+        Eli, the glass trade, and the seal's access and repair remain Rin's work.
+    evidence:
+      power_calibration:
+        objectively_true: the local Office's records and the bigger structure's archive references
+          calibrate Ashfall's own power at no more than level 15 and the one below at level 20
+        establishes: the GM-side power scale and the five-level gap that makes escalation necessary
+        does_not_establish: the one below's name, form, route, weakness, or anything Rin can learn or
+          use from the calibration
+      escalation_trace:
+        establishes: an outward escalation request was sent by the local Office through the
+          structure's channels and an acknowledgement was received back
+        does_not_establish: the helper's identity or nature, its arrival time, that it will come at
+          all, or that it will prevail against the one below
+      archive_reference:
+        establishes: the bigger structure's archives hold records of comparable powers dealt with
+          before, which is why the escalation was worth sending
+        does_not_establish: what the structure will charge this time, what it sent before, or that a
+          past outcome predicts this one
+      mara_routine_traces:
+        establishes: mundane bureaucratic traces exist (a filed form, a coded return line, an
+          acknowledgement reference) consistent with an escalation being live
+        does_not_establish: anything Rin could read early as help coming; the traces are ordinary
+          paperwork and establish nothing about the helper to anyone who sees them
+    trajectory: the arrangement moves in weeks through the structure's channels (see
+      active_world_pressures.escalation_arrangement) — acknowledgement, arrangement, help in motion.
+      It is not resolved in this background — the one below, the help and its price all stay open past
+      the main arc's end.
+    routes: 'No PC route by design: this is not a case for Rin to solve, follow or negotiate. Rin''s
+      routes into the Red Spur case are recorded at red_line_case, glass_trade and old_seal; this
+      record exists so the world above the local Office is true whether or not Rin ever learns of it.'
 locations:
   morrow_ward:
     name: Morrow Ward (Hale Workshop and The Last Stop)
@@ -1855,8 +2344,9 @@ locations:
       ordinary: []
     conditions:
       access: not on public maps; only past the old seal
-      status: older chambers below municipal construction
-    challenge_band: {min: 7, max: 19, basis: demonic territory; the Surveyor and the Tallow Magistrate}
+      status: older chambers below municipal construction; the one below lies past this territory and
+        is not supplied as an encounter by this location's challenge band
+    challenge_band: {min: 7, max: 19, basis: "demonic territory hazards and Court agents through the Surveyor; the one below is not an encounter in this band"}
   mercer_pump:
     name: Mercer municipal flood pump and old overflow sump
     surface: {baseline: 0, current: 0, tension: 0}
@@ -1917,6 +2407,24 @@ locations:
       trace: isolated black-red sediment, displaced grate fasteners and occasional animal reports; a runner needs 
         low water and unobstructed baffles
     challenge_band: {min: 2, max: 9, basis: "water, cramped access and creatures emerging by a real route"}
+ending_conditions:
+  core_conditions:
+  - 'The Red Spur main arc closes when its final real undertaking decisively resolves access and the
+    seal: stable restoration or isolation, a negotiated arrangement, actual breach and new control,
+    informed withdrawal, or a genuinely impossible objective. Neither defeating the Surveyor nor a
+    revelation is a mandatory win condition. These are closure possibilities, not automatic scenario
+    termination.'
+  - 'The PC cannot face the one below alone. That is a structural fact of this world, not a
+    difficulty note: the one below is GM-calibrated at level 20, outside the location encounter
+    bands, and no ending in this background is written on Rin defeating it single-handed.'
+  - After the main arc's actual final mission or phase resolves, the city continues from the
+    surviving state without an automatic new main quest or a fixed-round trigger.
+  hidden_conditions:
+  - 'The below/help line is NOT closed by the main arc''s closure: the one below, the help being
+    arranged through the bigger structure above the Lantern Office, and its real and unspecified
+    price all stay open past the arc''s end, whether or not Rin ever learns of them.'
+  - No guarantee is recorded that the arranged help arrives in time or prevails.
+  closed: []
 player:
   identity:
     name: Rin Hale

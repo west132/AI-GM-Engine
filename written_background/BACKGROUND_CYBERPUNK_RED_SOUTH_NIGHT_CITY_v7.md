@@ -33,7 +33,7 @@ The developments below are **possibilities and current case causes**, not an obl
 - Only Q00 is a quest at Round 0; AV-4, the Vance ledger and Pier Nine are real cases that become quests only on a real offer or commitment.
 
 ```yaml
-background_id: cyberpunk_red_south_nc_v7
+background_id: cyberpunk_red_south_nc_phased_v4_4
 provenance: mixed
 requested:
   - Cyberpunk Red tone and structure: desperate edgerunners, street-level economy, lethal combat, cyberware.
@@ -449,7 +449,7 @@ npcs:
     capability: {overall_level: 4, skills: {observation: T1, firearms: T1}}
     discovered_information: {}
   officer_kerr:
-    name: Officer Mateo Kerr
+    name: Officer Kerr
     job: Harbor Cop day patrol officer, Pier 3 to Dock Lane beat
     belongs: [south_dock_harbor_cops]
     gender: man
@@ -460,9 +460,9 @@ npcs:
       status: flush since the ambush; the 300eb he paid Rook was an investment, and Vance paid him a bonus for the
         April 11 seizure
       plan: work his day patrol and collect protection envelopes from Pier 3 stalls; off shift at 18:00, then
-        drink at the Saltline; keep the route purchase quiet, since it ties him directly to the ambush if it
+        a drink; keep the route purchase quiet, since it ties him directly to the ambush if it
         surfaces; if he ever places a face from that night in a bar, decide whether it is worth reporting up
-      due: 2045-04-12 18:00 off shift, then at the Saltline; 2045-04-13 08:00 next day patrol
+      due: 2045-04-12 18:00 off shift; 2045-04-13 08:00 next day patrol
     drives:
       wants: [money, bonuses, a reputation as an officer worth paying]
       fears: [the route purchase being traced back to him, Vance cutting him out of future bonuses]
@@ -1140,13 +1140,13 @@ active_world_pressures:
       Park power, rents and Yul's willingness to carry tenants
     clock:
       name: power supplier deadline
-      segments: 4
+      segments: 3   # Apr 13, 14, 15 at 08:00 — fills on the April 15 deadline
       filled: 0
       pace: every in-game day starting April 12 while the arrears remain unpaid and unrenegotiated
       due: 2045-04-13 08:00
       on_fill: on April 15 the power contractor enforces its terms — cuts the Park feed, or binds Yul to a
         harsher repayment schedule if he can pay or bargain; the Park lives with the result for weeks after
-      stages: {early: 1, late: 3}
+      stages: {early: 1, late: 2}
       signs:
         early: Yul is seen arguing with a contractor's meter reader at the gatehouse and starts chasing
           every tenant's arrears, not only the PC's
@@ -1501,8 +1501,7 @@ world_state:
   location: cargo_container_home
   time:
     season: spring
-    day_index: 1   # CONSCIOUS CHOICE, recorded: the template's Round-0 schema shows 0, but this background
-    # counts day_index from 1, matching the played save's counting (R80 save line); keep 1, do not 'fix' to 0
+    day_index: 1   # this background counts days from 1, not 0; keep it
     date: '2045-04-12'
     clock_minutes: 480
     daypart: morning
@@ -1614,5 +1613,4 @@ world_state:
 - Humanity has no universal loss per install: set each item's cost before an installation is resolved.
 - Danger stays non-graphic: conveyed through time, injury, space, money and consequence.
 - Item points can't conjure the 1000eb: rent and the stolen case are money, and points buy only skipped prep, never cash (engine §D).
-- Day_index counts from 1 in this background by conscious choice (see world_state.time), matching the played save's counting, against the template schema's 0.
-- Provenance (Auditor note A1): Kerr's off-shift drinking spot, the Saltline, is PLAY-DERIVED, not a pre-existing background fact — it first appears in the R80 save in play (location created at R65, a cop bar two streets behind the Harbor Precinct). This redo adopts it as authored Round-0 routine for Kerr (officer_kerr.state) on the author's decision. The officer_kerr record itself is also new in this redo, authored because the template requires a record for every case-named actor, and it likewise adopts play-derived colour from the R80 save's generated Kerr capsule (R65, with the protection routine at R70) — his first name Mateo, his Pier 3 to Dock Lane day-patrol beat, his character notes (loud, tips big when flush), his flush-since-the-ambush status, and his routine of collecting protection envelopes from Pier 3 stalls while on patrol — adopted deliberately as authored Round-0 background, consistent with the file's pre-existing facts about Kerr (he led the ambush and bought Rook's route for 300eb). These two adoptions, the Saltline and Kerr's play-derived colour, are the only R80-derived elements in Round 0; everything else in Round 0 is authored background.
+- Day_index counts from 1 in this background (see world_state.time), not from the template's 0.

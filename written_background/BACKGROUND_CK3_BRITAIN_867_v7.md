@@ -350,10 +350,9 @@ setting_anchors:
     currency: silver pence (d); shilling = 5d (Wessex) or 4d (Mercia); pound = 240d; stycas in Northumbria;
       hack-silver weighed among the Norse
     note: few prices survive from the 860s; the values below are this file's settled prices for play, set
-      from the nearest record (Æthelstan's laws c. 930, older law codes) and calibrated to the sums in play's
-      own record — a plain sword held at 20d in a crew's brave pot, a reliquary sold for 120d, a king's gold
-      arm-ring sold for about 480d, and half a pound (120d) paid to settle a grave insult — significant sums
-      run in tens to hundreds of pence, and a pound (240d) is a great sum
+      from the nearest record — livestock from Æthelstan's laws (c. 930), war-gear from the Frankish Lex
+      Ribuaria (its shilling taken as 12d); significant sums run in tens to hundreds of pence, and a pound
+      (240d) is a great sum
     livestock:
       sheep: 5d
       pig: 10d
@@ -362,24 +361,24 @@ setting_anchors:
       horse: 120d (half a pound); a good war-horse 240d (a pound)
       slave: 240d (a pound)
     gear:
-      spear: 4d
-      shield: 2d
-      spear_and_shield: 6d
-      seax: 5d
+      spear: 10d
+      shield: 14d
+      spear_and_shield: 24d
+      seax: 12d
       axe: 8d
       bow_and_arrows: 10d
-      sword: 20d for a plain blade (T1); a pattern-welded sword (T2) 120d (half a pound) — a lord's treasure
-      mail_byrnie: 240d (a pound of silver) — the costliest war-gear a man commonly owns; most fighters go without
-      helmet: 60d; most fighters go without
+      sword: 36d for a plain blade, 84d with its scabbard (T1); a pattern-welded sword (T2) a pound (240d) and up — a lord's treasure
+      mail_byrnie: 144d, a fine one a pound (240d); most fighters go without
+      helmet: 72d; most fighters go without
       leather_jerkin: 10d
     food_and_lodging:
       a_night's_lodging: given by hospitality among lords; at a town, 1d for a bed and food
       ale: 1d a gallon
       a_loaf: a farthing's worth feeds a man a meal; bread is mostly baked at home, not bought
     wages:
-      hired_guard: 1d a month plus food and lodging (the penny a month a hired valley guard is paid)
+      hired_guard: 1d a day plus food and lodging
       day_labourer: 1d a day plus food
-      skilled_smith: 3d a day, or by the piece — a plain sword's making is in its 20d price
+      skilled_smith: 3d a day, or by the piece — a plain sword's making is in its price
       messenger_on_horseback: 2d a day plus the horse's feed
       ship_crewman: no wage — a full share of the crew's loot by its custom
       reeve_for_a_season: 12d plus his food rent share
@@ -394,7 +393,7 @@ setting_anchors:
     tribute:
       danegeld: kings pay the Army in silver, horses and hostages; sums are rarely recorded
   travel_times:
-    # this file's settled calibration for play, on the saves' scale: a mounted party rides about 20 miles
+    # this file's settled calibration for play: a mounted party rides about 20 miles
     # in a winter day, a host on foot about half that; ships wait on wind and tide
     - York to the Swale hall (below Catterick) — one long day's ride north; a company with carts camps the
       night half-way at a steading by the road and comes in the next day
@@ -510,7 +509,7 @@ storylines:
     kind: side
     line: Rhodri holds Gwynedd against the Norse and the English; Amlaíb and Ímar of Dublin raid Alba and
       Strathclyde; Constantine and Artgal hold their own.
-    refs: [npcs.rhodri, npcs.amlaib, npcs.imar, npcs.constantine, npcs.artgal]
+    refs: [npcs.rhodri, npcs.amlaib, npcs.ivar, npcs.constantine, npcs.artgal]
   pc_house:
     kind: ordinary_life
     line: The PC's own family — a spouse with their own mind, children to raise and marry, an old retainer
@@ -539,7 +538,6 @@ quests:
         welsh_lord: the English and the Norse weaken each other; Rhodri means to use it
       pressure: canon_course; great_army track on each kingdom
       end: the Army's war settled — 878 or its equal in play — the kingdoms ruled by whoever is left
-    quest_level: 18   # the whole war at its peak: the Great Army in York under Ivar, L15+T3; inside the york band (max 18)
     status: active
     child_quests: [tq_york, tq_nottingham, tq_east_anglia, tq_wessex]
   tq_york:
@@ -849,7 +847,7 @@ npcs:
       position: on the road to York, or newly come back from it
       plan: carry his lord Eardwulf's gift to the Danes at York and bring back their answer (kin_scheme,
         Northumbrian course)
-      due: before the muster for York is called, he is back at Eardwulf's hall with the Danes' answer
+      due: 0867-02-14 back at Eardwulf's hall with the Danes' answer, the day before the muster for York is called
       if_blocked: hides the gift and waits; he will talk for silver, fear, or a grudge of his own
     drives: {wants: [his lord's favour, silver of his own], fears: [being caught carrying treason]}
     knowledge: {facts: {kin_scheme_gift: he carried the gift to York and knows to whom he gave it but not
@@ -879,8 +877,8 @@ npcs:
   # --- the Great Army ---
   ivar:
     name: Ivar (Ívarr), called the Boneless
-    job: leader of the Great Army
-    belongs: [great_army]
+    job: leader of the Great Army; as Ímar, king of Dublin beside Amlaíb (canon_course identity_note)
+    belongs: [great_army, dublin]
     gender: man
     character: >-
       cold, patient, clever, feared; plans war as a merchant plans a voyage; the nickname's meaning is not
@@ -889,13 +887,16 @@ npcs:
     state:
       position: York
       plan: hold York through the winter; let the Northumbrians come and destroy them inside the walls; then
-        Mercia (canon_course)
+        Mercia (canon_course); in 870, as Ímar, joins Amlaíb for the siege of Dumbarton Rock and the voyage
+        home to Dublin
       due: 0867-03-21 the Northumbrian attack on York (beat_1)
       if_blocked: falls back to the ships; buys time with hostages; finds a weaker kingdom
       routines: {work_source: {pace: every season, kinds: [foraging and raiding rides out of the camp,
         escort and messenger work for the Army, ship and camp work, shares in a planned venture]}}
     drives: {wants: [land and silver for the Army, kings broken], fears: [the Army splitting], values: [victory,
       cunning]}
+    relationships:
+      amlaib: {tie: fellow king of Dublin, attitude: partners in the kingship, credit: [], grievance: []}
     knowledge: {facts: {york_walls: "the old Roman walls of York are broken in places, and the Army holds the city behind them"}, channels: [his jarls and ship-captains, the Army's scouts and foragers, hostages and traders at York]}
     capability: {overall_level: 15, skills: {command: T3, axe: T2, guile: T3}}
     discovered_information: {}
@@ -1281,30 +1282,6 @@ npcs:
     knowledge: {facts: {pictland_866: he raided Pictland in 866 and took hostages (Irish annals)}, channels: [his ship-captains, Dublin's traders and slavers, Irish kings' messengers]}
     capability: {overall_level: 13, skills: {command: T3, seafaring: T3}}
     discovered_information: {}
-  imar:
-    name: Ímar
-    job: King of the Norse of Dublin, with Amlaíb
-    belongs: [dublin]
-    gender: man
-    character: >-
-      this background treats Ímar of Dublin and Ivar of the Great Army as one man (canon_course
-      identity_note): the same cold, patient war-leader, named Ímar in Ireland and Ivar in England; in the
-      world, men say it as rumour. His English course is Ivar's (npcs.ivar); this record holds his Dublin
-      kingship and his Irish Sea course
-    in_disorder: thrives
-    state:
-      position: Dublin
-      plan: rule Dublin with Amlaíb; raid Alba and the Britons; with Amlaíb, besiege Dumbarton Rock (870)
-        and come back to Dublin with its captives (canon_course elsewhere, dublin_raids)
-      due: 0867-05-01 the summer fleet sails north
-      if_blocked: holds Dublin and raids where the sea is open
-    drives: {wants: [Dublin strong, slaves and silver, Alba and the Britons humbled], fears: [Irish kings
-      uniting against the port]}
-    relationships:
-      amlaib: {tie: fellow king of Dublin, attitude: partners in the kingship}
-    knowledge: {facts: {pictland_866: Amlaib raided Pictland in 866 and took hostages (Irish annals)}, channels: [Amlaib, his ship-captains, Dublin's traders, the Great Army's camp at York]}
-    capability: {overall_level: 15, skills: {command: T3, seafaring: T3}}
-    discovered_information: {}
 
 factions:
   great_army:
@@ -1409,15 +1386,15 @@ factions:
       dublin_fleet:
         commander: amlaib
         units:
-          kings_crews: {role: heavy_foot, tier: T3, source: ship_crew, count: 100, condition: steady, marks: 0}
-          crews: {role: heavy_foot, tier: T2, source: ship_crew, count: 150, condition: steady, marks: 0}
-          gall_gaedil: {role: skirmish, tier: T2, source: hired, count: 50, condition: steady, marks: 0}
+          kings_crews: {role: heavy_foot, tier: T3, source: ship_crew, count: 200, condition: steady, marks: 0}
+          crews: {role: heavy_foot, tier: T2, source: ship_crew, count: 800, condition: steady, marks: 0}
+          gall_gaedil: {role: skirmish, tier: T2, source: hired, count: 200, condition: steady, marks: 0}
         supply: {tracking: usage_die, usage_die: d8}
         position: Dublin
         orders: sail north with the summer (dublin_raids)
         note: >-
-          about 300 in all — Dublin's T1 field anchor: its realm is small (population T1) and its strength
-          is its crews, counted here in full; Irish allies join only by a recorded alliance and are counted
+          about 1,200 in all; Dublin's own realm is small (population T1), its strength is its crews and ships,
+          counted here in full and above what its land could raise; Irish allies join only by a recorded alliance and are counted
           under their own king's hosting, never Dublin's
     discovered_information: {}
   irish_kings:
@@ -1508,7 +1485,7 @@ active_world_pressures:
     name: The Dublin kings' raids in the north
     origin: Amlaíb and Ímar of Dublin raiding Alba and the Britons of the Clyde
     state: {current: Amlaíb raided Pictland in 866 and took hostages (Irish annals)}
-    actors: [amlaib, imar]
+    actors: [amlaib]
     trajectory: toward Dumbarton Rock (870) as recorded
     clock:
       segments: 6
@@ -1718,13 +1695,12 @@ locations:
   ireland:
     name: Ireland (the Irish kingdoms)
     surface: {baseline: 0, current: -1, tension: 0}
-    realm: {population: T1, civil: T1, holder: irish_kings}
+    realm: {population: T2, civil: T1, holder: irish_kings}
     conditions: {features: [Tara and the Uí Néill lands, Osraige, Munster's Cashel, Leinster, the great monasteries
       of Armagh and Clonmacnoise], activities: [kings' hostings and cattle-raids, tribute, Norse raids from the
-      ports], note: "the realm is ONE king's raising, not all Ireland: a single king's hosting is commonly
-      100-150 spears, an over-king at full muster about 300 (the T1 field anchor); three kings together
-      fielded about 355 in the record of play; a host bigger than that needs a recorded alliance of kings,
-      and even then the kings' hosts are counted king by king"}
+      ports], note: "the realm is ONE over-kingdom's raising (about 750 at most), not all Ireland; a lesser king's
+      own hosting is commonly 100-150 spears; a host bigger than that needs a recorded alliance of kings, and
+      even then the kings' hosts are counted king by king"}
     challenge_band: {min: 2, max: 10, basis: kings at war with each other and with Dublin}
     encounters:
       hostile: [a king's hosting on a cattle-raid, kerns who take a stranger for a Norse spy, Norse raiders up a river]

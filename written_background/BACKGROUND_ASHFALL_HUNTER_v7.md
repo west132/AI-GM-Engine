@@ -377,6 +377,12 @@ storylines:
     refs: [quests.laundromat_job, npcs.pike_adeyemi, npcs.mara_quill, factions.lantern_office]
 quests:
   ash_beneath:
+    role: MAIN
+    type: CHAIN
+    source_ref: nadia_voss
+    objective: Find out what happened to Eli Voss and who is sending crews below the Red Line.
+    participants: []
+    child_quests: [find_eli_voss]
     spine:
       question: Who is sending crews below the Red Line, what are they taking out, and what happens to
         the seal and its accesses?
@@ -399,9 +405,14 @@ quests:
         the arc's end.
     hook: A restaurant manager comes to the workshop with her brother's badge, a map and a voicemail.
       Eli Voss never came home from a night maintenance call on Oct 4. Find him.
-    quest_level: 10   # inside both location bands it runs through: sealed_red_spur 3-13, lower_works 7-19
     status: available
   find_eli_voss:
+    role: SIDE
+    type: SHORT
+    source_ref: nadia_voss
+    objective: Find Eli Voss and get him somewhere safe.
+    participants: []
+    support_refs: []
     spine:
       question: Where is Eli Voss, and can he be got somewhere safe?
       stake_hooks:
@@ -418,6 +429,12 @@ quests:
     quest_level: 6   # the cinderling at the embankment; Rusk's crew watching
     status: available
   laundromat_job:
+    role: SIDE
+    type: SHORT
+    source_ref: pike_adeyemi
+    objective: Clear whatever is in the Suds & Spin basement; $400 via Pike.
+    participants: []
+    support_refs: []
     spine:
       question: What is in the Suds & Spin basement, and is it cleared?
       stake_hooks:
@@ -1973,7 +1990,6 @@ locked_case_truths:
         its superior. Not an ally of the city, just an enemy of the Surveyor's plan.
       failure_modes: material collapse from cumulative extraction and slower cyclic loading, or purposeful sabotage
         with actual means
-        win condition. These are closure possibilities, not automatic scenario termination.'
   civic_collision:
     cause: Mara flagged three unexplained outages and requested ordinary records from Merrow on Oct 5. The 
       compromised crew can quietly conceal its own log but does not control Transit video. Mara lacks field 

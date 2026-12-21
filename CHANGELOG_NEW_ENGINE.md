@@ -115,6 +115,27 @@ v6.5 → v7
 ## Changes
 
 ```text
+v7, Dec 21 (backgrounds redone; engine files unchanged)
+  new     Monster Hunter: The Kagari Basin; Skyrim: The Dragonborn brought to v7
+  ids     AC, Cyberpunk, SCP and Skyrim: background_id back to the id their saves
+          carry, so old saves load
+  AC      rooks_rising: pace 4 days, two boroughs at a time after Whitechapel; all
+          seven held by about Day 130 unhelped, before the ball
+  Skyrim  Torvald level 5 with T2 one-handed, archery and speech (requested);
+          fighting_style restored; chapter.end back to Alduin's defeat; Mirmulnir
+          acts on Day 3 and Day 6, not on the Dragonstone; Riverwood band max 10,
+          Bleak Falls 12; role, type, source_ref and objective on every quest
+  CK3     Dublin fleet about 1,200, Ireland population T2; Ivar and Ímar one record;
+          war-gear priced from the Lex Ribuaria; hired guard 1d a day; CHAIN root
+          has no quest_level
+  SCP     Omega-16 back among the canon units (it is named in SCP-3947); SCP-3870-1's
+          interview contract back in canon_course; work notes removed
+  Ashfall role, type, source_ref, objective and child_quests back on the three
+          quests; stray text cut from old_seal; CHAIN root has no quest_level
+  Cyberpunk  park power clock 3 segments, fills on the April 15 deadline; old-run
+          names and notes removed
+  Witcher  monster part prices stated as prices, not as an old run's sales
+  dues    dates the helper could not read rewritten (Skyrim 8, SCP 2, CK3 1)
 v7, Dec 8 (before any further run, so the version stays)
   BACKGROUND_TEMPLATE  §0.4 CHALLENGE: location bands and quest levels come from
           the world's own threats, causes and opposition, never from the PC's

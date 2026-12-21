@@ -13,7 +13,7 @@ Design: Skyrim as the game has it, 4E 201 — the game's main quest bones are th
 ## 1. Identity and provenance
 
 ```yaml
-background_id: skyrim_dragonborn_v7
+background_id: BACKGROUND_skyrim_dragonborn
 provenance: mixed
 requested:
   - Skyrim as the setting
@@ -29,22 +29,19 @@ design_logic:
   spine_topic: "A sheltered young noble, taken by mistake with rebels, turns out to be Dragonborn as the dragons return — the copied main quest spine of Skyrim, weighted toward objective truth held apart from belief (M2) and independently motivated actors (M5), with combat, negotiation, withdrawal and faction choice all valid routes through it (M8)"
   lenses: [combat, factions]
 design_notes:
-  v7_lift: "This file is the v6.5 Skyrim Dragonborn background reworked to the v7 template — renumbered to template sections 1-17 in template order, quest spines and player-facing hooks written, canon course rebuilt as beats, and the Designer findings for the v7 redo applied in full. The v6.5 file is unchanged and remains the source record."
-  m12_pc_reconciliation: "PC profile reconciled toward the played record in SAVE_skyrim_dragonborn_R10. The save-supported profile governs where source and save conflict — Torvald starts at level 2 with every recorded skill at T1. One-handed keeps class ELITE as its ceiling with tier T1, exactly as the save records it. Archery and speech take real class sources from the source history — hunted in Haafingar's hills, and tutored in letters and courtesy. No T2 skill with evidence 0 is carried forward. Location bands are unchanged — bands are derived from each place's own threats, never from the PC's level, so the lower PC level does not move them. The level 5 frame in requested stands as the original commission wording; the Round-0 profile below is level 2."
-  m13_magic_departure: "Deliberate departure from the played record, recorded here so the two are never presented as consistent — the R10 save states Torvald has no magic training and records no Destruction or Restoration skill, while this background keeps Flames and Healing at T1 under the requested frame (the same abilities as the game's starting player). The departure is a design choice for this background, not a fact about the played run."
-  m18_helgen_motive: "Alduin destroying Helgen to announce his return is this background's own locked truth and design choice, recorded in locked_case_truths.helgen_attack. The game states no motive for Alduin's attack on Helgen. The R10 save repeats the same choice; it remains this campaign's established choice, not canon."
+  v7_lift: "This file is the v6.5 Skyrim Dragonborn background reworked to the v7 template — renumbered to template sections 1-17 in template order, quest spines and player-facing hooks written, canon course rebuilt as beats."
+  m18_helgen_motive: "Alduin destroying Helgen to announce his return is this background's own locked truth and design choice, recorded in locked_case_truths.helgen_attack. The game states no motive for Alduin's attack on Helgen. It is this campaign's choice, not canon."
   m19_vanto_invention: "Captain Aurelia Vanto is an invention of this background. The Helgen captain is unnamed in the game. House Iron-Ring and its family members are covered by requested; the Vanto name is not — it is a background invention for a canon unnamed officer."
-  canon_order_note: "The main chain in sections 2 and 8 follows the game's own order, checked against the game for this redo: Unbound, Before the Storm, Bleak Falls Barrow (the Dragonstone), Dragon Rising, The Way of the Voice, The Horn of Jurgen Windcaller, A Blade in the Dark, Diplomatic Immunity, A Cornered Rat, Alduin's Wall, The Throat of the World, Elder Knowledge, Alduin's Bane, Season Unending (only while the civil war is unsettled), The Fallen, The World-Eater's Eyrie, Sovngarde, Dragonslayer. The v6.5 file recorded only the first two quests; the rest of the chain lived only as prose in its canon course, and its Esbern step skipped the Embassy and the Ratway search."
-  power_calibration_basis: "Section 3's power scale is stated in this background's own engine terms. Its game-side anchors, checked for this redo: in the game a giant is a level 32 foe and a mammoth level 38, ordinary dragons begin near level 10 and rise steeply by kind, and Mirmulnir at the Western Watchtower is fought by Irileth and a guard detachment together, not by one starting fighter. The background's rule follows from those anchors: no dragon and no giant is a fair solo fight for the starting Torvald."
+  canon_order_note: "The main chain in sections 2 and 8 follows the game's own order, checked against the game: Unbound, Before the Storm, Bleak Falls Barrow (the Dragonstone), Dragon Rising, The Way of the Voice, The Horn of Jurgen Windcaller, A Blade in the Dark, Diplomatic Immunity, A Cornered Rat, Alduin's Wall, The Throat of the World, Elder Knowledge, Alduin's Bane, Season Unending (only while the civil war is unsettled), The Fallen, The World-Eater's Eyrie, Sovngarde, Dragonslayer. The v6.5 file recorded only the first two quests; the rest of the chain lived only as prose in its canon course, and its Esbern step skipped the Embassy and the Ratway search."
+  power_calibration_basis: "Section 3's power scale is stated in this background's own engine terms. Its game-side anchors: in the game a giant is a level 32 foe and a mammoth level 38, ordinary dragons begin near level 10 and rise steeply by kind, and Mirmulnir at the Western Watchtower is fought by Irileth and a guard detachment together, not by one starting fighter. The background's rule follows from those anchors: no dragon and no giant is a fair solo fight for the starting Torvald."
   s2_skill_tier_mapping: "The skill-tier mapping and the training-price rule in section 3 are this background's own mapping and rule, stated as such there. They are not presented as the game's internal numbers."
-  s5_fighting_style: "The five combat habits recorded in the v6.5 file (open with the bow, test draugr bodies with an arrow, keep MP for healing, get clear and heal when badly hurt, potions only when needed) are not carried into player.fighting_style, which the template reserves for habits the player has stated. They are recorded here as v6.5 commission material only; fighting_style in section 16 is empty and player-owned."
   s8_omitted_pools: "Omit decision — this background carries no undercurrent_pool, no horrors list, and no unit_sources. Skyrim's hidden things act openly through locations, pressures and actors in this design; the setting's troops are fully covered by unit_types, and no troop source needs renaming or adding. The omission is deliberate, not an unfinished section."
   m11_hold_coverage_limit: "Windhelm and Darkwater Crossing carry full location records because the source and the family thread use them. Falkreath, Markarth, Winterhold, Dawnstar and Morthal are anchored for travel in section 3 and carry, in section 14's closing note, the one introduction reason each hold's own place in this campaign supports (Riften has its full record there, as the Esbern road uses it). Where the source carries no location, work source or actor content beyond that, none is invented here, and that hold's full content is first established if play reaches it."
-chapter: {campaign: skyrim_dragonborn, n: 1, previous: none, end: "The Dragonstone is delivered to Farengar in Dragonsreach, or Torvald absorbs his first dragon soul, whichever comes first"}
+chapter: {campaign: skyrim_dragonborn, n: 1, previous: none, end: "Alduin driven off the Throat of the World with Dragonrend, or killed in Sovngarde, whichever first"}
 replaces: {}
 ```
 
-Chapter end note: `chapter.end` above is this chapter's break only. The whole campaign's ending conditions live in §15; the Alduin terminus that v6.5 carried in `chapter.end` is recorded there, not here.
+Chapter end note: the chapter runs the main quest through to Alduin's defeat; §15 holds the same end.
 
 ## 2. Setting
 
@@ -76,11 +73,11 @@ canon_course:
     survivor: Whoever walked out of Helgen carries the warning from Riverwood to Dragonsreach — the errand that opens the court's door to him (m2)
     whiterun_court: Balgruuf sends guards to Riverwood on the news; Farengar, his court wizard, seeks the Dragonstone from Bleak Falls Barrow — an ancient stone tablet that maps dragon burial sites
     farengar: Works from Dragonsreach; he needs a delver to fetch the stone because the barrow's draugr make it work for soldiers with other duties. He pays nothing himself — on delivery he directs the delver to Jarl Balgruuf for the reward
-    reward: "For the Dragonstone delivered, Balgruuf gives the delver a piece of enchanted leveled armor and permission to buy Breezehome in Whiterun — the game's stated reward for the Bleak Falls Barrow quest (UESP), granted when the stone is reported in, as Dragon Rising begins. It is separate from the thane reward for the watchtower fight (beat_3)"
+    reward: "For the Dragonstone delivered, Balgruuf gives the delver a piece of enchanted leveled armor and permission to buy Breezehome in Whiterun — the game's stated reward for the Bleak Falls Barrow quest (UESP), granted when the stone is reported in. It is separate from the thane reward for the watchtower fight (beat_3)"
   beat_3_first_dragon:
-    opens: The Dragonstone is delivered to Farengar in Dragonsreach
+    opens: Mirmulnir attacks the Western Watchtower on his own due (section 10, npcs.mirmulnir), whether or not anyone has fetched the Dragonstone
     quest: m4_dragon_rising
-    mirmulnir: A dragon who survived from the ancient era in hiding — he was never killed and buried, and Alduin does not raise him. Drawn out in the days after the Dragonstone is delivered, he attacks the Western Watchtower outside Whiterun
+    mirmulnir: A dragon who survived from the ancient era in hiding — he was never killed and buried, and Alduin does not raise him. He comes out of hiding within days of Helgen, hunts the farms west of Whiterun, then attacks the Western Watchtower
     whiterun_court: Balgruuf sends Irileth with guards and any capable help at hand to the watchtower
     dragonborn: If Torvald is present when Mirmulnir dies, he absorbs the dragon's soul — the first manifestation of locked_case_truths.torvald_dragonborn
     reward: "On the report back at Dragonsreach, Balgruuf names the dragon-slayer Thane of Whiterun, grants him the Axe of Whiterun as the title's token, and assigns the housecarl Lydia to his service (section 10, npcs.lydia). The title, the axe and the housecarl are the court's payment for the watchtower fight. The Breezehome purchase right is NOT part of this reward: it is Balgruuf's reward for the Dragonstone errand, granted with a piece of enchanted leveled armor when the stone is reported in (canon_course beat_2, reward)"
@@ -269,7 +266,7 @@ calibration_notes:
     field: {T1: 50, T2: 200, T3: 600, T4: 2000}
     note: "rough host per population tier, at the game's scale (a city battle is tens to hundreds); not lore-exact"
   power_scale:
-    note: "stated plainly, in engine terms, so no fight is priced by implication. The starting Torvald (level 2, T1 skills, section 16) is a trained young noble, not a battle veteran."
+    note: "stated plainly, in engine terms, so no fight is priced by implication. The starting Torvald (level 5; T2 one-handed, archery and speech, the rest T1; section 16) is a trained young noble, not a battle veteran."
     ordinary_folk: "level 1-3, T1 at best in one trade skill; a mill hand, a farmer, a servant. Torvald outclasses them in arms and knows it."
     bandits: "level 2-6 in small bands; robbers, not soldiers (see norms.morale). A fair fight for the starting Torvald, one or two at a time."
     hold_guards_and_regulars: "level 3-8, T1-T2; disciplined. Three or four together are more than the starting Torvald should take on."
@@ -342,6 +339,10 @@ storylines:
 ```yaml
 quests:
   m1_unbound:
+    role: MAIN
+    type: SHORT
+    source_ref: event
+    objective: Get out of Helgen alive.
     spine:
       question: Does Torvald get out of Helgen alive?
       stake_hooks:
@@ -355,6 +356,10 @@ quests:
     trigger: Alduin's attack on Helgen begins (locked_case_truths.helgen_attack)
     routes: [follow Ralof into the keep and out through the caves, follow Hadvar the same way, run for the main gate through the fire, hide until the dragon leaves, take his confiscated gear from the Legion baggage on the way out]
   m2_before_the_storm:
+    role: MAIN
+    type: SHORT
+    source_ref: event
+    objective: Carry word of the Helgen dragon from Riverwood to Jarl Balgruuf in Whiterun.
     spine:
       question: Does word of the Helgen dragon reach Jarl Balgruuf, and who carries it?
       stake_hooks:
@@ -368,6 +373,10 @@ quests:
     trigger: Torvald reaches Riverwood after Helgen (Gerdur if he came with Ralof, Alvor if with Hadvar, anyone who hears his story otherwise)
     routes: [the road north to Whiterun on foot, a ride with a guard patrol already heading there, word sent by a Riverwood courier while Torvald stays to help the village]
   m3_bleak_falls_dragonstone:
+    role: MAIN
+    type: SHORT
+    source_ref: farengar
+    objective: Bring the Dragonstone from Bleak Falls Barrow to Farengar in Dragonsreach.
     spine:
       question: Can the Dragonstone be brought out of Bleak Falls Barrow to Farengar in Dragonsreach?
       stake_hooks:
@@ -382,6 +391,10 @@ quests:
     routes: [delve the barrow alone by the mountain path from Riverwood, delve it with hired or sworn help, take Lucan's Golden Claw errand into the same barrow and do both in one delve (quests.s1_the_golden_claw), refuse the delve and let Farengar find another delver while the court's trust cools]
     on_close: "When the Dragonstone is reported in at Dragonsreach, Balgruuf rewards the delver with a piece of enchanted leveled armor and grants him permission to buy Breezehome in Whiterun (the game's stated reward for this quest, UESP: Bleak Falls Barrow (quest))"
   m4_dragon_rising:
+    role: MAIN
+    type: SHORT
+    source_ref: balgruuf
+    objective: Go with Irileth to the Western Watchtower and stop the dragon there.
     spine:
       question: Does Mirmulnir fall at the Western Watchtower, and what wakes in the man standing nearest when he dies?
       stake_hooks:
@@ -392,10 +405,14 @@ quests:
     hook: "A dragon is at the Western Watchtower. Irileth takes a detachment out, and the Jarl sends the Helgen survivor with her."
     quest_level: 8
     status: blocked
-    trigger: The Dragonstone is delivered to Farengar (m3 closed); a guard brings word that a dragon is attacking the Western Watchtower
+    trigger: Mirmulnir attacks the Western Watchtower (npcs.mirmulnir due, Day 6) and a guard brings word of it to Dragonsreach
     routes: [fight with Irileth's detachment from the tower's cover, draw the dragon down with missile fire and spells while the guards hold the yard, climb the tower and shoot from its top, hold back and let the detachment bleed while the dragon works — the world counts that too]
     on_close: "If Mirmulnir falls and Torvald reports back at Dragonsreach, Balgruuf names him Thane of Whiterun, grants the Axe of Whiterun, and assigns Lydia as his housecarl (canon_course beat_3, reward). The Breezehome purchase right is not part of this: it was already Balgruuf's reward for the Dragonstone errand (m3, on_close)"
   m5_way_of_the_voice:
+    role: MAIN
+    type: SHORT
+    source_ref: arngeir
+    objective: Answer the Greybeards' summons at High Hrothgar.
     spine:
       question: Does the summoned man climb to High Hrothgar, and do the Greybeards name him Dragonborn?
       stake_hooks:
@@ -409,6 +426,10 @@ quests:
     trigger: A dragon's soul is absorbed by Torvald (m4 closed in a dragon's death near him)
     routes: [the pilgrim road — Whiterun, Ivarstead, the Seven Thousand Steps, the monastery's test of his Voice, Balgruuf's blessing and gift before he goes]
   m6_horn_of_jurgen_windcaller:
+    role: MAIN
+    type: SHORT
+    source_ref: arngeir
+    objective: Bring the Horn of Jurgen Windcaller back to the Greybeards.
     spine:
       question: Can the Horn of Jurgen Windcaller be brought out of Ustengrav — and why is its resting place empty?
       stake_hooks:
@@ -422,6 +443,10 @@ quests:
     trigger: The Greybeards set the final trial at High Hrothgar (m5 closed)
     routes: [delve Ustengrav by the marsh road from Morthal, follow the note left in the Horn's place to the attic room at the Sleeping Giant Inn, refuse the note and report the empty resting place to Arngeir]
   m7_a_blade_in_the_dark:
+    role: MAIN
+    type: SHORT
+    source_ref: delphine
+    objective: Go to Kynesgrove and give Delphine her proof by killing the dragon there and taking its soul.
     spine:
       question: At Kynesgrove, does the Dragonborn prove himself to the Blade who is watching — and what does Alduin do at a burial mound, seen with mortal eyes?
       stake_hooks:
@@ -435,6 +460,10 @@ quests:
     trigger: Delphine gives Torvald the Horn and her terms at Riverwood (m6 closed by the attic-room meeting)
     routes: [travel with Delphine to Kynesgrove and fight Sahloknir with her and the village's help, go ahead of her and meet the raising alone, refuse her proof and keep the Horn — the Blades' road closes and the Greybeards' road stays open]
   m8_diplomatic_immunity:
+    role: MAIN
+    type: SHORT
+    source_ref: delphine
+    objective: Get into the Thalmor Embassy and find what the Thalmor know about the dragons.
     spine:
       question: What do the Thalmor actually know about the dragons' return — and what are they hunting in Riften?
       stake_hooks:
@@ -448,6 +477,10 @@ quests:
     trigger: Delphine's proof is accepted at Kynesgrove (m7 closed)
     routes: [enter openly as a reception guest on Delphine's invitation and party clothes while Malborn smuggles the gear in, then slip away from the party and search the solar, enter by stealth over the embassy walls, refuse the embassy and press Delphine for another road to Esbern's name]
   m9_a_cornered_rat:
+    role: MAIN
+    type: SHORT
+    source_ref: delphine
+    objective: Find Esbern in Riften's Ratway and bring him out alive.
     spine:
       question: Can Esbern be brought out of the Ratway alive, ahead of the Thalmor knives sent for him?
       stake_hooks:
@@ -461,6 +494,10 @@ quests:
     trigger: The embassy dossier is read (m8 closed), or Delphine names Esbern by another road
     routes: [place him through Brynjolf in Riften's market — a favour, persuasion, a bribe or a brawl buys the Warrens' location (Keerava at the Bee and Barb, or Dirge and Vekel in the Ragged Flagon, also know), then work down through the Ratway and give him Delphine's test — where he was on the 30th of Frostfall, buy the Thieves Guild's geography of the warren from Riften's underworld, race the Thalmor agents through the warren by force]
   m10_alduins_wall:
+    role: MAIN
+    type: SHORT
+    source_ref: esbern
+    objective: Reach Sky Haven Temple and have Alduin's Wall read.
     spine:
       question: What does Alduin's Wall say the ancient Nords did — and can the party reach it through the Forsworn-held Karthspire?
       stake_hooks:
@@ -474,6 +511,10 @@ quests:
     trigger: Esbern is brought out of the Ratway (m9 closed)
     routes: [fight through the Karthspire camp with Delphine and Esbern, slip the camp by night and work the temple's blood seal, treat with the Forsworn band holding the camp — they have their own quarrels and prices]
   m11_throat_of_the_world:
+    role: MAIN
+    type: SHORT
+    source_ref: arngeir
+    objective: Climb to the Greybeards' master and learn how Dragonrend can be found.
     spine:
       question: Who waits at the top of the world, and what will he teach the Dragonborn about the Voice and about Alduin?
       stake_hooks:
@@ -487,6 +528,10 @@ quests:
     trigger: Alduin's Wall has been read (m10 closed)
     routes: [climb past High Hrothgar to the summit with Arngeir's leave, learn what the master teaches of the Voice before the Scroll is named, refuse the summit and seek Dragonrend in the College's or the Blades' lore instead — a longer, thinner road]
   m12_elder_knowledge:
+    role: MAIN
+    type: SHORT
+    source_ref: paarthurnax
+    objective: Find the Elder Scroll and learn Dragonrend from it at the Throat of the World.
     spine:
       question: Can an Elder Scroll be brought out of the Dwemer dark — and what does reading it at the Throat of the World show?
       stake_hooks:
@@ -500,6 +545,10 @@ quests:
     trigger: Paarthurnax names the Elder Scroll (m11 closed)
     routes: [the game's own road — the College of Winterhold's librarian Urag gro-Shub in the Arcanaeum, whose books point to Septimus Signus's Outpost north of the College; Septimus gives the Attunement Sphere (the only key that opens the way down) and the Blank Lexicon, and sends the delver to Alftand; delve Alftand down into Blackreach and work the Tower of Mzark's Oculory, where the Elder Scroll is kept; read the Scroll at the summit's time-wound as Paarthurnax directs]
   m13_alduins_bane:
+    role: MAIN
+    type: SHORT
+    source_ref: paarthurnax
+    objective: Beat Alduin at the Throat of the World with Dragonrend.
     spine:
       question: With Dragonrend spoken, can Alduin be forced down and beaten at the Throat of the World?
       stake_hooks:
@@ -513,6 +562,10 @@ quests:
     trigger: Dragonrend is learned (m12 closed)
     routes: [fight Alduin grounded by Dragonrend, with Paarthurnax in the air, wear him by missile fire and Shouts between his landings, break off and let him keep the summit — the war of the dragons goes on without its answer]
   m14_season_unending:
+    role: MAIN
+    type: SHORT
+    source_ref: arngeir
+    objective: Bring Tullius and Ulfric to a truce at High Hrothgar.
     spine:
       question: Will Tullius and Ulfric sit at one table at High Hrothgar and swear a truce while the dragon war runs?
       stake_hooks:
@@ -526,6 +579,10 @@ quests:
     trigger: The Dragonsreach trap is proposed (m15 opened) while the civil war is still unsettled
     routes: [carry the summons to Solitude and Windhelm and argue both leaders to the table, let Arngeir's word and the Greybeards' standing do the persuading, settle the war outright for one side first — the long road, after which no council is needed]
   m15_the_fallen:
+    role: MAIN
+    type: SHORT
+    source_ref: balgruuf
+    objective: Call and trap Odahviing in Dragonsreach and learn the way to Skuldafn.
     spine:
       question: Can a named dragon be called, trapped in Dragonsreach, and made to tell the way to Skuldafn?
       stake_hooks:
@@ -539,6 +596,10 @@ quests:
     trigger: Alduin is driven off the Throat of the World (m13 closed) and Whiterun's jarl consents — at once if the war is settled, after m14 if it is not
     routes: [spring the trap with the Jarl of Whiterun's guards on the porch (Balgruuf's, or Vignar Gray-Mane's if the Stormcloaks hold the city, with Brill as steward in Proventus's place), ground Odahviing with Dragonrend and walk him back under the yoke, free him on his bargain — his wings for the way to Skuldafn]
   m16_world_eaters_eyrie:
+    role: MAIN
+    type: SHORT
+    source_ref: odahviing
+    objective: Fight through Skuldafn and enter the portal to Sovngarde.
     spine:
       question: Can the Dragonborn fight through Skuldafn to Alduin's portal before the World-Eater recovers his strength?
       stake_hooks:
@@ -552,6 +613,10 @@ quests:
     trigger: Odahviing tells the way and is freed (m15 closed)
     routes: [fight up the temple's terraces through its draugr, draw the portal's guardian priest out and take his staff, use the dragons circling Skuldafn against each other by Shout and ground]
   m17_sovngarde:
+    role: MAIN
+    type: SHORT
+    source_ref: event
+    objective: Cross the mist and reach the Hall of Valor.
     spine:
       question: Can the mist be driven back and the Hall of Valor reached, where Sovngarde's heroes wait?
       stake_hooks:
@@ -565,6 +630,10 @@ quests:
     trigger: The portal at Skuldafn is entered (m16 closed)
     routes: [clear the mist by Shout, stretch by stretch, answer the bridge-warden's challenge as Sovngarde's law requires, follow the heroes' voices through the mist to the Hall]
   m18_dragonslayer:
+    role: MAIN
+    type: SHORT
+    source_ref: event
+    objective: Kill Alduin in Sovngarde with the heroes of old.
     spine:
       question: Does Alduin fall in Sovngarde, with the heroes of old in the field beside the Dragonborn?
       stake_hooks:
@@ -578,6 +647,10 @@ quests:
     trigger: The heroes of Sovngarde are mustered (m17 closed)
     routes: [ground Alduin with Dragonrend and fight him with the three heroes, hold him by Shout while the heroes strike, spend everything on one landing — Sovngarde's field forgives no half-measures]
   s1_the_golden_claw:
+    role: SIDE
+    type: SHORT
+    source_ref: lucan_valerius
+    objective: Bring the golden claw back to Lucan at the Riverwood Trader.
     spine:
       question: Can the golden claw stolen from the Riverwood Trader be brought back out of Bleak Falls Barrow?
       stake_hooks:
@@ -701,7 +774,7 @@ npcs:
     state:
       position: Dragonsreach
       plan: keep Whiterun neutral and solvent; pay capable hands to clear bandit camps and beasts from the hold's roads
-      due: "at Dragonsreach daily; Whiterun's bounties are given and paid in person — Proventus himself hands out the hold's bounty rewards (there is no bounty board), and he sells Breezehome; he offers the larger contracts to fighters the court knows"
+      due: "routine — at Dragonsreach daily; Whiterun's bounties are given and paid in person — Proventus himself hands out the hold's bounty rewards (there is no bounty board), and he sells Breezehome; he offers the larger contracts to fighters the court knows"
       routines: {work_source: {pace: "offers a bounty every 5-7 days; posted bounties stand open to any comer between offers", kinds: [bandit camps, giant or troll trouble (warband work, priced as such), escorts, couriers]}}
     drives: {wants: "order in the hold; the treasury kept", fears: Whiterun dragged into the war}
     relationships: {}
@@ -718,7 +791,7 @@ npcs:
     state:
       position: Riverwood mill
       plan: keep the mill turning and the village fed; ask any Helgen survivor to carry word to Balgruuf; shelter her brother if he comes home
-      due: "at the mill daily; mill work is offered to any able stranger from the day he arrives, no introduction needed"
+      due: "routine — at the mill daily; mill work is offered to any able stranger from the day he arrives, no introduction needed"
       routines: {work_source: {pace: "daily, as the logs come in", kinds: [mill shifts and log-hauling (ordinary day labour, section 3 prices.work), firewood cutting and stacking, carrying word and goods to Whiterun]}}
     drives: {wants: "Riverwood safe; her brother alive", fears: "the Legion's eye on her mill; a dragon over an unguarded village", loyalties: "her family; Ulfric's cause, quietly"}
     relationships:
@@ -736,7 +809,7 @@ npcs:
     state:
       position: Riverwood forge
       plan: keep the forge lit and the village shod and tooled; ask any Helgen survivor to carry word to Balgruuf; take in his nephew if he comes
-      due: "at the forge daily; forge help and hauling are offered to any able stranger from the day he arrives"
+      due: "routine — at the forge daily; forge help and hauling are offered to any able stranger from the day he arrives"
       routines: {work_source: {pace: "daily, as orders come in", kinds: [forge help and ore-hauling (ordinary day labour, section 3 prices.work), firewood and charcoal work, deliveries to Whiterun's smiths]}}
     drives: {wants: "the village safe; his family kept out of the war's worst", fears: "a dragon over an unguarded village", loyalties: "his family; the Empire, moderately"}
     relationships:
@@ -754,7 +827,7 @@ npcs:
     state:
       position: Riverwood Trader
       plan: trade; get his golden claw back from Arvel the Swift, the thief who robbed the store and fled into Bleak Falls Barrow with it, by paying whoever will delve for it
-      due: "at the Trader daily; the claw errand (quests.s1_the_golden_claw) is offered to any customer who hears the story, standing or none"
+      due: "routine — at the Trader daily; the claw errand (quests.s1_the_golden_claw) is offered to any customer who hears the story, standing or none"
       routines: {work_source: {pace: "as stock and errands arise", kinds: [the golden claw errand, deliveries and collections along the Riverwood-Whiterun road, shop errands for a few septims]}}
     drives: {wants: "his claw back on his counter; his shop's name kept", fears: "being laughed at as the man robbed in his own shop"}
     relationships:
@@ -772,7 +845,7 @@ npcs:
     state:
       position: the Bannered Mare, Whiterun
       plan: keep the inn full and the talk flowing; sell rooms, meals and rumours at their proper prices
-      due: "at the inn daily; kitchen, stable and errand work is offered to any stranger who asks, from his first night in the city"
+      due: "routine — at the inn daily; kitchen, stable and errand work is offered to any stranger who asks, from his first night in the city"
       routines: {work_source: {pace: "daily, as the inn needs", kinds: [firewood sold to Hulda at 5 septims the piece — the Bannered Mare's standing purchase (UESP), messages carried inside the city, errands she passes on with the city's bounties and rumours]}}
     drives: {wants: "a full house and paid tabs", fears: "the war emptying her common room"}
     relationships: {}
@@ -948,7 +1021,7 @@ npcs:
     state:
       position: Dragonsreach, Whiterun
       plan: serve the court until a thane of Whiterun is named for her to attend; then swear to that thane and follow his road
-      due: "at Dragonsreach daily; her swearing falls due the day Balgruuf names a new thane of Whiterun for the watchtower fight (canon_course beat_3)"
+      due: "when Balgruuf names a new thane of Whiterun for the watchtower fight, swears to him (canon_course beat_3); at Dragonsreach daily until then"
     drives: {wants: "a thane worth the oath", fears: "an oath wasted on a coward", loyalties: "Whiterun; her sworn thane, once named"}
     relationships:
       player: {tie: none yet, attitude: neutral}
@@ -1038,7 +1111,7 @@ npcs:
     state:
       position: High Hrothgar
       plan: keep the Way of the Voice; if a Dragonborn is revealed, summon, test and teach him, and in time admit him to the master at the summit; host a peace council at High Hrothgar if the Dragonborn's need genuinely requires it
-      due: "at High Hrothgar daily; the summons falls due the day a dragon's soul is absorbed anywhere in Skyrim (m5's trigger)"
+      due: "when a dragon's soul is absorbed anywhere in Skyrim, sends the summons (m5's trigger); at High Hrothgar daily until then"
     drives: {wants: "the Way kept; the Dragonborn taught without being used", fears: "the Voice spent on war; the Blades' old claim on the Dragonborn", loyalties: "Jurgen Windcaller's Way; Paarthurnax"}
     relationships:
       paarthurnax: {tie: master, attitude: reverent, credit: [], grievance: []}
@@ -1056,7 +1129,7 @@ npcs:
     state:
       position: the Throat of the World summit
       plan: meditate on the Way and wait; if a Dragonborn climbs to him, teach what he can, name the Elder Scroll as the road to Dragonrend, and hold to the Way whatever the Blades demand
-      due: "at the summit indefinitely; his teaching falls due the day the Dragonborn is admitted to him (m11's trigger)"
+      due: "when the Dragonborn is admitted to him, teaches (m11's trigger); at the summit until then"
     drives: {wants: "Alduin answered; his own nature mastered daily, never finally", fears: "becoming what he was", loyalties: "the Way of the Voice; the Dragonborn he teaches"}
     relationships:
       alduin: {tie: younger brother, attitude: sorrowful opposition, credit: [], grievance: [the Dragon War and everything since]}
@@ -1090,8 +1163,8 @@ npcs:
     in_disorder: thrives
     state:
       status: alive and in hiding, his place unrecorded — no source names where he hides; he comes at the Western Watchtower from the south. Never killed, never buried, and not raised by Alduin (section 12, locked_case_truths.mirmulnir_alive)
-      plan: come out of hiding on Alduin's return and fall on Whiterun's Western Watchtower, the hold's western eye
-      due: "in hiding until the days after the Dragonstone reaches Farengar in Dragonsreach; then the watchtower attack (m4's trigger)"
+      plan: come out of hiding on Alduin's return, hunt the farms west of Whiterun, then fall on the Western Watchtower, the hold's western eye
+      due: "Day 3 (Last Seed 20) comes out of hiding and hunts the farms west of Whiterun; Day 6 (Last Seed 23) attacks the Western Watchtower, Dragonstone or no Dragonstone (m4's trigger)"
     drives: {wants: "his old master's world restored, and a worthy fight in it", fears: "dying forgotten in hiding, unmourned by either age", loyalties: Alduin}
     relationships:
       alduin: {tie: lord, attitude: loyal, credit: [], grievance: []}
@@ -1356,9 +1429,9 @@ locked_case_truths:
         does_not_establish: "it does not establish where he hides now, that he serves Alduin still, or when or where he will strike — and at Round 0 nobody in play has read it"
       watchtower_attack:
         record: When it happens, the Western Watchtower attack is the act of a living dragon that came out of the western hills.
-        establishes: a dragon attacked the tower in the days after the Dragonstone reached Dragonsreach
+        establishes: a dragon attacked the tower within a week of Helgen
         does_not_establish: "it does not establish that Alduin raised this dragon, that he came from a burial mound, or that the mounds near Whiterun are opening — the first raising at a mound in this course is Sahloknir's, at Kynesgrove"
-    trajectory: He attacks the Western Watchtower in the days after the Dragonstone is delivered (m4); if he dies near the Dragonborn, his soul is absorbed and, having been taken by another dragon-soul, he can never be raised.
+    trajectory: He hunts the farms west of Whiterun from about Day 3 and attacks the Western Watchtower about Day 6 (m4), whatever has become of the Dragonstone; if he dies near the Dragonborn, his soul is absorbed and, having been taken by another dragon-soul, he can never be raised.
     routes: [the Atlas of Dragons at Sky Haven Temple (m10's road), Esbern's Blades lore once he is reached (m9's road), the watchtower fight itself, read rightly — a dragon no mound near Whiterun produced]
     discovered_information: {}
   dragonstone_and_burial_map:
@@ -1430,7 +1503,7 @@ locations:
   riverwood:
     name: Riverwood
     conditions: {type: "logging village on the White River", notes: "Sawmill (Gerdur); the Sleeping Giant Inn (Delphine); Riverwood Trader (Lucan); Alvor's smithy. No garrison. Ordinary work — mill, forge, inn, trader — is open to any stranger from arrival (section 10 work sources)"}
-    challenge_band: {min: 1, max: 5, basis: "Small village; wolves and bandits nearby; no garrison"}
+    challenge_band: {min: 1, max: 10, basis: "small village; wolves, bandits and a bandit camp nearby; no garrison"}
     surface: {baseline: 0, current: 0, tension: 0}
     encounters:
       hostile: [wolves at the edge of the village, bandits on the road]
@@ -1438,7 +1511,7 @@ locations:
   bleak_falls_barrow:
     name: Bleak Falls Barrow
     conditions: {type: "ancient Nordic barrow above Riverwood", notes: "draugr; bandits at the entrance; a word wall in the sanctum teaching FUS (Unrelenting Force); the Dragonstone is carried by the draugr overlord who rises in the sanctum; the golden claw is a key in its lower halls"}
-    challenge_band: {min: 3, max: 9, basis: "Established draugr tomb of moderate depth"}
+    challenge_band: {min: 3, max: 12, basis: "established draugr tomb of moderate depth; a draugr overlord at the bottom"}
     surface: {baseline: -3, current: -3, tension: 0}
     encounters:
       hostile: [bandits at the entrance, draugr, frostbite spiders]
@@ -1582,12 +1655,12 @@ Hold capitals without a full record above are anchored for travel in section 3 (
 ```yaml
 ending_conditions:
   core_conditions:
-    - "Alduin is killed in Sovngarde and his soul absorbed by the Dragonborn (m18_dragonslayer), or driven off the Throat of the World with Dragonrend and his Sovngarde refuge broken — the campaign's terminus, moved here from the v6.5 chapter.end (section 1, design_notes and the Designer findings for this redo)"
+    - "Alduin driven off the Throat of the World with Dragonrend (m13_alduins_bane), or killed in Sovngarde (m18_dragonslayer), whichever first — the chapter's end (section 1, chapter.end)"
   hidden_conditions: []
   closed: []
 ```
 
-Chapter 1's own break is separate and earlier: it is recorded in section 1 (`chapter.end` — the Dragonstone delivered, or the first dragon soul absorbed). Section 15 holds the whole campaign's end, and only that.
+If the chapter breaks at the Throat of the World, Alduin's flight to Sovngarde and the quests after it (m15-m18) open the next chapter.
 
 ---
 
@@ -1619,7 +1692,7 @@ player:
   skills:
     one_handed:
       class: ELITE
-      tier: T1
+      tier: T2
       evidence: 0
       class_source: house retainers' sword training
       abilities: []
@@ -1631,13 +1704,13 @@ player:
       abilities: []
     archery:
       class: NORMAL
-      tier: T1
+      tier: T2
       evidence: 0
       class_source: hunted Haafingar's hills with his father's men (section 16, history)
       abilities: []
     speech:
       class: NORMAL
-      tier: T1
+      tier: T2
       evidence: 0
       class_source: tutored in letters and courtesy at his father's hall (section 16, history)
       abilities: []
@@ -1663,13 +1736,13 @@ player:
       class: NORMAL
       tier: T1
       evidence: 0
-      class_source: "a tutor's teaching, under the requested frame (see section 1, design_notes m13 — a deliberate departure from the R10 save's record)"
+      class_source: a tutor's teaching at his father's hall
       abilities: [Flames — short stream of fire, T1 power (1d8), costs 3 MP]
     restoration:
       class: NORMAL
       tier: T1
       evidence: 0
-      class_source: "a tutor's teaching, under the requested frame (see section 1, design_notes m13)"
+      class_source: a tutor's teaching at his father's hall
       abilities: [Healing — restores 1d8 HP to himself, T1 power, costs 3 MP]
     riding:
       class: NORMAL
@@ -1682,11 +1755,11 @@ player:
     - "Battle Cry (Nord power, once per day, draws no MP): a war shout that makes enemies near him break and flee for about half a minute. Not the Thu'um. Recovers after a night's rest."
   expertise:
     established: [Solitude court etiquette and who's who among Haafingar's thanes, reading and letters, basic trade accounts from his father's business, hunting in Haafingar]
-    limitations: [Only the two spells the requested frame gives him (Flames, Healing), no knowledge of the Voice, never been in a real battle, little experience surviving without servants or money]
+    limitations: [Only the two spells a tutor taught him (Flames, Healing), no knowledge of the Voice, never been in a real battle, little experience surviving without servants or money]
   growth_period: {opened: 0, credited: []}
   progression:
     system: numeric_level_xp
-    state: {level: 2, xp: 0}
+    state: {level: 5, xp: 0}
   item_points: {rank: elite, basis: "Younger son of a wealthy thane house; the family's wealth and standing stand behind him"}
   condition:
     hp: 18
@@ -1706,7 +1779,12 @@ player:
   money: 0 on person
   resources: {}
   routines: {}
-  fighting_style: []
+  fighting_style:
+    - open with the bow from range when there is time
+    - test suspected draugr bodies with an arrow, one at a time, before going close
+    - MP is kept for healing unless I say otherwise
+    - when badly hurt, get clear and heal
+    - potions only when needed
   knowledge:
     facts:
       civil_war: Knows the court view — Ulfric murdered High King Torygg with the Voice; the Stormcloaks are traitors.
@@ -1717,7 +1795,7 @@ player:
     channels: [Conversation with fellow prisoners, what he sees and hears, letters and couriers to his family once free]
 ```
 
-Notes on the player record: `hp`/`mp` are the v6.5 source's Round-0 starting values, carried unchanged — the R10 save records play injuries from Round 10, not Round-0 values, and imports none of them here. `item_points` follows the template's rank scale (elite = 120, derived by the engine from the rank); a prisoner in rags has packed nothing, so the points buy only scene finds and skipped-time prep until he is free (engine §D). The skill list beyond the R10 save's five recorded skills (one-handed, block, archery, speech, riding) comes from the v6.5 source's own list, with every tier reconciled to T1 per section 1 (design_notes m12); the two spell skills stand under the requested frame per design_notes m13. `fighting_style` is empty by design (design_notes s5): it holds only habits the player has stated, and none are stated in the background.
+Notes on the player record: level 5 and the T2 skills are requested (section 1); `hp` 18 and `mp` 14 are the derived maximum at level 5 (engine §10.5). `item_points` follows the template's rank scale (elite = 120, derived by the engine from the rank); a prisoner in rags has packed nothing, so the points buy only scene finds and skipped-time prep until he is free (engine §D). `fighting_style` holds the player's own stated habits; only the player changes it.
 
 ---
 
@@ -1834,7 +1912,7 @@ world_state:
 - **Distances are real.** Section 3 `travel_times` governs every road in the background: holds are days apart, the Seven Thousand Steps are half a day of climbing, and no errand crosses Skyrim between breakfast and supper. Seasons turn on the same scale — the dragon war is measured in months, the civil war in campaigning seasons.
 - **His own people.** Bjorn reaches Solitude about Last Seed 27; from then Hall and Sten act on the news through real channels (couriers, Castle Dour, Sten riding east). Letters reach Torvald only where someone can carry them.
 - **No paperwork scenes.** Bounties, Legion records and trade letters stay off screen; the people and the road are played.
-- **Chapter end.** Chapter 1 breaks at the Dragonstone's delivery or the first dragon soul (section 1). There the engine runs the ending review and weighs everything Torvald did, with every side, then gives the future and prompts to continue (engine §16.8). The campaign's own end is section 15's, and it is never written as "the end".
+- **Never at the end.** At the chapter end (Alduin's defeat, section 1) weigh everything Torvald did, with every side, then give the future and prompt to continue (engine §16.8). Never write "the end".
 
 ---
 

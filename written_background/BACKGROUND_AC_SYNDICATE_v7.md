@@ -78,7 +78,7 @@ EITHER WAY  a Blighter or Templar-side PC moves the same tracks the other way; t
 ```
 
 ```yaml
-background_id: ac_syndicate_london_v7
+background_id: ac_syndicate_london_v6_0
 provenance: mixed
 requested:
   - A new background based on Assassin's Creed Syndicate (London).
@@ -215,10 +215,10 @@ canon_course:
   later_steps: as in the game — the remaining Templars plan bombings in Parliament and are stopped; the British India
     Company plot against Duleep Singh; Darwin targeted again; Evie and Henry engaged; the 1888 Jack the Ripper
     events are a later chapter, not this one
-  boroughs: the Rooks contest boroughs one at a time in this order unless play changes it — Whitechapel; then
-    Lambeth; then Southwark; then the City; then the Thames; then Westminster; then the Strand; each borough's
-    leader falls in its gang war (rooks_rising on_step −1 — the single gang-war rule); by the ball the game's
-    Rooks hold all seven
+  boroughs: the Rooks contest boroughs in this order unless play changes it — Whitechapel; then Lambeth and
+    Southwark together; then the City and the Thames; then Westminster and the Strand; each borough's leader
+    falls in its gang war (rooks_rising on_step −1 — the single gang-war rule); by the ball the game's Rooks
+    hold all seven
   timed_templar_plans:
     # these run on their own dates whether or not anyone is ready (engine §13.1 PLAN)
     twopenny: Day 110 the great Plutus robbery and the flood of false notes — unstopped, the City's surface takes −2
@@ -1156,68 +1156,67 @@ active_world_pressures:
     origin: Jacob's gang, from Day 3, taking London street by street
     state: {current: a handful of Clinkers in Whitechapel pubs; contesting Whitechapel only}
     actors: [jacob_frye, evie_frye, rooks]
-    trajectory: one borough at a time in canon_course.boroughs order; at most one step a week in the borough
-      being contested, so the whole war runs across the chapter span alongside the timed Templar plans; a
-      borough's undercurrent rising to −1 on this track calls its gang war (the single gang-war rule); a
-      borough is taken when its gang war is won, and only then is the next borough in the order contested,
-      from the day after
+    trajectory: in canon_course.boroughs order — Whitechapel alone, then two boroughs at a time; a borough's
+      undercurrent rising to −1 on this track calls its gang war (the single gang-war rule); a borough is
+      taken when its gang war is won; the next are contested from the day after; unhelped, all seven fall
+      by about Day 130, before the ball
     track:
       whitechapel:
         layer: undercurrent
         direction: stabilising
-        pace: every 7 days while the Rooks contest it (a lasting cause each time — a stronghold, a street, a mill)
+        pace: every 4 days while the Rooks contest it (a lasting cause each time — a stronghold, a street, a mill)
         due: Day 7
         on_step:
           -1: Rexford Kaylock calls the gang war for Whitechapel, his train as headquarters (tq_whitechapel's end)
-          0: the gang war won — the Rooks hold Whitechapel; the Blighters are gone from its streets; the Rooks contest Lambeth next, and no other borough until Lambeth is taken
+          0: the gang war won — the Rooks hold Whitechapel; the Blighters are gone from its streets; the Rooks contest Lambeth and Southwark next
       lambeth:
         layer: undercurrent
         direction: stabilising
-        pace: every 7 days while the Rooks contest it (lasting)
-        due: when Whitechapel is taken, +7 days
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when Whitechapel is taken, +4 days
         on_step:
           -1: Cletus Strain calls the gang war for Lambeth
-          0: the gang war won — the Rooks hold Lambeth; the Rooks contest Southwark next
+          0: the gang war won — the Rooks hold Lambeth
       southwark:
         layer: undercurrent
         direction: stabilising
-        pace: every 7 days while the Rooks contest it (lasting)
-        due: when Lambeth is taken, +7 days
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when Whitechapel is taken, +4 days
         on_step:
           -1: Octavia Plumb calls the gang war for Southwark
-          0: the gang war won — the Rooks hold Southwark; the Rooks contest the City next
+          0: the gang war won — the Rooks hold Southwark
       city_of_london:
         layer: undercurrent
         direction: stabilising
-        pace: every 7 days while the Rooks contest it (lasting)
-        due: when Southwark is taken, +7 days
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when the Rooks hold 3 boroughs, +4 days
         on_step:
           -1: Bloody Nora calls the gang war for the City
-          0: the gang war won — the Rooks hold the City; the Rooks contest the Thames next
+          0: the gang war won — the Rooks hold the City
       the_thames:
         layer: undercurrent
         direction: stabilising
-        pace: every 7 days while the Rooks contest it (lasting)
-        due: when the City is taken, +7 days
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when the Rooks hold 3 boroughs, +4 days
         on_step:
           -1: Edith Swinebourne calls the gang war on the river
-          0: the gang war won — the Rooks hold the Thames; the Rooks contest Westminster next
+          0: the gang war won — the Rooks hold the Thames
       westminster:
         layer: undercurrent
         direction: stabilising
-        pace: every 7 days while the Rooks contest it (lasting)
-        due: when the Thames is taken, +7 days
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when the Rooks hold 5 boroughs, +4 days
         on_step:
           -1: Lilla Graves calls the gang war for Westminster
-          0: the gang war won — the Rooks hold Westminster; the Rooks contest the Strand next
+          0: the gang war won — the Rooks hold Westminster
       strand:
         layer: undercurrent
         direction: stabilising
-        pace: every 7 days while the Rooks contest it (lasting)
-        due: when Westminster is taken, +7 days
+        pace: every 4 days while the Rooks contest it (lasting)
+        due: when the Rooks hold 5 boroughs, +4 days
         on_step:
           -1: Victor Lynch calls the gang war for the Strand
-          0: the gang war won — the Rooks hold the Strand; all seven boroughs held
+          0: the gang war won — the Rooks hold the Strand
     discovered_information: {}
   twins_rift:
     name: The twins' rift

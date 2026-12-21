@@ -85,7 +85,7 @@ ASKED  if the player asks "what is X?", answer plainly at once, then carry on
 
 ### SCP logic the GM must keep (Foundation structure — per the wiki's guides)
 
-This block certifies Foundation structure and procedure only. What any single SCP entry says stands in that entry's own records below; this file's own inventions are marked as its own where they appear (see the design and provenance notes).
+This block certifies Foundation structure and procedure only. What any single SCP entry says stands in that entry's own records below; this file's own inventions are marked as its own where they appear.
 
 ```text
 CLEARANCE ≠ RANK  levels 0–5 control what you may know, need-to-know only;
@@ -128,15 +128,8 @@ West's probation review falls on Day 90 (`probation_review` quest). The review s
 - `rosa_transfer`: ordinary life; retires when the request is approved, withdrawn or refused.
 - Only `orientation_week` is an active *job* at Round 0; `probation` is also `status: active`, but it is the chain that holds the jobs — a status record, not a job. Site-19 life between jobs is ordinary play, not a quest. Other quests open when Rosa assigns them (work source pace) or a site alert drags West in.
 
-### Design and provenance notes (v7 redo)
-
-- **ID rename.** This file's `background_id` is `scp_class_of_99_v7`. The v5.2 background it reworks carried `scp_class_of_99_v5_2`, and the Class of '99 saves legitimately reference that v5_2 id — they were played on the v5.2 background. The saves are not edited; the rename is recorded here so the chain stays readable.
-- **Rework, not a roll.** This background is a rework chain (v5.2 → v7). A rework rolls nothing: the mystery set in `design_logic` is inherited from the v5.2 design and weighted by need (M4 evidence collision and M7 unresolved outcomes carry the design). No roll count is claimed for it.
-- **Adopted from the v5.2 run — disclosed.** Three things only, all calibration or structure, no run events or outcomes: (1) the player's derived HP maximum, 8 + 2×level, which reproduces the saves' hp 12 at Level 2, 14 at Level 3 and 16 at Level 4; (2) `buck_stops_here`'s whole-quest level is derived from the deer network as opposition — the run paid its stages at segment levels 3 / 4 / 5, which are stage payments, not the whole-quest derivation; (3) Round-0 relationship and knowledge seeds for Priya Raman and Dmitri Volkov, recorded because they are the PC's own unit — no played event is imported with them.
-- **Canon verification (this redo).** Checked against the SCP wiki articles: MTF Gamma-119 "Air Superiority" (SCP-3683), MTF Tau-63 "Vermin Supreme" (SCP-3761), MTF Pi-1 "City Slickers" (SCP-4557), the Church of Patteeism as SCP-3761-1's colloquial name (SCP-3761), Area-555 as the research post in the building housing SCP-4557-1 (SCP-4557), and SCP-4968's broadly authorized termination scenarios plus the housing of captured SCP-4968-C at Biological Research Site-104 (SCP-4968) are all the articles' own. Task Force Omega-16 is this file's own unit and is marked as such wherever it appears; SCP-4557 cannot be reliably contained, so its quest ends with relocation to SCP-4557-1 on the article's terms. Dr. Brickston's monthly interview contract and SCP-3870-1's brother contract are this file's own plot: they live in the NPC and case records (`npcs.dr_brickston`, `locked_case_truths.rider_case`), not in `canon_course`.
-
 ```yaml
-background_id: scp_class_of_99_v7
+background_id: scp_class_of_99_v5_2
 provenance: mixed
 requested:
   - SCP Foundation background ("we search, we collect, we protect and we run"), a huge organisation under the WHO, same structure as SCP.
@@ -179,6 +172,12 @@ canon_course:
     quest: vermin_supreme
     scp_3761_a: the Neo and Proto factions prepare for 07/23/2063 on their own schedules
     mtf_tau_63: collects squirrel carvings and keeps them from reaching the public
+  beat_4_rider_contract:
+    opens: ongoing — SCP-3870-1's interview contract and its own work for SCP-3870
+    quest: ice_cream_rider
+    scp_3870_1: keeps its monthly interview contract with Dr. Brickston; completes SCP-3870's special contract
+      (returning his younger brother) around Day 58, unless play breaks it
+    dr_brickston: holds the monthly interviews and gives news of SCP-3870's health in return
   later_steps: as in each entry; nothing after Round 0 is protected
 
 setting_anchors:
@@ -196,9 +195,8 @@ setting_anchors:
     - The Foundation (O5 Council → Site Directors → departments); Ethics Committee; RAISA (records); MTFs.
     - MTF Omega-99 "Class of '99" (original, low-priority odd-jobs unit; see npcs).
     - Canon units named in entries — MTF Iota-9 "Collected Curios", MTF Gamma-119 "Air Superiority",
-      MTF Tau-63 "Vermin Supreme", MTF Pi-1 "City Slickers", MTF Alpha-10, Outpost-618.
-    - This file's own unit — Task Force Omega-16 "That's all, Folks!", Site-88's on-site duck-response team;
-      it is not named in SCP-3947's entry.
+      MTF Tau-63 "Vermin Supreme", MTF Pi-1 "City Slickers", MTF Alpha-10, Outpost-618,
+      Task Force Omega-16 "That's all, Folks!" (on site at Site-88 at all times, per SCP-3947).
     - Groups of Interest — Marshall, Carter & Dark Ltd. (luxury anomalous dealers), Are We Cool Yet? (anomalous
       art collective), the Church of Patteeism (SCP-3761-1, allied with the Foundation).
   religions_or_beliefs: []
@@ -421,7 +419,7 @@ quests:
     role: SIDE
     type: SHORT
     source_ref: site_alert
-    objective: On loan to Site-88, help Task Force Omega-16 (this file's own Site-88 unit) recontain the five
+    objective: On loan to Site-88, help Task Force Omega-16 recontain the five
       SCP-3947 rubber ducks during a breach, and get back whatever they stole.
     spine:
       question: Can five cartoon ducks be put back in their bathtub — and the stolen watch found — before the breach becomes a story?
@@ -579,11 +577,11 @@ quests:
         omega_99_member: the unit's people speak for West at the board, or they do not
       pressure: Day 90 arrives on the calendar whatever the file holds by then
       end: CHAPTER BREAK — the review is weighed and stated; then the GM prompts the player to continue or extend
+        (new chapter by the chapter rebase, engine §16.8). Never a forced campaign end.
     hook: Day 90. The board has your file — every job, every cover, every favour. Time to hear what kind of agent they think you are.
     quest_level: 1
     status: blocked
     trigger: Day 90
-      (new chapter by the chapter rebase, engine §16.8). Never a forced campaign end.
 
 rights_obligations:
   probation:
@@ -916,7 +914,7 @@ factions:
       status: running road watch and collar-data review; capture teams on standby
       plan: break the network's coordination — identify and capture whoever coordinates the cells, capture-first
         under the Ethics Committee rules
-      due: road watch nightly; a capture push as soon as the coordinator is identified
+      due: when the coordinator is identified, makes a capture push; road watch nightly until then
     drives: {wants: [attack rates back to the state average, no civilian deaths], fears: [a mass-casualty pile-up on Route 9]}
     capability: {reach: county-wide road watch; reinforced vehicles; capture gear and tranq rifles; can take Omega-99 attachments}
     discovered_information: {}
@@ -929,7 +927,7 @@ factions:
       status: holding the Syracuse quarantine; counting the storm breakout's escapees
       plan: exterminate or capture every escaped SCP-3683 instance and fragment before recombination or
         cross-species mating spreads the traits
-      due: continuous while the breakout lasts; the Oneida Lake detachment works the pest_control clock
+      due: when pest_control opens, its Oneida Lake detachment works that clock; holds the Syracuse quarantine until then
     drives: {wants: [every fragment accounted for], fears: [an anomalous avian reaching the quarantine zone]}
     capability: {reach: Syracuse quarantine and detachments; anti-pigeon structures; avian capture and culling gear}
     discovered_information: {}
@@ -952,7 +950,8 @@ active_world_pressures:
   stag_network:
     name: The deer campaign
     origin: SCP-4968-B memetic complex spreading among white-tailed deer in a New Jersey county
-    state: {current: attacks at about 10x the state average; one new cell forming near a highway expansion}
+    state: {current: attacks at about 10x the state average; one new cell forming near a highway expansion; deer gather at dusk along the
+      Route 9 corridor and locals blame the highway works}
     actors: [stag_coordinator, stag_cell_leader_east, foundation_nj_team]
     trajectory: the new cell picks a target corridor and attacks during the evening rush
     track:
@@ -962,8 +961,6 @@ active_world_pressures:
         pace: every 5 days while the coordinator is free
         due: Day 10
         on_step:
-          -2: deer gather at dusk along the Route 9 corridor and locals blame the highway works; collar
-            reports show cells visiting each other's ground
           -3: a coordinated multi-deer attack on the Route 9 corridor at dusk; real civilian injuries,
             amnestic cleanup, Foundation embarrassment
     discovered_information: {}
@@ -1222,7 +1219,7 @@ locations:
       - the duck gets out again
       ordinary:
       - Omega-16 runs a drill
-    conditions: {duck_chamber: high-value chamber with a bathtub; Task Force Omega-16 (this file's own unit) on site}
+    conditions: {duck_chamber: high-value chamber with a bathtub; Task Force Omega-16 on site}
     challenge_band: {min: 2, max: 7, basis: slapstick breach; no permanent harm}
   site119:
     name: Site-119, Butler County, Kansas
@@ -1539,7 +1536,7 @@ world_state:
       tau_63: MTF Tau-63 "Vermin Supreme" = 机动特遣队Tau-63“害兽至尊”
       pi_1: MTF Pi-1 "City Slickers" = 机动特遣队Pi-1“城里人”
       alpha_10: MTF Alpha-10 = 机动特遣队Alpha-10
-      omega_16: Task Force Omega-16 "That's all, Folks!" (this file's own unit) = 特遣队Omega-16“就这样了，伙计们！”（本档案自设单位）
+      omega_16: Task Force Omega-16 "That's all, Folks!" = 特遣队Omega-16“就这样了，伙计们！”
       outpost_618: Outpost-618 = 前哨站-618
       mcd: Marshall, Carter & Dark Ltd. = 马歇尔、卡特与黑暗有限公司（MC&D）
       awcy: Are We Cool Yet? = 我们酷吗？（AWCY）

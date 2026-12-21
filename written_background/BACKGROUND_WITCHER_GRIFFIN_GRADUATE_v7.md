@@ -32,9 +32,11 @@ MAP      the real land south and east of Turin, real names, real distances (belo
 COUNT    a mission counts only once the chapter accepts it (rights_obligations.
   graduation_compact); acceptance needs the work done and proof the recorder can
   check; what the client thought of it is one input, never the whole
-REVIEW   held when the PC asks after 10 accepted missions (the council sits within ten
-  days of the request and never holds a ready graduate back for its own politics), or
-  at Day 365 whatever the count; the chapter council decides from the record and from its own interests
+REVIEW   held at about Day 365, whatever the count: the first year out is the proving
+  period, and 10 accepted missions is an eligibility floor, not a trigger — the
+  review is not held materially before one year, however early the count is
+  reached; when it falls due the council sits within ten days of the PC asking
+  (Severac holds it then and never holds a ready graduate back for its own politics); the chapter council decides from the record and from its own interests
   (factions.griffin_chapter drives) — never from a GM verdict on the PC (engine §9
   GRADE); the weighing stays hidden until the review is played
 WITCHER  monsters follow Witcher lore: kinds, weaknesses, habits; contracts are
@@ -45,6 +47,12 @@ WORK     postings come from monsters and curses already in each zone, inside its
   · a monster above a graduate is the chapter's masters' work: reported to the
   chapter, refused, or taken with a master; some jobs need two or more witchers
   (cohort-mates, a master), and say so in the posting
+LOOT     after a kill, looting and harvest are AUTOMATIC — no manual step, roll or
+  per-corpse decision: the witcher routinely harvests what a witcher harvests,
+  monster parts (to sell, §3 monster_parts_and_mutagens) and mutagens (to use)
+REPORT   a contract closes by report in one of two modes, proof required either way:
+  (a) SHIPPED BACK — report and proof sent back by courier or post to the
+  chapter/issuer; (b) BROUGHT BACK — the witcher returns in person with the proof
 SUPPLY   item points come back at the chapter estate (Abelard's stores, to max) or
   by buying supplies in a town (item_point_price); never by sleeping (engine §D)
 TONE     Blood and Wine's light: sun, wine, courtesy, knights errant, and under it
@@ -93,11 +101,11 @@ background_id: witcher_griffin_graduate_toussaint
 provenance: mixed
 requested:
   - A new background from the idea of the person's Toussaint Griffin Graduate v2.1 background.
-  - The spine is completing 10 missions as a witcher to graduate, within up to 3 years.
+  - The spine is completing 10 missions as a witcher to graduate, within up to 3 years. [SUPERSEDED by the Dec 8 ruling below: the compact is one year (Day 365).]
   - Not limited to 10; the higher the quality of the missions, the better the reward as a graduate.
   - Designed blind; the person does not see the hidden design.
   - Set after Blood and Wine; its aftermath is part of the world.
-  - If 3 years pass with fewer than 10 accepted missions, the chapter decides.
+  - If 3 years pass with fewer than 10 accepted missions, the chapter decides. [SUPERSEDED: at Day 365, whatever the count, the council decides — see the Dec 8 line below.]
   - A new cast generated from the idea, not the v2.1 people.
   - Places use the real names of the map south and east of Turin.
   - The PC is a male Southern Griffin graduate, 18.
@@ -137,10 +145,11 @@ setting_anchors:
   religions_or_beliefs:
     - The Cult of Lebioda leads; shrines to the Lady of the Lake, saints, harvest rites; folk charms against vampires sell well since the Beast.
   economics_or_trade:
-    - "Crowns. Prices (crowns): bread 1 · a meal at an inn 5 · a jug of local wine 4 (good 15–40) · a bed for a night 8–15 · stabling a horse 3 · ferry crossing 1 · a day's hire of a cart and driver 20 · a labourer's day 4 · a vineyard picker's day 3 + food · a smith's sharpening 5 · armour repair 30–150 · a new crossbow bolt case (20) 25 · alchemy ingredients 2–40 each · a common potion's ingredients 20–60 · a riding horse 400–700 · a saddle 120"
+    - "Crowns. Prices (crowns): bread 1 · a meal at an inn 5 · a jug of local wine 4 (good 15–40) · a bed for a night 8–15 · stabling a horse 3 · ferry crossing 1 · a day's hire of a cart and driver 20 · a labourer's day 4 · a vineyard picker's day 3 + food · a smith's sharpening 5 · armour repair 30–150 · a new crossbow bolt case (20) 25 · alchemy ingredients 2–40 each (specific monster parts price off the anchors under monster_parts_and_mutagens below) · a common potion's ingredients 20–60 · a riding horse 400–700 · a saddle 120"
     - "Witcher work (crowns): a small job (a nest of nekkers, a drowner pond) 60–200 · a serious contract (a named monster, a curse) 250–700 · a dangerous one (a vampire, a relict, a big curse) 800–2,500 · a noble pays more, a village less; payment on proof, half up front only if bargained"
     - The harvest season is rich work and rich pay; winter is lean; spring brings floods and travellers.
   economy_model: "Toussaint as Blood and Wine prices it: wealthy duchy, crowns, witcher contracts in the hundreds; everyday prices as listed (engine §15 PRICES)"
+  monster_parts_and_mutagens: "Monster parts sell at these anchors (the save's actual sales): drowner brains 4 crowns each · nekker eyes 36 crowns for 12 pairs (3 crowns a pair) · archespore spore sacs 48 crowns for 4 (12 crowns each) · drowner claws 10 crowns for the lot taken at Poirino · a fiend's third eye is no witcher ingredient: it goes into no formula, and sorcerers and collectors prize it — one sold in Novigrad for 200 crowns. Mutagens are for use, not sale by default: a decoction takes the mutagen from the monster's brain (the fiend decoction wants the mutagen from the brain, not the eye or the blood)."
   tool_prices: standard
   item_point_price: 10            # crowns per item point bought back in a town (engine §D)
   law_and_social_structure:
@@ -240,6 +249,10 @@ storylines:
     kind: wrongdoer
     line: "A man with a cat-eye trick and a borrowed medallion is taking witcher work on the plain, and a Carmagnola dealer sells proof to anyone who pays."
     refs: [active_world_pressures.false_witcher, npcs.bastien_roux, npcs.cesco_valfre]
+  mandria_leshen:
+    kind: wrongdoer
+    line: "A leshen woke in the walled woods of La Mandria north of Beauclair after the wood's oldest heart-oaks were felled and sold; the palace steward who sold them keeps it quiet."
+    refs: [locked_case_truths.mandria_wood, active_world_pressures.mandria_leshen, npcs.steward_ugolin, npcs.shipwright_barral]
 ```
 
 ### Quests
@@ -256,7 +269,7 @@ quests:
       end: "the graduation review (ending_conditions core): the council's decision and the reward it grants"
     hook: "Ten real missions of a graduate's weight before Day 365, with proof the recorder accepts. More, and better, will be remembered at your review."
     status: active
-    objective: "10 or more missions accepted by the chapter, then the review"
+    objective: "10 or more missions accepted by the chapter (an eligibility floor), then the review at about Day 365"
     children: "each mission the PC takes is its own SHORT or LONG child quest, created when he accepts the work (engine §14.2); a mission counts for the compact only once the chapter accepts it"
   side_poirino_ponds:
     type: SHORT
@@ -313,7 +326,7 @@ rights_obligations:
   graduation_compact:
     type: contract
     parties: [pc, griffin_chapter]
-    state: {terms: "the PC holds provisional status, chapter lodging when at the estate, and library use; he owes 10 missions the chapter accepts within Day 365, each reported to Brother Ansel with proof; the review is held at his request after 10, or at Day 365; the council decides", status: "active", due: "Day 365"}
+    state: {terms: "the PC holds provisional status, chapter lodging when at the estate, and library use; he owes 10 missions the chapter accepts within Day 365, each reported to Brother Ansel with proof (see REPORT: a contract closes by report in one of two modes — shipped back or brought back); the review falls due at about Day 365, the first year out being the proving period: 10 accepted missions is an eligibility floor, not a trigger, and the review is not held materially before one year however early the count is reached; when due, Severac holds it within ten days of the PC asking; the council decides", status: "active", due: "Day 365"}
   atlas_loan:
     type: loan
     parties: [pc, griffin_chapter]
@@ -367,7 +380,7 @@ npcs:
     gender: man
     character: "slow-spoken, shrewd, a politician in a witcher's coat; old-way mutation; values the chapter's independence above any one witcher"
     in_disorder: neither
-    state: {position: the chapter estate, plan: "keep House Vellori's funding without giving the House control; ride to Beauclair to meet Lady Gisèle", due: "Day 45 Beauclair"}
+    state: {position: the chapter estate, plan: "keep House Vellori's funding without giving the House control; ride to Beauclair to meet Lady Gisèle; when the graduation review falls due at about Day 365, hold it within ten days of the graduate asking — the council does not hold a ready graduate back for its own politics", due: "Day 45 Beauclair"}
     drives: {wants: "the chapter to outlast Vellori's moods and be respected by the court", fears: "being owned", loyalties: [the chapter]}
     relationships:
       pc: {tie: "chapter head", attitude: "measuring", credit: [], grievance: []}
@@ -437,7 +450,7 @@ npcs:
     gender: woman
     character: "loud, cheerful, gossip-rich, honest about prices; halfling"
     in_disorder: suffers
-    state: {position: "the Poirino plateau, on her round", plan: "Poirino market each Thursday, Chieri each Saturday, the chapter every second Monday with flour and letters", due: "Day 1", routines: {work_source: {pace: "every second Monday at the chapter and market days in towns: passes on posted jobs and talk", kinds: [notices she has seen, village talk, letters]}}}
+    state: {position: "the Poirino plateau, on her round", plan: "Poirino market each Thursday, Chieri each Saturday, the chapter every second Monday with flour and letters", due: "Day 1", routines: {work_source: {pace: "every second Monday at the chapter and market days in towns: passes on posted jobs and talk", kinds: [notices she has seen, village talk, letters], carries_reports: "carries shipped-back reports and proof to the chapter/issuers on her round — one of the two closing modes (the other is the witcher bringing the report and proof back in person); proof required either way"}}}
     drives: {wants: "a second mule", fears: "the Poirino road at dusk", loyalties: [her customers]}
     relationships:
       pc: {tie: "the carter who brings the chapter's flour", attitude: "friendly", credit: [], grievance: []}
@@ -450,7 +463,7 @@ npcs:
     gender: man
     character: "dry, precise, fair; takes a tenth of every posted fee from the client, never from the witcher"
     in_disorder: suffers
-    state: {position: Beauclair, the Contract Office, plan: "post and file contracts; keep a list of who took what", due: "Day 1", routines: {work_source: {pace: "new postings weekly; more in harvest and spring, few in winter", kinds: [estate contracts, town contracts, ducal requests]}}}
+    state: {position: Beauclair, the Contract Office, plan: "post and file contracts; keep a list of who took what", due: "Day 1", routines: {work_source: {pace: "new postings weekly; more in harvest and spring, few in winter", kinds: [estate contracts, town contracts, ducal requests], closes_by: "a contract taken here closes by report in one of two modes — shipped back (report and proof sent back by courier/post to the issuer) or brought back (the witcher returns in person with the proof); proof required either way"}}}
     drives: {wants: "contracts closed, complaints few", fears: "the duchess's chamberlain asking why a posted job went bad"}
     relationships: {}
     knowledge: {facts: {roux: "has had a complaint from Vigone about 'a witcher' who took half and left"}, channels: [the office, the court]}
@@ -462,7 +475,7 @@ npcs:
     gender: woman
     character: "cool, exact, grieving in private; a merchant's mind in a noble's gown; fair if shown numbers"
     in_disorder: suffers
-    state: {position: "the Vellori palazzo in Beauclair", plan: "review the Griffin compact; require Falque's report by Day 240", due: "Day 60"}
+    state: {position: "the Vellori palazzo in Beauclair", plan: "review the Griffin compact; require Falque's report by Day 260", due: "Day 60"}
     drives: {wants: "the House solvent and respected after her uncle's death", fears: "paying for a dead man's hobby", values: [measurable returns]}
     relationships:
       master_severac: {tie: "partner by compact", attitude: "wary", credit: [], grievance: []}
@@ -705,9 +718,9 @@ active_world_pressures:
   vellori_review:
     name: House Vellori's review of the compact
     origin: "Lady Gisèle de Vellori became head of the house when her uncle died in the Beast's killings; she finds the compact's cost large and its returns unmeasured"
-    state: {stage: gathering, note: "she has asked Doctor Falque for a report on the new graduates' field results by Day 240"}
+    state: {stage: gathering, note: "she has asked Doctor Falque for a report on the new graduates' field results by Day 260"}
     actors: [npcs.lady_gisele, npcs.doctor_falque, npcs.master_severac]
-    trajectory: "a decision near Day 280: keep, cut or end the House's funding of the chapter"
+    trajectory: "a decision near Day 300: keep, cut or end the House's funding of the chapter"
     clock: {segments: 6, filled: 0, pace: "every 40 days while the House audit runs", due: "Day 60", on_fill: "Lady Gisèle decides the compact: kept in full if the graduates' recorded field results and Falque's data show the program works; cut by half if mixed; ended if poor or unmeasured — read from the record, settled, never rolled", stages: {early: 3, late: 3}, signs: {early: "Vellori clerks at the chapter counting stores; Falque asking graduates for field samples", late: "the chapter's council meeting behind closed doors; Severac riding to Beauclair often"}}
     discovered_information: {}
   poirino_drowners:
@@ -753,6 +766,14 @@ active_world_pressures:
     actors: [npcs.bastien_roux, npcs.cesco_valfre]
     trajectory: "a half-done job kills someone; witchers' word and prices fall on the whole plain; the chapter's recorder starts doubting attestations from there"
     clock: {segments: 6, filled: 2, pace: "every month while Roux works the plain", due: "Day 30", on_fill: "a village blames 'the witcher' for a death; the plain's reeves post that no witcher is paid without a reeve's own witness, and Brother Ansel stops accepting plain-village attestations without a second proof", stages: {early: 3, late: 3}, signs: {early: "a village that asks the PC to show his eyes up close; a reeve who mentions 'the other witcher'", late: "a broadsheet about a witcher cheat; children throwing stones at a medallion"}}
+    discovered_information: {}
+  mandria_leshen:
+    name: The leshen of La Mandria
+    origin: "the heart-oaks felled for the shipwright Odo Barral woke a leshen in La Mandria in late summer (locked_case_truths.mandria_wood)"
+    state: {stage: held at the wall}
+    actors: [npcs.steward_ugolin, npcs.shipwright_barral]
+    trajectory: "its ground grows toward Venaria's edge; livestock, then people"
+    clock: {segments: 6, filled: 1, pace: "every 15 days while the leshen is unhunted", due: "Day 114", on_fill: "a keeper or a Venaria child taken inside the town's edge; the court must post a contract for it (above a graduate alone: a master or two witchers)", stages: {early: 3, late: 3}, signs: {early: "livestock taken at Venaria's edge; antlered totems further from the wall", late: "wolves in the town street at dusk; ravens on the palace roofs"}}
     discovered_information: {}
 ```
 
@@ -994,8 +1015,8 @@ npcs:
     capability:
       level: 5
       combat: level 5 and 4, HP 18/16, long knives 1d8, mule-whips; break when one falls
-  capitano_rocci:
-    name: Aimo Rocci
+  capitano_vaser:
+    name: Capitano Ettore Vaser
     job: captain of the ducal garrison at Susa
     belongs:
     - ducal_court
@@ -1177,8 +1198,8 @@ npcs:
     in_disorder: thrives
     state:
       position: Pinerolo
-      plan: climb to the Fenestrelle nest with two men and take the eggs Day 200 at dawn while the pair hunts
-      due: Day 200
+      plan: climb to the Fenestrelle nest with two men and take the eggs Day 192 at dawn while the pair hunts
+      due: Day 192
     drives:
       wants: the Nilfgaardian's 2,000 crowns
       fears: the count learning of it
@@ -1197,7 +1218,7 @@ npcs:
     state:
       position: Pinerolo, the Corona Grossa
       plan: buy a griffin egg and ride for the south pass before the count hears
-      due: Day 200 (the egg in hand)
+      due: Day 192 (the egg in hand)
     drives:
       wants: the egg
     knowledge:
@@ -1219,6 +1240,45 @@ npcs:
       wants: the river meadows
     knowledge:
       facts: {}
+    capability: {}
+  steward_ugolin:
+    name: Ser Ugolin de Brest
+    job: steward of the old ducal palace at Venaria and keeper of La Mandria
+    belongs:
+    - ducal_court
+    gender: man
+    character: unknown — not yet met (Round 0)
+    in_disorder: suffers
+    state:
+      position: the palace, Venaria
+      plan: keep the oak sale and the dead from the court; hold the wall; take the rest of Barral's money in spring
+      due: Day 170 (Barral's crew)
+    drives:
+      wants: the palace kept up and his place kept
+      fears: the court learning of the sale
+    knowledge:
+      facts:
+        sale: sold the oldest oaks of La Mandria's heart to the Beauclair shipwright Odo Barral in late summer to
+          keep the half-shut palace; hides the sale from the court as well as the dead
+    capability: {}
+  shipwright_barral:
+    name: Odo Barral
+    job: shipwright on the Beauclair river quays
+    belongs: []
+    gender: man
+    character: loud, honest by his own lights, owed his timber
+    in_disorder: neither
+    state:
+      position: his yard on the Beauclair river quays
+      plan: send a crew with oxen into La Mandria to drag his three paid-for oaks to the Ceronda landing when the
+        Stura rises
+      due: Day 170
+    drives:
+      wants: the oak he paid half for
+      fears: losing the barge order
+    knowledge:
+      facts:
+        sale: bought the old heart-oaks of La Mandria from Ser Ugolin in late summer; paid half; the rest on delivery
     capability: {}
 ```
 
@@ -1303,12 +1363,16 @@ locked_case_truths:
       evidence and routes
     discovered_information: {}
   chisone_griffins:
-    cause: (A) A mated griffin pair returns about Day 175 to an old nest on a cliff above Fenestrelle in the upper
-      Chisone valley; eggs about Day 190. (B) Separately, Ugo Bertea, the Count of Luserna's falconer, has a Nilfgaardian
-      buyer's offer of 2,000 crowns for a griffin egg and will climb for the eggs at dawn Day 200.
+    cause: (A) The young male griffin Titus drove off the Besso (scarred; it knows the Griffin witcher) roosts
+      above the upper Chisone; about Day 165 it pairs with a female from the high peaks and they nest on a cliff
+      above Fenestrelle in the upper Chisone valley; eggs about Day 185. (B) Separately, Ugo Bertea, the Count of
+      Luserna's falconer, has a Nilfgaardian buyer's offer of 2,000 crowns for a griffin egg and will climb for
+      the eggs at dawn Day 192.
     prior_events:
-    - 'spring: the pair at the Fenestrelle cliff'
-    - 'Day 200: the egg theft (unless stopped)'
+    - 'Day 78: Titus drives the young male griffin off the Besso'
+    - 'about Day 165: the Besso male pairs with a female from the high peaks; they nest above Fenestrelle'
+    - 'about Day 185: eggs in the Fenestrelle nest'
+    - 'Day 192: the egg theft (unless stopped)'
     state:
       open: true
     evidence: {}
@@ -1334,8 +1398,8 @@ locked_case_truths:
     discovered_information: {}
   roero_forktail:
     cause: A forktail (a young male) nests from late spring in the sand cliffs above Canale on the Roero edge, taking
-      goats and once a herd-boy's dog; Canale's commune posts it at the Contract Office about Day 270 (level 11,
-      above a graduate alone).
+      goats and once a herd-boy's dog; Canale's commune posts it at the Contract Office about Day 270 (level 8,
+      at the top of the Roero edge band; above a lone graduate to take safely — two witchers or a master).
     prior_events:
     - 'late spring: the forktail takes the old raven ledge above Canale'
     state:
@@ -1344,6 +1408,27 @@ locked_case_truths:
     trajectory: Tibault Vasse, if his record is not the best of the cohort by midsummer, takes it alone about Day
       280 and is badly hurt or killed unless someone goes with him; otherwise it takes a child by autumn
     notes: forktail per Witcher lore; the GM develops evidence and routes
+    discovered_information: {}
+  mandria_wood:
+    cause: The leshen woke because Ser Ugolin, short of money to keep the half-shut palace at Venaria, sold the
+      oldest oaks of the wood's heart to the Beauclair shipwright Odo Barral in late summer; Michele Gili's crew
+      felled three before it woke and took them (Gili and the young man Tonio Bert were the first taken, reported
+      at Venaria on Day 61); Ugolin hides the sale from the court as well as the dead; the three trunks still lie
+      at the Ceronda landing waiting for the spring water.
+    prior_events:
+    - 'late summer: Ugolin sells the heart-oaks to Barral; Gili''s crew fells three'
+    - 'Day 61: the leshen reported at Venaria — two woodcutters gone in La Mandria since harvest month began,
+      wolves seen by day at the keeper''s gate, an antlered totem nailed to an oak at the wood''s edge; Ugolin
+      forbids talk of it and has posted nothing'
+    - 'Day 170: Barral''s crew goes in for the trunks and is taken — four dead, two ran out at noon'
+    state:
+      open: true
+    evidence: {}
+    trajectory: the leshen's ground spreads from the wall toward Venaria's edge through the winter; if Barral's
+      crew goes in for the trunks Day 170 it takes them; once a child or a keeper is taken the court can no longer
+      call it wolves and must post a contract (above a graduate alone — a master or two witchers); the felling, if
+      it comes out, ruins Ugolin
+    notes: leshen per Witcher lore; the GM develops evidence and routes
     discovered_information: {}
 ```
 
@@ -1356,6 +1441,9 @@ locations:
       features:
       - a village and old abbey at the foot of the Moncenisio road above Susa
       - abandoned stone shepherds' huts on the slope above, a ravine below them
+    challenge_band: {min: 2, max: 10, basis: "a mountain village on the pass road; rock trolls (level 9) in the huts above it"}
+    surface: {baseline: 1, current: 1, tension: 0}
+    encounters: {hostile: [wolves, the rock trolls above the village], ordinary: [mule trains, abbey servants, shepherds]}
   lingotto:
     name: Lingotto
     zone: beauclair
@@ -1364,6 +1452,10 @@ locations:
       - Beauclair's southern suburb of workshops and warehouses
       - the Vellori laboratory annex by the old drain
       - the old Lingotto sewers
+    challenge_band: {min: 2, max: 9, basis: "a working suburb over old sewers; escaped necrophages and an alghoul (level 8) in the drains"}
+    surface: {baseline: 1, current: 1, tension: 0}
+    undercurrent: {baseline: -1, current: -1, tension: 0, sites: [the old Lingotto sewers, the laboratory annex drain], hours: night, nature: "what broke out of Falque's cellar"}
+    encounters: {hostile: [ghouls and the alghoul in the sewers at night], ordinary: [workshop hands, carters, the night-soil men]}
   viu:
     name: Viù
     zone: toussaint
@@ -1372,6 +1464,9 @@ locations:
       - iron mines and forges in the southern Lanzo valley
       - the mine-master's house above the forges
       - the old adit
+    challenge_band: {min: 2, max: 11, basis: "a mining valley in the Lanzo hills; a cursed werewolf (level 10) at the full moon"}
+    surface: {baseline: 1, current: 1, tension: 0}
+    encounters: {hostile: [wolves, the werewolf at the full moon], ordinary: [miners, forge hands, mule trains]}
   langhe:
     name: the Langhe and Alba
     zone: langhe
@@ -1420,6 +1515,18 @@ locations:
       - shepherds
       - garrison patrols
       - mule trains to the passes
+  la_mandria:
+    name: Venaria and La Mandria
+    zone: toussaint
+    conditions:
+      features:
+      - Venaria and its old ducal palace north of Beauclair (10 km)
+      - the walled woods of La Mandria, the duchess's old hunting park
+      - the Ceronda landing on the Stura, where the three felled heart-oaks lie
+    challenge_band: {min: 2, max: 14, basis: "a walled royal wood with an ancient leshen in its heart — above a graduate alone (a master or two witchers)"}
+    surface: {baseline: 1, current: 0, tension: 0}
+    undercurrent: {baseline: -2, current: -2, tension: 0, sites: [the wood's heart, the broken wall], hours: "dusk and night", nature: "the leshen's ground, spreading toward Venaria's edge"}
+    encounters: {hostile: [wolves by day at the keeper's gate, the leshen in the wood's heart], ordinary: [palace keepers, woodcutters, ducal riders]}
 ```
 
 ### Ending conditions
@@ -1427,7 +1534,7 @@ locations:
 ```yaml
 ending_conditions:
   core_conditions:
-    - "graduation review: held when the PC asks for it after 10 accepted missions, or at Day 365 whatever the count; the chapter council (Severac, Ferrand, Ansel, Abelard) decides from the record (see GRADUATION below); then continue | extend (engine §14.3, §16.8)"
+    - "graduation review: held at about Day 365 whatever the count (the first year out is the proving period; 10 accepted missions is an eligibility floor, not a trigger, and the review is not held materially before one year); when due, the council sits within ten days of the PC asking; the chapter council (Severac, Ferrand, Ansel, Abelard) decides from the record (see GRADUATION below); then continue | extend (engine §14.3, §16.8)"
   hidden_conditions:
     - "the chapter loses House Vellori's funding (vellori_review on_fill: ended) — the chapter still holds the review, but what it can give shrinks, and Severac may close the estate's research wing"
   closed: []
@@ -1446,9 +1553,15 @@ ACCEPT      the recorder accepts a mission when: it was real paid or properly re
   shared it with another witcher (a cohort-mate, a master) and both sides agree it
   goes on his record; the same for work he passed to a master or did under one ·
   proof he can check: a trophy or
-  sample he can identify, a sealed or witnessed client attestation, or a witness he
+  sample he can identify, a sealed or witnessed client attestation, a written
+  report with track sketches, or a witness he
   can reach; a forged or unverifiable proof → not accepted (rumour of it reaches the
   council); a failure done properly is accepted
+REPORT      a mission is reported to Brother Ansel (and, for Contract Office work, to
+  the issuer) in one of two closing modes, proof required either way: SHIPPED
+  BACK — the report and proof are sent back by courier or post to the chapter/
+  issuer; or BROUGHT BACK — the witcher returns in person with the proof. Level
+  qualification is as in ACCEPT above either way.
 WEIGH       at the review each council member weighs the record from their own drives
   (factions.griffin_chapter, npcs.*): Severac — the chapter's standing and
   independence; Ferrand — skill, judgement, Sign craft; Ansel — honest records and
@@ -1541,7 +1654,7 @@ player:
   fighting_style: []
   knowledge:
     facts:
-      compact: "10 accepted missions within Day 365, with proof Brother Ansel can check; only work of a graduate's weight counts, alone or shared with the other side's agreement; more and better count at the review"
+      compact: "10 accepted missions within Day 365, with proof Brother Ansel can check; only work of a graduate's weight counts, alone or shared with the other side's agreement; the review falls due at about Day 365 — the first year is the proving period and 10 is a floor, not a trigger; more and better count at the review"
       cohort: "Léonie leaves Day 3 for the Asti road; Tibault heads to Beauclair's Contract Office Day 5"
       roads: "the land and distances in the atlas: Beauclair a half-day's ride, Poirino half a day on foot, Chieri a day"
     channels: [Rosalba's cart, notice boards, the Contract Office, letters, the chapter, inns]

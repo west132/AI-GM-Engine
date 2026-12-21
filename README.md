@@ -21,7 +21,7 @@ reach a chat AI, it can run the game.
 > every record merge goes through the Python helper. The AI narrates what
 > the dice and the written state say — it does not decide them.
 
-**Status:** v7 · 5 engine files · 7 written backgrounds · runs in a plain
+**Status:** v7 · 5 engine files · 8 written backgrounds · runs in a plain
 chat on any AI that can run code (real campaigns tested on DeepSeek,
 ChatGPT, Claude and Muse) · free under MIT.
 
@@ -85,7 +85,7 @@ You can ask the AI to build new worlds the same way.
 - **Play in a plain chat.** Attach the files, say the starting words,
   play. The same set runs on any chat AI that can run code — on a phone
   or a PC, anything with a network connection to the AI.
-- **Play a finished world, or bring your own.** 7 written backgrounds
+- **Play a finished world, or bring your own.** 8 written backgrounds
   ship in the box; a template and a checking routine help you build more.
 - **Trust the dice.** Rolls and arithmetic are computed by the helper,
   in the open. The GM cannot bend them to fit the story.
@@ -178,8 +178,8 @@ the Python helper.
 
    > Load the engine files, start <background name>.
 
-Only attach one background. The engine is about 96 KB and each background
-is 40–100 KB, so this already takes a big bite out of the context window.
+Only attach one background. The engine is about 97 KB and each background
+is 95–140 KB, so this already takes a big bite out of the context window.
 Bigger context models handle it better.
 
 ### Written backgrounds
@@ -188,9 +188,10 @@ Bigger context models handle it better.
 - Assassin's Creed Syndicate: London 1868
 - Crusader Kings: Britain 867
 - Cyberpunk RED: South Night City
+- Monster Hunter: The Kagari Basin
 - SCP: Omega-99
 - The Witcher: Griffin Graduate (Toussaint)
-- Skyrim: Dragonborn (still the v6.5 file)
+- Skyrim: Dragonborn (use the v7 file; the v6.5 one is the old version)
 
 Most backgrounds include Chinese translations, but the main text is
 still in English. The Chinese fixes names and terms, so they don't come
@@ -363,7 +364,7 @@ AI-GM-Engine 是一个 AI 跑团引擎：一套规则加一个小型 Python 辅�
 
 > **数字永远不由 AI 编。** 每次掷骰、每笔计算、每次记录合并都交给 Python 辅助程序。AI 只负责把骰子和记录的结果讲出来，不负责决定结果。
 
-**现状：** v7 · 5 个引擎文件 · 7 个写好的背景 · 任何能运行代码的聊天 AI 都能跑（实际战役测试过 DeepSeek、ChatGPT、Claude 和 Muse）· MIT 协议，免费。
+**现状：** v7 · 5 个引擎文件 · 8 个写好的背景 · 任何能运行代码的聊天 AI 都能跑（实际战役测试过 DeepSeek、ChatGPT、Claude 和 Muse）· MIT 协议，免费。
 
 ### 不是答案机器
 
@@ -393,7 +394,7 @@ AI-GM-Engine 是一个 AI 跑团引擎：一套规则加一个小型 Python 辅�
 ### 你可以做什么
 
 - **在普通聊天里玩。** 上传文件，发一句开局指令，就开始。同一套文件在任何能运行代码的聊天 AI 上都能跑，手机电脑都行。
-- **玩现成的世界，或者带自己的世界来。** 附带 7 个写好的背景；还有模板和检查流程，帮你做新的。
+- **玩现成的世界，或者带自己的世界来。** 附带 8 个写好的背景；还有模板和检查流程，帮你做新的。
 - **骰子可以信。** 掷骰和计算由辅助程序公开完成，GM 不能为了剧情去改。
 - **随时离开再回来。** GM 每 10 回合存档一次，包括一份可读存档和一个隐藏数据包。开新对话，上传存档和对应背景，就从停下的地方接着玩。
 - **长期游玩。** 状态是写下来的，不靠模型记忆，所以战役能跑几百回合，世界也不会悄悄变样。
@@ -448,7 +449,7 @@ AI-GM-Engine 是一个 AI 跑团引擎：一套规则加一个小型 Python 辅�
 
    > Load the engine files, start <背景名称>.
 
-背景只上传一个。引擎约 96 KB，每个背景 40–100 KB，光这些就占掉不少上下文。上下文越大的模型跑得越稳。
+背景只上传一个。引擎约 97 KB，每个背景 95–140 KB，光这些就占掉不少上下文。上下文越大的模型跑得越稳。
 
 #### 写好的背景
 
@@ -456,9 +457,10 @@ AI-GM-Engine 是一个 AI 跑团引擎：一套规则加一个小型 Python 辅�
 - Assassin's Creed Syndicate：伦敦 1868
 - Crusader Kings：不列颠 867
 - Cyberpunk RED：South Night City
+- 怪物猎人：Kagari Basin
 - SCP：Omega-99
 - 巫师：狮鹫学派毕业生（陶森特）
-- 天际：龙裔（仍是 v6.5 版文件）
+- 天际：龙裔（用 v7 文件，v6.5 是旧版）
 
 大多数背景附有中文翻译，但正文还是英文。中文固定了人名和名词，所以不会每次翻译都不一样。
 
